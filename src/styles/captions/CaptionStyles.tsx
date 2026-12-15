@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
-import {COLORS, FONTS, SAFE, VIDEO, sec} from '../../design/tokens';
+import {FONTS, SAFE, VIDEO, sec} from '../../design/tokens';
+import {lerp} from '../../design/anim';
 import {TONES} from '../../design/tone';
 import type {Tone} from '../../design/tone';
 import {Scrim} from '../../design/Scrim';
@@ -15,6 +16,8 @@ type CaptionProps = {
   tone?: Tone;
   scrim?: number;
 };
+
+const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 
 const groupLines = (words: Word[], maxWords: number, maxChars: number): Word[][] => {
   const lines: Word[][] = [];
@@ -39,7 +42,7 @@ const groupLines = (words: Word[], maxWords: number, maxChars: number): Word[][]
   return lines;
 };
 
-// Abhi kaun si line dikhani hai, kaun sa shabd bol raha hai, fade kitna hai.
+// Abhi kaun si line, kaun sa shabd bol raha hai, fade kitna.
 const useCaption = (words: Word[], maxWords: number) => {
   const frame = useCurrentFrame();
   const t = frame / VIDEO.fps;
@@ -50,19 +53,19 @@ const useCaption = (words: Word[], maxWords: number) => {
     if (t >= l[0].start - 0.05) idx = i;
   });
   const line = idx >= 0 ? lines[idx] : null;
-  if (!line || t >= line[line.length - 1].end + 0.2) {
-    return {line: null as Word[] | null, t, active: -1, fade: 0};
+  if (!line || t >= line[line.length - 1].end + 0.25) {
+    return {line: null as Word[] | null, t, active: -1, fade: 0, fadeOut: 0};
   }
 
-  const fadeIn = (t - (line[0].start - 0.05)) / 0.15;
-  const fadeOut = (line[line.length - 1].end + 0.2 - t) / 0.15;
-  const fade = Math.max(0, Math.min(1, fadeIn, fadeOut));
+  const fadeIn = clamp01((t - (line[0].start - 0.05)) / 0.2);
+  const fadeOut = clamp01((line[line.length - 1].end + 0.25 - t) / 0.2);
+  const fade = Math.min(fadeIn, fadeOut);
 
   let active = 0;
   line.forEach((w, i) => {
     if (t >= w.start) active = i;
   });
-  return {line, t, active, fade};
+  return {line, t, active, fade, fadeOut};
 };
 
 const Wrap: React.FC<{bottom: number; children: React.ReactNode}> = ({bottom, children}) => (
@@ -81,12 +84,12 @@ const Wrap: React.FC<{bottom: number; children: React.ReactNode}> = ({bottom, ch
   </div>
 );
 
-// 1. Clean: safed text, halka shadow, neeche scrim
+// 1. Clean: halka weight, upar patli accent line, blur-in
 export const CaptionClean: React.FC<CaptionProps> = ({
   words,
   maxWords = 6,
   tone = 'light',
-  scrim = 0.45,
+  scrim = 0.5,
 }) => {
   const {line, fade} = useCaption(words, maxWords);
   const pal = TONES[tone];
@@ -97,18 +100,30 @@ export const CaptionClean: React.FC<CaptionProps> = ({
         <Wrap bottom={SAFE.y + 30}>
           <div
             style={{
-              fontFamily: FONTS.body,
-              fontWeight: 600,
-              fontSize: 56,
-              lineHeight: 1.25,
-              textAlign: 'center',
-              color: pal.primary,
-              textShadow: `0 2px 24px ${pal.shadow}`,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 18,
               opacity: fade,
-              transform: `translateY(${(1 - fade) * 10}px)`,
             }}
           >
-            {line.map((w) => w.text).join(' ')}
+            <div style={{width: 56 * fade, height: 2, background: pal.accent}} />
+            <div
+              style={{
+                fontFamily: FONTS.body,
+                fontWeight: 500,
+                fontSize: 46,
+                letterSpacing: 0.8,
+                lineHeight: 1.35,
+                textAlign: 'center',
+                color: pal.primary,
+                textShadow: `0 1px 3px ${pal.shadow}, 0 6px 36px ${pal.shadow}`,
+                filter: `blur(${lerp(fade, 6, 0)}px)`,
+                transform: `translateY(${lerp(fade, 8, 0)}px)`,
+              }}
+            >
+              {line.map((w) => w.text).join(' ')}
+            </div>
           </div>
         </Wrap>
       ) : null}
@@ -116,14 +131,14 @@ export const CaptionClean: React.FC<CaptionProps> = ({
   );
 };
 
-// 2. Highlight: bol rahe shabd ka rang badalta hai
-export const CaptionHighlight: React.FC<CaptionProps> = ({
+// 2. Reveal: shabd ek-ek karke blur se ubharte hain
+export const CaptionReveal: React.FC<CaptionProps> = ({
   words,
   maxWords = 6,
   tone = 'light',
-  scrim = 0.45,
+  scrim = 0.5,
 }) => {
-  const {line, active, fade, t} = useCaption(words, maxWords);
+  const {line, t, fadeOut} = useCaption(words, maxWords);
   const pal = TONES[tone];
   return (
     <AbsoluteFill>
@@ -133,24 +148,27 @@ export const CaptionHighlight: React.FC<CaptionProps> = ({
           <div
             style={{
               fontFamily: FONTS.body,
-              fontWeight: 600,
-              fontSize: 56,
-              lineHeight: 1.25,
+              fontWeight: 500,
+              fontSize: 50,
+              letterSpacing: 0.6,
+              lineHeight: 1.35,
               textAlign: 'center',
-              textShadow: `0 2px 24px ${pal.shadow}`,
-              opacity: fade,
+              color: pal.primary,
+              textShadow: `0 1px 3px ${pal.shadow}, 0 6px 36px ${pal.shadow}`,
+              opacity: fadeOut,
             }}
           >
             {line.map((w, i) => {
-              const spoken = t >= w.start;
-              const isActive = i === active;
+              const p = clamp01((t - w.start + 0.05) / 0.28);
               return (
                 <span
                   key={i}
                   style={{
-                    color: isActive ? pal.accent : pal.primary,
-                    opacity: spoken ? 1 : 0.5,
-                    marginRight: i < line.length - 1 ? 16 : 0,
+                    display: 'inline-block',
+                    marginRight: i < line.length - 1 ? 14 : 0,
+                    opacity: p,
+                    filter: `blur(${lerp(p, 8, 0)}px)`,
+                    transform: `translateY(${lerp(p, 12, 0)}px)`,
                   }}
                 >
                   {w.text}
@@ -164,8 +182,55 @@ export const CaptionHighlight: React.FC<CaptionProps> = ({
   );
 };
 
-// 3. Bar: halke dhundhle patti ke andar text
-export const CaptionBar: React.FC<CaptionProps> = ({
+// 3. Serif: seedha serif font, upar-neeche hairline
+export const CaptionSerif: React.FC<CaptionProps> = ({
+  words,
+  maxWords = 6,
+  tone = 'light',
+  scrim = 0.5,
+}) => {
+  const {line, fade} = useCaption(words, maxWords);
+  const pal = TONES[tone];
+  return (
+    <AbsoluteFill>
+      <Scrim at="bottom" tone={tone} strength={scrim} />
+      {line ? (
+        <Wrap bottom={SAFE.y + 30}>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 20,
+              opacity: fade,
+            }}
+          >
+            <div style={{width: 140 * fade, height: 1, background: pal.line}} />
+            <div
+              style={{
+                fontFamily: FONTS.elegant,
+                fontWeight: 500,
+                fontSize: 60,
+                letterSpacing: 0.6,
+                lineHeight: 1.2,
+                textAlign: 'center',
+                color: pal.primary,
+                textShadow: `0 2px 28px ${pal.shadow}`,
+                transform: `translateY(${lerp(fade, 8, 0)}px)`,
+              }}
+            >
+              {line.map((w) => w.text).join(' ')}
+            </div>
+            <div style={{width: 140 * fade, height: 1, background: pal.line}} />
+          </div>
+        </Wrap>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+// 4. Glass: chhota frosted pill
+export const CaptionGlass: React.FC<CaptionProps> = ({
   words,
   maxWords = 6,
   tone = 'light',
@@ -175,22 +240,24 @@ export const CaptionBar: React.FC<CaptionProps> = ({
   return (
     <AbsoluteFill>
       {line ? (
-        <Wrap bottom={SAFE.y + 20}>
+        <Wrap bottom={SAFE.y + 24}>
           <div
             style={{
               fontFamily: FONTS.body,
               fontWeight: 500,
-              fontSize: 48,
-              lineHeight: 1.25,
+              fontSize: 40,
+              letterSpacing: 0.6,
               textAlign: 'center',
+              whiteSpace: 'nowrap',
               color: pal.primary,
-              background: `rgba(${pal.scrim},0.62)`,
-              backdropFilter: 'blur(10px)',
-              padding: '16px 38px',
-              borderRadius: 12,
+              background: `rgba(${pal.scrim},0.38)`,
+              backdropFilter: 'blur(18px) saturate(1.2)',
+              padding: '14px 36px',
+              borderRadius: 999,
               border: `1px solid ${pal.line}`,
+              boxShadow: '0 10px 40px rgba(0,0,0,0.25)',
               opacity: fade,
-              transform: `translateY(${(1 - fade) * 8}px)`,
+              transform: `translateY(${lerp(fade, 10, 0)}px) scale(${lerp(fade, 0.97, 1)})`,
             }}
           >
             {line.map((w) => w.text).join(' ')}
@@ -201,75 +268,51 @@ export const CaptionBar: React.FC<CaptionProps> = ({
   );
 };
 
-// 4. Cinema: upar-neeche kaali patti (letterbox), neeche wali mein italic text
-const BAR_H = 138;
-
-export const CaptionCinema: React.FC<CaptionProps> = ({words, maxWords = 7}) => {
-  const {line, fade} = useCaption(words, maxWords);
-  return (
-    <AbsoluteFill>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: BAR_H, background: '#000'}} />
-      <div
-        style={{
-          position: 'absolute',
-          left: 0,
-          right: 0,
-          bottom: 0,
-          height: BAR_H,
-          background: '#000',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: `0 ${SAFE.x}px`,
-        }}
-      >
-        {line ? (
-          <div
-            style={{
-              fontFamily: FONTS.elegant,
-              fontStyle: 'italic',
-              fontWeight: 500,
-              fontSize: 54,
-              textAlign: 'center',
-              color: COLORS.white,
-              opacity: fade,
-            }}
-          >
-            {line.map((w) => w.text).join(' ')}
-          </div>
-        ) : null}
-      </div>
-    </AbsoluteFill>
-  );
-};
-
-// 5. Minimal: chhota, shant text
-export const CaptionMinimal: React.FC<CaptionProps> = ({
+// 5. Focus: bol raha shabd roshan + patli underline, baaki halke
+export const CaptionFocus: React.FC<CaptionProps> = ({
   words,
-  maxWords = 8,
+  maxWords = 6,
   tone = 'light',
-  scrim = 0.35,
+  scrim = 0.5,
 }) => {
-  const {line, fade} = useCaption(words, maxWords);
+  const {line, active, fade, t} = useCaption(words, maxWords);
   const pal = TONES[tone];
   return (
     <AbsoluteFill>
       <Scrim at="bottom" tone={tone} strength={scrim} />
       {line ? (
-        <Wrap bottom={SAFE.y}>
+        <Wrap bottom={SAFE.y + 30}>
           <div
             style={{
               fontFamily: FONTS.body,
               fontWeight: 500,
-              fontSize: 36,
-              letterSpacing: 1.5,
+              fontSize: 50,
+              letterSpacing: 0.6,
+              lineHeight: 1.4,
               textAlign: 'center',
               color: pal.primary,
-              textShadow: `0 2px 18px ${pal.shadow}`,
-              opacity: fade * 0.92,
+              textShadow: `0 1px 3px ${pal.shadow}, 0 6px 36px ${pal.shadow}`,
+              opacity: fade,
             }}
           >
-            {line.map((w) => w.text).join(' ')}
+            {line.map((w, i) => {
+              const spoken = t >= w.start;
+              const isActive = i === active;
+              return (
+                <span
+                  key={i}
+                  style={{
+                    display: 'inline-block',
+                    marginRight: i < line.length - 1 ? 14 : 0,
+                    paddingBottom: 4,
+                    borderBottom: `2px solid ${isActive ? pal.accent : 'transparent'}`,
+                    opacity: isActive ? 1 : spoken ? 0.75 : 0.35,
+                  }}
+                >
+                  {w.text}
+                </span>
+              );
+            })}
           </div>
         </Wrap>
       ) : null}
@@ -302,10 +345,10 @@ type Demo = {id: string; el: React.ReactElement};
 
 const DEMOS: Demo[] = [
   {id: 'clean', el: <CaptionClean words={W} />},
-  {id: 'highlight', el: <CaptionHighlight words={W} />},
-  {id: 'bar', el: <CaptionBar words={W} />},
-  {id: 'cinema', el: <CaptionCinema words={W} />},
-  {id: 'minimal', el: <CaptionMinimal words={W} />},
+  {id: 'reveal', el: <CaptionReveal words={W} />},
+  {id: 'serif', el: <CaptionSerif words={W} />},
+  {id: 'glass', el: <CaptionGlass words={W} />},
+  {id: 'focus', el: <CaptionFocus words={W} />},
 ];
 
 const make =
