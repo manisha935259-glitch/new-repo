@@ -2,12 +2,17 @@ import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
 import {COLORS, EASE, FONTS, SAFE, VIDEO, sec} from '../../design/tokens';
 import {formatNumber, inOut, lerp, progress} from '../../design/anim';
+import {TONES} from '../../design/tone';
+import type {Tone} from '../../design/tone';
+import {Scrim} from '../../design/Scrim';
 import type {PreviewItem} from '../../design/types';
 
 export type Side = 'left' | 'right';
-type Base = {durSec?: number; side?: Side};
 
-const SHADOW = `0 2px 28px ${COLORS.shadow}`;
+// tone: 'light' (safed text) ya 'dark' (kaala text). scrim: 0 se 1, 0 = band.
+type Base = {durSec?: number; side?: Side; tone?: Tone; scrim?: number};
+
+const shadowOf = (tone: Tone) => `0 2px 28px ${TONES[tone].shadow}`;
 
 const edge = (side: Side): React.CSSProperties =>
   side === 'left' ? {left: SAFE.x} : {right: SAFE.x};
@@ -28,12 +33,16 @@ export const LowerThird: React.FC<Base & {text: string; sub?: string}> = ({
   sub,
   side = 'left',
   durSec = 4,
+  tone = 'light',
+  scrim = 0.5,
 }) => {
   const {frame, life} = useLife(durSec);
+  const pal = TONES[tone];
   const line = progress(frame, 0, 0.8, EASE.out);
   const t = progress(frame, 0.25, 0.7);
   return (
     <AbsoluteFill>
+      <Scrim at="bottom" tone={tone} strength={scrim} opacity={life} />
       <div
         style={{
           position: 'absolute',
@@ -46,14 +55,14 @@ export const LowerThird: React.FC<Base & {text: string; sub?: string}> = ({
           ...align(side),
         }}
       >
-        <div style={{width: 360 * line, height: 2, background: COLORS.accent}} />
+        <div style={{width: 360 * line, height: 2, background: pal.accent}} />
         <div
           style={{
             fontFamily: FONTS.body,
             fontWeight: 600,
             fontSize: 52,
-            color: COLORS.white,
-            textShadow: SHADOW,
+            color: pal.primary,
+            textShadow: shadowOf(tone),
             opacity: t,
             transform: `translateY(${lerp(t, 16, 0)}px)`,
           }}
@@ -67,8 +76,8 @@ export const LowerThird: React.FC<Base & {text: string; sub?: string}> = ({
               fontSize: 24,
               letterSpacing: 3,
               textTransform: 'uppercase',
-              color: COLORS.soft,
-              textShadow: SHADOW,
+              color: pal.secondary,
+              textShadow: shadowOf(tone),
               opacity: t,
             }}
           >
@@ -86,14 +95,18 @@ export const SideCallout: React.FC<Base & {text: string; sub?: string}> = ({
   sub,
   side = 'left',
   durSec = 4,
+  tone = 'light',
+  scrim = 0.5,
 }) => {
   const {frame, life} = useLife(durSec);
+  const pal = TONES[tone];
   const bar = progress(frame, 0, 0.7, EASE.out);
   const reveal = progress(frame, 0.2, 0.9, EASE.inOut);
   const subP = progress(frame, 0.7, 0.7);
   const hide = (1 - reveal) * 100;
   return (
     <AbsoluteFill>
+      <Scrim at={side} tone={tone} strength={scrim} opacity={life} />
       <div
         style={{
           position: 'absolute',
@@ -109,7 +122,7 @@ export const SideCallout: React.FC<Base & {text: string; sub?: string}> = ({
         <div
           style={{
             width: 3,
-            background: COLORS.accent,
+            background: pal.accent,
             transform: `scaleY(${bar})`,
             transformOrigin: 'top',
           }}
@@ -132,8 +145,8 @@ export const SideCallout: React.FC<Base & {text: string; sub?: string}> = ({
               fontWeight: 500,
               fontSize: 60,
               lineHeight: 1.15,
-              color: COLORS.white,
-              textShadow: SHADOW,
+              color: pal.primary,
+              textShadow: shadowOf(tone),
             }}
           >
             {text}
@@ -143,8 +156,8 @@ export const SideCallout: React.FC<Base & {text: string; sub?: string}> = ({
               style={{
                 fontFamily: FONTS.body,
                 fontSize: 26,
-                color: COLORS.soft,
-                textShadow: SHADOW,
+                color: pal.secondary,
+                textShadow: shadowOf(tone),
                 opacity: subP,
               }}
             >
@@ -166,12 +179,24 @@ export const BigNumber: React.FC<
     unit?: string;
     label?: string;
   }
-> = ({value, decimals = 0, prefix, unit, label, side = 'left', durSec = 5}) => {
+> = ({
+  value,
+  decimals = 0,
+  prefix,
+  unit,
+  label,
+  side = 'left',
+  durSec = 5,
+  tone = 'light',
+  scrim = 0.5,
+}) => {
   const {frame, life} = useLife(durSec);
+  const pal = TONES[tone];
   const count = progress(frame, 0.2, 2.4, EASE.out);
   const rise = progress(frame, 0, 0.7);
   return (
     <AbsoluteFill>
+      <Scrim at={side} tone={tone} strength={scrim} opacity={life} />
       <div
         style={{
           position: 'absolute',
@@ -192,8 +217,8 @@ export const BigNumber: React.FC<
               fontSize: 24,
               letterSpacing: 6,
               textTransform: 'uppercase',
-              color: COLORS.accent,
-              textShadow: SHADOW,
+              color: pal.accent,
+              textShadow: shadowOf(tone),
             }}
           >
             {label}
@@ -206,16 +231,16 @@ export const BigNumber: React.FC<
             gap: 18,
             fontFamily: FONTS.numbers,
             fontWeight: 500,
-            color: COLORS.white,
-            textShadow: SHADOW,
+            color: pal.primary,
+            textShadow: shadowOf(tone),
             fontVariantNumeric: 'tabular-nums',
           }}
         >
-          {prefix ? <span style={{fontSize: 60, color: COLORS.soft}}>{prefix}</span> : null}
+          {prefix ? <span style={{fontSize: 60, color: pal.secondary}}>{prefix}</span> : null}
           <span style={{fontSize: 150, lineHeight: 1}}>
             {formatNumber(value * count, decimals)}
           </span>
-          {unit ? <span style={{fontSize: 56, color: COLORS.accent}}>{unit}</span> : null}
+          {unit ? <span style={{fontSize: 56, color: pal.accent}}>{unit}</span> : null}
         </div>
       </div>
     </AbsoluteFill>
@@ -227,11 +252,15 @@ export const DateStamp: React.FC<Base & {text: string}> = ({
   text,
   side = 'left',
   durSec = 3,
+  tone = 'light',
+  scrim = 0.5,
 }) => {
   const {frame, life} = useLife(durSec);
+  const pal = TONES[tone];
   const p = progress(frame, 0, 1.0, EASE.out);
   return (
     <AbsoluteFill>
+      <Scrim at="top" tone={tone} strength={scrim} opacity={life} />
       <div
         style={{
           position: 'absolute',
@@ -244,14 +273,14 @@ export const DateStamp: React.FC<Base & {text: string}> = ({
           ...edge(side),
         }}
       >
-        <div style={{width: 48 * p, height: 2, background: COLORS.accent}} />
+        <div style={{width: 48 * p, height: 2, background: pal.accent}} />
         <div
           style={{
             fontFamily: FONTS.mono,
             fontSize: 30,
             letterSpacing: lerp(p, 0, 10),
-            color: COLORS.white,
-            textShadow: SHADOW,
+            color: pal.primary,
+            textShadow: shadowOf(tone),
             opacity: p,
           }}
         >
@@ -262,14 +291,17 @@ export const DateStamp: React.FC<Base & {text: string}> = ({
   );
 };
 
-// 5. Chapter card: beech mein, blur-in
+// 5. Chapter card: beech mein, blur-in (poori screen par halka parda)
 export const ChapterCard: React.FC<{
   number: string;
   title: string;
   sub?: string;
   durSec?: number;
-}> = ({number, title, sub, durSec = 5}) => {
+  tone?: Tone;
+  scrim?: number;
+}> = ({number, title, sub, durSec = 5, tone = 'light', scrim = 0.55}) => {
   const {frame, life} = useLife(durSec);
+  const pal = TONES[tone];
   const a = progress(frame, 0.1, 0.8);
   const line = progress(frame, 0.3, 0.9, EASE.out);
   const t = progress(frame, 0.5, 1.1);
@@ -279,7 +311,7 @@ export const ChapterCard: React.FC<{
       style={{
         justifyContent: 'center',
         alignItems: 'center',
-        background: `rgba(5,7,13,${0.55 * life})`,
+        background: `rgba(${pal.scrim},${scrim * life})`,
       }}
     >
       <div
@@ -296,20 +328,20 @@ export const ChapterCard: React.FC<{
             fontFamily: FONTS.mono,
             fontSize: 24,
             letterSpacing: lerp(a, 2, 14),
-            color: COLORS.accent,
+            color: pal.accent,
             opacity: a,
           }}
         >
           CHAPTER {number}
         </div>
-        <div style={{width: 160 * line, height: 2, background: COLORS.accent}} />
+        <div style={{width: 160 * line, height: 2, background: pal.accent}} />
         <div
           style={{
             fontFamily: FONTS.elegant,
             fontWeight: 500,
             fontSize: 110,
-            color: COLORS.white,
-            textShadow: SHADOW,
+            color: pal.primary,
+            textShadow: shadowOf(tone),
             filter: `blur(${lerp(t, 18, 0)}px)`,
             opacity: t,
           }}
@@ -321,7 +353,7 @@ export const ChapterCard: React.FC<{
             style={{
               fontFamily: FONTS.body,
               fontSize: 28,
-              color: COLORS.soft,
+              color: pal.secondary,
               opacity: s,
             }}
           >
@@ -339,12 +371,16 @@ export const QuoteText: React.FC<Base & {text: string; author?: string}> = ({
   author,
   side = 'left',
   durSec = 6,
+  tone = 'light',
+  scrim = 0.5,
 }) => {
   const {frame, life} = useLife(durSec);
+  const pal = TONES[tone];
   const p = progress(frame, 0, 1.0);
   const a = progress(frame, 0.7, 0.8);
   return (
     <AbsoluteFill>
+      <Scrim at={side} tone={tone} strength={scrim} opacity={life} />
       <div
         style={{
           position: 'absolute',
@@ -364,7 +400,7 @@ export const QuoteText: React.FC<Base & {text: string; author?: string}> = ({
             fontFamily: FONTS.title,
             fontSize: 140,
             lineHeight: 0.6,
-            color: COLORS.accent,
+            color: pal.accent,
             opacity: p,
           }}
         >
@@ -377,8 +413,8 @@ export const QuoteText: React.FC<Base & {text: string; author?: string}> = ({
             fontWeight: 500,
             fontSize: 68,
             lineHeight: 1.2,
-            color: COLORS.white,
-            textShadow: SHADOW,
+            color: pal.primary,
+            textShadow: shadowOf(tone),
             opacity: p,
             transform: `translateY(${lerp(p, 20, 0)}px)`,
           }}
@@ -392,7 +428,7 @@ export const QuoteText: React.FC<Base & {text: string; author?: string}> = ({
               fontSize: 24,
               letterSpacing: 4,
               textTransform: 'uppercase',
-              color: COLORS.soft,
+              color: pal.secondary,
               opacity: a,
             }}
           >
@@ -413,8 +449,11 @@ export const LeaderLabel: React.FC<{
   dx?: number;
   dy?: number;
   durSec?: number;
-}> = ({x, y, text, sub, dx = 240, dy = -150, durSec = 4}) => {
+  tone?: Tone;
+  scrim?: number;
+}> = ({x, y, text, sub, dx = 240, dy = -150, durSec = 4, tone = 'light', scrim = 0.5}) => {
   const {frame, life} = useLife(durSec);
+  const pal = TONES[tone];
   const dot = progress(frame, 0, 0.4);
   const diag = progress(frame, 0.2, 0.6, EASE.out);
   const under = progress(frame, 0.7, 0.5, EASE.out);
@@ -424,60 +463,68 @@ export const LeaderLabel: React.FC<{
   const dir = dx >= 0 ? 1 : -1;
   const ux = ex + dir * 280 * under;
   return (
-    <AbsoluteFill style={{opacity: life}}>
-      <svg
-        width={VIDEO.width}
-        height={VIDEO.height}
-        style={{position: 'absolute', left: 0, top: 0}}
-      >
-        <circle cx={x} cy={y} r={9 * dot} fill="none" stroke={COLORS.white} strokeWidth={2} />
-        <circle cx={x} cy={y} r={3 * dot} fill={COLORS.accent} />
-        <line
-          x1={x}
-          y1={y}
-          x2={lerp(diag, x, ex)}
-          y2={lerp(diag, y, ey)}
-          stroke={COLORS.white}
-          strokeWidth={2}
-        />
-        <line x1={ex} y1={ey} x2={ux} y2={ey} stroke={COLORS.white} strokeWidth={2} />
-      </svg>
-      <div
-        style={{
-          position: 'absolute',
-          ...(dir === 1 ? {left: ex} : {right: VIDEO.width - ex}),
-          bottom: VIDEO.height - ey + 14,
-          width: 300,
-          textAlign: dir === 1 ? 'left' : 'right',
-          opacity: t,
-        }}
-      >
+    <AbsoluteFill>
+      <Scrim
+        at={{x: ex + dir * 140, y: ey - 40}}
+        tone={tone}
+        strength={scrim}
+        opacity={life}
+      />
+      <AbsoluteFill style={{opacity: life}}>
+        <svg
+          width={VIDEO.width}
+          height={VIDEO.height}
+          style={{position: 'absolute', left: 0, top: 0}}
+        >
+          <circle cx={x} cy={y} r={9 * dot} fill="none" stroke={pal.primary} strokeWidth={2} />
+          <circle cx={x} cy={y} r={3 * dot} fill={pal.accent} />
+          <line
+            x1={x}
+            y1={y}
+            x2={lerp(diag, x, ex)}
+            y2={lerp(diag, y, ey)}
+            stroke={pal.primary}
+            strokeWidth={2}
+          />
+          <line x1={ex} y1={ey} x2={ux} y2={ey} stroke={pal.primary} strokeWidth={2} />
+        </svg>
         <div
           style={{
-            fontFamily: FONTS.body,
-            fontWeight: 600,
-            fontSize: 34,
-            color: COLORS.white,
-            textShadow: SHADOW,
+            position: 'absolute',
+            ...(dir === 1 ? {left: ex} : {right: VIDEO.width - ex}),
+            bottom: VIDEO.height - ey + 14,
+            width: 300,
+            textAlign: dir === 1 ? 'left' : 'right',
+            opacity: t,
           }}
         >
-          {text}
-        </div>
-        {sub ? (
           <div
             style={{
-              fontFamily: FONTS.mono,
-              fontSize: 20,
-              letterSpacing: 2,
-              color: COLORS.soft,
-              marginTop: 6,
-              textShadow: SHADOW,
+              fontFamily: FONTS.body,
+              fontWeight: 600,
+              fontSize: 34,
+              color: pal.primary,
+              textShadow: shadowOf(tone),
             }}
           >
-            {sub}
+            {text}
           </div>
-        ) : null}
-      </div>
+          {sub ? (
+            <div
+              style={{
+                fontFamily: FONTS.mono,
+                fontSize: 20,
+                letterSpacing: 2,
+                color: pal.secondary,
+                marginTop: 6,
+                textShadow: shadowOf(tone),
+              }}
+            >
+              {sub}
+            </div>
+          ) : null}
+        </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
@@ -487,8 +534,9 @@ type Stat = {value: number; label: string};
 
 export const StatCompare: React.FC<
   Base & {a: Stat; b: Stat; decimals?: number; unit?: string}
-> = ({a, b, decimals = 0, unit, side = 'left', durSec = 6}) => {
+> = ({a, b, decimals = 0, unit, side = 'left', durSec = 6, tone = 'light', scrim = 0.5}) => {
   const {frame, life} = useLife(durSec);
+  const pal = TONES[tone];
   const count = progress(frame, 0.2, 2.2, EASE.out);
   const div = progress(frame, 0, 0.8, EASE.out);
   const col = (s: Stat) => (
@@ -499,8 +547,8 @@ export const StatCompare: React.FC<
           fontSize: 22,
           letterSpacing: 5,
           textTransform: 'uppercase',
-          color: COLORS.accent,
-          textShadow: SHADOW,
+          color: pal.accent,
+          textShadow: shadowOf(tone),
         }}
       >
         {s.label}
@@ -512,20 +560,21 @@ export const StatCompare: React.FC<
           gap: 12,
           fontFamily: FONTS.numbers,
           fontWeight: 500,
-          color: COLORS.white,
-          textShadow: SHADOW,
+          color: pal.primary,
+          textShadow: shadowOf(tone),
           fontVariantNumeric: 'tabular-nums',
         }}
       >
         <span style={{fontSize: 110, lineHeight: 1}}>
           {formatNumber(s.value * count, decimals)}
         </span>
-        {unit ? <span style={{fontSize: 40, color: COLORS.soft}}>{unit}</span> : null}
+        {unit ? <span style={{fontSize: 40, color: pal.secondary}}>{unit}</span> : null}
       </div>
     </div>
   );
   return (
     <AbsoluteFill>
+      <Scrim at={side} tone={tone} strength={scrim} opacity={life} />
       <div
         style={{
           position: 'absolute',
@@ -543,7 +592,7 @@ export const StatCompare: React.FC<
         <div
           style={{
             width: 2,
-            background: COLORS.line,
+            background: pal.line,
             transform: `scaleY(${div})`,
             transformOrigin: 'center',
           }}
@@ -560,12 +609,16 @@ export const TimelineTag: React.FC<Base & {year: string; label: string}> = ({
   label,
   side = 'left',
   durSec = 4,
+  tone = 'light',
+  scrim = 0.5,
 }) => {
   const {frame, life} = useLife(durSec);
+  const pal = TONES[tone];
   const line = progress(frame, 0, 0.9, EASE.out);
   const t = progress(frame, 0.3, 0.7);
   return (
     <AbsoluteFill>
+      <Scrim at="bottom" tone={tone} strength={scrim} opacity={life} />
       <div
         style={{
           position: 'absolute',
@@ -584,8 +637,8 @@ export const TimelineTag: React.FC<Base & {year: string; label: string}> = ({
             fontWeight: 500,
             fontSize: 84,
             lineHeight: 1,
-            color: COLORS.accent,
-            textShadow: SHADOW,
+            color: pal.accent,
+            textShadow: shadowOf(tone),
             opacity: t,
           }}
         >
@@ -598,16 +651,16 @@ export const TimelineTag: React.FC<Base & {year: string; label: string}> = ({
             flexDirection: side === 'left' ? 'row' : 'row-reverse',
           }}
         >
-          <div style={{width: 14, height: 14, borderRadius: 7, background: COLORS.white}} />
-          <div style={{width: 420 * line, height: 2, background: COLORS.line}} />
+          <div style={{width: 14, height: 14, borderRadius: 7, background: pal.primary}} />
+          <div style={{width: 420 * line, height: 2, background: pal.line}} />
         </div>
         <div
           style={{
             fontFamily: FONTS.body,
             fontWeight: 500,
             fontSize: 32,
-            color: COLORS.white,
-            textShadow: SHADOW,
+            color: pal.primary,
+            textShadow: shadowOf(tone),
             opacity: t,
           }}
         >
@@ -623,12 +676,16 @@ export const Kicker: React.FC<Base & {text: string}> = ({
   text,
   side = 'left',
   durSec = 3,
+  tone = 'light',
+  scrim = 0.5,
 }) => {
   const {frame, life} = useLife(durSec);
+  const pal = TONES[tone];
   const bar = progress(frame, 0, 0.6, EASE.out);
   const t = progress(frame, 0.2, 0.7);
   return (
     <AbsoluteFill>
+      <Scrim at="top" tone={tone} strength={scrim} opacity={life} />
       <div
         style={{
           position: 'absolute',
@@ -641,7 +698,7 @@ export const Kicker: React.FC<Base & {text: string}> = ({
           ...edge(side),
         }}
       >
-        <div style={{width: 6, height: 34 * bar, background: COLORS.accent}} />
+        <div style={{width: 6, height: 34 * bar, background: pal.accent}} />
         <div
           style={{
             fontFamily: FONTS.body,
@@ -649,8 +706,8 @@ export const Kicker: React.FC<Base & {text: string}> = ({
             fontSize: 24,
             letterSpacing: 7,
             textTransform: 'uppercase',
-            color: COLORS.white,
-            textShadow: SHADOW,
+            color: pal.primary,
+            textShadow: shadowOf(tone),
             opacity: t,
             transform: `translateX(${lerp(t, side === 'left' ? -14 : 14, 0)}px)`,
           }}
@@ -663,10 +720,15 @@ export const Kicker: React.FC<Base & {text: string}> = ({
 };
 
 // ---------- Previews (demo clips) ----------
-const Backdrop: React.FC<{children: React.ReactNode}> = ({children}) => (
+const Backdrop: React.FC<{children: React.ReactNode; bright?: boolean}> = ({
+  children,
+  bright,
+}) => (
   <AbsoluteFill
     style={{
-      background: `linear-gradient(135deg, ${COLORS.deep} 0%, #1B2740 55%, ${COLORS.space} 100%)`,
+      background: bright
+        ? 'linear-gradient(135deg, #F2F5FA 0%, #C9D3E3 55%, #9FB0CB 100%)'
+        : `linear-gradient(135deg, ${COLORS.deep} 0%, #1B2740 55%, ${COLORS.space} 100%)`,
     }}
   >
     {children}
@@ -674,10 +736,12 @@ const Backdrop: React.FC<{children: React.ReactNode}> = ({children}) => (
 );
 
 const make =
-  (el: React.ReactElement): React.FC =>
-  () => <Backdrop>{el}</Backdrop>;
+  (el: React.ReactElement, bright?: boolean): React.FC =>
+  () => <Backdrop bright={bright}>{el}</Backdrop>;
 
-const DEMOS: {id: string; el: React.ReactElement}[] = [
+type Demo = {id: string; el: React.ReactElement};
+
+const DEMOS: Demo[] = [
   {id: 'lowerthird', el: <LowerThird text="Voyager 1" sub="Interstellar space" durSec={5} />},
   {
     id: 'sidecallout',
@@ -724,9 +788,55 @@ const DEMOS: {id: string; el: React.ReactElement}[] = [
   {id: 'kicker', el: <Kicker text="Voyager 1" durSec={5} />},
 ];
 
-const All: React.FC = () => (
-  <Backdrop>
-    {DEMOS.map((d, i) => (
+// Ujli (bright) photo ka test: dark tone, scrim ke saath, aur scrim ke bina
+const BRIGHT: Demo[] = [
+  {
+    id: 'dark-lowerthird',
+    el: <LowerThird tone="dark" text="Voyager 1" sub="Interstellar space" durSec={5} />,
+  },
+  {
+    id: 'dark-callout',
+    el: (
+      <SideCallout
+        tone="dark"
+        side="right"
+        text="The most distant human-made object"
+        sub="Over 24 billion km from Earth"
+        durSec={5}
+      />
+    ),
+  },
+  {
+    id: 'dark-number',
+    el: <BigNumber tone="dark" label="Distance from Earth" value={24500000000} unit="km" durSec={5} />,
+  },
+  {
+    id: 'light-noscrim',
+    el: (
+      <SideCallout
+        scrim={0}
+        text="Light text, no scrim"
+        sub="Ujli photo par padhna mushkil"
+        durSec={5}
+      />
+    ),
+  },
+  {
+    id: 'light-scrim',
+    el: (
+      <SideCallout
+        scrim={0.8}
+        text="Light text, with scrim"
+        sub="Scrim se text saaf dikhta hai"
+        durSec={5}
+      />
+    ),
+  },
+];
+
+const AllOf: React.FC<{demos: Demo[]; bright?: boolean}> = ({demos, bright}) => (
+  <Backdrop bright={bright}>
+    {demos.map((d, i) => (
       <Sequence key={d.id} from={i * sec(5)} durationInFrames={sec(5)}>
         {d.el}
       </Sequence>
@@ -734,8 +844,12 @@ const All: React.FC = () => (
   </Backdrop>
 );
 
+const AllDark: React.FC = () => <AllOf demos={DEMOS} />;
+const AllBright: React.FC = () => <AllOf demos={BRIGHT} bright />;
+
 export const PREVIEWS: PreviewItem[] = [
-  {id: 'text-all', component: All, durationInFrames: sec(5) * DEMOS.length},
+  {id: 'text-all', component: AllDark, durationInFrames: sec(5) * DEMOS.length},
+  {id: 'text-bright', component: AllBright, durationInFrames: sec(5) * BRIGHT.length},
   ...DEMOS.map((d) => ({
     id: `text-${d.id}`,
     component: make(d.el),
