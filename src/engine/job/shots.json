@@ -1,6 +1,0 @@
-[
-  {"beat_id": "1", "file": "demo:1", "dur": 4, "motion": {"type": "pushin"}},
-  {"beat_id": "2", "file": "demo:2", "dur": 4, "motion": {"type": "pan", "dir": "left"}, "transition": {"type": "dissolve", "dur": 1}},
-  {"beat_id": "3", "file": "demo:3", "dur": 4, "motion": {"type": "pullout"}, "transition": {"type": "blurDissolve", "dur": 1}},
-  {"beat_id": "4", "file": "demo:4", "dur": 4, "motion": {"type": "pushin"}, "transition": {"type": "dipBlack", "dur": 1.2}}
-]
