@@ -7,8 +7,11 @@ import type {Tone} from '../../design/tone';
 import {Scrim} from '../../design/Scrim';
 import type {PreviewItem} from '../../design/types';
 
+// name = naam, key = zaroori shabd, num = number/tareekh
+export type Emphasis = 'name' | 'key' | 'num';
+
 // Ek shabd: text + kab shuru + kab khatam (seconds mein). Voice timing se aayega.
-export type Word = {text: string; start: number; end: number};
+export type Word = {text: string; start: number; end: number; emphasis?: Emphasis};
 
 type CaptionProps = {
   words: Word[];
@@ -18,6 +21,101 @@ type CaptionProps = {
 };
 
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
+
+// ---------- Script markup ----------
+// [Naam] = name, *shabd* = key, jisme digit ho wo num (apne aap)
+type Parsed = {text: string; emphasis?: Emphasis};
+
+export const parseMarked = (marked: string): Parsed[] => {
+  const out: Parsed[] = [];
+  const re = /\[([^\]]+)\]|\*([^*]+)\*/g;
+
+  const pushPlain = (s: string) => {
+    if (!s) return;
+    const attach = out.length > 0 && !/^\s/.test(s);
+    s.split(/\s+/)
+      .filter(Boolean)
+      .forEach((t, i) => {
+        if (i === 0 && attach) {
+          out[out.length - 1].text += t;
+        } else {
+          out.push({text: t, emphasis: /\d/.test(t) ? 'num' : undefined});
+        }
+      });
+  };
+
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(marked)) !== null) {
+    pushPlain(marked.slice(last, m.index));
+    const e: Emphasis = m[1] !== undefined ? 'name' : 'key';
+    (m[1] ?? m[2])
+      .split(/\s+/)
+      .filter(Boolean)
+      .forEach((t) => out.push({text: t, emphasis: e}));
+    last = m.index + m[0].length;
+  }
+  pushPlain(marked.slice(last));
+  return out;
+};
+
+const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+// Voice ke timed words par script ka emphasis lagata hai (text voice wala hi rehta hai)
+export const markWords = (words: Word[], marked: string): Word[] => {
+  const parsed = parseMarked(marked);
+  if (parsed.length === words.length) {
+    return words.map((w, i) => ({...w, emphasis: parsed[i].emphasis}));
+  }
+  let ptr = 0;
+  return words.map((w) => {
+    const target = norm(w.text);
+    for (let k = ptr; k < Math.min(parsed.length, ptr + 4); k++) {
+      if (norm(parsed[k].text) === target) {
+        ptr = k + 1;
+        return {...w, emphasis: parsed[k].emphasis};
+      }
+    }
+    return {...w, emphasis: /\d/.test(w.text) ? ('num' as Emphasis) : undefined};
+  });
+};
+
+// Emphasis ka look: sab caption styles mein same
+const emph = (e: Emphasis | undefined, pal: (typeof TONES)[Tone]): React.CSSProperties => {
+  if (e === 'name') {
+    return {fontFamily: FONTS.title, fontWeight: 400, color: pal.accent, letterSpacing: 1.2};
+  }
+  if (e === 'key') {
+    return {
+      fontWeight: 700,
+      color: pal.primary,
+      background: `linear-gradient(transparent 62%, ${pal.accent}59 62%)`,
+    };
+  }
+  if (e === 'num') {
+    return {
+      fontFamily: FONTS.numbers,
+      fontWeight: 600,
+      color: pal.accent,
+      fontVariantNumeric: 'tabular-nums',
+    };
+  }
+  return {};
+};
+
+const Words: React.FC<{line: Word[]; tone: Tone}> = ({line, tone}) => {
+  const pal = TONES[tone];
+  return (
+    <>
+      {line.map((w, i) => (
+        <React.Fragment key={i}>
+          <span style={emph(w.emphasis, pal)}>{w.text}</span>
+          {i < line.length - 1 ? ' ' : ''}
+        </React.Fragment>
+      ))}
+    </>
+  );
+};
 
 const groupLines = (words: Word[], maxWords: number, maxChars: number): Word[][] => {
   const lines: Word[][] = [];
@@ -122,7 +220,7 @@ export const CaptionClean: React.FC<CaptionProps> = ({
                 transform: `translateY(${lerp(fade, 8, 0)}px)`,
               }}
             >
-              {line.map((w) => w.text).join(' ')}
+              <Words line={line} tone={tone} />
             </div>
           </div>
         </Wrap>
@@ -164,6 +262,7 @@ export const CaptionReveal: React.FC<CaptionProps> = ({
                 <span
                   key={i}
                   style={{
+                    ...emph(w.emphasis, pal),
                     display: 'inline-block',
                     marginRight: i < line.length - 1 ? 14 : 0,
                     opacity: p,
@@ -219,7 +318,7 @@ export const CaptionSerif: React.FC<CaptionProps> = ({
                 transform: `translateY(${lerp(fade, 8, 0)}px)`,
               }}
             >
-              {line.map((w) => w.text).join(' ')}
+              <Words line={line} tone={tone} />
             </div>
             <div style={{width: 140 * fade, height: 1, background: pal.line}} />
           </div>
@@ -260,7 +359,7 @@ export const CaptionGlass: React.FC<CaptionProps> = ({
               transform: `translateY(${lerp(fade, 10, 0)}px) scale(${lerp(fade, 0.97, 1)})`,
             }}
           >
-            {line.map((w) => w.text).join(' ')}
+            <Words line={line} tone={tone} />
           </div>
         </Wrap>
       ) : null}
@@ -302,6 +401,7 @@ export const CaptionFocus: React.FC<CaptionProps> = ({
                 <span
                   key={i}
                   style={{
+                    ...emph(w.emphasis, pal),
                     display: 'inline-block',
                     marginRight: i < line.length - 1 ? 14 : 0,
                     paddingBottom: 4,
@@ -321,16 +421,21 @@ export const CaptionFocus: React.FC<CaptionProps> = ({
 };
 
 // ---------- Previews ----------
-const SAMPLE = 'ek rocket utha, aur ek safar shuru ho gaya, jo aaj bhi chal raha hai.';
+const MARKED =
+  '[Voyager] ek rocket *utha*, aur 1977 se *safar* shuru ho gaya, jo aaj bhi chal raha hai.';
 
-const timed = (text: string, start = 0.3, per = 0.36): Word[] =>
+const timed = (text: string, start = 0.3, per = 0.32): Word[] =>
   text.split(' ').map((w, i) => ({
     text: w,
     start: start + i * per,
     end: start + (i + 1) * per - 0.04,
   }));
 
-const W = timed(SAMPLE);
+// Voice se aaye timed words (sirf saaf text) + script ka markup = emphasis wale words
+const CLEAN = parseMarked(MARKED)
+  .map((p) => p.text)
+  .join(' ');
+const W = markWords(timed(CLEAN), MARKED);
 
 // Neeche ujla gradient: scrim ka fayda dikhane ke liye
 const Backdrop: React.FC<{children: React.ReactNode}> = ({children}) => (
