@@ -52,7 +52,9 @@ export const SlideIn: React.FC<{
 };
 
 // 2. Parallax: kai layer alag-alag speed se chalti hain (depth: chhota = door/dheema)
-// Tip: sabse peeche wali layer ko frame se thoda bada rakho, warna kinara dikhega.
+// Rules: (1) har layer ko frame se bada rakho (kinara na dikhe), jitna travel*depth/2.
+// (2) Text/label layers ke andar mat rakho, wo screen se bahar ja sakta hai.
+//     Text ko ParallaxSlide ke upar alag overlay mein rakho.
 export const ParallaxSlide: React.FC<
   Timing & {
     layers: React.ReactNode[];
@@ -365,31 +367,36 @@ const ParallaxMid: React.FC = () => (
   </AbsoluteFill>
 );
 
+// Sirf neeche ka andhera kinara (text nahi). Kinara bahut bada, taaki hilne par khali jagah na dikhe.
 const ParallaxFront: React.FC = () => (
   <AbsoluteFill>
     <div
       style={{
         position: 'absolute',
-        left: -200,
-        right: -200,
+        left: -400,
+        right: -400,
         bottom: 0,
         height: 260,
         background: 'linear-gradient(to top, #05070D 40%, rgba(5,7,13,0))',
       }}
     />
-    <div
-      style={{
-        position: 'absolute',
-        left: SAFE.x,
-        bottom: SAFE.y + 20,
-        fontFamily: FONTS.title,
-        fontSize: 130,
-        color: COLORS.white,
-      }}
-    >
-      Parallax
-    </div>
   </AbsoluteFill>
+);
+
+// Text hilne wali layers ke upar, alag se (nahi hilta)
+const ParallaxLabel: React.FC = () => (
+  <div
+    style={{
+      position: 'absolute',
+      left: SAFE.x,
+      bottom: SAFE.y + 20,
+      fontFamily: FONTS.title,
+      fontSize: 130,
+      color: COLORS.white,
+    }}
+  >
+    Parallax
+  </div>
 );
 
 type Demo = {id: string; durSec: number; el: React.ReactElement};
@@ -408,9 +415,12 @@ const DEMOS: Demo[] = [
     id: 'parallax',
     durSec: 4.5,
     el: (
-      <ParallaxSlide
-        layers={[<ParallaxBack key="b" />, <ParallaxMid key="m" />, <ParallaxFront key="f" />]}
-      />
+      <>
+        <ParallaxSlide
+          layers={[<ParallaxBack key="b" />, <ParallaxMid key="m" />, <ParallaxFront key="f" />]}
+        />
+        <ParallaxLabel />
+      </>
     ),
   },
   {
