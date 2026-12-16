@@ -1,0 +1,4 @@
+[
+  {"t_from": 0.5, "t_to": 3.5, "type": "lowerthird", "text": "Voyager 1", "props": {"sub": "1977"}},
+  {"t_from": 8.8, "t_to": 11.5, "type": "datestamp", "text": "5 September 1977"}
+]
