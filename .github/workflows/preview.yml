@@ -35,6 +35,9 @@ jobs:
       - name: Install
         run: npm install
 
+      - name: Test audio
+        run: node scripts/make_test_audio.mjs
+
       - name: Type check
         continue-on-error: true
         run: npx tsc --noEmit
