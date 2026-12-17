@@ -8,6 +8,8 @@ import {PREVIEWS as slides} from './styles/slides';
 import {PREVIEWS as sequences} from './styles/sequences';
 import {PREVIEWS as camera} from './styles/camera';
 import {PREVIEWS as look} from './styles/look';
+import {toPreviewItems} from './engine';
+import {VIDEOS} from './videos';
 
 export const REGISTRY: PreviewItem[] = [
   {id: 'design-system', component: DesignPreview, durationInFrames: 150},
@@ -19,4 +21,5 @@ export const REGISTRY: PreviewItem[] = [
   ...sequences,
   ...camera,
   ...look,
+  ...toPreviewItems(VIDEOS),
 ];
