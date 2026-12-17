@@ -50,7 +50,27 @@ export type LookSpec = {
   leak?: number;
 };
 
-export type AudioSpec = {voice?: string; music?: string; musicVolume?: number};
+// SFX ek jagah: at = seconds, file = public/ ke andar
+export type SfxCue = {at: number; file: string; volume?: number};
+
+export type AudioSpec = {
+  voice?: string;
+  voiceVolume?: number; // default 1
+  music?: string;
+  musicVolume?: number; // base volume, default 0.25
+  fadeIn?: number; // music fade-in (seconds)
+  fadeOut?: number; // music fade-out (seconds, video ke aakhir mein)
+  // Ducking: awaaz ke time music dheema. segments na do to captions ke words se nikalta hai.
+  duck?: {
+    amount?: number; // dheema hokar base ka itna hissa (0.35 = 35%)
+    attack?: number; // dheema hone mein lagne wala samay
+    release?: number; // wapas tez hone mein lagne wala samay
+    segments?: [number, number][]; // [shuru, khatam] seconds
+  };
+  sfx?: SfxCue[];
+  // Har transition ke shuru par apne aap SFX
+  autoSfx?: {transition?: string; volume?: number};
+};
 
 export type VideoSpec = {
   id: string;
