@@ -72,4 +72,14 @@ export const DEMO: VideoSpec = {
   ],
   captions: {style: 'reveal', words: markWords(timed, MARKED)},
   look: {grade: 'cold', strength: 0.8, grain: 0.08, leak: 0.15},
+  audio: {
+    music: 'audio/test-music.wav',
+    musicVolume: 0.35,
+    fadeIn: 1.5,
+    fadeOut: 2,
+    // Demo mein awaaz ke teen hisse, taaki ducking saaf sune
+    duck: {amount: 0.3, segments: [[0.3, 4.2], [6.5, 9.5], [11.5, 14.8]]},
+    autoSfx: {transition: 'audio/test-whoosh.wav', volume: 0.6},
+    sfx: [{at: 8.6, file: 'audio/test-whoosh.wav', volume: 0.5}],
+  },
 };
