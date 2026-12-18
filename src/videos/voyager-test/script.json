@@ -1,0 +1,55 @@
+{
+  "beats": [
+    {
+      "id": 1,
+      "text": "1977 mein Voyager 1 ne dharti chhodi.",
+      "visual": {
+        "keywords": ["Voyager 1 launch", "Voyager launch Titan Centaur"],
+        "must": ["voyager", "launch|launched|liftoff"],
+        "avoid": ["voyager 2", "cassini"],
+        "kind": "photo"
+      }
+    },
+    {
+      "id": 2,
+      "text": "Saath mein ek Golden Record bhi gaya.",
+      "visual": {
+        "keywords": ["Voyager golden record"],
+        "must": ["voyager", "record"],
+        "avoid": ["cassini"],
+        "kind": "photo"
+      }
+    },
+    {
+      "id": 3,
+      "text": "Phir aaya Jupiter aur uska Great Red Spot.",
+      "visual": {
+        "keywords": ["Voyager 1 Jupiter Great Red Spot", "Voyager 1 Jupiter"],
+        "must": ["voyager", "jupiter|red spot"],
+        "avoid": ["voyager 2", "cassini", "juno", "galileo", "hubble"],
+        "kind": "photo"
+      }
+    },
+    {
+      "id": 4,
+      "text": "Wahan se dharti bas ek neela nuqta thi.",
+      "visual": {
+        "keywords": ["Pale Blue Dot"],
+        "must": ["pale blue dot"],
+        "avoid": ["cassini"],
+        "kind": "photo"
+      }
+    },
+    {
+      "id": 5,
+      "text": "Aage sirf andhera aur taare.",
+      "visual": {
+        "keywords": ["stars space"],
+        "must": [],
+        "avoid": ["cartoon", "illustration", "animation"],
+        "kind": "video",
+        "mood": true
+      }
+    }
+  ]
+}
