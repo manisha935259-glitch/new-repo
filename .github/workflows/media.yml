@@ -1,0 +1,66 @@
+name: Media
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "Video folder (src/videos/<id>)"
+        required: true
+        default: voyager-test
+      per_beat:
+        description: "Har beat par kitni files"
+        required: true
+        default: "3"
+
+permissions:
+  contents: write
+
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    env:
+      VIDEO_ID: ${{ inputs.video_id }}
+      PER_BEAT: ${{ inputs.per_beat }}
+      PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Input check
+        run: |
+          [[ "$VIDEO_ID" =~ ^[a-z0-9_-]+$ ]] || { echo "Galat video_id"; exit 1; }
+          [[ "$PER_BEAT" =~ ^[1-6]$ ]] || { echo "per_beat 1 se 6"; exit 1; }
+          test -f "src/videos/$VIDEO_ID/script.json" || { echo "script.json nahi mila"; exit 1; }
+
+      - name: Tools
+        run: |
+          pip install requests pillow
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+      - name: Scout
+        run: python pipeline/media/scout.py "$VIDEO_ID"
+
+      - name: Preflight
+        run: python pipeline/media/preflight.py "$VIDEO_ID"
+
+      - name: Contact sheet
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: media-${{ inputs.video_id }}
+          path: |
+            pipeline/media/out/${{ inputs.video_id }}
+            src/videos/${{ inputs.video_id }}/media_index.json
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "public/videos/$VIDEO_ID" "src/videos/$VIDEO_ID/media_index.json"
+          git diff --cached --quiet && exit 0
+          git commit -m "media: $VIDEO_ID"
+          git pull --rebase
+          git push
