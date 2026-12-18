@@ -1,0 +1,273 @@
+{
+  "title": "Voyager 1: 1977 launch se aaj tak, aur 50 saal baad kya hoga",
+  "roadmap": [
+    "Pehli: launch se aaj tak",
+    "Doosri: interstellar science",
+    "Teesri: future outlook"
+  ],
+  "terms": [
+    {
+      "term": "light‑day",
+      "explained_in": 1
+    },
+    {
+      "term": "magnetometer",
+      "explained_in": 6
+    },
+    {
+      "term": "plasma wave subsystem",
+      "explained_in": 6
+    }
+  ],
+  "verify": [],
+  "sources": [
+    "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth",
+    "https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/",
+    "https://en.wikipedia.org/wiki/Voyager_1",
+    "https://science.nasa.gov/mission/voyager/interstellar-science/",
+    "https://www.scientificamerican.com/article/nasas-voyager-1-spacecraft-down-to-just-two-working-science-instruments/",
+    "https://www.npr.org/2026/04/19/nx-s1-5789935/voyager-1-probe-nasa",
+    "https://spectrum.ieee.org/voyager",
+    "https://artemisatlas.space/archive/deep-space/voyager-1",
+    "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
+    "https://spacedaily.com/t-voyager-1-is-down-to-two-working-science-instruments-and-the-fix-that-just-bought-its-twin-voyager-2-another-year-of-power-is-now-being-tested-on-a-probe-nasa-says-no-longer-behaves-quite-like-its-s/",
+    "https://www.theweather.com/news/astronomy/the-day-nasa-sacrificed-voyager-1-s-instruments-to-keep-the-historic-spacecraft-alive.html",
+    "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/",
+    "https://skyandtelescope.org/astronomy-news/voyager-1-shuts-down-another-instrument/",
+    "https://science.nasa.gov/mission/voyager/instruments/",
+    "https://www.livescience.com/space/space-exploration/nasa-shuts-off-another-voyager-1-instrument-as-humanitys-most-distant-spacecraft-prepares-for-risky-big-bang-maneuver-to-save-power",
+    "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+    "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+    "https://www.nature.com/articles/d41586-026-03672-1",
+    "https://spaceflightnow.com/2026/11/18/nasas-voyager-1-is-one-light-day-from-earth/",
+    "https://earthsky.org/space/voyager-1-1-light-day-from-earth-november-17-18-2026/",
+    "https://www.abc.net.au/news/science/2026-11-18/nasa-voyager-one-light-day-from-earth-milestone/107154162",
+    "https://www.si.edu/stories/nasas-voyager-1-reached-1-light-day-earth",
+    "https://www.sciencealert.com/its-official-voyager-1-is-the-first-spacecraft-to-reach-one-light-day-from-earth",
+    "https://www.sciencedaily.com/releases/2026/11/261120075554.htm",
+    "https://www.planetary.org/press-releases/the-planetary-society-to-unveil-never-before-seen-view-of-voyager-1-at-one-light-day-from-earth",
+    "https://exa.ai/search?q=Voyager+1+one+light+day+distance+25.9+billion+km+18+November+2026"
+  ],
+  "beats": [
+    {
+      "id": 1,
+      "chapter": "hook",
+      "text": "Socho, aapka WhatsApp message aaj tak ek din tak travel karta, phir hi aata. Voyager 1 ab ek light‑day (ek din ka distance, 25.9 billion km) door, aur abhi bhi humse baat kar raha hai.",
+      "visual": {
+        "keywords": [
+          "Voyager 1 distance",
+          "light day"
+        ],
+        "must": [
+          "Voyager 1"
+        ],
+        "avoid": [],
+        "kind": "photo",
+        "mood": false
+      }
+    },
+    {
+      "id": 2,
+      "chapter": "roadmap",
+      "text": "Is kahani ko teen hisso mein baant rahe hain: Pehli – launch se aaj tak, Doosri – interstellar science, teesri – 50 saal baad kya ho sakta hai.",
+      "visual": {
+        "keywords": [
+          "Voyager 1 roadmap"
+        ],
+        "must": [
+          "Voyager 1"
+        ],
+        "avoid": [],
+        "kind": "any",
+        "mood": false
+      }
+    },
+    {
+      "id": 3,
+      "chapter": "c1",
+      "text": "Pehli baat. Voyager 1 ko 5 September 1977 ko launch kiya gaya, Titan III E rocket se Cape Canaveral se.",
+      "visual": {
+        "keywords": [
+          "Voyager 1 launch"
+        ],
+        "must": [
+          "Voyager 1",
+          "launch"
+        ],
+        "avoid": [],
+        "kind": "photo",
+        "mood": false
+      }
+    },
+    {
+      "id": 4,
+      "chapter": "c1",
+      "text": "Doosri baat. Probe ne Jupiter, Saturn, aur Saturn ka moon Titan ko dekha, 1979‑1980 mein, fir heliosphere ki outer boundary ko cross kiya 2012 mein.",
+      "visual": {
+        "keywords": [
+          "Voyager 1 Jupiter Saturn flyby"
+        ],
+        "must": [
+          "Voyager 1"
+        ],
+        "avoid": [],
+        "kind": "photo",
+        "mood": false
+      }
+    },
+    {
+      "id": 5,
+      "chapter": "c1",
+      "text": "Teesri baat. Aaj Voyager 1 160 AU, yaani 25.9 billion km, yani ek light‑day door, aur uska radio signal humein 24 ghante tak le jaata hai.",
+      "visual": {
+        "keywords": [
+          "Voyager 1 light day distance"
+        ],
+        "must": [
+          "Voyager 1",
+          "light day"
+        ],
+        "avoid": [],
+        "kind": "photo",
+        "mood": false
+      }
+    },
+    {
+      "id": 6,
+      "chapter": "c2",
+      "text": "Pehli baat. Voyager 1 ke paas ab sirf do active science tools hain: ek *magnetometer*, jo magnetic fields ko map karta, aur *plasma wave subsystem*, jo electron density sunta hai.",
+      "visual": {
+        "keywords": [
+          "Voyager 1 magnetometer",
+          "plasma wave"
+        ],
+        "must": [
+          "magnetometer",
+          "plasma wave"
+        ],
+        "avoid": [],
+        "kind": "photo",
+        "mood": false
+      }
+    },
+    {
+      "id": 7,
+      "chapter": "c2",
+      "text": "Doosri baat. Magnetometer interstellar magnetic field ko measure karta, jo humare solar wind ko shape deta hai. Plasma wave subsystem space ke plasma waves ko capture karke density batata hai.",
+      "visual": {
+        "keywords": [
+          "Voyager 1 magnetometer data"
+        ],
+        "must": [
+          "magnetometer"
+        ],
+        "avoid": [
+          "camera"
+        ],
+        "kind": "photo",
+        "mood": false
+      }
+    },
+    {
+      "id": 8,
+      "chapter": "c2",
+      "text": "Teesri baat. Ye dono instruments power‑hungry hain, lekin team ne baaki 8 instruments band kar diye, taki RTG ki kam hoti power se inhe chalaya ja sake.",
+      "visual": {
+        "keywords": [
+          "Voyager 1 power saving"
+        ],
+        "must": [
+          "Voyager 1"
+        ],
+        "avoid": [],
+        "kind": "photo",
+        "mood": false
+      }
+    },
+    {
+      "id": 9,
+      "chapter": "c3",
+      "text": "Pehli baat. Voyager 1 ab 61,000 km/h ki speed se aage badh raha hai, matlab har saal 523 million km, yaani 3.5 billion km 7 saal mein.",
+      "visual": {
+        "keywords": [
+          "Voyager 1 speed"
+        ],
+        "must": [
+          "Voyager 1"
+        ],
+        "avoid": [
+          "Mars"
+        ],
+        "kind": "photo",
+        "mood": false
+      }
+    },
+    {
+      "id": 10,
+      "chapter": "c3",
+      "text": "Doosri baat. Power supply har saal 4 watt kam hoti, isliye engineers ne ‘Big Bang’ naam ka power‑saving plan test kiya, Voyager 2 pe pehle, Voyager 1 pe agla saal.",
+      "visual": {
+        "keywords": [
+          "Voyager 1 Big Bang power saving"
+        ],
+        "must": [
+          "Big Bang"
+        ],
+        "avoid": [],
+        "kind": "photo",
+        "mood": false
+      }
+    },
+    {
+      "id": 11,
+      "chapter": "c3",
+      "text": "Teesri baat. Agar power 2036 tak chalti rahi, Voyager 1 shayad 300 saal mein Oort cloud tak pahunch sakta hai, lekin abhi uska signal 24 ghante ki doori pe hi rukega.",
+      "visual": {
+        "keywords": [
+          "Voyager 1 Oort cloud"
+        ],
+        "must": [
+          "Voyager 1"
+        ],
+        "avoid": [
+          "comet"
+        ],
+        "kind": "photo",
+        "mood": false
+      }
+    },
+    {
+      "id": 12,
+      "chapter": "outro",
+      "text": "Pehli baat. Jaise humari message ek din late aayi, Voyager ka signal bhi aaj ek din pehle hi chhuta.",
+      "visual": {
+        "keywords": [
+          "Voyager 1 signal delay"
+        ],
+        "must": [
+          "signal"
+        ],
+        "avoid": [],
+        "kind": "photo",
+        "mood": false
+      }
+    },
+    {
+      "id": 13,
+      "chapter": "outro",
+      "text": "Doosri baat. Ek light‑day door, phir bhi humare curiosity ki ek aur kahani likh raha hai.",
+      "visual": {
+        "keywords": [
+          "Voyager 1 interstellar"
+        ],
+        "must": [
+          "interstellar"
+        ],
+        "avoid": [],
+        "kind": "photo",
+        "mood": false
+      }
+    }
+  ],
+  "target_sec": 180
+}
