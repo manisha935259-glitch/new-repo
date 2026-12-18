@@ -1,0 +1,174 @@
+"""Beat-wise media candidates dhundhta hai (NASA pehle, Pixabay sirf mood)."""
+import json
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[2]
+NASA_SEARCH = "https://images-api.nasa.gov/search"
+MAX_PER_BEAT = 40
+
+session = requests.Session()
+session.headers["User-Agent"] = "new-repo-media/1.0"
+
+
+def get_json(url, params=None, tries=3):
+    for i in range(tries):
+        try:
+            r = session.get(url, params=params, timeout=30)
+            r.raise_for_status()
+            return r.json()
+        except (requests.RequestException, ValueError) as e:
+            if i == tries - 1:
+                # URL print nahi karte, usme API key ho sakti hai
+                print(f"  ! request fail: {type(e).__name__}")
+                return None
+            time.sleep(2 * (i + 1))
+
+
+def has(term, text):
+    """Poore shabd ka match. 'a|b' matlab a ya b."""
+    for t in term.lower().split("|"):
+        if re.search(r"(?<!\w)" + re.escape(t.strip()) + r"(?!\w)", text):
+            return True
+    return False
+
+
+def passes(title, desc, tags, must, avoid):
+    title, desc, tags = title.lower(), desc.lower(), tags.lower()
+    full = f"{title} {desc} {tags}"
+    if not all(has(m, full) for m in must):
+        return False
+    for a in avoid:
+        if has(a, title) or has(a, tags):
+            return False
+        if has(a, desc):
+            # "Voyager 1 and 2" jaisi description theek hai
+            if a.lower() == "voyager 2" and has("voyager 1", full):
+                continue
+            return False
+    return True
+
+
+def score(title, tags, must, keyword):
+    title, tags = title.lower(), tags.lower()
+    s = sum(3 for m in must if has(m, title))
+    words = [w for w in re.findall(r"\w+", keyword.lower()) if len(w) > 2]
+    s += sum(1 for w in words if has(w, title))
+    s += sum(0.5 for w in words if has(w, tags))
+    return s
+
+
+def nasa_credit(d, kind):
+    who = (d.get("secondary_creator") or "").strip()
+    if "NASA" not in who.upper():
+        center = (d.get("center") or "").strip()
+        who = f"NASA/{center}" if center and center != "HQ" else "NASA"
+    label = "Video" if kind == "video" else "Image"
+    return f"{label}: {who[:60]}"
+
+
+def search_nasa(keyword, kind, must, avoid):
+    media = {"photo": "image", "video": "video", "any": "image,video"}[kind]
+    data = get_json(NASA_SEARCH, {"q": keyword, "media_type": media, "page_size": 100})
+    if not data:
+        return []
+    out = []
+    for item in data.get("collection", {}).get("items", []):
+        if not item.get("data"):
+            continue
+        d = item["data"][0]
+        title = d.get("title") or ""
+        desc = d.get("description") or ""
+        tags = " ".join(d.get("keywords") or [])
+        rights = f"{d.get('secondary_creator', '')} {d.get('photographer', '')} {desc}".lower()
+        if "©" in rights or "copyright" in rights:
+            continue
+        if not passes(title, desc, tags, must, avoid):
+            continue
+        k = "video" if d.get("media_type") == "video" else "photo"
+        out.append({
+            "source": "nasa", "source_id": d["nasa_id"], "kind": k, "title": title,
+            "credit": nasa_credit(d, k), "score": score(title, tags, must, keyword),
+        })
+    return out
+
+
+def search_pixabay(keyword, kind, avoid, key):
+    out = []
+    kinds = ["photo", "video"] if kind == "any" else [kind]
+    for k in kinds:
+        url = "https://pixabay.com/api/videos/" if k == "video" else "https://pixabay.com/api/"
+        data = get_json(url, {"key": key, "q": keyword[:100], "per_page": 20, "safesearch": "true"})
+        if not data:
+            continue
+        for h in data.get("hits", []):
+            tags = h.get("tags", "")
+            if any(has(a, tags.lower()) for a in avoid):
+                continue
+            c = {
+                "source": "pixabay", "source_id": f"{k}-{h['id']}", "kind": k, "title": tags,
+                "credit": f"{'Video' if k == 'video' else 'Image'}: Pixabay/{h.get('user', '')}",
+                "score": score(tags, tags, [], keyword),
+            }
+            if k == "video":
+                if h.get("duration", 0) < 3:
+                    continue
+                files = [v for v in h.get("videos", {}).values()
+                         if v.get("url") and 1280 <= v.get("width", 0) <= 1920]
+                if not files:
+                    continue
+                c["urls"] = [max(files, key=lambda v: v["width"])["url"]]
+            else:
+                c["urls"] = [u for u in (h.get("imageURL"), h.get("fullHDURL"),
+                                         h.get("largeImageURL")) if u]
+            out.append(c)
+    return out
+
+
+def main(video_id):
+    script = json.loads((ROOT / "src/videos" / video_id / "script.json").read_text("utf-8"))
+    key = os.environ.get("PIXABAY_KEY", "").strip()
+    result = []
+    for beat in script["beats"]:
+        v = beat.get("visual") or {}
+        kind = v.get("kind", "any")
+        must, avoid = v.get("must", []), v.get("avoid", [])
+        blocked = set(v.get("block", []))
+        found = {}
+
+        def add(items):
+            for c in items:
+                if c["source_id"] in blocked:
+                    continue
+                old = found.get(c["source_id"])
+                if not old or c["score"] > old["score"]:
+                    found[c["source_id"]] = c
+
+        for kw in v.get("keywords", []):
+            add(search_nasa(kw, kind, must, avoid))
+        ranked = sorted(found.values(), key=lambda c: -c["score"])[:MAX_PER_BEAT]
+
+        if v.get("mood"):
+            if key:
+                found.clear()
+                for kw in v.get("keywords", []):
+                    add(search_pixabay(kw, kind, avoid, key))
+                ranked += sorted(found.values(), key=lambda c: -c["score"])[:20]
+            else:
+                print("  ! PIXABAY_KEY nahi mila, mood search skip")
+
+        print(f"Beat {beat['id']}: {len(ranked)} candidates")
+        result.append({"beat_id": beat["id"], "mood": bool(v.get("mood")), "candidates": ranked})
+
+    out = ROOT / "pipeline/media/out" / video_id
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "candidates.json").write_text(json.dumps(result, indent=2), "utf-8")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
