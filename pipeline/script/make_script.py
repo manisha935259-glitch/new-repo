@@ -1,4 +1,4 @@
-"""Topic + facts.md se Gemini 3.8 Flash script likhta hai, checker se jaanchta hai."""
+"""Topic se script: Groq compound (web search + likhna ek call mein), phir checker."""
 import json
 import os
 import re
@@ -11,19 +11,15 @@ import requests
 from check_script import WPS, check, report
 
 ROOT = Path(__file__).resolve().parents[2]
-MODEL = "gemini-3.8-flash"
-URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+URL = "https://api.groq.com/openai/v1/chat/completions"
+MODEL = "groq/compound"
 
 
-def ask(system, messages, key):
-    """Returns (text, status). status: ok | quota | error"""
-    body = {
-        "systemInstruction": {"parts": [{"text": system}]},
-        "contents": messages,
-        "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 32000},
-    }
-    headers = {"x-goog-api-key": key, "Content-Type": "application/json"}
-    for _ in range(3):
+def ask(messages, key):
+    """Returns (text, source_urls, status). status: ok | quota | error"""
+    body = {"model": MODEL, "messages": messages, "max_tokens": 8000}
+    headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+    for attempt in range(3):
         try:
             r = requests.post(URL, headers=headers, json=body, timeout=600)
         except requests.RequestException as e:
@@ -32,73 +28,110 @@ def ask(system, messages, key):
             continue
         if r.status_code == 200:
             try:
-                parts = r.json()["candidates"][0]["content"]["parts"]
-                text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
-                return text, "ok"
+                msg = r.json()["choices"][0]["message"]
             except (KeyError, IndexError, ValueError, TypeError):
-                print("  ! response khali ya blocked")
-                return None, "error"
-        msg = ""
+                print("  ! response khali")
+                return None, [], "error"
+            urls = []
+            for tool in msg.get("executed_tools") or []:
+                results = ((tool or {}).get("search_results") or {}).get("results") or []
+                for res in results:
+                    u = res.get("url") if isinstance(res, dict) else None
+                    if u and u not in urls:
+                        urls.append(u)
+            return msg.get("content") or "", urls, "ok"
+        err = ""
         try:
-            msg = str(r.json().get("error", {}).get("message", ""))[:200]
+            err = str(r.json().get("error", {}).get("message", ""))[:200]
         except ValueError:
             pass
-        print(f"  ! HTTP {r.status_code}: {msg}")
+        print(f"  ! HTTP {r.status_code}: {err}")
         if r.status_code == 429:
-            return None, "quota"
+            if attempt == 0:
+                time.sleep(40)
+                continue
+            return None, [], "quota"
         if r.status_code >= 500:
             time.sleep(20)
             continue
-        return None, "error"
-    return None, "error"
+        return None, [], "error"
+    return None, [], "error"
 
 
-def user(text):
-    return {"role": "user", "parts": [{"text": text}]}
+def parse_json(text):
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+    a, b = text.find("{"), text.rfind("}")
+    if a < 0 or b <= a:
+        raise ValueError("json nahi mila")
+    return json.loads(text[a:b + 1])
 
 
 def main(video_id):
-    key = os.environ.get("GEMINI_KEY", "").strip()
+    key = os.environ.get("GROQ_KEY", "").strip()
     topic = os.environ.get("TOPIC", "").strip()
+    extra = os.environ.get("EXTRA", "").strip()
     minutes = float(os.environ.get("MINUTES") or 3)
     if not key or not topic:
-        sys.exit("GEMINI_KEY secret ya topic nahi mila")
+        sys.exit("GROQ_KEY secret ya topic nahi mila")
     vdir = ROOT / "src/videos" / video_id
     vdir.mkdir(parents=True, exist_ok=True)
-    facts_path = vdir / "facts.md"
-    facts = facts_path.read_text("utf-8") if facts_path.exists() else ""
     system = (ROOT / "pipeline/script/SCRIPT_RULES.md").read_text("utf-8")
     target = int(minutes * 60)
+    today = time.strftime("%d %B %Y")
 
-    msgs = [user(f"TOPIC: {topic}\nLENGTH: about {target} seconds (~{int(target * WPS)} words in total)\n"
-                 f"FACTS:\n{facts or '(none given)'}\n\nWrite the script JSON now.")]
-    best, E, W, info = None, [], [], {}
+    prompt = (
+        f"TODAY: {today}\nTOPIC: {topic}\n"
+        f"LENGTH: about {target} seconds (~{int(target * WPS)} words in total)\n\n"
+        "No FACTS are provided. First research the topic yourself with your web search tool: "
+        "prefer official sources (agency, university, government), check the latest status as of TODAY, "
+        "and confirm each number or date in at least two sources when you can. "
+        "Then write the script using ONLY what you found (the FACTS rule above means your own research). "
+        "Never invent or convert numbers. Put every figure supported by only one source in 'verify'. "
+        'Add a top-level key "sources": [urls you used].\n'
+    )
+    if extra:
+        prompt += f"\nTRUSTED NEWEST FACTS (from the user, prefer these):\n{extra}\n"
+    prompt += "\nReturn only the JSON."
+
+    msgs = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
+    best, urls_all, E, W, info = None, [], [], [], {}
     for attempt in range(3):
         if attempt:
-            time.sleep(13)
+            time.sleep(5)
         print(f"Try {attempt + 1}/3")
-        text, status = ask(system, msgs, key)
+        text, urls, status = ask(msgs, key)
         if not text:
             if status == "quota":
-                print("  ! Free limit khatam, thodi der ya kal dobara run karo.")
+                print("  ! Groq limit khatam, thodi der baad dobara run karo.")
             break
-        msgs.append({"role": "model", "parts": [{"text": text}]})
+        for u in urls:
+            if u not in urls_all:
+                urls_all.append(u)
+        msgs.append({"role": "assistant", "content": text})
         try:
-            s = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip()))
+            s = parse_json(text)
         except ValueError:
-            msgs.append(user("Ye valid JSON nahi tha. Sirf poori valid JSON do."))
+            msgs.append({"role": "user", "content": "Ye valid JSON nahi tha. Dobara search mat karo. Sirf poori valid JSON do."})
             continue
         s["target_sec"] = target
         E, W, info = check(s)
         best = s
         if not E:
             break
-        msgs.append(user("In galtiyon ko theek karke poori JSON dobara do:\n- " + "\n- ".join(E)))
+        msgs.append({"role": "user", "content": "Dobara search mat karo. In galtiyon ko theek karke poori JSON dobara do:\n- "
+                     + "\n- ".join(E)})
 
     if not best:
         sys.exit("Script nahi bani")
+    srcs = list(best.get("sources") or [])
+    for u in urls_all:
+        if u not in srcs:
+            srcs.append(u)
+    best["sources"] = srcs
     (vdir / "script_draft.json").write_text(json.dumps(best, indent=2, ensure_ascii=False), "utf-8")
     rep = report(best, E, W, info)
+    if srcs:
+        rep += "\n\nSOURCES:\n" + "\n".join(f"- {u}" for u in srcs[:15])
     print(rep)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
