@@ -1,0 +1,59 @@
+name: Voice
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "Video folder (src/videos/<id>)"
+        required: true
+        default: voyager-test
+      max_calls:
+        description: "Is run mein kitne beats banane hain (free limit 10 per day)"
+        required: true
+        default: "5"
+
+permissions:
+  contents: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    env:
+      VIDEO_ID: ${{ inputs.video_id }}
+      MAX_CALLS: ${{ inputs.max_calls }}
+      GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Input check
+        run: |
+          [[ "$VIDEO_ID" =~ ^[a-z0-9_-]+$ ]] || { echo "Galat video_id"; exit 1; }
+          [[ "$MAX_CALLS" =~ ^([1-9]|10)$ ]] || { echo "max_calls 1 se 10"; exit 1; }
+          test -f "src/videos/$VIDEO_ID/script.json" || { echo "script.json nahi mila"; exit 1; }
+
+      - name: Tools
+        run: pip install requests
+
+      - name: Voice
+        run: python pipeline/voice/voice.py "$VIDEO_ID"
+
+      - name: Voice files
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-${{ inputs.video_id }}
+          path: public/videos/${{ inputs.video_id }}/voice
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "public/videos/$VIDEO_ID/voice"
+          [ -f "src/videos/$VIDEO_ID/voice_timing.json" ] && git add "src/videos/$VIDEO_ID/voice_timing.json"
+          git diff --cached --quiet && exit 0
+          git commit -m "voice: $VIDEO_ID"
+          git pull --rebase
+          git push
