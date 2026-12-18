@@ -16,7 +16,7 @@
       "visual": {
         "keywords": ["Voyager golden record"],
         "must": ["voyager", "record"],
-        "avoid": ["cassini"],
+        "avoid": ["cassini", "europa clipper", "clipper"],
         "kind": "photo"
       }
     },
@@ -26,7 +26,7 @@
       "visual": {
         "keywords": ["Voyager 1 Jupiter Great Red Spot", "Voyager 1 Jupiter"],
         "must": ["voyager", "jupiter|red spot"],
-        "avoid": ["voyager 2", "cassini", "juno", "galileo", "hubble"],
+        "avoid": ["voyager 2", "cassini", "juno", "galileo", "hubble", "cylindrical", "projection"],
         "kind": "photo"
       }
     },
@@ -36,7 +36,8 @@
       "visual": {
         "keywords": ["Pale Blue Dot"],
         "must": ["pale blue dot"],
-        "avoid": ["cassini"],
+        "title_must": ["pale blue dot|family portrait"],
+        "avoid": ["cassini", "crew", "patch"],
         "kind": "photo"
       }
     },
@@ -44,7 +45,7 @@
       "id": 5,
       "text": "Aage sirf andhera aur taare.",
       "visual": {
-        "keywords": ["stars space"],
+        "keywords": ["stars space", "milky way night sky"],
         "must": [],
         "avoid": ["cartoon", "illustration", "animation"],
         "kind": "video",
