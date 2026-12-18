@@ -38,10 +38,12 @@ def has(term, text):
     return False
 
 
-def passes(title, desc, tags, must, avoid):
+def passes(title, desc, tags, must, avoid, title_must):
     title, desc, tags = title.lower(), desc.lower(), tags.lower()
     full = f"{title} {desc} {tags}"
     if not all(has(m, full) for m in must):
+        return False
+    if not all(has(m, title) for m in title_must):
         return False
     for a in avoid:
         if has(a, title) or has(a, tags):
@@ -72,7 +74,7 @@ def nasa_credit(d, kind):
     return f"{label}: {who[:60]}"
 
 
-def search_nasa(keyword, kind, must, avoid):
+def search_nasa(keyword, kind, must, avoid, title_must):
     media = {"photo": "image", "video": "video", "any": "image,video"}[kind]
     data = get_json(NASA_SEARCH, {"q": keyword, "media_type": media, "page_size": 100})
     if not data:
@@ -88,7 +90,7 @@ def search_nasa(keyword, kind, must, avoid):
         rights = f"{d.get('secondary_creator', '')} {d.get('photographer', '')} {desc}".lower()
         if "©" in rights or "copyright" in rights:
             continue
-        if not passes(title, desc, tags, must, avoid):
+        if not passes(title, desc, tags, must, avoid, title_must):
             continue
         k = "video" if d.get("media_type") == "video" else "photo"
         out.append({
@@ -138,7 +140,9 @@ def main(video_id):
         v = beat.get("visual") or {}
         kind = v.get("kind", "any")
         must, avoid = v.get("must", []), v.get("avoid", [])
+        title_must = v.get("title_must", [])
         blocked = set(v.get("block", []))
+        mood = bool(v.get("mood"))
         found = {}
 
         def add(items):
@@ -149,21 +153,22 @@ def main(video_id):
                 if not old or c["score"] > old["score"]:
                     found[c["source_id"]] = c
 
-        for kw in v.get("keywords", []):
-            add(search_nasa(kw, kind, must, avoid))
-        ranked = sorted(found.values(), key=lambda c: -c["score"])[:MAX_PER_BEAT]
-
-        if v.get("mood"):
+        ranked = []
+        if mood:
+            # mood beat: sirf Pixabay stock (NASA nahi)
             if key:
-                found.clear()
                 for kw in v.get("keywords", []):
                     add(search_pixabay(kw, kind, avoid, key))
-                ranked += sorted(found.values(), key=lambda c: -c["score"])[:20]
+                ranked = sorted(found.values(), key=lambda c: -c["score"])[:20]
             else:
-                print("  ! PIXABAY_KEY nahi mila, mood search skip")
+                print("  ! PIXABAY_KEY nahi mila, mood beat khali rahega")
+        else:
+            for kw in v.get("keywords", []):
+                add(search_nasa(kw, kind, must, avoid, title_must))
+            ranked = sorted(found.values(), key=lambda c: -c["score"])[:MAX_PER_BEAT]
 
         print(f"Beat {beat['id']}: {len(ranked)} candidates")
-        result.append({"beat_id": beat["id"], "mood": bool(v.get("mood")), "candidates": ranked})
+        result.append({"beat_id": beat["id"], "mood": mood, "candidates": ranked})
 
     out = ROOT / "pipeline/media/out" / video_id
     out.mkdir(parents=True, exist_ok=True)
