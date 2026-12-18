@@ -1,0 +1,170 @@
+[
+  {
+    "beat_id": 1,
+    "file": "videos/voyager-test/media/b1_1.jpg",
+    "kind": "photo",
+    "title": "Voyager 1 Launch",
+    "credit": "Image: NASA/JPL-Caltech/KSC",
+    "width": 1760,
+    "height": 2227,
+    "source": "nasa",
+    "source_id": "PIA21746"
+  },
+  {
+    "beat_id": 1,
+    "file": "videos/voyager-test/media/b1_2.jpg",
+    "kind": "photo",
+    "title": "Voyager 1 Launch",
+    "credit": "Image: NASA/JPL-Caltech/KSC",
+    "width": 1833,
+    "height": 2304,
+    "source": "nasa",
+    "source_id": "PIA21747"
+  },
+  {
+    "beat_id": 1,
+    "file": "videos/voyager-test/media/b1_3.jpg",
+    "kind": "photo",
+    "title": "Voyager 1's Launch Vehicle",
+    "credit": "Image: NASA/JPL-Caltech/KSC",
+    "width": 1760,
+    "height": 2227,
+    "source": "nasa",
+    "source_id": "PIA21739"
+  },
+  {
+    "beat_id": 2,
+    "file": "videos/voyager-test/media/b2_1.jpg",
+    "kind": "photo",
+    "title": "Voyager: Preparing the Golden Record",
+    "credit": "Image: NASA/JPL-Caltech",
+    "width": 1760,
+    "height": 2227,
+    "source": "nasa",
+    "source_id": "PIA21741"
+  },
+  {
+    "beat_id": 2,
+    "file": "videos/voyager-test/media/b2_2.jpg",
+    "kind": "photo",
+    "title": "Voyager 1's Launch Vehicle",
+    "credit": "Image: NASA/JPL-Caltech",
+    "width": 2256,
+    "height": 1792,
+    "source": "nasa",
+    "source_id": "PIA21740"
+  },
+  {
+    "beat_id": 2,
+    "file": "videos/voyager-test/media/b2_3.jpg",
+    "kind": "photo",
+    "title": " Europa Clipper's 'Golden Record'",
+    "credit": "Image: NASA/JPL-Caltech",
+    "width": 3840,
+    "height": 2878,
+    "source": "nasa",
+    "source_id": "PIA26062"
+  },
+  {
+    "beat_id": 3,
+    "file": "videos/voyager-test/media/b3_1.jpg",
+    "kind": "photo",
+    "title": "Europa, taken from Voyager 1 to Jupiter",
+    "credit": "Image: NASA/ARC",
+    "width": 3840,
+    "height": 3058,
+    "source": "nasa",
+    "source_id": "A79-7021"
+  },
+  {
+    "beat_id": 3,
+    "file": "videos/voyager-test/media/b3_2.jpg",
+    "kind": "photo",
+    "title": "Jupiter Great Red Spot Mosaic",
+    "credit": "Image: NASA/JPL",
+    "width": 2798,
+    "height": 2030,
+    "source": "nasa",
+    "source_id": "PIA00022"
+  },
+  {
+    "beat_id": 3,
+    "file": "videos/voyager-test/media/b3_3.jpg",
+    "kind": "photo",
+    "title": "Cylindrical Projection of Jupiter",
+    "credit": "Image: NASA/JPL",
+    "width": 2000,
+    "height": 536,
+    "source": "nasa",
+    "source_id": "PIA00011"
+  },
+  {
+    "beat_id": 4,
+    "file": "videos/voyager-test/media/b4_1.jpg",
+    "kind": "photo",
+    "title": "Pale Blue Dot Revisited",
+    "credit": "Image: NASA/JPL-Caltech",
+    "width": 3840,
+    "height": 3800,
+    "source": "nasa",
+    "source_id": "PIA23645"
+  },
+  {
+    "beat_id": 4,
+    "file": "videos/voyager-test/media/b4_2.jpg",
+    "kind": "photo",
+    "title": "Voyager 1 Perspective for Family Portrait",
+    "credit": "Image: NASA/JPL-Caltech",
+    "width": 3840,
+    "height": 3133,
+    "source": "nasa",
+    "source_id": "PIA23681"
+  },
+  {
+    "beat_id": 4,
+    "file": "videos/voyager-test/media/b4_3.jpg",
+    "kind": "photo",
+    "title": "The Crew-11 mission patch",
+    "credit": "Image: NASA/JSC",
+    "width": 3000,
+    "height": 2400,
+    "source": "nasa",
+    "source_id": "jsc2025e034097"
+  },
+  {
+    "beat_id": 5,
+    "file": "videos/voyager-test/media/b5_1.mp4",
+    "kind": "video",
+    "title": "Stars of Cepheus as Seen by NASA's Spitzer Space Telescope",
+    "credit": "Video: NASA/JPL",
+    "width": 1280,
+    "height": 720,
+    "source": "nasa",
+    "source_id": "20190530-SPITZRf-0001-Stars of Cephus",
+    "duration": 118.44
+  },
+  {
+    "beat_id": 5,
+    "file": "videos/voyager-test/media/b5_2.mp4",
+    "kind": "video",
+    "title": "The Webb Space Telescope’s New Look at a “Star Factory” on This Week @NASA – October 21, 2022",
+    "credit": "Video: NASA",
+    "width": 1280,
+    "height": 720,
+    "source": "nasa",
+    "source_id": "The Webb Space Telescope’s New Look at a “Star Factory” on This Week @NASA – October 21, 2022",
+    "duration": 100.91
+  },
+  {
+    "beat_id": 5,
+    "file": "videos/voyager-test/media/b5_3.mp4",
+    "kind": "video",
+    "title": "Space to Ground: Riding with the Rover: 02/12/2021",
+    "credit": "Video: NASA/JSC",
+    "width": 1280,
+    "height": 720,
+    "source": "nasa",
+    "source_id": "jsc2021m000008_Space to Ground_358_210212",
+    "duration": 137.57
+  }
+]
