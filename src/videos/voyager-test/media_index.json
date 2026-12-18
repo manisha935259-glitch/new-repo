@@ -119,5 +119,41 @@
     "height": 3133,
     "source": "nasa",
     "source_id": "PIA23681"
+  },
+  {
+    "beat_id": 5,
+    "file": "videos/voyager-test/media/b5_1.mp4",
+    "kind": "video",
+    "title": "starry, sky, mountains, milky, way, night, clouds, scenic, nature, landscape, forest, beautiful, outdoors, celestial, photography, dark, hiking, majestic, cosmos, galaxy",
+    "credit": "Video: Pixabay/Kanenori",
+    "width": 1920,
+    "height": 1080,
+    "source": "pixabay",
+    "source_id": "video-169951",
+    "duration": 11.78
+  },
+  {
+    "beat_id": 5,
+    "file": "videos/voyager-test/media/b5_2.mp4",
+    "kind": "video",
+    "title": "nightscape, rice-paddy, terraced-field, Milky Way, star, night-sky, water-reflection, water, rice-cultivation, rural-landscape, mountain, twilight, astronomy, landscape, Japan, green, serenity, agriculture, irrigation, stargazing",
+    "credit": "Video: Pixabay/Kanenori",
+    "width": 1440,
+    "height": 2560,
+    "source": "pixabay",
+    "source_id": "video-283431",
+    "duration": 8.97
+  },
+  {
+    "beat_id": 5,
+    "file": "videos/voyager-test/media/b5_3.mp4",
+    "kind": "video",
+    "title": "night, sky, stars, milky-way, tent, astronomy, outdoors, camping, nature, galaxy, mountains, landscape, travelling, universe, stargazing, cosmos, tent-glow, darkness, adventure, celestial",
+    "credit": "Video: Pixabay/Relaxing_Guru",
+    "width": 1920,
+    "height": 1080,
+    "source": "pixabay",
+    "source_id": "video-31569",
+    "duration": 11.18
   }
 ]
