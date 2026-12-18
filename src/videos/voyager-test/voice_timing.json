@@ -142,41 +142,51 @@
       {
         "text": "Wahan",
         "start": 9.3,
-        "end": 9.589
+        "end": 9.542
       },
       {
         "text": "se",
-        "start": 9.589,
-        "end": 9.734
+        "start": 9.542,
+        "end": 9.664
       },
       {
         "text": "dharti",
-        "start": 9.734,
-        "end": 10.071
+        "start": 9.664,
+        "end": 9.946
       },
       {
         "text": "bas",
-        "start": 10.071,
-        "end": 10.264
+        "start": 9.946,
+        "end": 10.108
       },
       {
         "text": "ek",
-        "start": 10.264,
-        "end": 10.408
+        "start": 10.108,
+        "end": 10.229
+      },
+      {
+        "text": "chhota",
+        "start": 10.229,
+        "end": 10.512
+      },
+      {
+        "text": "sa",
+        "start": 10.512,
+        "end": 10.633
       },
       {
         "text": "neela",
-        "start": 10.408,
-        "end": 10.698
+        "start": 10.633,
+        "end": 10.876
       },
       {
-        "text": "nuqta",
-        "start": 10.698,
-        "end": 10.987
+        "text": "dot",
+        "start": 10.876,
+        "end": 11.037
       },
       {
         "text": "thi.",
-        "start": 10.987,
+        "start": 11.037,
         "end": 11.3
       }
     ]
