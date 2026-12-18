@@ -1,0 +1,217 @@
+[
+  {
+    "beat_id": 1,
+    "start": 0.0,
+    "end": 2.92,
+    "estimated": true,
+    "words": [
+      {
+        "text": "1977",
+        "start": 0.0,
+        "end": 0.37
+      },
+      {
+        "text": "mein",
+        "start": 0.37,
+        "end": 0.739
+      },
+      {
+        "text": "Voyager",
+        "start": 0.739,
+        "end": 1.331
+      },
+      {
+        "text": "1",
+        "start": 1.331,
+        "end": 1.478
+      },
+      {
+        "text": "ne",
+        "start": 1.478,
+        "end": 1.7
+      },
+      {
+        "text": "dharti",
+        "start": 1.7,
+        "end": 2.218
+      },
+      {
+        "text": "chhodi.",
+        "start": 2.218,
+        "end": 2.92
+      }
+    ]
+  },
+  {
+    "beat_id": 2,
+    "start": 3.22,
+    "end": 5.24,
+    "estimated": true,
+    "words": [
+      {
+        "text": "Saath",
+        "start": 3.22,
+        "end": 3.527
+      },
+      {
+        "text": "mein",
+        "start": 3.527,
+        "end": 3.783
+      },
+      {
+        "text": "ek",
+        "start": 3.783,
+        "end": 3.936
+      },
+      {
+        "text": "Golden",
+        "start": 3.936,
+        "end": 4.294
+      },
+      {
+        "text": "Record",
+        "start": 4.294,
+        "end": 4.652
+      },
+      {
+        "text": "bhi",
+        "start": 4.652,
+        "end": 4.856
+      },
+      {
+        "text": "gaya.",
+        "start": 4.856,
+        "end": 5.24
+      }
+    ]
+  },
+  {
+    "beat_id": 3,
+    "start": 5.54,
+    "end": 9.0,
+    "estimated": true,
+    "words": [
+      {
+        "text": "Phir",
+        "start": 5.54,
+        "end": 5.929
+      },
+      {
+        "text": "aaya",
+        "start": 5.929,
+        "end": 6.318
+      },
+      {
+        "text": "Jupiter",
+        "start": 6.318,
+        "end": 6.94
+      },
+      {
+        "text": "aur",
+        "start": 6.94,
+        "end": 7.251
+      },
+      {
+        "text": "uska",
+        "start": 7.251,
+        "end": 7.639
+      },
+      {
+        "text": "Great",
+        "start": 7.639,
+        "end": 8.106
+      },
+      {
+        "text": "Red",
+        "start": 8.106,
+        "end": 8.417
+      },
+      {
+        "text": "Spot.",
+        "start": 8.417,
+        "end": 9.0
+      }
+    ]
+  },
+  {
+    "beat_id": 4,
+    "start": 9.3,
+    "end": 11.3,
+    "estimated": true,
+    "words": [
+      {
+        "text": "Wahan",
+        "start": 9.3,
+        "end": 9.589
+      },
+      {
+        "text": "se",
+        "start": 9.589,
+        "end": 9.734
+      },
+      {
+        "text": "dharti",
+        "start": 9.734,
+        "end": 10.071
+      },
+      {
+        "text": "bas",
+        "start": 10.071,
+        "end": 10.264
+      },
+      {
+        "text": "ek",
+        "start": 10.264,
+        "end": 10.408
+      },
+      {
+        "text": "neela",
+        "start": 10.408,
+        "end": 10.698
+      },
+      {
+        "text": "nuqta",
+        "start": 10.698,
+        "end": 10.987
+      },
+      {
+        "text": "thi.",
+        "start": 10.987,
+        "end": 11.3
+      }
+    ]
+  },
+  {
+    "beat_id": 5,
+    "start": 11.6,
+    "end": 14.3,
+    "estimated": true,
+    "words": [
+      {
+        "text": "Aage",
+        "start": 11.6,
+        "end": 12.043
+      },
+      {
+        "text": "sirf",
+        "start": 12.043,
+        "end": 12.485
+      },
+      {
+        "text": "andhera",
+        "start": 12.485,
+        "end": 13.193
+      },
+      {
+        "text": "aur",
+        "start": 13.193,
+        "end": 13.548
+      },
+      {
+        "text": "taare.",
+        "start": 13.548,
+        "end": 14.3
+      }
+    ]
+  }
+]
