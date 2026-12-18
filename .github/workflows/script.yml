@@ -15,6 +15,10 @@ on:
         description: "Video kitne minute ka"
         required: true
         default: "3"
+      extra_facts:
+        description: "Taaza khabar (optional, English mein)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -26,7 +30,8 @@ jobs:
       VIDEO_ID: ${{ inputs.video_id }}
       TOPIC: ${{ inputs.topic }}
       MINUTES: ${{ inputs.minutes }}
-      GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+      EXTRA: ${{ inputs.extra_facts }}
+      GROQ_KEY: ${{ secrets.GROQ_KEY }}
     steps:
       - uses: actions/checkout@v4
 
@@ -49,7 +54,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A "src/videos/$VIDEO_ID/script_draft.json"
+          [ -f "src/videos/$VIDEO_ID/script_draft.json" ] && git add "src/videos/$VIDEO_ID/script_draft.json" || true
           git diff --cached --quiet && exit 0
           git commit -m "script draft: $VIDEO_ID"
           git pull --rebase
