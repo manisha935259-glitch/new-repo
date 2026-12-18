@@ -136,91 +136,91 @@
   {
     "beat_id": 4,
     "start": 9.3,
-    "end": 11.3,
+    "end": 11.99,
     "estimated": true,
     "words": [
       {
         "text": "Wahan",
         "start": 9.3,
-        "end": 9.542
+        "end": 9.626
       },
       {
         "text": "se",
-        "start": 9.542,
-        "end": 9.664
+        "start": 9.626,
+        "end": 9.789
       },
       {
         "text": "dharti",
-        "start": 9.664,
-        "end": 9.946
+        "start": 9.789,
+        "end": 10.169
       },
       {
         "text": "bas",
-        "start": 9.946,
-        "end": 10.108
+        "start": 10.169,
+        "end": 10.387
       },
       {
         "text": "ek",
-        "start": 10.108,
-        "end": 10.229
+        "start": 10.387,
+        "end": 10.55
       },
       {
         "text": "chhota",
-        "start": 10.229,
-        "end": 10.512
+        "start": 10.55,
+        "end": 10.93
       },
       {
         "text": "sa",
-        "start": 10.512,
-        "end": 10.633
+        "start": 10.93,
+        "end": 11.093
       },
       {
         "text": "neela",
-        "start": 10.633,
-        "end": 10.876
+        "start": 11.093,
+        "end": 11.419
       },
       {
         "text": "dot",
-        "start": 10.876,
-        "end": 11.037
+        "start": 11.419,
+        "end": 11.637
       },
       {
         "text": "thi.",
-        "start": 11.037,
-        "end": 11.3
+        "start": 11.637,
+        "end": 11.99
       }
     ]
   },
   {
     "beat_id": 5,
-    "start": 11.6,
-    "end": 14.3,
+    "start": 12.29,
+    "end": 14.99,
     "estimated": true,
     "words": [
       {
         "text": "Aage",
-        "start": 11.6,
-        "end": 12.043
+        "start": 12.29,
+        "end": 12.733
       },
       {
         "text": "sirf",
-        "start": 12.043,
-        "end": 12.485
+        "start": 12.733,
+        "end": 13.175
       },
       {
         "text": "andhera",
-        "start": 12.485,
-        "end": 13.193
+        "start": 13.175,
+        "end": 13.883
       },
       {
         "text": "aur",
-        "start": 13.193,
-        "end": 13.548
+        "start": 13.883,
+        "end": 14.238
       },
       {
         "text": "taare.",
-        "start": 13.548,
-        "end": 14.3
+        "start": 14.238,
+        "end": 14.99
       }
     ]
   }
