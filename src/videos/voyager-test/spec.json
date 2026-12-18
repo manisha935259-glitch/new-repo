@@ -1,0 +1,277 @@
+{
+  "id": "voyager-test",
+  "shots": [
+    {
+      "id": "b1_1",
+      "dur": 4.02,
+      "file": "videos/voyager-test/media/b1_1.jpg",
+      "credit": "Image: NASA/JPL-Caltech/KSC",
+      "motion": {
+        "type": "pushin"
+      }
+    },
+    {
+      "id": "b2_1",
+      "dur": 3.12,
+      "file": "videos/voyager-test/media/b2_1.jpg",
+      "credit": "Image: NASA/JPL-Caltech",
+      "motion": {
+        "type": "pan",
+        "dir": "left"
+      },
+      "transition": {
+        "type": "dissolve",
+        "dur": 0.8
+      }
+    },
+    {
+      "id": "b3_1",
+      "dur": 4.56,
+      "file": "videos/voyager-test/media/b3_1.jpg",
+      "credit": "Image: NASA/ARC",
+      "motion": {
+        "type": "pullout"
+      },
+      "transition": {
+        "type": "dissolve",
+        "dur": 0.8
+      }
+    },
+    {
+      "id": "b4_1",
+      "dur": 3.79,
+      "file": "videos/voyager-test/media/b4_1.jpg",
+      "credit": "Image: NASA/JPL-Caltech",
+      "motion": {
+        "type": "pan",
+        "dir": "right"
+      },
+      "transition": {
+        "type": "dissolve",
+        "dur": 0.8
+      }
+    },
+    {
+      "id": "b5_1",
+      "dur": 4.7,
+      "file": "videos/voyager-test/media/b5_1.mp4",
+      "credit": "Video: Pixabay/Kanenori",
+      "motion": {
+        "type": "static"
+      },
+      "transition": {
+        "type": "dissolve",
+        "dur": 0.8
+      }
+    }
+  ],
+  "captions": {
+    "style": "clean",
+    "maxWords": 6,
+    "words": [
+      {
+        "text": "1977",
+        "start": 0.0,
+        "end": 0.37,
+        "emphasis": "num"
+      },
+      {
+        "text": "mein",
+        "start": 0.37,
+        "end": 0.739
+      },
+      {
+        "text": "Voyager",
+        "start": 0.739,
+        "end": 1.331
+      },
+      {
+        "text": "1",
+        "start": 1.331,
+        "end": 1.478,
+        "emphasis": "num"
+      },
+      {
+        "text": "ne",
+        "start": 1.478,
+        "end": 1.7
+      },
+      {
+        "text": "dharti",
+        "start": 1.7,
+        "end": 2.218
+      },
+      {
+        "text": "chhodi.",
+        "start": 2.218,
+        "end": 2.92
+      },
+      {
+        "text": "Saath",
+        "start": 3.22,
+        "end": 3.527
+      },
+      {
+        "text": "mein",
+        "start": 3.527,
+        "end": 3.783
+      },
+      {
+        "text": "ek",
+        "start": 3.783,
+        "end": 3.936
+      },
+      {
+        "text": "Golden",
+        "start": 3.936,
+        "end": 4.294
+      },
+      {
+        "text": "Record",
+        "start": 4.294,
+        "end": 4.652
+      },
+      {
+        "text": "bhi",
+        "start": 4.652,
+        "end": 4.856
+      },
+      {
+        "text": "gaya.",
+        "start": 4.856,
+        "end": 5.24
+      },
+      {
+        "text": "Phir",
+        "start": 5.54,
+        "end": 5.929
+      },
+      {
+        "text": "aaya",
+        "start": 5.929,
+        "end": 6.318
+      },
+      {
+        "text": "Jupiter",
+        "start": 6.318,
+        "end": 6.94
+      },
+      {
+        "text": "aur",
+        "start": 6.94,
+        "end": 7.251
+      },
+      {
+        "text": "uska",
+        "start": 7.251,
+        "end": 7.639
+      },
+      {
+        "text": "Great",
+        "start": 7.639,
+        "end": 8.106
+      },
+      {
+        "text": "Red",
+        "start": 8.106,
+        "end": 8.417
+      },
+      {
+        "text": "Spot.",
+        "start": 8.417,
+        "end": 9.0
+      },
+      {
+        "text": "Wahan",
+        "start": 9.3,
+        "end": 9.626
+      },
+      {
+        "text": "se",
+        "start": 9.626,
+        "end": 9.789
+      },
+      {
+        "text": "dharti",
+        "start": 9.789,
+        "end": 10.169
+      },
+      {
+        "text": "bas",
+        "start": 10.169,
+        "end": 10.387
+      },
+      {
+        "text": "ek",
+        "start": 10.387,
+        "end": 10.55
+      },
+      {
+        "text": "chhota",
+        "start": 10.55,
+        "end": 10.93
+      },
+      {
+        "text": "sa",
+        "start": 10.93,
+        "end": 11.093
+      },
+      {
+        "text": "neela",
+        "start": 11.093,
+        "end": 11.419
+      },
+      {
+        "text": "dot",
+        "start": 11.419,
+        "end": 11.637
+      },
+      {
+        "text": "thi.",
+        "start": 11.637,
+        "end": 11.99
+      },
+      {
+        "text": "Aage",
+        "start": 12.29,
+        "end": 12.733
+      },
+      {
+        "text": "sirf",
+        "start": 12.733,
+        "end": 13.175
+      },
+      {
+        "text": "andhera",
+        "start": 13.175,
+        "end": 13.883
+      },
+      {
+        "text": "aur",
+        "start": 13.883,
+        "end": 14.238
+      },
+      {
+        "text": "taare.",
+        "start": 14.238,
+        "end": 14.99
+      }
+    ]
+  },
+  "look": {
+    "grade": "cold",
+    "strength": 0.4,
+    "grain": 0.08
+  },
+  "audio": {
+    "voice": "videos/voyager-test/voice/voice_full.wav",
+    "voiceVolume": 1,
+    "music": "audio/test-music.wav",
+    "musicVolume": 0.2,
+    "fadeIn": 2,
+    "fadeOut": 3,
+    "duck": {
+      "amount": 0.35
+    }
+  }
+}
