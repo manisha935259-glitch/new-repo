@@ -1,4 +1,4 @@
-"""Topic se script: Groq compound (web search + likhna ek call mein), phir checker."""
+"""Topic se script: Groq gpt-oss-120b (browser search + likhna ek call mein), phir checker."""
 import json
 import os
 import re
@@ -12,12 +12,15 @@ from check_script import WPS, check, report
 
 ROOT = Path(__file__).resolve().parents[2]
 URL = "https://api.groq.com/openai/v1/chat/completions"
-MODEL = "groq/compound"
+MODEL = "openai/gpt-oss-120b"
 
 
-def ask(messages, key):
+def ask(messages, key, search=True):
     """Returns (text, source_urls, status). status: ok | quota | error"""
-    body = {"model": MODEL, "messages": messages, "max_tokens": 8000}
+    body = {"model": MODEL, "messages": messages, "max_completion_tokens": 8000}
+    if search:
+        body["tools"] = [{"type": "browser_search"}]
+        body["tool_choice"] = "required"
     headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
     for attempt in range(3):
         try:
@@ -42,13 +45,14 @@ def ask(messages, key):
             return msg.get("content") or "", urls, "ok"
         err = ""
         try:
-            err = str(r.json().get("error", {}).get("message", ""))[:200]
+            err = str(r.json().get("error", {}).get("message", ""))[:250]
         except ValueError:
             pass
         print(f"  ! HTTP {r.status_code}: {err}")
-        if r.status_code == 429:
-            if attempt == 0:
-                time.sleep(40)
+        if r.status_code in (413, 429):
+            if attempt < 2:
+                print("  ... 45 sec ruk kar dobara try")
+                time.sleep(45)
                 continue
             return None, [], "quota"
         if r.status_code >= 500:
@@ -59,6 +63,7 @@ def ask(messages, key):
 
 
 def parse_json(text):
+    text = re.sub(r"【[^】]*】", "", text)  # citation marks hatao
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
     a, b = text.find("{"), text.rfind("}")
     if a < 0 or b <= a:
@@ -87,7 +92,7 @@ def main(video_id):
         "and confirm each number or date in at least two sources when you can. "
         "Then write the script using ONLY what you found (the FACTS rule above means your own research). "
         "Never invent or convert numbers. Put every figure supported by only one source in 'verify'. "
-        'Add a top-level key "sources": [urls you used].\n'
+        'Add a top-level key "sources": [urls you used]. Do not put citation marks inside the text.\n'
     )
     if extra:
         prompt += f"\nTRUSTED NEWEST FACTS (from the user, prefer these):\n{extra}\n"
@@ -99,10 +104,10 @@ def main(video_id):
         if attempt:
             time.sleep(5)
         print(f"Try {attempt + 1}/3")
-        text, urls, status = ask(msgs, key)
+        text, urls, status = ask(msgs, key, search=(attempt == 0))
         if not text:
             if status == "quota":
-                print("  ! Groq limit khatam, thodi der baad dobara run karo.")
+                print("  ! Groq limit (tokens/min ya din ki) khatam, thodi der baad dobara run karo.")
             break
         for u in urls:
             if u not in urls_all:
@@ -111,14 +116,14 @@ def main(video_id):
         try:
             s = parse_json(text)
         except ValueError:
-            msgs.append({"role": "user", "content": "Ye valid JSON nahi tha. Dobara search mat karo. Sirf poori valid JSON do."})
+            msgs.append({"role": "user", "content": "Ye valid JSON nahi tha. Sirf poori valid JSON do."})
             continue
         s["target_sec"] = target
         E, W, info = check(s)
         best = s
         if not E:
             break
-        msgs.append({"role": "user", "content": "Dobara search mat karo. In galtiyon ko theek karke poori JSON dobara do:\n- "
+        msgs.append({"role": "user", "content": "In galtiyon ko theek karke poori JSON dobara do:\n- "
                      + "\n- ".join(E)})
 
     if not best:
