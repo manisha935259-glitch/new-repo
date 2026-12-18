@@ -1,0 +1,217 @@
+"""Candidates download + check karta hai, media_index.json aur contact sheets banata hai."""
+import hashlib
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import quote
+
+from PIL import Image, ImageDraw, ImageOps
+
+from scout import ROOT, get_json, session
+
+Image.MAX_IMAGE_PIXELS = 300_000_000
+MIN_W, LOW_W, MAX_SIDE = 1600, 800, 3840
+MIN_VIDEO_W, MIN_VIDEO_SEC = 1280, 3.0
+MAX_PHOTO_MB, MAX_VIDEO_MB = 60, 50
+
+
+def nasa_urls(c):
+    data = get_json(f"https://images-api.nasa.gov/asset/{quote(c['source_id'])}")
+    if not data:
+        return []
+    hrefs = [i["href"].replace("http://", "https://").replace(" ", "%20")
+             for i in data.get("collection", {}).get("items", [])]
+
+    def pick(tag, exts):
+        return [h for h in hrefs if f"~{tag}." in h and h.lower().endswith(exts)]
+
+    if c["kind"] == "video":
+        return sum((pick(t, (".mp4",)) for t in ("large", "medium", "orig")), [])
+    exts = (".jpg", ".jpeg", ".png", ".tif", ".tiff")
+    return pick("orig", exts) + pick("large", exts)
+
+
+def download(url, max_mb):
+    try:
+        with session.get(url, stream=True, timeout=90) as r:
+            r.raise_for_status()
+            buf = bytearray()
+            for chunk in r.iter_content(1 << 20):
+                buf.extend(chunk)
+                if len(buf) > max_mb * 1024 * 1024:
+                    return None
+            return bytes(buf)
+    except Exception as e:
+        print(f"  ! download fail: {type(e).__name__}")
+        return None
+
+
+def dhash(img):
+    g = img.convert("L").resize((9, 8))
+    px = list(g.getdata())
+    bits = 0
+    for y in range(8):
+        for x in range(8):
+            bits = (bits << 1) | (px[y * 9 + x] > px[y * 9 + x + 1])
+    return bits
+
+
+def is_dup(h, hashes):
+    return any(bin(h ^ o).count("1") <= 4 for o in hashes)
+
+
+def open_photo(raw):
+    try:
+        img = ImageOps.exif_transpose(Image.open(io.BytesIO(raw)))
+        if img.mode.startswith(("I", "F")):  # 16-bit tif
+            return None
+        return img.convert("RGB")
+    except Exception:
+        return None
+
+
+def probe(path):
+    cmd = ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+           "stream=width,height:format=duration", "-of", "json", str(path)]
+    try:
+        d = json.loads(subprocess.check_output(cmd))
+        s = d["streams"][0]
+        return s["width"], s["height"], float(d["format"]["duration"])
+    except Exception:
+        return None
+
+
+def video_thumb(path):
+    cmd = ["ffmpeg", "-v", "error", "-ss", "1", "-i", str(path),
+           "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"]
+    try:
+        return Image.open(io.BytesIO(subprocess.check_output(cmd))).convert("RGB")
+    except Exception:
+        return None
+
+
+def try_candidate(c, dest_stem, seen, min_w):
+    urls = c.get("urls") or nasa_urls(c)
+    for url in urls:
+        is_video = c["kind"] == "video"
+        raw = download(url, MAX_VIDEO_MB if is_video else MAX_PHOTO_MB)
+        if not raw:
+            continue
+        md5 = hashlib.md5(raw).hexdigest()
+        if md5 in seen["md5"]:
+            return None
+
+        if is_video:
+            path = dest_stem.with_suffix(".mp4")
+            path.write_bytes(raw)
+            info = probe(path)
+            thumb = video_thumb(path)
+            if (not info or thumb is None or info[0] < MIN_VIDEO_W
+                    or info[2] < MIN_VIDEO_SEC):
+                path.unlink()
+                continue
+            w, h, dur = info
+            seen["md5"].add(md5)
+            return path, w, h, thumb, {"duration": round(dur, 2)}
+
+        img = open_photo(raw)
+        if img is None or img.width < min_w:
+            continue
+        ph = dhash(img)
+        if is_dup(ph, seen["phash"]):
+            return None
+        img.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
+        path = dest_stem.with_suffix(".jpg")
+        img.save(path, "JPEG", quality=90)
+        seen["md5"].add(md5)
+        seen["phash"].append(ph)
+        extra = {"low_res": True} if img.width < MIN_W else {}
+        return path, img.width, img.height, img, extra
+    return None
+
+
+def contact_sheets(cells, out):
+    cols, rows, cw, ch = 3, 5, 360, 250
+    for page in range(0, len(cells), cols * rows):
+        sheet = Image.new("RGB", (cols * cw, rows * ch), (16, 18, 24))
+        draw = ImageDraw.Draw(sheet)
+        for i, (thumb, label, title) in enumerate(cells[page:page + cols * rows]):
+            x, y = (i % cols) * cw, (i // cols) * ch
+            t = thumb.copy()
+            t.thumbnail((cw - 10, ch - 50))
+            sheet.paste(t, (x + (cw - t.width) // 2, y + 5))
+            draw.text((x + 8, y + ch - 40), label, fill=(232, 183, 106))
+            safe = title.encode("ascii", "ignore").decode()[:55]
+            draw.text((x + 8, y + ch - 22), safe, fill=(220, 220, 220))
+        sheet.save(out / f"sheet_{page // (cols * rows) + 1}.jpg", quality=88)
+
+
+def main(video_id):
+    per_beat = int(os.environ.get("PER_BEAT") or 3)
+    out = ROOT / "pipeline/media/out" / video_id
+    beats = json.loads((out / "candidates.json").read_text("utf-8"))
+    media = ROOT / "public/videos" / video_id / "media"
+    shutil.rmtree(media, ignore_errors=True)
+    media.mkdir(parents=True)
+
+    index, cells, missing = [], [], []
+    seen = {"md5": set(), "phash": [], "id": set()}
+
+    for beat in beats:
+        num = str(beat["beat_id"]).lstrip("b")
+        got = 0
+
+        def run(cands, limit, min_w):
+            nonlocal got
+            for c in cands:
+                if got >= limit:
+                    return
+                if c["source_id"] in seen["id"]:
+                    continue
+                res = try_candidate(c, media / f"b{num}_{got + 1}", seen, min_w)
+                if not res:
+                    continue
+                path, w, h, thumb, extra = res
+                seen["id"].add(c["source_id"])
+                got += 1
+                index.append({
+                    "beat_id": beat["beat_id"],
+                    "file": path.relative_to(ROOT / "public").as_posix(),
+                    "kind": c["kind"], "title": c["title"], "credit": c["credit"],
+                    "width": w, "height": h, "source": c["source"],
+                    "source_id": c["source_id"], **extra,
+                })
+                flag = " LOW-RES" if extra.get("low_res") else ""
+                cells.append((thumb, f"{path.name}  {w}x{h}{flag}", c["title"]))
+
+        nasa = [c for c in beat["candidates"] if c["source"] == "nasa"]
+        mood = [c for c in beat["candidates"] if c["source"] == "pixabay"]
+        # mood beat mein ek jagah stock ke liye bachi rehti hai
+        run(nasa, per_beat - 1 if mood and per_beat > 1 else per_beat, MIN_W)
+        run(mood, per_beat, MIN_W)
+        run(nasa, per_beat, MIN_W)
+        if got == 0:
+            run(beat["candidates"], 1, LOW_W)
+        if got == 0:
+            missing.append(str(beat["beat_id"]))
+        print(f"Beat {beat['beat_id']}: {got} files")
+
+    (ROOT / "src/videos" / video_id / "media_index.json").write_text(
+        json.dumps(index, indent=2, ensure_ascii=False), "utf-8")
+    contact_sheets(cells, out)
+
+    summary = f"Files: {len(index)} | Khali beats: {', '.join(missing) or 'koi nahi'}"
+    print(summary)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write(summary + "\n")
+    if not index:
+        sys.exit("Koi media nahi mila")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
