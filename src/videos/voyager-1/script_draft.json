@@ -1,10 +1,10 @@
 {
-  "title": "Voyager One: Anant Yatra Ki Dastan",
+  "title": "Voyager One: Insaan Ki Sabse Door Bheji Gayi Machine",
   "roadmap": [
-    "Grand Tour aur Graho ki Khoj",
-    "Golden Record aur Pale Blue Dot",
-    "Interstellar Space aur Aaj Ka Fasla",
-    "Aage Ka Rasta aur Bhavishya"
+    "Launch aur Grand Tour ki shuruaat",
+    "Jupiter, Saturn aur Pale Blue Dot",
+    "Interstellar space mein dakhila",
+    "Deep Space Network aur aage ka raasta"
   ],
   "terms": [
     {
@@ -12,30 +12,42 @@
       "explained_in": 4
     },
     {
-      "term": "Flyby",
+      "term": "Golden Record",
       "explained_in": 5
     },
     {
-      "term": "Golden Record",
-      "explained_in": 7
+      "term": "flyby",
+      "explained_in": 6
     },
     {
-      "term": "Heliopause",
+      "term": "Family Portrait",
+      "explained_in": 8
+    },
+    {
+      "term": "Pale Blue Dot",
+      "explained_in": 9
+    },
+    {
+      "term": "heliopause",
       "explained_in": 10
     },
     {
-      "term": "Interstellar space",
+      "term": "interstellar space",
+      "explained_in": 10
+    },
+    {
+      "term": "AU",
       "explained_in": 10
     },
     {
       "term": "Deep Space Network",
-      "explained_in": 11
+      "explained_in": 12
     }
   ],
   "verify": [
-    "Engineers expect the spacecraft to run out of usable power around 2025-2027 (single source)",
-    "NASA status page notes signal travel is nearly 22 hours as of 2026 (single source)",
-    "Actual round-trip communication time just under 23 hours (single source)"
+    "Engineers expect the spacecraft to run out of usable power around 2025–2027",
+    "NASA status page notes signal travel time is nearly 22 hours as of 2026",
+    "Round-trip communication time is just under 23 hours"
   ],
   "sources": [
     "https://www.nasa.gov/history/45-years-ago-voyager-1-begins-its-epic-journey-to-the-outer-planets-and-beyond/",
@@ -52,16 +64,16 @@
     {
       "id": 1,
       "chapter": "hook",
-      "text": "Zameen se lagbhag 25 billion kilometer door ghop andhere mein ek insani dabba badh raha hai. Yeh hai [Voyager One], insaniyat ka banaya sabse door sthit human-made object.",
+      "text": "[Voyager One] zameen se 25.902 billion km door nikal chuka hai. Yeh insaan ki banayi sabse door sthit machine hai, jahan se aane wala radio signal zameen tak pahunchne mein lagbhag 24 ghante leta hai.",
       "show": {
         "type": "scale",
-        "scene": "Scale diagram showing Earth to deep dark space distance",
-        "data": "25 billion km"
+        "scene": "Earth and Voyager One distance display in deep space",
+        "data": "25.902 billion km / 1 light-day"
       },
       "visual": {
         "keywords": "Voyager spacecraft deep space",
-        "must": "Spacecraft in deep space",
-        "avoid": "Earth close-up, cartoon",
+        "must": "Voyager One model and distance counter",
+        "avoid": "cartoon planets or science fiction ships",
         "kind": "video",
         "mood": false
       }
@@ -69,50 +81,50 @@
     {
       "id": 2,
       "chapter": "hook",
-      "text": "NASA ne ise shuru mein sirf 5 saal ke mission ke liye banaya tha. Magar hairat ki baat yeh hai ki 50 saal baad bhi yeh machine chupchap aage daud rahi hai.",
+      "text": "1977 mein shuru hua yeh mission sirf 5 saal ke liye banaya gaya tha. Lekin lagbhag 50 saal baad bhi yeh spacecraft 61,155 km/h ki raftaar se aage badh raha hai.",
       "show": {
-        "type": "model3d",
-        "scene": "Voyager One model floating alone in starfield",
-        "data": "50 years journey"
+        "type": "number",
+        "scene": "Speed gauge and mission clock",
+        "data": "61,155 km/h | 49+ years active"
       },
       "visual": {
-        "keywords": "Voyager probe stars",
-        "must": "Voyager probe antenna pointing back",
-        "avoid": "text, bright nebulas",
+        "keywords": "Voyager telemetry speed display",
+        "must": "telemetry speed display with Voyager",
+        "avoid": "fire effects in vacuum",
         "kind": "video",
-        "mood": true
+        "mood": false
       }
     },
     {
       "id": 3,
       "chapter": "roadmap",
-      "text": "1977 mein shuru hui yeh dastan aage kaise badhi, isne kya naya sikhaya, aur itni door nikalne ke baad is machine ka anjaam kya hoga? Har ek hissa samajhte hain.",
+      "text": "Ek spacecraft itni door kaise pahuncha? Raste mein isne kya khoja aur aage iska kya hoga? Is mission ki kahani 1977 ke us launch se shuru hoti hai.",
       "show": {
         "type": "text",
-        "scene": "Roadmap title cards appearing sequentially",
-        "data": "Launch to Interstellar Future"
+        "scene": "Four roadmap milestones shown along orbital path",
+        "data": "Grand Tour - Planets - Interstellar - The Future"
       },
       "visual": {
-        "keywords": "solar system trajectory map",
-        "must": "Voyager trajectory line",
-        "avoid": "cluttered text, fantasy planets",
-        "kind": "video",
+        "keywords": "solar system orbital diagram",
+        "must": "clean trajectory path of outer planets",
+        "avoid": "text overload or neon graphics",
+        "kind": "photo",
         "mood": false
       }
     },
     {
       "id": 4,
       "chapter": "c1",
-      "text": "Sept. 5, 1977 ko Titan IIIE-Centaur rocket se launch hua yeh probe durlabh mauke par nikla. Har 175 saal mein chaar outer planets seedh mein aate hain, jise *Grand Tour* kehte hain.",
+      "text": "5 September 1977 ko [NASA] ne [Voyager One] ko Titan IIIE rocket se launch kiya. Us dauran 175 saal mein ek baar aane wala planetary alignment mila, jise *Grand Tour* kaha gaya, yaani kam fuel mein chaar planets dekhna.",
       "show": {
         "type": "footage",
-        "scene": "Launch of Titan IIIE-Centaur rocket carrying Voyager One",
-        "data": "Sept. 5, 1977"
+        "scene": "Titan IIIE Centaur rocket launch at Cape Canaveral",
+        "data": "Launch: Sept 5, 1977"
       },
       "visual": {
-        "keywords": "Titan rocket launch 1977",
-        "must": "Historic rocket launch footage",
-        "avoid": "modern rockets, Falcon 9",
+        "keywords": "Titan rocket launch NASA 1977",
+        "must": "authentic launch footage of Voyager One",
+        "avoid": "modern SpaceX rocket footage",
         "kind": "video",
         "mood": false
       }
@@ -120,50 +132,50 @@
     {
       "id": 5,
       "chapter": "c1",
-      "text": "Is mauke ka fayda utha kar [Voyager One] ne Jupiter aur Saturn ka *flyby* kiya, yaani unki gravity se apni raftaar badha kar unke behad kareeb se tezi se aage nikal gaya.",
+      "text": "Spacecraft par 12-inch ki gold-plated copper disk jodi gayi, jise *Golden Record* kehte hain. Is time-capsule mein 115 tasveerein aur 55 alag bhashaon ke sandesh hain, jo space mein ek billion saal tak surakshit rahenge.",
       "show": {
-        "type": "diagram",
-        "scene": "Gravity assist trajectory curving around Jupiter towards Saturn",
-        "data": "Gravity assist trajectory"
+        "type": "footage",
+        "scene": "Engineers mounting the Golden Record onto Voyager chassis",
+        "data": "12-inch gold-plated copper disk"
       },
       "visual": {
-        "keywords": "gravity assist flyby trajectory",
-        "must": "Orbital mechanics path diagram",
-        "avoid": "static planets, childish animations",
-        "kind": "video",
+        "keywords": "Voyager Golden Record cleanroom",
+        "must": "Golden Record cover and mounting process",
+        "avoid": "vinyl record player mockups",
+        "kind": "photo",
         "mood": false
       }
     },
     {
       "id": 6,
-      "chapter": "c1",
-      "text": "Mar. 5, 1979 ko Jupiter ke 216,837 miles kareeb pahuncha. Phir Nov. 12, 1980 ko Saturn ke chaand Titan ka orange haze dekh kar, yeh solar system ke plane se bahar nikal gaya.",
+      "chapter": "c2",
+      "text": "5 March 1979 ko isne [Jupiter] ka flyby kiya, yaani kisi planet ke paas se bina ruke tez nikalna. Spacecraft [Jupiter] ke center se 216,837 miles ki doori se guzra aur uski pehli bariki se tasveerein bheji.",
       "show": {
         "type": "footage",
-        "scene": "Historic imagery of Jupiter Great Red Spot followed by Saturn and orange Titan",
-        "data": "Jupiter and Saturn flybys"
+        "scene": "Voyager One encounter sequence approaching Jupiter and Great Red Spot",
+        "data": "Flyby closest approach: 216,837 miles"
       },
       "visual": {
-        "keywords": "Saturn Titan Voyager imagery",
-        "must": "Real Voyager Saturn and Titan imagery",
-        "avoid": "CGI sci-fi ships",
-        "kind": "photo",
+        "keywords": "Voyager Jupiter flyby time-lapse",
+        "must": "genuine Voyager One Jupiter imagery",
+        "avoid": "CGI animation of Jupiter storms",
+        "kind": "video",
         "mood": false
       }
     },
     {
       "id": 7,
       "chapter": "c2",
-      "text": "Iske upar lagi hai 12-inch ki *Golden Record*, jo gold-plated copper disk hai. Yeh ek time capsule hai jisme 55 bhashayein, 115 tasveerein aur dharti ki qudrati aawazein darj hain.",
+      "text": "12 November 1980 ko yeh [Saturn] pahuncha. Iske chaand [Titan] ke center se 4,033 miles upar se guzar kar isne narangi kohra dikhaya, jiske baad gravity ke dhakke ne ise planets ke plane se upar fek diya.",
       "show": {
         "type": "footage",
-        "scene": "Close-up of the Golden Record mounted on the spacecraft",
-        "data": "12-inch Golden Record"
+        "scene": "Saturn rings and Titan hazy atmosphere taken by Voyager One",
+        "data": "Titan flyby: 4,033 miles"
       },
       "visual": {
-        "keywords": "Voyager Golden Record cover",
-        "must": "Golden phonograph record cover markings",
-        "avoid": "vinyl record, modern CD",
+        "keywords": "Saturn rings Titan Voyager 1980",
+        "must": "Voyager photographs of Saturn rings and Titan",
+        "avoid": "Cassini high-definition false color footage",
         "kind": "photo",
         "mood": false
       }
@@ -171,16 +183,16 @@
     {
       "id": 8,
       "chapter": "c2",
-      "text": "Feb. 14, 1990 ko isne planets ki *Family Portrait* kheenchi, jo 60 tasveeron ka mosaic thi. Usi dauran 6 billion kilometer door se li gayi dharti ki tasveer *Pale Blue Dot* bani.",
+      "text": "14 February 1990 ko zameen se 4 billion miles door pahunchkar isne 60 tasveeron ka mosaic banaya. Is tasveer ko *Family Portrait* kaha gaya, jisme solar system ke 6 alag-alag planets ek saath dikhe.",
       "show": {
-        "type": "footage",
-        "scene": "The 60-frame mosaic Family Portrait and zoom into Pale Blue Dot ray",
-        "data": "6 billion km away"
+        "type": "diagram",
+        "scene": "Mosaic of 60 photographic frames arranged around the Sun",
+        "data": "Family Portrait mosaic: 60 frames"
       },
       "visual": {
-        "keywords": "Pale Blue Dot original",
-        "must": "Original Pale Blue Dot light ray photo",
-        "avoid": "HD Earth wallpaper",
+        "keywords": "solar system family portrait mosaic",
+        "must": "NASA official 1990 Family Portrait panel",
+        "avoid": "modern stylized solar system art",
         "kind": "photo",
         "mood": false
       }
@@ -188,16 +200,16 @@
     {
       "id": 9,
       "chapter": "c2",
-      "text": "Usi din theek 05:22 GMT par is spacecraft ke cameras hamesha ke liye band kar diye gaye, taaki power bacha sakein. Tab se isne koi nayi tasveer kabhi nahi li.",
+      "text": "Usi din 6 billion km yaani 3.7 billion miles door se li gayi tasveer mein zameen ek chote neele dhabbe jaisi dikhi, jise *Pale Blue Dot* kaha gaya. Iske turant baad spacecraft ke cameras hamesha ke liye band kar diye gaye.",
       "show": {
-        "type": "text",
-        "scene": "Camera power shutdown timestamp overlay on black screen",
-        "data": "05:22 GMT - Feb. 14, 1990"
+        "type": "footage",
+        "scene": "Original Pale Blue Dot frame showing Earth suspended in sunbeam ray",
+        "data": "Distance: 3.7 billion miles (6 billion km)"
       },
       "visual": {
-        "keywords": "Voyager imaging camera lens",
-        "must": "Spacecraft camera optics shut down",
-        "avoid": "colorful action shots",
+        "keywords": "Pale Blue Dot Voyager image",
+        "must": "authentic Pale Blue Dot photo with ray of sunlight",
+        "avoid": "HD zoom of modern Earth globe",
         "kind": "photo",
         "mood": false
       }
@@ -205,67 +217,67 @@
     {
       "id": 10,
       "chapter": "c3",
-      "text": "Aug. 25, 2012 ko isne *heliopause* paar kiya, yaani suraj ke prabhav ki aakhri seema. Yahan se yeh sitaron ke beech ke hisse, yaani *interstellar space* ke andar dakhil ho gaya.",
+      "text": "25 August 2012 ko [Voyager One] 122 [AU] par *heliopause* paar kar gaya. [AU] ka matlab zameen aur suraj ki doori hai. Heliopause suraj ke asar ki seema hai, jahan se *interstellar space* shuru hota hai.",
       "show": {
         "type": "diagram",
-        "scene": "Heliosphere boundary and Voyager crossing heliopause into interstellar space",
-        "data": "122 AU crossing"
+        "scene": "Cross-section of heliosphere showing solar wind bubble and heliopause boundary",
+        "data": "Heliopause: 122 AU (~11 billion miles)"
       },
       "visual": {
-        "keywords": "heliosphere heliopause boundary diagram",
-        "must": "Solar wind bubble boundary",
-        "avoid": "fiery explosions, alien landscapes",
-        "kind": "video",
+        "keywords": "heliosphere heliopause boundary diagram NASA",
+        "must": "diagram showing solar bubble transition into interstellar space",
+        "avoid": "sci-fi forcefield effects",
+        "kind": "photo",
         "mood": false
       }
     },
     {
       "id": 11,
       "chapter": "c3",
-      "text": "Itni doori se baat karne ke liye NASA ka *Deep Space Network* istemaal hota hai, yaani zameen par lage bade antenna ka network, jo door ke spacecraft se seedha rabta rakhta hai.",
+      "text": "Ek saal baad [NASA] ne plasma data se iski pushti ki. Suraj ke kanon ke mukabale interstellar space ka plasma kaafi dense tha, jisne saabit kiya ki spacecraft suraj ke asar se bahar nikal chuka hai.",
       "show": {
-        "type": "footage",
-        "scene": "Massive satellite dish antenna rotating at Deep Space Network facility",
-        "data": "Deep Space Network"
+        "type": "diagram",
+        "scene": "Plasma density graph spike recorded by plasma wave subsystem",
+        "data": "Plasma wave subsystem confirmation (2013)"
       },
       "visual": {
-        "keywords": "Deep Space Network antenna",
-        "must": "Giant white radio dish antenna",
-        "avoid": "small domestic dish, cell tower",
-        "kind": "video",
-        "mood": false
-      }
-    },
-    {
-      "id": 12,
-      "chapter": "c3",
-      "text": "Canberra ka 70-meter dish antenna isse commands bhejta hai. Nov. 18, 2026 ko yeh zameen se 25.902 billion kilometer door pahunch gaya, jo ki poora ek light-day ka bada fasla hai.",
-      "show": {
-        "type": "number",
-        "scene": "Distance counter reaching 25.902 billion km (1 light-day)",
-        "data": "25.902 billion km"
-      },
-      "visual": {
-        "keywords": "Canberra 70m antenna dish",
-        "must": "Canberra 70-meter antenna",
-        "avoid": "night club lights, city skyline",
+        "keywords": "plasma wave instrument graph Voyager",
+        "must": "telemetry density graph showing interstellar jump",
+        "avoid": "generic stock waveforms",
         "kind": "photo",
         "mood": false
       }
     },
     {
-      "id": 13,
-      "chapter": "c3",
-      "text": "Wahan se iska radio signal zameen tak aane mein poore 24 hours lagata hai. Lagbhag 61,155 kph ki raftaar se daudta yeh probe har saal 4 watts electrical power kho raha hai.",
+      "id": 12,
+      "chapter": "c4",
+      "text": "Zameen par bana [Deep Space Network], yaani bade antenna ka global network, isse baat karta hai. [Australia] ke [Canberra] mein maujood 70-meter dish antenna hi akela hai jo ise seedhe commands bhej sakta hai.",
       "show": {
-        "type": "scale",
-        "scene": "Radio waves traveling 24 hours between Earth and Voyager",
-        "data": "24 hours signal delay"
+        "type": "footage",
+        "scene": "The 70-meter Deep Space Station 43 dish antenna pointing to the sky in Canberra",
+        "data": "Canberra 70-meter DSN dish (DSS-43)"
       },
       "visual": {
-        "keywords": "radio signal transit space",
-        "must": "Light wave pulse between Earth and craft",
-        "avoid": "laser beams shooting, fantasy",
+        "keywords": "Canberra Deep Space Network dish",
+        "must": "massive ground dish antenna in Canberra facility",
+        "avoid": "satellite dish on a house roof",
+        "kind": "video",
+        "mood": false
+      }
+    },
+    {
+      "id": 13,
+      "chapter": "c4",
+      "text": "Spacecraft ka plutonium power source har saal 4 watts bijli kho raha hai. Iske do instruments abhi kaam kar rahe hain, lekin engineers ka manna hai ki 2025 se 2027 ke beech iska chalne layak electrical power khatam ho jayega.",
+      "show": {
+        "type": "model3d",
+        "scene": "Voyager 3D model highlighting the decaying RTG power unit and active sensor booms",
+        "data": "Power loss: ~4 Watts per year"
+      },
+      "visual": {
+        "keywords": "Voyager RTG power generator model",
+        "must": "technical breakdown of radioisotope generator on spacecraft boom",
+        "avoid": "solar panels on Voyager",
         "kind": "video",
         "mood": false
       }
@@ -273,50 +285,33 @@
     {
       "id": 14,
       "chapter": "c4",
-      "text": "Plutonium se chalti iski battery thandi pad rahi hai. Andaaza hai ki 2025 se 2027 ke beech iske magnetometer aur plasma instruments band ho jayenge, jisse iska bolna tham jayega.",
+      "text": "Lagbhag 300 saal baad yeh comets ke ilaqe *Oort Cloud* ke andaruni hisse mein dakhil hoga, jise poora paar karne mein 30,000 saal lagenge. Phir 40,000 saal baad yeh laal dwarf taare [Gliese 445] ke paas se niklega.",
       "show": {
-        "type": "model3d",
-        "scene": "Cross-section schematic of Radioisotope Thermoelectric Generator losing power",
-        "data": "2025 - 2027 shutdown"
+        "type": "diagram",
+        "scene": "Timeline showing future flight path through the Oort cloud towards Gliese 445",
+        "data": "300 yrs: Oort Cloud | 40,000 yrs: Gliese 445"
       },
       "visual": {
-        "keywords": "Voyager RTG power generator",
-        "must": "Spacecraft RTG power boom schematic",
-        "avoid": "chemical fire, battery icon emoji",
+        "keywords": "Oort cloud cosmic scale trajectory",
+        "must": "scale map showing Sun, Oort Cloud, and nearby star systems",
+        "avoid": "warp speed stars or hyperdrive",
         "kind": "video",
         "mood": false
       }
     },
     {
       "id": 15,
-      "chapter": "c4",
-      "text": "Signal aana band hone ke baad bhi yeh daud jari rahegi. Lagbhag 300 saal baad yeh *Oort Cloud* ke kinare pahuchega, aur 40,000 saal baad laal taare [Gliese 445] ke kareeb se guzar jayega.",
-      "show": {
-        "type": "diagram",
-        "scene": "Trajectory through vast Oort Cloud towards red dwarf Gliese 445",
-        "data": "40,000 years to Gliese 445"
-      },
-      "visual": {
-        "keywords": "Oort cloud red dwarf",
-        "must": "Icy Oort cloud field and dim red dwarf",
-        "avoid": "supernova, colorful nebula fantasy",
-        "kind": "video",
-        "mood": false
-      }
-    },
-    {
-      "id": 16,
       "chapter": "outro",
-      "text": "Agle ek billion saal tak yeh taaron ke beech khamoshi se behta rahega. Hamara pale blue dot chahe badal jaye, par insaniyat ka banaya yeh nishan andhere mein hamesha zinda rahega.",
+      "text": "Zameen se ek light-day door yeh machine bina engine ke aage badhti rahegi. Ek din iska radio signal hamesha ke liye shaant ho jayega, par is par laga [Golden Record] ek billion saal tak taaron ke beech behta rahega.",
       "show": {
-        "type": "footage",
-        "scene": "Voyager One slowly drifting silently away into the vast cosmic horizon",
-        "data": "1 billion year legacy"
+        "type": "model3d",
+        "scene": "Silent Voyager One drifting through interstellar medium carrying the Golden Record",
+        "data": "Distance: 1 light-day and beyond"
       },
       "visual": {
-        "keywords": "Voyager drifting distant stars",
-        "must": "Silent probe vanishing against dark cosmos",
-        "avoid": "text overlay, subscribe buttons",
+        "keywords": "Voyager drifting interstellar space",
+        "must": "high-detail wide view of Voyager with visible Golden Record disc",
+        "avoid": "explosions, aliens, fantasy art",
         "kind": "video",
         "mood": true
       }
