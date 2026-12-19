@@ -74,6 +74,16 @@ Voice (TTS) digit wale NAAM galat padhti hai ("Voyager 1" ko "Voyager eek"). Isl
 - must: wo cheez jo dikhni hi chahiye. avoid: jo nahi dikhni chahiye (cartoon, art, logo).
 
 ## 10. Final check (bhejne se pehle khud karo)
+
+## 11. Mature tone (sabse zaroori, baaki rules par bhaari)
+- Hook ek sach fact ya sawaal se khulta hai, adjectives se nahi. Achha: "Voyager One is waqt zameen se 25 billion km door hai. Wahan se ek signal ko aane mein 23 ghante lagte hain." Bura: "ghop andhere mein ek insani dabba badh raha hai".
+- Mana hai: "ghop andhera", "insani dabba", "chhota sa", "nanha", "akela musafir", "kaali chadar", "antar ki gehraiyan", "brahmand ka sagar", koi bhi kavita jaisi upma, spacecraft ko jaandaar (musafir, yodha, bachcha) bolna.
+- Spacecraft ko "spacecraft" ya uske naam se bulao. Machine ko insaan jaisa mat banao.
+- Ek beat mein adhiktam ek tulna (Mumbai-Delhi jaisi). Tulna seedhi aur sach ho, filmy nahi.
+- Dramatic emotion sirf insaani kahani se aaye (engineers, 47 saal se chal raha mission), shabdon ki sajawat se nahi.
+- Tone: BBC/Vox ke narrator jaisa. Seedha, thehra hua, aatmavishwas wala. Sensational nahi.
+- Har vaakya khud se poocho: kya ek serious science journalist ye bolega? Nahi to seedha karo.
+- 
 1. Pehle 2 beats mein hook hai? Koi aam shuruaat nahi?
 2. Total words target ke andar? Har beat 40 shabd se kam?
 3. Koi digit wala naam digit mein to nahi likha?
