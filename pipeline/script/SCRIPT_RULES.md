@@ -83,6 +83,12 @@ Voice (TTS) digit wale NAAM galat padhti hai ("Voyager 1" ko "Voyager eek"). Isl
 - Dramatic emotion sirf insaani kahani se aaye (engineers, 47 saal se chal raha mission), shabdon ki sajawat se nahi.
 - Tone: BBC/Vox ke narrator jaisa. Seedha, thehra hua, aatmavishwas wala. Sensational nahi.
 - Har vaakya khud se poocho: kya ek serious science journalist ye bolega? Nahi to seedha karo.
+
+## 12. Lagbhag rule
+- Jo number waqt ke saath badalta hai ya jiska exact value pakka nahi (speed, doori, signal time, mission ki planned umar, kitne saal ho gaye), use "lagbhag" ke saath gol karke likho. Jaise "lagbhag 61,000 km/h", "lagbhag 4-5 saal".
+- Exact number tabhi likho jab wo fixed ho (launch ki tareekh, flyby ki tareekh, record ka saal).
+- Jahan sources mein farak ho, ek number mat chuno. Range ya "lagbhag" likho aur verify list mein daalo.
+- Aaj ki sthiti (abhi kya chal raha hai) ke liye "ab tak jaankari ke mutabik" likho.
 - 
 1. Pehle 2 beats mein hook hai? Koi aam shuruaat nahi?
 2. Total words target ke andar? Har beat 40 shabd se kam?
