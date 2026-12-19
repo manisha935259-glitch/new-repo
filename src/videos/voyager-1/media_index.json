@@ -1,0 +1,137 @@
+[
+  {
+    "beat_id": 1,
+    "file": "videos/voyager-1/media/b1_1.jpg",
+    "kind": "photo",
+    "title": "Six Deep Space Network Antennas in Madrid Arrayed For the First Time",
+    "credit": "Image: NASA/JPL",
+    "width": 2000,
+    "height": 1500,
+    "source": "nasa",
+    "source_id": "PIA26147"
+  },
+  {
+    "beat_id": 1,
+    "file": "videos/voyager-1/media/b1_2.jpg",
+    "kind": "photo",
+    "title": "Deep Space Station 23: Goldstone Antenna Gets Its Giant Reflector",
+    "credit": "Image: NASA/JPL-Caltech",
+    "width": 2048,
+    "height": 1536,
+    "source": "nasa",
+    "source_id": "PIA26454"
+  },
+  {
+    "beat_id": 1,
+    "file": "videos/voyager-1/media/b1_3.jpg",
+    "kind": "photo",
+    "title": "Deep Space Station 23: Goldstone Antenna Gets Its Quadripod",
+    "credit": "Image: NASA/JPL-Caltech",
+    "width": 2048,
+    "height": 1536,
+    "source": "nasa",
+    "source_id": "PIA26455"
+  },
+  {
+    "beat_id": 2,
+    "file": "videos/voyager-1/media/b2_1.jpg",
+    "kind": "photo",
+    "title": "milky-way, star, night-sky, starfield, galaxy, space, cosmos, astronomy, astrophotography, universe, constellation, deep-space, celestial, long-exposure, dark, blue, background, panorama, nebula, starlight",
+    "credit": "Image: Pixabay/Felix-Mittermeier",
+    "width": 1280,
+    "height": 720,
+    "source": "pixabay",
+    "source_id": "photo-2695569",
+    "low_res": true
+  },
+  {
+    "beat_id": 4,
+    "file": "videos/voyager-1/media/b4_1.jpg",
+    "kind": "photo",
+    "title": "NASA's Hubble Shows Jupiter's Great Red Spot is Smaller than Ever",
+    "credit": "Image: NASA/GSFC",
+    "width": 2947,
+    "height": 2028,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001093"
+  },
+  {
+    "beat_id": 4,
+    "file": "videos/voyager-1/media/b4_2.jpg",
+    "kind": "photo",
+    "title": "ARC-1986-AC86-7042",
+    "credit": "Image: NASA/ARC",
+    "width": 3072,
+    "height": 2048,
+    "source": "nasa",
+    "source_id": "ARC-1986-AC86-7042"
+  },
+  {
+    "beat_id": 8,
+    "file": "videos/voyager-1/media/b8_1.jpg",
+    "kind": "photo",
+    "title": "Voyager's RTG",
+    "credit": "Image: NASA/JPL-Caltech",
+    "width": 3027,
+    "height": 3840,
+    "source": "nasa",
+    "source_id": "PIA25782"
+  },
+  {
+    "beat_id": 8,
+    "file": "videos/voyager-1/media/b8_2.jpg",
+    "kind": "photo",
+    "title": "KSC-06pd0149",
+    "credit": "Image: NASA/KSC",
+    "width": 3000,
+    "height": 2000,
+    "source": "nasa",
+    "source_id": "KSC-06pd0149"
+  },
+  {
+    "beat_id": 8,
+    "file": "videos/voyager-1/media/b8_3.jpg",
+    "kind": "photo",
+    "title": "KSC-06pd0146",
+    "credit": "Image: NASA/KSC",
+    "width": 2000,
+    "height": 3000,
+    "source": "nasa",
+    "source_id": "KSC-06pd0146"
+  },
+  {
+    "beat_id": 11,
+    "file": "videos/voyager-1/media/b11_1.jpg",
+    "kind": "photo",
+    "title": "galaxy, space, milky-way, astronomy, cosmos, night, star, universe, stellar, dust, nebula, interstellar, celestial, deep-space, starfield, glow, dark, horizon, void, light",
+    "credit": "Image: Pixabay/Bowsally",
+    "width": 1280,
+    "height": 720,
+    "source": "pixabay",
+    "source_id": "photo-3183747",
+    "low_res": true
+  },
+  {
+    "beat_id": 14,
+    "file": "videos/voyager-1/media/b14_1.jpg",
+    "kind": "photo",
+    "title": "STS-77 crew insignia",
+    "credit": "Image: NASA/JSC",
+    "width": 3840,
+    "height": 3840,
+    "source": "nasa",
+    "source_id": "STS077-S-001"
+  },
+  {
+    "beat_id": 16,
+    "file": "videos/voyager-1/media/b16_1.jpg",
+    "kind": "photo",
+    "title": "universe, hole, space, fog, galaxy, stars, black, fantasy, background, cosmos, universe, space, space, space, space, space, galaxy, galaxy",
+    "credit": "Image: Pixabay/geralt",
+    "width": 1280,
+    "height": 853,
+    "source": "pixabay",
+    "source_id": "photo-4027609",
+    "low_res": true
+  }
+]
