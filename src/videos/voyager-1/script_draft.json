@@ -1,57 +1,53 @@
 {
-  "title": "Voyager 1: 1977 Se Aaj Tak Aur 50 Saal Baad",
+  "title": "Voyager 1: 1977 Se Aaj Tak Aur Aage Kya Hoga",
   "roadmap": [
-    "Raste Ki Shuruaat",
-    "Zinda Rehne Ka Raaz",
-    "50 Saal Baad Kya"
+    "4 saal ka mission",
+    "Ek light-day door",
+    "Aakhri signal ke baad"
   ],
   "terms": [
-    {
-      "term": "heliosphere",
-      "explained_in": 6
-    },
     {
       "term": "interstellar space",
       "explained_in": 6
     },
     {
-      "term": "RTG",
-      "explained_in": 8
-    },
-    {
-      "term": "Deep Space Network",
-      "explained_in": 12
-    },
-    {
-      "term": "Golden Record",
-      "explained_in": 13
+      "term": "light-day",
+      "explained_in": 7
     }
   ],
   "verify": [
-    "After the 17 April 2026 LECP shutdown, only two science instruments remain active on Voyager 1: the plasma-wave sensor and the magnetometer (single source)."
+    "After the 17 Apr 2026 LECP shutdown, only two science instruments remain active: the plasma-wave sensor and the magnetometer"
   ],
   "sources": [
     "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
-    "https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/",
     "https://science.nasa.gov/mission/voyager/voyager-1/",
+    "https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/",
     "https://science.nasa.gov/mission/voyager/frequently-asked-questions/"
   ],
   "beats": [
     {
       "id": 1,
       "chapter": "hook",
-      "text": "18 November 2026 ko insaan ki ek machine dharti se lagbhag 25.9 billion kilometre *door* nikal chuki hai. Wahan tak radio signal bhejo to pahunchne mein poore 24 ghante lagte hain. Itni door ye akele kya kar rahi hai?",
+      "text": "Agar aap aaj Earth se [Voyager 1] ko ek radio message bhejein, to use sunne mein pure 24 ghante lag jayenge. Aur wahan se jawab wapas aane mein aur 24 ghante.",
+      "show": {
+        "type": "diagram",
+        "scene": "A clean 2D timeline showing a radio signal wave travelling from Earth to Voyager 1 taking 24 hours one-way.",
+        "data": {
+          "one_way_time": "24 hours",
+          "round_trip_time": "48 hours"
+        }
+      },
       "visual": {
         "keywords": [
-          "Voyager 1 artist concept",
-          "deep space Voyager"
+          "Voyager 1 deep space communication",
+          "Deep Space Network antenna signal"
         ],
         "must": [
-          "Voyager"
+          "Voyager|antenna|space"
         ],
         "avoid": [
-          "Apollo",
-          "Mars rover"
+          "cartoon",
+          "render"
         ],
         "kind": "photo",
         "mood": false
@@ -60,14 +56,22 @@
     {
       "id": 2,
       "chapter": "roadmap",
-      "text": "Aaj 3 sawal solve karenge. Ye itni door pahunchi kaise? Aadhi sadi baad bhi ye zinda kaise bachi hai? Aur aane wale 50 saal baad iska kya *hoga*?",
+      "text": "Aaj hum 3 sawalon ke jawab dhundhenge. Ye machine sirf 4 saal ke liye bani thi, to 49 saal kaise chal gayi? Aaj ye kahan hai? Aur jab iski battery bujhegi, tab kya hoga?",
+      "show": {
+        "type": "text",
+        "scene": "Three concise chapter titles fade onto a dark minimal grid.",
+        "data": {
+          "text": "1. 4 saal ka mission | 2. Ek light-day door | 3. Aakhri signal ke baad"
+        }
+      },
       "visual": {
         "keywords": [
-          "space stars background",
-          "cosmos deep space"
+          "deep space stars background"
         ],
         "must": [],
-        "avoid": [],
+        "avoid": [
+          "nebula colorful"
+        ],
         "kind": "photo",
         "mood": true
       }
@@ -75,36 +79,52 @@
     {
       "id": 3,
       "chapter": "c1",
-      "text": "Kahani shuru hoti hai 5 September 1977 ko, jab [Titan III E/Centaur] rocket se [Voyager 1] ko space mein choda gaya. Uska wazan lagbhag 722 kilogram tha. Mazedaar baat ye hai ki is mission ki tay *umar* sirf 4 saal thi.",
+      "text": "5 September 1977 ko [Cape Canaveral] se ek 722 kilogram ka spacecraft launch hua. Iska maksad sirf [Jupiter] aur [Saturn] ke paas se guzarna tha. Iska mission bas 4 saal ka tha.",
+      "show": {
+        "type": "footage",
+        "scene": "Titan IIIE Centaur rocket launching from launch pad carrying Voyager 1 into the sky.",
+        "data": {
+          "launch_date": "5 Sept 1977",
+          "mass": "722 kg"
+        }
+      },
       "visual": {
         "keywords": [
-          "Voyager 1 launch Titan Centaur",
-          "Titan IIIE launch"
+          "Titan IIIE Centaur launch Voyager 1 1977"
         ],
         "must": [
-          "Voyager|Centaur|Titan"
+          "Titan|Centaur|launch"
         ],
         "avoid": [
-          "Apollo",
-          "Shuttle"
+          "shuttle",
+          "falcon"
         ],
-        "kind": "photo",
+        "kind": "video",
         "mood": false
       }
     },
     {
       "id": 4,
       "chapter": "c1",
-      "text": "Iska maqsad [Jupiter] aur [Saturn] ke paas se gujarna tha. [Jupiter] ke paas pahunchkar isne uske naye *chaand* [Thebe] aur [Metis] khoje. Aur aage badhkar [Saturn] ki ek nayi ring bhi dhundh nikali.",
+      "text": "Raste mein isne [Jupiter] ki ek patli ring aur do naye chand khoje. Fir [Saturn] ke paas pahunch kar 5 naye chand dhoond nikale. Kaam pura ho gaya, par rukne ke liye koi brake nahi tha.",
+      "show": {
+        "type": "diagram",
+        "scene": "Trajectory arc curving past Jupiter and Saturn showing gravity assist vector changes.",
+        "data": {
+          "jupiter_flyby": "5 Mar 1979",
+          "saturn_flyby": "12 Nov 1980"
+        }
+      },
       "visual": {
         "keywords": [
-          "Voyager Jupiter flyby",
-          "Jupiter rings Voyager"
+          "Voyager 1 Jupiter flyby historic NASA",
+          "Voyager 1 Saturn encounter"
         ],
         "must": [
-          "Jupiter|Voyager"
+          "Jupiter|Saturn"
         ],
         "avoid": [
+          "Cassini",
           "Juno"
         ],
         "kind": "photo",
@@ -114,17 +134,25 @@
     {
       "id": 5,
       "chapter": "c1",
-      "text": "Raste mein isne grahon ki *gravity* ka aisa sahara liya, jaise chalti train ke sath chalkar achanak tezi se aage nikal jana. Is jhatke ne iski raftaar ko lagbhag 61,155 kilometre prati ghante tak pahuncha diya.",
+      "text": "1990 mein iske camera hamesha ke liye band kar diye gaye, taaki bijli bache. Bohot log sochte hain ye abhi bhi photos bhej raha hai, par sach ye hai ki ye tab se bilkul andha chal raha hai.",
+      "show": {
+        "type": "model3d",
+        "scene": "3D model of Voyager 1 highlighting the scan platform cameras powering down to complete darkness.",
+        "data": {
+          "model": "Voyager 1",
+          "action": "camera system turns off in 1990"
+        }
+      },
       "visual": {
         "keywords": [
-          "Voyager Saturn encounter",
-          "Voyager trajectory Saturn"
+          "Voyager 1 spacecraft model",
+          "Voyager Golden Record instrument bus"
         ],
         "must": [
-          "Saturn|Voyager"
+          "Voyager"
         ],
         "avoid": [
-          "Cassini"
+          "artist fiction"
         ],
         "kind": "photo",
         "mood": false
@@ -133,16 +161,25 @@
     {
       "id": 6,
       "chapter": "c1",
-      "text": "Fir 25 August 2012 ko ek kamaal hua. [Voyager 1] sooraj ke banaye suraksha ke ghere yaani heliosphere se bahar nikal gaya. Ye *interstellar* space yaani taaron ke beech dakhil hone wala pehla spacecraft ban gaya.",
+      "text": "25 August 2012 ko ye pehla insani probe bana jo heliosphere se bahar nikal gaya. Isne *interstellar space* mein kadam rakha, yaani taaron ke beech ki khali jagah mein. Par aaj ye kitni door hai?",
+      "show": {
+        "type": "diagram",
+        "scene": "The solar bubble heliosphere boundary with Voyager 1 crossing the boundary line into interstellar space.",
+        "data": {
+          "milestone": "Entered interstellar space",
+          "date": "25 Aug 2012"
+        }
+      },
       "visual": {
         "keywords": [
-          "Voyager heliosphere interstellar",
-          "Voyager boundary solar bubble"
+          "heliosphere interstellar space boundary NASA diagram"
         ],
         "must": [
-          "heliosphere|interstellar|Voyager"
+          "heliosphere|interstellar"
         ],
-        "avoid": [],
+        "avoid": [
+          "fantasy"
+        ],
         "kind": "photo",
         "mood": false
       }
@@ -150,33 +187,51 @@
     {
       "id": 7,
       "chapter": "c2",
-      "text": "Par yahan ek badi paheli samne aati hai. Sooraj se itni door dhoop bilkul nahi hoti, to itne saalon se iska *charger* kaun hai?",
+      "text": "18 November 2026 ko isne ek naya record banaya. Ye Earth se pure ek *light-day* door pahunch gaya. Yaani kareeb 25.9 billion kilometre. Itna fasla jise tay karne mein roshni ko bhi pura ek din lagta hai.",
+      "show": {
+        "type": "number",
+        "scene": "Large animated counter ticking up to 25.9 billion km with 1 light-day label.",
+        "data": {
+          "value": "25.9",
+          "unit": "billion km",
+          "label": "Distance from Earth (1 Light-Day)"
+        }
+      },
       "visual": {
         "keywords": [
-          "dark space stars cold",
-          "deep cosmos void"
+          "Voyager 1 one light day NASA graphic"
         ],
-        "must": [],
-        "avoid": [],
+        "must": [
+          "Voyager|light-day"
+        ],
+        "avoid": [
+          "alien"
+        ],
         "kind": "photo",
-        "mood": true
+        "mood": false
       }
     },
     {
       "id": 8,
       "chapter": "c2",
-      "text": "[Voyager 1] ke paas solar panel nahi hain. Isme [RTG] yaani nuclear *battery* lagi hai, jisme plutonium thanda hokar bijli banata hai. Dikkat ye hai ki har saal iski power lagbhag 4 watts kam ho rahi hai.",
+      "text": "Iske aage badhne ki raftaar kareeb 61,155 kilometre prati ghanta hai. Par yahan ek dikkat hai. Iske nuclear generator mein plutonium dheere-dheere khatam ho raha hai, aur har saal 4 watt power ghir rahi hai.",
+      "show": {
+        "type": "diagram",
+        "scene": "Graphic of the Radioisotope Thermoelectric Generator indicating a continuous drop of 4 watts per year.",
+        "data": {
+          "speed": "61,155 kph",
+          "power_loss": "4 watts/year"
+        }
+      },
       "visual": {
         "keywords": [
-          "Voyager RTG radioisotope thermoelectric",
-          "Voyager spacecraft generator"
+          "Radioisotope thermoelectric generator RTG Voyager"
         ],
         "must": [
-          "RTG|generator|Voyager"
+          "RTG|Voyager"
         ],
         "avoid": [
-          "Curiosity",
-          "Perseverance"
+          "reactor"
         ],
         "kind": "photo",
         "mood": false
@@ -185,16 +240,25 @@
     {
       "id": 9,
       "chapter": "c2",
-      "text": "Sochiye jaise aapke phone ki battery 5 percent bache, to aap heavy apps band kar dete hain. Engineers ne bhi wahi kiya. Iska *camera* 1990 mein hi hamesha ke liye band kar diya gaya tha.",
+      "text": "Jaise phone ki 2 percent battery par hum flashlight aur bluetooth band kar dete hain, NASA ne bhi iske heaters band kar diye. 17 April 2026 ko iska LECP instrument bhi band karna pada.",
+      "show": {
+        "type": "diagram",
+        "scene": "A list of Voyager scientific instruments with toggle switches turning red and shutting down one by one.",
+        "data": {
+          "disabled_instrument": "LECP (Low-energy Charged Particles)",
+          "date": "17 Apr 2026"
+        }
+      },
       "visual": {
         "keywords": [
-          "Voyager Pale Blue Dot",
-          "Voyager 1 Earth portrait"
+          "Voyager instruments diagram NASA"
         ],
         "must": [
-          "Pale Blue Dot|Earth|Voyager"
+          "Voyager"
         ],
-        "avoid": [],
+        "avoid": [
+          "cartoon"
+        ],
         "kind": "photo",
         "mood": false
       }
@@ -202,31 +266,49 @@
     {
       "id": 10,
       "chapter": "c2",
-      "text": "17 April 2026 ko iska [LECP] instrument bhi band karna pada. Ab iske kul 11 instruments mein se sirf do science instruments *active* hain: plasma-wave sensor aur magnetometer.",
+      "text": "Ab 11 instruments mein se sirf do active bache hain: plasma-wave sensor aur magnetometer. Dharti par [Deep Space Network] ke teen global dish antennas iska halka carrier signal sunte hain. Lekin ye kab tak chalega?",
+      "show": {
+        "type": "footage",
+        "scene": "Massive satellite dish of the Deep Space Network pointing into the clear night sky.",
+        "data": {
+          "active_instruments": 2,
+          "network": "Deep Space Network (3 global antennas)"
+        }
+      },
       "visual": {
         "keywords": [
-          "Voyager science instruments",
-          "Voyager magnetometer boom"
+          "NASA Deep Space Network dish antenna Goldstone Madrid Canberra"
         ],
         "must": [
-          "Voyager"
+          "Deep Space Network|antenna|dish"
         ],
-        "avoid": [],
-        "kind": "photo",
+        "avoid": [
+          "Arecibo collapsed"
+        ],
+        "kind": "video",
         "mood": false
       }
     },
     {
       "id": 11,
       "chapter": "c3",
-      "text": "To aage kya hone wala hai? Plutonium lagatar kam ho raha hai. Engineers ka manna hai ki 2030 tak iske bache hue science instruments bhi hamesha ke liye *khamosh* ho jayenge.",
+      "text": "Mission engineers ke hisaab se 2030 tak iske aakhri dono science instruments shaant ho jayenge. Zyada se zyada 2036 tak iska engineering signal mil sakega, fir Dharti se iska connection hamesha ke liye toot jayega.",
+      "show": {
+        "type": "diagram",
+        "scene": "A timeline moving from 2026 to 2030 science shutdown and fading to 2036 final engineering silence.",
+        "data": {
+          "science_shutdown": "circa 2030",
+          "engineering_loss": "circa 2036"
+        }
+      },
       "visual": {
         "keywords": [
-          "milky way space silence",
-          "deep interstellar stars"
+          "deep space dark void stars"
         ],
         "must": [],
-        "avoid": [],
+        "avoid": [
+          "bright planets"
+        ],
         "kind": "photo",
         "mood": true
       }
@@ -234,16 +316,33 @@
     {
       "id": 12,
       "chapter": "c3",
-      "text": "Dharti par bane teen bade antennas ka system, yaani [Deep Space Network], lagbhag 2036 tak aakhiri engineering *signal* sun payega. Uske baad 50 saal baad bhi, ye bina kisi aawaz ke bas aage daudta rahega.",
+      "text": "Signal band hone ka matlab ye nahi ki ye ruk jayega. Space mein koi hawa ya friction nahi hai. To ye usi 61,155 kilometre prati ghante ki speed se constellation [Ophiuchus] ki taraf aage badhta rahega.",
+      "show": {
+        "type": "scale",
+        "scene": "Top-down galactic trajectory showing Voyager 1 drifting silently towards constellation Ophiuchus.",
+        "data": {
+          "a": {
+            "label": "Speed",
+            "value": "61,155",
+            "unit": "kph"
+          },
+          "b": {
+            "label": "Direction",
+            "value": "Constellation Ophiuchus",
+            "unit": "solar apex"
+          }
+        }
+      },
       "visual": {
         "keywords": [
-          "Deep Space Network antenna dish",
-          "Goldstone Deep Space antenna"
+          "Ophiuchus constellation star chart astronomy"
         ],
         "must": [
-          "Deep Space Network|antenna|dish"
+          "Ophiuchus|stars"
         ],
-        "avoid": [],
+        "avoid": [
+          "horoscope"
+        ],
         "kind": "photo",
         "mood": false
       }
@@ -251,16 +350,25 @@
     {
       "id": 13,
       "chapter": "c3",
-      "text": "Par ye khali dabba nahi hoga. Iske seene par 30-centimetre ka [Golden Record] laga hai. Ye sone ki parat wali taambe ki gramophone plate jaisi hai, jisme dharti ki aawazein aur *sandesh* hain.",
+      "text": "Iske upar 30 centimetre ka ek gold-plated copper phonograph laga hai, jise [Golden Record] kehte hain. Is par insano ki awaazein aur Dharti ki tasveerein darj hain, kisi anjaan khoj ke liye.",
+      "show": {
+        "type": "footage",
+        "scene": "Close-up archival photograph of the 30 cm gold-plated copper Golden Record mounted on the spacecraft.",
+        "data": {
+          "diameter": "30 cm",
+          "material": "gold-plated copper"
+        }
+      },
       "visual": {
         "keywords": [
-          "Voyager Golden Record cover",
-          "Voyager Golden Record phonograph"
+          "Voyager Golden Record cover NASA closeup"
         ],
         "must": [
           "Golden Record"
         ],
-        "avoid": [],
+        "avoid": [
+          "vinyl record shop"
+        ],
         "kind": "photo",
         "mood": false
       }
@@ -268,16 +376,26 @@
     {
       "id": 14,
       "chapter": "c3",
-      "text": "Lagbhag 38,200 saal baad, saal 40,272 mein, ye probe [Ursa Minor] disha ke ek taare [AC+79 3888] ke paas se 1.7 light-years ki doori se *gujrega*.",
+      "text": "Aaj se kareeb 38,200 saal baad, yaani saal 40,272 AD mein, ye [Ursa Minor] ke star AC+79 3888 ke 1.7 light-years paas se niklega. Tab tak iski battery ko bujhe hazaron saal beet chuke honge.",
+      "show": {
+        "type": "diagram",
+        "scene": "Deep space flyby trajectory plot showing Voyager 1 passing 1.7 light-years from star AC+79 3888 in 40,272 AD.",
+        "data": {
+          "target_year": "40,272 AD",
+          "time_from_now": "≈38,200 years",
+          "closest_approach": "1.7 light-years"
+        }
+      },
       "visual": {
         "keywords": [
-          "Ursa Minor star field constellation",
-          "little dipper stars"
+          "Ursa Minor constellation star field astronomy"
         ],
         "must": [
           "Ursa Minor|stars"
         ],
-        "avoid": [],
+        "avoid": [
+          "illustration cartoon"
+        ],
         "kind": "photo",
         "mood": false
       }
@@ -285,16 +403,26 @@
     {
       "id": 15,
       "chapter": "outro",
-      "text": "Jo machine sirf 4 saal chalne ke liye bani thi, wo 49 saal se lagatar aage badh rahi hai. 25.9 billion kilometre door baithkar bhi ye insaan ki *koshish* ka sabut de rahi hai.",
+      "text": "Jis machine se aaj baat karne mein pure do din lagte hain, aane wale kal mein wo hamesha ke liye shaant ho jayegi. Par ye aage badhna kabhi band nahi karegi.",
+      "show": {
+        "type": "model3d",
+        "scene": "Slow cinematic camera pullback from Voyager 1 as it becomes a tiny speck against the distant Milky Way.",
+        "data": {
+          "model": "Voyager 1",
+          "action": "drifting alone into silent interstellar space"
+        }
+      },
       "visual": {
         "keywords": [
-          "Voyager 1 spacecraft full view",
-          "Voyager probe in space"
+          "Voyager 1 spacecraft drifting alone in deep space"
         ],
         "must": [
           "Voyager"
         ],
-        "avoid": [],
+        "avoid": [
+          "explosion",
+          "station"
+        ],
         "kind": "photo",
         "mood": false
       }
@@ -302,11 +430,17 @@
     {
       "id": 16,
       "chapter": "outro",
-      "text": "Ek din iska radio signal toot jayega. Par andhere aakash mein, insaniyat ka ye sandesh *hamesha* tairta rahega.",
+      "text": "Aane wale hazaron saal tak, ye taaron ke beech hamari ek nishani bankar behti rahegi.",
+      "show": {
+        "type": "text",
+        "scene": "A clean final title screen fades to complete black.",
+        "data": {
+          "text": "Voyager 1: 1977 — ∞"
+        }
+      },
       "visual": {
         "keywords": [
-          "distant galaxy deep space",
-          "solitary star cosmos"
+          "distant stars space black void"
         ],
         "must": [],
         "avoid": [],
