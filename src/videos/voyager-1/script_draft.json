@@ -1,133 +1,57 @@
 {
-  "title": "Voyager 1: 1977 Se 50 Saal Baad Tak",
+  "title": "Voyager 1: 1977 Se Aaj Tak Aur 50 Saal Baad",
   "roadmap": [
-    "Jupiter aur Saturn ki khoj",
-    "Aaj ki doori aur bijli ka sankat",
-    "Aane wale 50 saal aur taaron tak ka rasta"
+    "Raste Ki Shuruaat",
+    "Zinda Rehne Ka Raaz",
+    "50 Saal Baad Kya"
   ],
   "terms": [
     {
-      "term": "Titan III E/Centaur",
-      "explained_in": 3
+      "term": "heliosphere",
+      "explained_in": 6
     },
     {
       "term": "interstellar space",
       "explained_in": 6
     },
     {
-      "term": "light-day",
-      "explained_in": 7
-    },
-    {
-      "term": "Deep Space Network",
+      "term": "RTG",
       "explained_in": 8
     },
     {
-      "term": "LECP",
-      "explained_in": 9
+      "term": "Deep Space Network",
+      "explained_in": 12
     },
     {
       "term": "Golden Record",
-      "explained_in": 11
-    },
-    {
-      "term": "light-year",
-      "explained_in": 12
+      "explained_in": 13
     }
   ],
   "verify": [
-    "After the 17 Apr 2026 LECP shutdown, only two science instruments remain active: the plasma-wave sensor and the magnetometer"
+    "After the 17 April 2026 LECP shutdown, only two science instruments remain active on Voyager 1: the plasma-wave sensor and the magnetometer (single source)."
   ],
   "sources": [
     "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
     "https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/",
     "https://science.nasa.gov/mission/voyager/voyager-1/",
-    "https://science.nasa.gov/mission/voyager/frequently-asked-questions/",
-    "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
-    "https://earthsky.org/space/voyager-1-1-light-day-from-earth-november-17-18-2026/",
-    "https://spaceflightnow.com/2026/11/18/nasas-voyager-1-is-one-light-day-from-earth/",
-    "https://www.nature.com/articles/d41586-026-03672-1",
-    "https://www.abc.net.au/news/science/2026-11-18/nasa-voyager-one-light-day-from-earth-milestone/107154162",
-    "https://www.si.edu/stories/nasas-voyager-1-reached-1-light-day-earth",
-    "https://www.space.com/space-exploration/voyager/1-light-day-from-earth-nasas-voyager-1-probe-hits-huge-milestone-in-interstellar-space",
-    "https://www.sciencealert.com/its-official-voyager-1-is-the-first-spacecraft-to-reach-one-light-day-from-earth",
-    "https://www.planetary.org/articles/voyager-1-at-one-light-day-a-conversation-with-voyager-project-scientist-linda-spilker",
-    "https://www.jpl.nasa.gov/missions/voyager-1/",
-    "https://www.nasa.gov/history/45-years-ago-voyager-1-begins-its-epic-journey-to-the-outer-planets-and-beyond/",
-    "https://nssdc.gsfc.nasa.gov/planetary/voyager.html",
-    "https://www.nasa.gov/image-article/voyager-1-launches-aboard-titan-iii-centaur/",
-    "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-084A",
-    "https://science.nasa.gov/mission/voyager/fact-sheet/",
-    "https://science.nasa.gov/photojournal/voyager-1-launch-2/",
-    "https://science.nasa.gov/mission/voyager/mission-overview/",
-    "https://voyager.gsfc.nasa.gov/mission.html",
-    "https://www.nasa.gov/history/40-years-ago-voyager-1-explores-jupiter/",
-    "https://www.jpl.nasa.gov/images/slice-of-history-45-years-since-voyager-1s-jupiter-closest-encounter/",
-    "https://ntrs.nasa.gov/citations/19790009614",
-    "https://science.nasa.gov/gallery/voyager-at-jupiter/",
-    "https://ntrs.nasa.gov/citations/19790052439",
-    "https://web.archive.org/web/20040224125638/solarsystem.nasa.gov/missions/profile.cfm?Display=ReadMore&MCode=Voyager_1&Target=Jupiter",
-    "https://science.nasa.gov/mission/voyager/planetary-voyage/",
-    "https://ntrs.nasa.gov/citations/19800008743",
-    "https://www.gutenberg.org/files/55975/55975-h/55975-h.htm",
-    "https://astrobiology.nasa.gov/missions/voyager-2/",
-    "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/vg1_p21283.html",
-    "https://pds-rings.seti.org/voyager/jupiter/",
-    "https://web.archive.org/web/20120628073053/http:/voyager.jpl.nasa.gov/science/jupiter.html",
-    "https://ntrs.nasa.gov/citations/19950025801",
-    "https://ntrs.nasa.gov/api/citations/19800008743/downloads/19800008743.pdf",
-    "https://exa.ai/search?q=March+5+1979+Voyager+1+Jupiter+NASA",
-    "https://science.nasa.gov/mission/voyager/interstellar-science/",
-    "https://skyandtelescope.org/astronomy-news/voyager-1s-linda-spilker-on-the-light-day-milestone/",
-    "https://www.theregister.com/science/2026/11/18/space-robot-legend-voyager-1-is-now-more-than-1-light-day-away/5310751",
-    "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/",
-    "https://en.wikipedia.org/wiki/Voyager_1",
-    "https://artemisatlas.space/archive/deep-space/voyager-1",
-    "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
-    "https://www.npr.org/2026/04/19/nx-s1-5789935/voyager-1-probe-nasa",
-    "https://spacedaily.com/t-voyager-1-is-down-to-two-working-science-instruments-and-the-fix-that-just-bought-its-twin-voyager-2-another-year-of-power-is-now-being-tested-on-a-probe-nasa-says-no-longer-behaves-quite-like-its-s/",
-    "https://www.wionews.com/photos/what-will-happen-when-nasas-voyager-1-finally-goes-silent-1754902650012",
-    "https://universemagazine.com/en/when-will-the-voyager-spacecraft-cease-operations-and-is-there-any-possibility-of-their-preservation/",
-    "https://primelium.com/articles/voyager-1-light-day-milestone/",
-    "https://www.sidc.be/article/our-most-distant-space-weather-outpost",
-    "https://universemagazine.com/en/voyager-vehicles-on-the-verge-of-depletion-nasa-names-the-year-of-the-probes-death/",
-    "https://qz.com/voyager-1-one-light-day-milestone",
-    "https://petapixel.com/2022/06/22/nasa-to-power-down-voyage-probes-here-are-their-best-space-photos/",
-    "https://www.scientificamerican.com/article/record-breaking-voyager-spacecraft-begin-to-power-down/",
-    "https://www.washingtontimes.com/news/2022/jun/21/nasa-hopes-keep-voyager-probes-going-through-2030-/",
-    "https://science.nasa.gov/faq/voyager",
-    "https://www.nasa.gov/centers-and-facilities/jpl/nasa-turns-off-2-voyager-science-instruments-to-extend-mission/",
-    "https://www.jpl.nasa.gov/news/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/",
-    "https://www.space.com/space-exploration/how-long-can-the-voyager-probes-keep-exploring-interstellar-space-nasa-gearing-up-for-big-bang-maneuver-to-boost-dwindling-power-levels",
-    "https://en.cite-espace.com/space-news/voyager-1-at-one-light-day-from-earth/",
-    "https://www.scientificamerican.com/article/nasas-voyager-probes-lose-one-instrument-each-as-power-wanes/",
-    "https://www.usatoday.com/story/graphics/2025/11/25/voyager-1-spacecraft-light-day-away/87445163007/",
-    "https://www.hindustantimes.com/ht-explainers/voyager-1-light-day-from-earth-how-nasa-nuclear-technology-works-powers-spacecraft-101795006258423.html",
-    "https://www.nasa.gov/news-release/nasas-voyager-spacecraft-still-reaching-for-the-stars-after-40-years/",
-    "https://www.jpl.nasa.gov/news/nasa-turns-off-two-voyager-science-instruments-to-extend-mission/",
-    "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
-    "https://science.nasa.gov/missions/hubble/hubble-provides-interstellar-road-map-for-voyagers-galactic-trek/",
-    "https://www.jpl.nasa.gov/news/nasas-voyager-spacecraft-still-reaching-for-the-stars-after-40-years/",
-    "https://www.jpl.nasa.gov/news/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/",
-    "https://www.jpl.nasa.gov/news/howdy-strangers/",
-    "https://www.nasa.gov/solar-system/a-day-in-the-life-of-nasas-voyagers/",
-    "https://www.jpl.nasa.gov/news/nasas-voyager-will-do-more-science-with-new-power-strategy/"
+    "https://science.nasa.gov/mission/voyager/frequently-asked-questions/"
   ],
   "beats": [
     {
       "id": 1,
       "chapter": "hook",
-      "text": "Insaan ki banayi sabse door machine deep space mein daud rahi hai. [Voyager 1] ko sirf chaar saal ke liye banaya gaya tha. Lekin yeh lagbhag *unchas* saal se lagataar aage badh rahi hai.",
+      "text": "18 November 2026 ko insaan ki ek machine dharti se lagbhag 25.9 billion kilometre *door* nikal chuki hai. Wahan tak radio signal bhejo to pahunchne mein poore 24 ghante lagte hain. Itni door ye akele kya kar rahi hai?",
       "visual": {
         "keywords": [
-          "Voyager 1 spacecraft space"
+          "Voyager 1 artist concept",
+          "deep space Voyager"
         ],
         "must": [
           "Voyager"
         ],
         "avoid": [
-          "Mars",
-          "Apollo"
+          "Apollo",
+          "Mars rover"
         ],
         "kind": "photo",
         "mood": false
@@ -136,10 +60,11 @@
     {
       "id": 2,
       "chapter": "roadmap",
-      "text": "Aaj teen cheezein dekhenge. Pehli: Jupiter aur Saturn ki khoj. Doosri: aaj ki doori aur bijli ka ghatna. Teesri: aane wale pachas saal aur taaron tak aage ka rasta.",
+      "text": "Aaj 3 sawal solve karenge. Ye itni door pahunchi kaise? Aadhi sadi baad bhi ye zinda kaise bachi hai? Aur aane wale 50 saal baad iska kya *hoga*?",
       "visual": {
         "keywords": [
-          "deep space stars background"
+          "space stars background",
+          "cosmos deep space"
         ],
         "must": [],
         "avoid": [],
@@ -150,17 +75,18 @@
     {
       "id": 3,
       "chapter": "c1",
-      "text": "Pehli baat. [Voyager 1] paanch September 1977 ko subah aath bajkar chhappan minute par launch hua tha. Ise [Cape Canaveral] se [Titan III E/Centaur] par bheja gaya. [Titan III E/Centaur] yaani ek rocket. Iska wajan saat sau baees kilogram tha.",
+      "text": "Kahani shuru hoti hai 5 September 1977 ko, jab [Titan III E/Centaur] rocket se [Voyager 1] ko space mein choda gaya. Uska wazan lagbhag 722 kilogram tha. Mazedaar baat ye hai ki is mission ki tay *umar* sirf 4 saal thi.",
       "visual": {
         "keywords": [
-          "Voyager 1 launch Titan Centaur"
+          "Voyager 1 launch Titan Centaur",
+          "Titan IIIE launch"
         ],
         "must": [
-          "Titan|Centaur|launch"
+          "Voyager|Centaur|Titan"
         ],
         "avoid": [
-          "Shuttle",
-          "Saturn V"
+          "Apollo",
+          "Shuttle"
         ],
         "kind": "photo",
         "mood": false
@@ -169,13 +95,14 @@
     {
       "id": 4,
       "chapter": "c1",
-      "text": "Iska pehla padaav [Jupiter] grah tha. Paanch March 1979 ko yeh [Jupiter] ke do lakh assi hazaar kilometer kareeb pahuncha. Wahan isne ek patli ring dhoondhi. Saath hi [Thebe] aur [Metis] naam ke do naye chaand khoje.",
+      "text": "Iska maqsad [Jupiter] aur [Saturn] ke paas se gujarna tha. [Jupiter] ke paas pahunchkar isne uske naye *chaand* [Thebe] aur [Metis] khoje. Aur aage badhkar [Saturn] ki ek nayi ring bhi dhundh nikali.",
       "visual": {
         "keywords": [
-          "Voyager 1 Jupiter encounter"
+          "Voyager Jupiter flyby",
+          "Jupiter rings Voyager"
         ],
         "must": [
-          "Jupiter"
+          "Jupiter|Voyager"
         ],
         "avoid": [
           "Juno"
@@ -187,13 +114,14 @@
     {
       "id": 5,
       "chapter": "c1",
-      "text": "Iske baad baarah November 1980 ko yeh [Saturn] ke kareeb pahuncha. Yeh [Saturn] se ek lakh chhabbees hazaar kilometer door tha. Wahan isne paanch naye chaand aur [G-ring] ghera khoja. Fir yeh uttar disha mein nikal gaya.",
+      "text": "Raste mein isne grahon ki *gravity* ka aisa sahara liya, jaise chalti train ke sath chalkar achanak tezi se aage nikal jana. Is jhatke ne iski raftaar ko lagbhag 61,155 kilometre prati ghante tak pahuncha diya.",
       "visual": {
         "keywords": [
-          "Voyager 1 Saturn rings"
+          "Voyager Saturn encounter",
+          "Voyager trajectory Saturn"
         ],
         "must": [
-          "Saturn"
+          "Saturn|Voyager"
         ],
         "avoid": [
           "Cassini"
@@ -204,14 +132,15 @@
     },
     {
       "id": 6,
-      "chapter": "c2",
-      "text": "Doosri baat. Pachis August 2012 ko yeh machine *interstellar* space mein pahunchi. Interstellar space matlab sooraj ke ghere ke paar ka aakaash. Kai log sochte hain yeh abhi bhi tasveerein leta hai, lekin camera unnis sau nabbe mein band ho gaya tha.",
+      "chapter": "c1",
+      "text": "Fir 25 August 2012 ko ek kamaal hua. [Voyager 1] sooraj ke banaye suraksha ke ghere yaani heliosphere se bahar nikal gaya. Ye *interstellar* space yaani taaron ke beech dakhil hone wala pehla spacecraft ban gaya.",
       "visual": {
         "keywords": [
-          "Voyager enters interstellar space artist concept"
+          "Voyager heliosphere interstellar",
+          "Voyager boundary solar bubble"
         ],
         "must": [
-          "interstellar|heliosphere"
+          "heliosphere|interstellar|Voyager"
         ],
         "avoid": [],
         "kind": "photo",
@@ -221,10 +150,11 @@
     {
       "id": 7,
       "chapter": "c2",
-      "text": "Atharah November 2026 ko yeh Dharti se ek *light-day* door ho gaya. Light-day yaani roshni ko wahan tak pahunchne mein pura ek din lagta hai. Yeh doori lagbhag pachees point nau arab kilometer hai. Radio signal aane-jaane mein chaubees ghante lagte hain.",
+      "text": "Par yahan ek badi paheli samne aati hai. Sooraj se itni door dhoop bilkul nahi hoti, to itne saalon se iska *charger* kaun hai?",
       "visual": {
         "keywords": [
-          "Voyager 1 distance solar system diagram"
+          "dark space stars cold",
+          "deep cosmos void"
         ],
         "must": [],
         "avoid": [],
@@ -235,15 +165,19 @@
     {
       "id": 8,
       "chapter": "c2",
-      "text": "Iski raftaar lagbhag iksath hazaar ek sau pachpan kilometer prati ghanta hai. Dharti par teen bade antenna wala [Deep Space Network] iske signal pakadta hai. Iska *generator* har saal chaar watt bijli kho raha hai. Bijli ghatne ki wajah se kai hisse band karne pade.",
+      "text": "[Voyager 1] ke paas solar panel nahi hain. Isme [RTG] yaani nuclear *battery* lagi hai, jisme plutonium thanda hokar bijli banata hai. Dikkat ye hai ki har saal iski power lagbhag 4 watts kam ho rahi hai.",
       "visual": {
         "keywords": [
-          "Deep Space Network Goldstone antenna"
+          "Voyager RTG radioisotope thermoelectric",
+          "Voyager spacecraft generator"
         ],
         "must": [
-          "Deep Space Network|antenna"
+          "RTG|generator|Voyager"
         ],
-        "avoid": [],
+        "avoid": [
+          "Curiosity",
+          "Perseverance"
+        ],
         "kind": "photo",
         "mood": false
       }
@@ -251,13 +185,14 @@
     {
       "id": 9,
       "chapter": "c2",
-      "text": "Shatrah April 2026 ko engineers ne iska [LECP] instrument band kar diya. [LECP] yaani low-energy charged particles naapne wala yantra. Ab isme sirf do instruments bache hain. [NASA] ko umeed hai ki yeh do instruments September 2027 tak chalte rahenge.",
+      "text": "Sochiye jaise aapke phone ki battery 5 percent bache, to aap heavy apps band kar dete hain. Engineers ne bhi wahi kiya. Iska *camera* 1990 mein hi hamesha ke liye band kar diya gaya tha.",
       "visual": {
         "keywords": [
-          "Voyager spacecraft diagram instruments"
+          "Voyager Pale Blue Dot",
+          "Voyager 1 Earth portrait"
         ],
         "must": [
-          "Voyager"
+          "Pale Blue Dot|Earth|Voyager"
         ],
         "avoid": [],
         "kind": "photo",
@@ -266,55 +201,12 @@
     },
     {
       "id": 10,
-      "chapter": "c3",
-      "text": "Teesri baat. Aage chalkar iski bachi hui bijli bhi khatam ho jayegi. Mission managers ke mutabiq saal 2030 tak yeh poori tarah *shaant* ho jayega. Lekin engineering data shayad 2036 tak milta rahega, jab tak Dharti ke antenna signal pakadte rahenge.",
+      "chapter": "c2",
+      "text": "17 April 2026 ko iska [LECP] instrument bhi band karna pada. Ab iske kul 11 instruments mein se sirf do science instruments *active* hain: plasma-wave sensor aur magnetometer.",
       "visual": {
         "keywords": [
-          "Voyager in dark space cold"
-        ],
-        "must": [],
-        "avoid": [],
-        "kind": "photo",
-        "mood": true
-      }
-    },
-    {
-      "id": 11,
-      "chapter": "c3",
-      "text": "Pachas saal baad, lagbhag 2076 mein, [Voyager 1] bilkul akela aur *khamosh* hoga. Dharti se iska har sampark toot chuka hoga. Lekin is par lage tees centimeter ke [Golden Record] par insaani awaazein salamat rahengi. Yeh record anjaan duniya ke liye ek sandesh hai.",
-      "visual": {
-        "keywords": [
-          "Voyager Golden Record cover"
-        ],
-        "must": [
-          "Golden Record|record"
-        ],
-        "avoid": [],
-        "kind": "photo",
-        "mood": false
-      }
-    },
-    {
-      "id": 12,
-      "chapter": "c3",
-      "text": "Yeh machine [Ophiuchus] taaramandal ki taraf ja rahi hai. Lagbhag aadtees hazaar do sau saal baad yeh [AC+79 3888] ke paas hogi. Yeh us *taare* se ek point saat light-year door se gujregi. Light-year matlab roshni ek saal mein jitni door jaati hai.",
-      "visual": {
-        "keywords": [
-          "constellation stars night sky deep field"
-        ],
-        "must": [],
-        "avoid": [],
-        "kind": "photo",
-        "mood": true
-      }
-    },
-    {
-      "id": 13,
-      "chapter": "outro",
-      "text": "Chaar saal ke liye nikli yeh machine hamesha aage badhti rahegi. Insaan rahe na rahe, hamari *nishani* andhere aakaash mein hamesha tairti rahegi.",
-      "visual": {
-        "keywords": [
-          "Voyager spacecraft distant sun space"
+          "Voyager science instruments",
+          "Voyager magnetometer boom"
         ],
         "must": [
           "Voyager"
@@ -322,6 +214,104 @@
         "avoid": [],
         "kind": "photo",
         "mood": false
+      }
+    },
+    {
+      "id": 11,
+      "chapter": "c3",
+      "text": "To aage kya hone wala hai? Plutonium lagatar kam ho raha hai. Engineers ka manna hai ki 2030 tak iske bache hue science instruments bhi hamesha ke liye *khamosh* ho jayenge.",
+      "visual": {
+        "keywords": [
+          "milky way space silence",
+          "deep interstellar stars"
+        ],
+        "must": [],
+        "avoid": [],
+        "kind": "photo",
+        "mood": true
+      }
+    },
+    {
+      "id": 12,
+      "chapter": "c3",
+      "text": "Dharti par bane teen bade antennas ka system, yaani [Deep Space Network], lagbhag 2036 tak aakhiri engineering *signal* sun payega. Uske baad 50 saal baad bhi, ye bina kisi aawaz ke bas aage daudta rahega.",
+      "visual": {
+        "keywords": [
+          "Deep Space Network antenna dish",
+          "Goldstone Deep Space antenna"
+        ],
+        "must": [
+          "Deep Space Network|antenna|dish"
+        ],
+        "avoid": [],
+        "kind": "photo",
+        "mood": false
+      }
+    },
+    {
+      "id": 13,
+      "chapter": "c3",
+      "text": "Par ye khali dabba nahi hoga. Iske seene par 30-centimetre ka [Golden Record] laga hai. Ye sone ki parat wali taambe ki gramophone plate jaisi hai, jisme dharti ki aawazein aur *sandesh* hain.",
+      "visual": {
+        "keywords": [
+          "Voyager Golden Record cover",
+          "Voyager Golden Record phonograph"
+        ],
+        "must": [
+          "Golden Record"
+        ],
+        "avoid": [],
+        "kind": "photo",
+        "mood": false
+      }
+    },
+    {
+      "id": 14,
+      "chapter": "c3",
+      "text": "Lagbhag 38,200 saal baad, saal 40,272 mein, ye probe [Ursa Minor] disha ke ek taare [AC+79 3888] ke paas se 1.7 light-years ki doori se *gujrega*.",
+      "visual": {
+        "keywords": [
+          "Ursa Minor star field constellation",
+          "little dipper stars"
+        ],
+        "must": [
+          "Ursa Minor|stars"
+        ],
+        "avoid": [],
+        "kind": "photo",
+        "mood": false
+      }
+    },
+    {
+      "id": 15,
+      "chapter": "outro",
+      "text": "Jo machine sirf 4 saal chalne ke liye bani thi, wo 49 saal se lagatar aage badh rahi hai. 25.9 billion kilometre door baithkar bhi ye insaan ki *koshish* ka sabut de rahi hai.",
+      "visual": {
+        "keywords": [
+          "Voyager 1 spacecraft full view",
+          "Voyager probe in space"
+        ],
+        "must": [
+          "Voyager"
+        ],
+        "avoid": [],
+        "kind": "photo",
+        "mood": false
+      }
+    },
+    {
+      "id": 16,
+      "chapter": "outro",
+      "text": "Ek din iska radio signal toot jayega. Par andhere aakash mein, insaniyat ka ye sandesh *hamesha* tairta rahega.",
+      "visual": {
+        "keywords": [
+          "distant galaxy deep space",
+          "solitary star cosmos"
+        ],
+        "must": [],
+        "avoid": [],
+        "kind": "photo",
+        "mood": true
       }
     }
   ],
