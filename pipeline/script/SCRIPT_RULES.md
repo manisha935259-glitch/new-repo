@@ -196,3 +196,11 @@ JSON schema
 }
 ]
 }
+
+## Depth and must-cover (obey strictly)
+- If the TOPIC contains "MUST INCLUDE:" items, every item gets its own beats (at least 2): first what it is, in plain words, then why it matters or one vivid detail. Never skip one and never mention one only in passing.
+- Every chapter has at least 3 beats. A famous milestone (an iconic photo, a message carried by the spacecraft) is told as a mini story: setup, what happened, why it matters.
+- Do not rush. A viewer with zero knowledge must be able to picture and understand each thing. If this makes the script longer than the target, keep it (up to +15%).
+
+## Spoken names
+- In the spoken text write names that contain a digit the way they are said: "Voyager One", "Voyager Two", never "Voyager 1" (the voice reads the digit as Hindi "ek"). Years, distances and counts stay as digits.
