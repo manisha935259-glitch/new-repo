@@ -12,8 +12,15 @@ from check_script import WPS, check, report
 
 ROOT = Path(__file__).resolve().parents[2]
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODEL = "openai/gpt-oss-120b"
 GEM_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
+
+# (model, tool_choice, max tokens): 400 aaye to agla tarika
+GROQ_TRIES = [
+    ("openai/gpt-oss-120b", "required", 3500),
+    ("openai/gpt-oss-120b", "auto", 3500),
+    ("openai/gpt-oss-20b", "required", 3000),
+    ("openai/gpt-oss-20b", "auto", 3000),
+]
 
 RESEARCH_SYS = """You are a research assistant for a documentary. Use your web search tool to research the topic: prefer official sources (agency, university, government), check the latest status as of TODAY, and confirm key numbers in two sources when possible.
 Output PLAIN TEXT only, under 900 words:
@@ -31,14 +38,14 @@ def groq_research(topic, extra, key):
     if extra:
         user += f"\n\nTRUSTED NEWEST FACTS from the user (include them as bullets, source [user]):\n{extra}"
     headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
-    for attempt in range(3):
+    for i, (model, choice, max_tok) in enumerate(GROQ_TRIES):
+        print(f"  groq try {i + 1}/{len(GROQ_TRIES)}: {model}, tool_choice={choice}")
         body = {
-            "model": GROQ_MODEL,
+            "model": model,
             "messages": [{"role": "system", "content": RESEARCH_SYS}, {"role": "user", "content": user}],
             "tools": [{"type": "browser_search"}],
-            "tool_choice": "required",
-            "reasoning_effort": "low",
-            "max_completion_tokens": 3500 - attempt * 500,
+            "tool_choice": choice,
+            "max_completion_tokens": max_tok,
         }
         try:
             r = requests.post(GROQ_URL, headers=headers, json=body, timeout=600)
@@ -51,28 +58,33 @@ def groq_research(topic, extra, key):
                 msg = r.json()["choices"][0]["message"]
             except (KeyError, IndexError, ValueError, TypeError):
                 print("  ! groq response khali")
-                return None, []
+                continue
+            text = re.sub(r"【[^】]*】", "", msg.get("content") or "").strip()
+            if len(text) < 300:
+                print("  ! jawab bahut chhota")
+                continue
             urls = []
             for tool in msg.get("executed_tools") or []:
                 for res in ((tool or {}).get("search_results") or {}).get("results") or []:
                     u = res.get("url") if isinstance(res, dict) else None
                     if u and u not in urls:
                         urls.append(u)
-            return re.sub(r"【[^】]*】", "", msg.get("content") or "").strip(), urls
-        err = ""
+            return text, urls
+        err, failed = "", ""
         try:
-            err = str(r.json().get("error", {}).get("message", ""))[:250]
+            e = r.json().get("error", {})
+            err = str(e.get("message", ""))[:200]
+            failed = str(e.get("failed_generation", ""))[:300]
         except ValueError:
             pass
         print(f"  ! groq HTTP {r.status_code}: {err}")
-        if r.status_code in (413, 429) and attempt < 2:
+        if failed:
+            print(f"    failed_generation: {failed}")
+        if r.status_code in (413, 429):
             print("  ... 65 sec ruk kar dobara try")
             time.sleep(65)
-            continue
-        if r.status_code >= 500 and attempt < 2:
-            time.sleep(20)
-            continue
-        break
+        else:
+            time.sleep(5)
     return None, []
 
 
