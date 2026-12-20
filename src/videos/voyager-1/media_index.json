@@ -1,5 +1,29 @@
 [
   {
+    "beat_id": 1,
+    "file": "videos/voyager-1/media/b1_1.mp4",
+    "kind": "video",
+    "title": "From the International Space Station to Interstellar Space: A Message for Voyager 1",
+    "credit": "Video: NASA/JSC",
+    "width": 1920,
+    "height": 1080,
+    "source": "nasa",
+    "source_id": "jsc2026m000957_From_the_International_Space_Station_to_Interstellar_Space_A_Message_for_Voyager_1_261119",
+    "duration": 112.53
+  },
+  {
+    "beat_id": 2,
+    "file": "videos/voyager-1/media/b2_1.mp4",
+    "kind": "video",
+    "title": "An Update on Our Artemis I Moon Mission on This Week @NASA – September 2, 2022",
+    "credit": "Video: NASA",
+    "width": 1280,
+    "height": 720,
+    "source": "nasa",
+    "source_id": "An Update on Our Artemis I Moon Mission on This Week @NASA – September 2, 2022",
+    "duration": 209.22
+  },
+  {
     "beat_id": 3,
     "file": "videos/voyager-1/media/b3_1.jpg",
     "kind": "photo",
@@ -125,14 +149,15 @@
   },
   {
     "beat_id": 8,
-    "file": "videos/voyager-1/media/b8_3.jpg",
-    "kind": "photo",
-    "title": "NASA’s Advanced Composite Solar Sail System",
-    "credit": "Image: NASA",
-    "width": 3636,
-    "height": 1882,
+    "file": "videos/voyager-1/media/b8_3.mp4",
+    "kind": "video",
+    "title": "NASA ScienceCasts: Watch the History of our Solar System Fly By with MU69",
+    "credit": "Video: NASA",
+    "width": 1280,
+    "height": 720,
     "source": "nasa",
-    "source_id": "NHQ202409020001"
+    "source_id": "298_MU69",
+    "duration": 248.43
   },
   {
     "beat_id": 9,
@@ -287,8 +312,8 @@
     "kind": "video",
     "title": "Observing Comet Siding Spring at Mars",
     "credit": "Video: NASA/GSFC",
-    "width": 1280,
-    "height": 720,
+    "width": 1920,
+    "height": 1080,
     "source": "nasa",
     "source_id": "GSFC_20141017_MAVEN_m11714_Comet_SidingSpring",
     "duration": 157.63
