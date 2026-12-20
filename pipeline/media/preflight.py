@@ -16,7 +16,8 @@ from scout import ROOT, get_json, session
 Image.MAX_IMAGE_PIXELS = 300_000_000
 MIN_W, LOW_W, MAX_SIDE = 1600, 800, 3840
 MIN_VIDEO_W, LOW_VIDEO_W, MIN_VIDEO_SEC = 1280, 640, 3.0
-MAX_PHOTO_MB, MAX_VIDEO_MB = 60, 120
+# GitHub 100 MB se badi file push nahi hone deta, isliye video 60 MB tak
+MAX_PHOTO_MB, MAX_VIDEO_MB = 60, 60
 
 
 def nasa_urls(c):
