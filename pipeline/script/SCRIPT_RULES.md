@@ -89,6 +89,15 @@ Voice (TTS) digit wale NAAM galat padhti hai ("Voyager 1" ko "Voyager eek"). Isl
 - Exact number tabhi likho jab wo fixed ho (launch ki tareekh, flyby ki tareekh, record ka saal).
 - Jahan sources mein farak ho, ek number mat chuno. Range ya "lagbhag" likho aur verify list mein daalo.
 - Aaj ki sthiti (abhi kya chal raha hai) ke liye "ab tak jaankari ke mutabik" likho.
+
+## 13. visual block ka sahi format (pipeline isi ko padhti hai)
+- `keywords`: **list** of 2-4 chhote English search phrases, jaise `["Voyager spacecraft", "Voyager 1 launch"]`. Text nahi, list.
+- `must`: **list** ya khali `[]`. Poori line kabhi nahi. Sirf ek-do asli shabd jo NASA title/description mein hote hain.
+- `avoid`: **list** of shabd, jaise `["cartoon", "artist concept"]`.
+- `title_must`: **list**, jaise `["Voyager"]`, jab photo ke title mein wo naam zaroori ho.
+- `kind`: sirf `"photo"`, `"video"` ya `"any"`. Asli Voyager footage NASA par kam hai, isliye shuruaat `"any"` rakho.
+- `mood`: `true` ya `false` (30% se kam true).
+- Mushkil ya khayali cheez (gauge, telemetry, display, counter) keywords mein mat likho. Wo screen par engine banata hai. Keywords mein sirf wo likho jo asli photo/video mein dikhta hai.
 - 
 1. Pehle 2 beats mein hook hai? Koi aam shuruaat nahi?
 2. Total words target ke andar? Har beat 40 shabd se kam?
