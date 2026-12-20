@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 
-from PIL import Image, ImageDraw, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageOps
 
 from scout import ROOT, get_json, session
 
@@ -53,7 +53,7 @@ def download(url, max_mb):
 
 def dhash(img):
     g = img.convert("L").resize((9, 8))
-    px = list(g.getdata())
+    px = list(g.tobytes())
     bits = 0
     for y in range(8):
         for x in range(8):
@@ -86,13 +86,28 @@ def probe(path):
         return None
 
 
-def video_thumb(path):
-    cmd = ["ffmpeg", "-v", "error", "-ss", "1", "-i", str(path),
+def video_thumb(path, ts=1.0):
+    cmd = ["ffmpeg", "-v", "error", "-ss", str(ts), "-i", str(path),
            "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"]
     try:
         return Image.open(io.BytesIO(subprocess.check_output(cmd))).convert("RGB")
     except Exception:
         return None
+
+
+def bad_video(path, dur, first):
+    """Khali safed screen ya ruki hui (text card jaisi) video pehchanta hai."""
+    g1 = first.convert("L").resize((64, 36))
+    px = list(g1.tobytes())
+    if sum(1 for p in px if p > 235) / len(px) > 0.8:
+        return "safed khali screen"
+    second = video_thumb(path, round(dur * 0.6, 1))
+    if second is not None:
+        g2 = second.convert("L").resize((64, 36))
+        diff = list(ImageChops.difference(g1, g2).tobytes())
+        if sum(diff) / len(diff) < 1.5:
+            return "ruki hui video (text card jaisi)"
+    return None
 
 
 def try_candidate(c, dest_stem, seen, min_w, min_vw):
@@ -121,6 +136,11 @@ def try_candidate(c, dest_stem, seen, min_w, min_vw):
                 print(f"    - {c['source_id']}: video {info[0]}px, {info[2]:.1f}s, reject")
                 path.unlink()
                 continue
+            why = bad_video(path, info[2], thumb)
+            if why:
+                print(f"    - {c['source_id']}: {why}, reject")
+                path.unlink()
+                return None
             w, h, dur = info
             seen["md5"].add(md5)
             extra = {"duration": round(dur, 2)}
