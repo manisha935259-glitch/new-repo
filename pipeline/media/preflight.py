@@ -15,8 +15,8 @@ from scout import ROOT, get_json, session
 
 Image.MAX_IMAGE_PIXELS = 300_000_000
 MIN_W, LOW_W, MAX_SIDE = 1600, 800, 3840
-MIN_VIDEO_W, MIN_VIDEO_SEC = 1280, 3.0
-MAX_PHOTO_MB, MAX_VIDEO_MB = 60, 50
+MIN_VIDEO_W, LOW_VIDEO_W, MIN_VIDEO_SEC = 1280, 640, 3.0
+MAX_PHOTO_MB, MAX_VIDEO_MB = 60, 120
 
 
 def nasa_urls(c):
@@ -30,7 +30,7 @@ def nasa_urls(c):
         return [h for h in hrefs if f"~{tag}." in h and h.lower().endswith(exts)]
 
     if c["kind"] == "video":
-        return sum((pick(t, (".mp4",)) for t in ("large", "medium", "orig")), [])
+        return sum((pick(t, (".mp4",)) for t in ("large", "medium", "orig", "small", "mobile")), [])
     exts = (".jpg", ".jpeg", ".png", ".tif", ".tiff")
     return pick("orig", exts) + pick("large", exts)
 
@@ -43,6 +43,7 @@ def download(url, max_mb):
             for chunk in r.iter_content(1 << 20):
                 buf.extend(chunk)
                 if len(buf) > max_mb * 1024 * 1024:
+                    print(f"    - bada file (>{max_mb} MB), skip")
                     return None
             return bytes(buf)
     except Exception as e:
@@ -94,8 +95,10 @@ def video_thumb(path):
         return None
 
 
-def try_candidate(c, dest_stem, seen, min_w):
+def try_candidate(c, dest_stem, seen, min_w, min_vw):
     urls = c.get("urls") or nasa_urls(c)
+    if not urls:
+        print(f"    - {c['source_id']}: koi {c['kind']} link nahi mila")
     for url in urls:
         is_video = c["kind"] == "video"
         raw = download(url, MAX_VIDEO_MB if is_video else MAX_PHOTO_MB)
@@ -110,16 +113,24 @@ def try_candidate(c, dest_stem, seen, min_w):
             path.write_bytes(raw)
             info = probe(path)
             thumb = video_thumb(path)
-            if (not info or thumb is None or info[0] < MIN_VIDEO_W
-                    or info[2] < MIN_VIDEO_SEC):
+            if not info or thumb is None:
+                print(f"    - {c['source_id']}: video padh nahi paye")
+                path.unlink()
+                continue
+            if info[0] < min_vw or info[2] < MIN_VIDEO_SEC:
+                print(f"    - {c['source_id']}: video {info[0]}px, {info[2]:.1f}s, reject")
                 path.unlink()
                 continue
             w, h, dur = info
             seen["md5"].add(md5)
-            return path, w, h, thumb, {"duration": round(dur, 2)}
+            extra = {"duration": round(dur, 2)}
+            if w < MIN_VIDEO_W:
+                extra["low_res"] = True
+            return path, w, h, thumb, extra
 
         img = open_photo(raw)
         if img is None or img.width < min_w:
+            print(f"    - {c['source_id']}: photo chhoti ya padhi nahi gayi")
             continue
         ph = dhash(img)
         if is_dup(ph, seen["phash"]):
@@ -165,14 +176,14 @@ def main(video_id):
         num = str(beat["beat_id"]).lstrip("b")
         got = 0
 
-        def run(cands, limit, min_w):
+        def run(cands, limit, min_w, min_vw=MIN_VIDEO_W):
             nonlocal got
             for c in cands:
                 if got >= limit:
                     return
                 if c["source_id"] in seen["id"]:
                     continue
-                res = try_candidate(c, media / f"b{num}_{got + 1}", seen, min_w)
+                res = try_candidate(c, media / f"b{num}_{got + 1}", seen, min_w, min_vw)
                 if not res:
                     continue
                 path, w, h, thumb, extra = res
@@ -195,7 +206,8 @@ def main(video_id):
         run(mood, per_beat, MIN_W)
         run(nasa, per_beat, MIN_W)
         if got == 0:
-            run(beat["candidates"], 1, LOW_W)
+            # aakhri koshish: chhoti photo (800) ya chhota video (640), LOW-RES tag ke saath
+            run(beat["candidates"], 1, LOW_W, LOW_VIDEO_W)
         if got == 0:
             missing.append(str(beat["beat_id"]))
         print(f"Beat {beat['beat_id']}: {got} files")
