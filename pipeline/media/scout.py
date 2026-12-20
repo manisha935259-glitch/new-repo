@@ -1,4 +1,4 @@
-"""Beat-wise media candidates dhundhta hai (NASA pehle, Pixabay sirf mood)."""
+"""Beat-wise media candidates dhundhta hai (NASA pehle, Pixabay mood + khali beats ke liye)."""
 import json
 import os
 import re
@@ -11,12 +11,16 @@ import requests
 ROOT = Path(__file__).resolve().parents[2]
 NASA_SEARCH = "https://images-api.nasa.gov/search"
 MAX_PER_BEAT = 40
+MIN_NASA_OK = 2  # isse kam mile to Pixabay stock se bharo
 
 # Har beat par apne aap lagte hain (script.json mein kuch likhne ki zaroorat nahi)
-GLOBAL_AVOID = ["patch", "crew-11", "crew 11", "artemis", "hubble", "logo", "sls"]
-# Title mein ye text aaye to hata do (text wale card, talk, news video)
+GLOBAL_AVOID = ["patch", "crew-11", "crew 11", "artemis", "hubble", "logo", "sls",
+                "solar sail", "kuiper", "sedna", "transneptunian", "ibex"]
+# Title mein ye text aaye to hata do (text card, talk, log, news, anya mission)
 GLOBAL_TITLE_SUBSTR = ["?", "segment", "introduction to", "sciencecast", "@nasa",
-                       "this week", "interview", "briefing"]
+                       "this week", "interview", "briefing", "anniversary", "museum",
+                       "reacts", "test system", "atmospheric", "solar sail", "kuiper",
+                       "sedna", "transneptunian"]
 
 session = requests.Session()
 session.headers["User-Agent"] = "new-repo-media/1.0"
@@ -81,8 +85,8 @@ def passes(title, desc, tags, must, avoid, title_must):
     if not all(has(m, title) for m in title_must):
         return False
     for a in avoid:
-        # "Voyager 1 and 2" jaisi cheez theek hai
-        if a.lower() == "voyager 2" and has("voyager 1", full):
+        # "Voyager 2" tabhi chalega jab title mein "Voyager 1" bhi ho
+        if a.lower() == "voyager 2" and has("voyager 1", title):
             continue
         if has(a, title) or has(a, tags) or has(a, desc):
             return False
@@ -217,6 +221,11 @@ def main(video_id):
                 for kw in keywords:
                     short = " ".join(kw.split()[:2])
                     add(search_nasa(short, "any", [], avoid, title_must))
+            # NASA se bahut kam mila: Pixabay space stock se bharo
+            if len(found) < MIN_NASA_OK and key:
+                print(f"  beat {beat['id']}: NASA kam ({len(found)}), Pixabay stock se bharte hain")
+                for kw in keywords[:2]:
+                    add(search_pixabay(kw + " space", "any", avoid, key))
             ranked = sorted(found.values(), key=lambda c: -c["score"])[:MAX_PER_BEAT]
 
         print(f"Beat {beat['id']}: {len(ranked)} candidates")
