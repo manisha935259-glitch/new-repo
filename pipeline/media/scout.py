@@ -30,6 +30,33 @@ def get_json(url, params=None, tries=3):
             time.sleep(2 * (i + 1))
 
 
+def as_list(x):
+    """List ya text dono chalega. Text ko ',' ';' ya 'or' se todkar list banata hai."""
+    if x is None:
+        return []
+    if isinstance(x, list):
+        return [str(i).strip() for i in x if str(i).strip()]
+    s = str(x).strip()
+    return [p.strip() for p in re.split(r",|;|\bor\b", s) if p.strip()]
+
+
+def kw_list(x):
+    """Keywords: text ho to poora ek keyword."""
+    if isinstance(x, list):
+        return [str(i).strip() for i in x if str(i).strip()]
+    s = str(x or "").strip()
+    return [s] if s else []
+
+
+def norm_kind(x):
+    x = str(x or "any").lower()
+    if x in ("video", "footage"):
+        return "video"
+    if x in ("photo", "image", "picture"):
+        return "photo"
+    return "any"
+
+
 def has(term, text):
     """Poore shabd ka match. 'a|b' matlab a ya b."""
     for t in term.lower().split("|"):
@@ -138,10 +165,13 @@ def main(video_id):
     result = []
     for beat in script["beats"]:
         v = beat.get("visual") or {}
-        kind = v.get("kind", "any")
-        must, avoid = v.get("must", []), v.get("avoid", [])
-        title_must = v.get("title_must", [])
-        blocked = set(v.get("block", []))
+        kind = norm_kind(v.get("kind"))
+        keywords = kw_list(v.get("keywords"))
+        # must: sirf list ho to filter. Lambi text line filter nahi banti.
+        must = as_list(v["must"]) if isinstance(v.get("must"), list) else []
+        avoid = as_list(v.get("avoid"))
+        title_must = as_list(v.get("title_must"))
+        blocked = set(as_list(v.get("block")))
         mood = bool(v.get("mood"))
         found = {}
 
@@ -157,14 +187,25 @@ def main(video_id):
         if mood:
             # mood beat: sirf Pixabay stock (NASA nahi)
             if key:
-                for kw in v.get("keywords", []):
+                for kw in keywords:
                     add(search_pixabay(kw, kind, avoid, key))
                 ranked = sorted(found.values(), key=lambda c: -c["score"])[:20]
             else:
                 print("  ! PIXABAY_KEY nahi mila, mood beat khali rahega")
         else:
-            for kw in v.get("keywords", []):
+            for kw in keywords:
                 add(search_nasa(kw, kind, must, avoid, title_must))
+            # kuch nahi mila: photo+video dono mein dhundho
+            if not found and kind != "any":
+                print(f"  beat {beat['id']}: {kind} nahi mila, photo+video try")
+                for kw in keywords:
+                    add(search_nasa(kw, "any", must, avoid, title_must))
+            # phir bhi nahi: chhota keyword, bina must
+            if not found:
+                print(f"  beat {beat['id']}: chhota keyword try")
+                for kw in keywords:
+                    short = " ".join(kw.split()[:2])
+                    add(search_nasa(short, "any", [], avoid, title_must))
             ranked = sorted(found.values(), key=lambda c: -c["score"])[:MAX_PER_BEAT]
 
         print(f"Beat {beat['id']}: {len(ranked)} candidates")
