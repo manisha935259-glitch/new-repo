@@ -12,6 +12,12 @@ ROOT = Path(__file__).resolve().parents[2]
 NASA_SEARCH = "https://images-api.nasa.gov/search"
 MAX_PER_BEAT = 40
 
+# Har beat par apne aap lagte hain (script.json mein kuch likhne ki zaroorat nahi)
+GLOBAL_AVOID = ["patch", "crew-11", "crew 11", "artemis", "hubble", "logo", "sls"]
+# Title mein ye text aaye to hata do (text wale card, talk, news video)
+GLOBAL_TITLE_SUBSTR = ["?", "segment", "introduction to", "sciencecast", "@nasa",
+                       "this week", "interview", "briefing"]
+
 session = requests.Session()
 session.headers["User-Agent"] = "new-repo-media/1.0"
 
@@ -68,17 +74,17 @@ def has(term, text):
 def passes(title, desc, tags, must, avoid, title_must):
     title, desc, tags = title.lower(), desc.lower(), tags.lower()
     full = f"{title} {desc} {tags}"
+    if any(s in title for s in GLOBAL_TITLE_SUBSTR):
+        return False
     if not all(has(m, full) for m in must):
         return False
     if not all(has(m, title) for m in title_must):
         return False
     for a in avoid:
-        if has(a, title) or has(a, tags):
-            return False
-        if has(a, desc):
-            # "Voyager 1 and 2" jaisi description theek hai
-            if a.lower() == "voyager 2" and has("voyager 1", full):
-                continue
+        # "Voyager 1 and 2" jaisi cheez theek hai
+        if a.lower() == "voyager 2" and has("voyager 1", full):
+            continue
+        if has(a, title) or has(a, tags) or has(a, desc):
             return False
     return True
 
@@ -169,8 +175,13 @@ def main(video_id):
         keywords = kw_list(v.get("keywords"))
         # must: sirf list ho to filter. Lambi text line filter nahi banti.
         must = as_list(v["must"]) if isinstance(v.get("must"), list) else []
-        avoid = as_list(v.get("avoid"))
+        avoid = as_list(v.get("avoid")) + GLOBAL_AVOID
         title_must = as_list(v.get("title_must"))
+        # Keyword mein Voyager hai to title mein bhi Voyager (apne aap)
+        if not title_must and any("voyager" in k.lower() for k in keywords):
+            title_must = ["voyager"]
+        if title_must and "voyager" in [t.lower() for t in title_must]:
+            avoid.append("voyager 2")
         blocked = set(as_list(v.get("block")))
         mood = bool(v.get("mood"))
         found = {}
@@ -200,7 +211,7 @@ def main(video_id):
                 print(f"  beat {beat['id']}: {kind} nahi mila, photo+video try")
                 for kw in keywords:
                     add(search_nasa(kw, "any", must, avoid, title_must))
-            # phir bhi nahi: chhota keyword, bina must
+            # phir bhi nahi: chhota keyword (title_must aur avoid ab bhi lagte hain)
             if not found:
                 print(f"  beat {beat['id']}: chhota keyword try")
                 for kw in keywords:
