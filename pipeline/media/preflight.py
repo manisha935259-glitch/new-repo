@@ -220,15 +220,20 @@ def main(video_id):
                 flag = " LOW-RES" if extra.get("low_res") else ""
                 cells.append((thumb, f"{path.name}  {w}x{h}{flag}", c["title"]))
 
-        nasa = [c for c in beat["candidates"] if c["source"] == "nasa"]
-        mood = [c for c in beat["candidates"] if c["source"] == "pixabay"]
-        # mood beat mein ek jagah stock ke liye bachi rehti hai
-        run(nasa, per_beat - 1 if mood and per_beat > 1 else per_beat, MIN_W)
-        run(mood, per_beat, MIN_W)
-        run(nasa, per_beat, MIN_W)
+        cands = beat["candidates"]
+        if beat.get("mood"):
+            # stock beat: sab candidates stock hain (Pixabay, NASA generic, Wikimedia)
+            run(cands, per_beat, MIN_W)
+        else:
+            # real beat: pehle NASA, kam pade to stock se bharo
+            real = [c for c in cands if c["source"] == "nasa"]
+            stock = [c for c in cands if c["source"] != "nasa"]
+            run(real, per_beat - 1 if stock and per_beat > 1 else per_beat, MIN_W)
+            run(stock, per_beat, MIN_W)
+            run(real, per_beat, MIN_W)
         if got == 0:
             # aakhri koshish: chhoti photo (800) ya chhota video (640), LOW-RES tag ke saath
-            run(beat["candidates"], 1, LOW_W, LOW_VIDEO_W)
+            run(cands, 1, LOW_W, LOW_VIDEO_W)
         if got == 0:
             missing.append(str(beat["beat_id"]))
         print(f"Beat {beat['beat_id']}: {got} files")
