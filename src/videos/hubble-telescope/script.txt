@@ -1,0 +1,94 @@
+TITLE: Hubble: Space Ki Woh Aankh Jisne Universe Ki Tasveer Badal Di
+
+ROADMAP: Hubble ko space mein bhejne ki zaroorat kyun padi? | Iska camera kaise kaam karta hai? | Shuruaat mein itni badi galti kya hui? | Isne universe ke baare mein kya badla?
+
+TARGET: 180 sec
+
+[1] hook | footage | Hubble ki asli tasveer aur uski li hui deep field image
+
+1995 mein [NASA] ke [Hubble Space Telescope] ne space ke ek aise hisse ki tasveer li, jahan pehli nazar mein kuch bhi nazar nahi aata tha. Lekin us tasveer mein hazaaron galaxies thi.
+
+[2] roadmap | text | Screen par chaar sawal ek-ek karke
+
+Ek telescope itni door ki galaxies ko kaise dekh sakta hai? Ise space mein bhejne ka faisla kyun hua? Kya hota agar iski sabse zaroori cheez hi galat bani hoti?
+
+[3] c1 | footage | 24 April 1990 ko Space Shuttle Discovery ka asli launch footage
+
+24 April 1990 ko [Space Shuttle Discovery] Hubble ko lekar Earth se nikla. Is mission ka maksad sirf tasveerein lena nahi, balki universe ko pehle se zyada saaf samajhna tha.
+
+[4] c1 | number | Earth se Hubble ki orbit ka distance
+
+Hubble Earth se lagbhag 483 kilometer upar ghoomta hai. Yahan atmosphere ka asar kam hota hai, isliye space ki tasveerein zameen ke kai telescopes se zyada saaf mil sakti hain.
+
+[5] c1 | diagram | Earth ka atmosphere aur Hubble ki orbit ka comparison
+
+Zameen par atmosphere roshni ko modta aur distort karta hai. Isi wajah se stars ki tasveer dhundhli ho sakti hai. Hubble is dikkat se kaafi had tak bachkar observations karta hai.
+
+[6] c2 | model3d | Hubble ka 3D model, main mirror aur scientific instruments par zoom
+
+Hubble ke andar ek 2.4 meter ka *primary mirror* hai. Yeh door ki objects se aane wali roshni ko collect karke scientific instruments tak pahunchata hai, jo usse image aur data mein badalte hain.
+
+[7] c2 | diagram | Light rays ka mirror se camera tak pahunchne ka 3D animation
+
+Iska system ultraviolet, visible aur near-infrared light dekh sakta hai. Yaani woh roshni bhi jise hamari aankhein nahi dekh sakti. Isi se scientists stars aur galaxies ke naye details samajhte hain.
+
+[8] c2 | scale | Hubble ki 95 minute wali orbit ka animated Earth comparison
+
+Hubble Earth ka ek chakkar lagbhag 95 minute mein poora karta hai. Matlab ek din mein kareeb 15 baar Earth ke chakkar. Is dauran yeh lagataar scientific observations karta rehta hai.
+
+[9] c3 | footage | Hubble ki pehli blurry images aur NASA ki asli mirror investigation footage
+
+Lekin launch ke kuch hi mahine baad ek badi problem saamne aayi. Hubble ki tasveerein dhundhli thi. Jis telescope se duniya ko universe dikhna tha, wahi theek se focus nahi kar paa raha tha.
+
+[10] c3 | diagram | Primary mirror ki galat curvature aur sahi curvature ka comparison
+
+Jaanch mein pata chala ki main mirror ka curve galat bana tha. Isse roshni ek jagah focus nahi ho rahi thi. Galti bahut chhoti thi, lekin uska asar poore mission par pada.
+
+[11] c3 | footage | December 1993 mein Endeavour astronauts ki asli servicing footage
+
+NASA ke saamne mushkil faisla tha. Telescope ko wapas lana mumkin nahi tha. December 1993 mein [Space Shuttle Endeavour] ke astronauts Hubble tak pahunche aur uske optical system ko theek karne ke liye spacewalk ki.
+
+[12] c3 | model3d | Corrective Optics aur naye camera ko Hubble mein install karte hue 3D animation
+
+Astronauts ne naye camera aur *corrective optics* install kiye. Yaani aise optical parts jo mirror ki galti ka asar theek kar sakte the. Hubble ki sabse badi problem ka hal mil chuka tha.
+
+[13] c4 | footage | Hubble ki repaired camera se li gayi pehli saaf tasveerein
+
+Repair ke baad Hubble ki tasveeron mein zabardast sudhaar aaya. 1993 se 2009 ke beech paanch servicing missions ne iske instruments aur systems ko upgrade kiya, jisse iska scientific kaam aage badhta raha.
+
+[14] c4 | footage | Hubble Deep Field aur Ultra Deep Field ki asli images
+
+Hubble ne universe ke bahut door tak dekha. Iski observations mein 13.4 billion light-years se bhi zyada door ki galaxies shamil hain. In tasveeron ne universe ke purane daur ko samajhne mein madad ki.
+
+[15] c4 | number | Hubble ki total observations ka bada number, background mein galaxy images
+
+Ab tak jaankari ke mutabik, Hubble 1.7 million se zyada observations kar chuka hai. Iske data par hazaaron scientific research papers likhe gaye hain. Iska asar modern astronomy par gehra raha hai.
+
+[16] outro | footage | Hubble ki Earth orbit se door jaati cinematic asli footage aur deep field image
+
+Hubble ki kahani sirf door ki galaxies dekhne ki nahi hai. Yeh ek aise scientific mission ki kahani hai jiski galti ko sudhaara gaya, aur jisne hamari nazar universe ke ateet tak pahucha di.
+
+TERMS:
+- primary mirror = 6
+- ultraviolet = 7
+- visible light = 7
+- near-infrared = 7
+- focus = 7
+- orbit = 4
+- optical system = 11
+- spacewalk = 11
+- corrective optics = 12
+- light-year = 14
+
+VERIFY:
+- 13.4 billion light-years: NASA ke alag pages par distance aur lookback time ki wording alag ho sakti hai. Voiceover mein ise observed distant galaxies ki distance ke roop mein hi rakhein.
+- 1.7 million observations: NASA ke latest available overview ke mutabik.
+- Hubble ki operational condition: Recording ke samay NASA ka latest mission-status update check karein.
+
+SOURCES:
+https://science.nasa.gov/mission/hubble/overview/about-hubble/ |
+https://science.nasa.gov/mission/hubble/observatory/ |
+https://science.nasa.gov/mission/hubble/overview/the-history-of-hubble/ |
+https://science.nasa.gov/mission/hubble/observatory/design/optics/hubbles-mirror-flaw/ |
+https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/ |
+https://science.nasa.gov/mission/hubble/overview/faqs/
