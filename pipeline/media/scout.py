@@ -1,4 +1,6 @@
-"""Beat-wise media candidates dhundhta hai (NASA pehle, Pixabay sirf mood)."""
+"""Beat-wise media candidates dhundhta hai.
+Real NASA sirf 'footage' beats ke liye. Baaki beats ke liye stock
+(Pixabay + NASA generic space + Wikimedia Commons)."""
 import json
 import os
 import re
@@ -10,16 +12,27 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[2]
 NASA_SEARCH = "https://images-api.nasa.gov/search"
+WIKI_API = "https://commons.wikimedia.org/w/api.php"
 MAX_PER_BEAT = 40
+MIN_NASA_OK = 2  # real beat mein isse kam NASA mile to stock se bharo
 
-# Har beat par apne aap lagte hain (script.json mein kuch likhne ki zaroorat nahi)
-GLOBAL_AVOID = ["patch", "crew-11", "crew 11", "artemis", "hubble", "logo", "sls"]
-# Title mein ye text aaye to hata do (text wale card, talk, news video)
+# Real (Voyager) beats par apne aap lagte hain
+GLOBAL_AVOID = ["patch", "crew-11", "crew 11", "artemis", "hubble", "logo", "sls",
+                "solar sail", "kuiper", "sedna", "transneptunian", "ibex"]
+# Stock par halka filter (Hubble/Webb ki nebula photo yahan theek hain)
+STOCK_AVOID = ["patch", "crew-11", "crew 11", "artemis", "logo", "sls", "astronaut",
+               "rocket", "diagram", "chart", "poster"]
+# Title mein ye text aaye to hata do (text card, talk, log, news, anya mission)
 GLOBAL_TITLE_SUBSTR = ["?", "segment", "introduction to", "sciencecast", "@nasa",
-                       "this week", "interview", "briefing"]
+                       "this week", "interview", "briefing", "anniversary", "museum",
+                       "reacts", "test system", "atmospheric", "solar sail", "kuiper",
+                       "sedna", "transneptunian"]
+# Stock queries (beat ke hisaab se ghoomte hain, taaki sab beats mein ek jaisa na aaye)
+STOCK_POOL = ["deep space stars", "nebula", "galaxy", "earth from space",
+              "solar system planets", "milky way", "sun corona", "starfield"]
 
 session = requests.Session()
-session.headers["User-Agent"] = "new-repo-media/1.0"
+session.headers["User-Agent"] = "new-repo-media/1.0 (video project; GitHub Actions)"
 
 
 def get_json(url, params=None, tries=3):
@@ -81,8 +94,8 @@ def passes(title, desc, tags, must, avoid, title_must):
     if not all(has(m, title) for m in title_must):
         return False
     for a in avoid:
-        # "Voyager 1 and 2" jaisi cheez theek hai
-        if a.lower() == "voyager 2" and has("voyager 1", full):
+        # "Voyager 2" tabhi chalega jab title mein "Voyager 1" bhi ho
+        if a.lower() == "voyager 2" and has("voyager 1", title):
             continue
         if has(a, title) or has(a, tags) or has(a, desc):
             return False
@@ -165,12 +178,96 @@ def search_pixabay(keyword, kind, avoid, key):
     return out
 
 
+def license_ok(lic):
+    """Sirf Public Domain, CC0, CC-BY. SA/NC/ND nahi."""
+    lic = lic.lower().strip()
+    if not lic:
+        return False
+    if "public domain" in lic or lic.startswith("cc0") or lic == "pd" or lic.startswith("pd-"):
+        return True
+    tokens = re.split(r"[\s\-]+", lic)
+    return tokens[:2] == ["cc", "by"] and not ({"sa", "nc", "nd"} & set(tokens))
+
+
+def strip_html(s):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).strip()
+
+
+def search_wikimedia(keyword, avoid):
+    data = get_json(WIKI_API, {
+        "action": "query", "format": "json", "generator": "search",
+        "gsrnamespace": 6, "gsrsearch": f"{keyword} filetype:bitmap", "gsrlimit": 20,
+        "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 2560,
+    })
+    pages = ((data or {}).get("query") or {}).get("pages") or {}
+    out = []
+    for p in pages.values():
+        ii = (p.get("imageinfo") or [None])[0]
+        if not ii or ii.get("mime") not in ("image/jpeg", "image/png"):
+            continue
+        if ii.get("width", 0) < 1600:
+            continue
+        meta = ii.get("extmetadata") or {}
+        lic = (meta.get("LicenseShortName") or {}).get("value") or ""
+        if not license_ok(lic):
+            continue
+        title = (p.get("title") or "").replace("File:", "")
+        tl = title.lower()
+        if any(s in tl for s in GLOBAL_TITLE_SUBSTR) or any(has(a, tl) for a in avoid):
+            continue
+        artist = strip_html((meta.get("Artist") or {}).get("value"))[:50] or "Unknown"
+        url = ii.get("thumburl") or ii.get("url")
+        if not url:
+            continue
+        out.append({
+            "source": "wikimedia", "source_id": f"wiki-{p.get('pageid')}", "kind": "photo",
+            "title": title, "credit": f"Image: {artist} / Wikimedia Commons ({lic})",
+            "score": score(title, "", [], keyword), "urls": [url],
+        })
+    return out
+
+
+def interleave(*lists):
+    out = []
+    for i in range(max((len(x) for x in lists), default=0)):
+        for x in lists:
+            if i < len(x):
+                out.append(x[i])
+    return out
+
+
+def stock_candidates(idx, keywords, avoid, key):
+    """Stock: Pixabay + NASA generic + Wikimedia, ek-ek karke mix."""
+    queries = [k for k in keywords[:1] if "voyager" not in k.lower()]
+    queries += [STOCK_POOL[(idx + j) % len(STOCK_POOL)] for j in range(3)]
+    av = STOCK_AVOID + avoid
+    pix, nasa, wiki = {}, {}, {}
+    for q in queries:
+        if key:
+            for c in search_pixabay(q, "any", av, key):
+                pix[c["source_id"]] = max(c, pix.get(c["source_id"], c), key=lambda z: z["score"])
+        for c in search_nasa(q, "any", [], av, []):
+            nasa[c["source_id"]] = max(c, nasa.get(c["source_id"], c), key=lambda z: z["score"])
+        for c in search_wikimedia(q, av):
+            wiki[c["source_id"]] = max(c, wiki.get(c["source_id"], c), key=lambda z: z["score"])
+
+    def top(d):
+        return sorted(d.values(), key=lambda c: -c["score"])[:15]
+
+    return interleave(top(pix), top(nasa), top(wiki))
+
+
 def main(video_id):
     script = json.loads((ROOT / "src/videos" / video_id / "script.json").read_text("utf-8"))
     key = os.environ.get("PIXABAY_KEY", "").strip()
+    if not key:
+        print("  ! PIXABAY_KEY nahi mila, stock mein Pixabay nahi hoga")
     result = []
-    for beat in script["beats"]:
+    for idx, beat in enumerate(script["beats"]):
         v = beat.get("visual") or {}
+        show_type = str((beat.get("show") or {}).get("type") or "footage").lower()
+        # Real sirf 'footage' beat ke liye. Baaki sab stock.
+        stock_beat = bool(v.get("mood")) or show_type != "footage"
         kind = norm_kind(v.get("kind"))
         keywords = kw_list(v.get("keywords"))
         # must: sirf list ho to filter. Lambi text line filter nahi banti.
@@ -183,7 +280,6 @@ def main(video_id):
         if title_must and "voyager" in [t.lower() for t in title_must]:
             avoid.append("voyager 2")
         blocked = set(as_list(v.get("block")))
-        mood = bool(v.get("mood"))
         found = {}
 
         def add(items):
@@ -194,15 +290,10 @@ def main(video_id):
                 if not old or c["score"] > old["score"]:
                     found[c["source_id"]] = c
 
-        ranked = []
-        if mood:
-            # mood beat: sirf Pixabay stock (NASA nahi)
-            if key:
-                for kw in keywords:
-                    add(search_pixabay(kw, kind, avoid, key))
-                ranked = sorted(found.values(), key=lambda c: -c["score"])[:20]
-            else:
-                print("  ! PIXABAY_KEY nahi mila, mood beat khali rahega")
+        if stock_beat:
+            ranked = [c for c in stock_candidates(idx, keywords, as_list(v.get("avoid")), key)
+                      if c["source_id"] not in blocked][:MAX_PER_BEAT]
+            print(f"Beat {beat['id']}: {len(ranked)} stock ({show_type})")
         else:
             for kw in keywords:
                 add(search_nasa(kw, kind, must, avoid, title_must))
@@ -218,9 +309,13 @@ def main(video_id):
                     short = " ".join(kw.split()[:2])
                     add(search_nasa(short, "any", [], avoid, title_must))
             ranked = sorted(found.values(), key=lambda c: -c["score"])[:MAX_PER_BEAT]
-
-        print(f"Beat {beat['id']}: {len(ranked)} candidates")
-        result.append({"beat_id": beat["id"], "mood": mood, "candidates": ranked})
+            # NASA se bahut kam mila: stock se bharo
+            if len(ranked) < MIN_NASA_OK:
+                print(f"  beat {beat['id']}: NASA kam ({len(ranked)}), stock se bharte hain")
+                ranked += [c for c in stock_candidates(idx, keywords, as_list(v.get("avoid")), key)
+                           if c["source_id"] not in blocked][:15]
+            print(f"Beat {beat['id']}: {len(ranked)} candidates (real)")
+        result.append({"beat_id": beat["id"], "mood": stock_beat, "candidates": ranked})
 
     out = ROOT / "pipeline/media/out" / video_id
     out.mkdir(parents=True, exist_ok=True)
