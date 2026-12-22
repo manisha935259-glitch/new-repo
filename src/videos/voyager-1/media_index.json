@@ -13,7 +13,18 @@
   },
   {
     "beat_id": 1,
-    "file": "videos/voyager-1/media/b1_2.mp4",
+    "file": "videos/voyager-1/media/b1_2.jpg",
+    "kind": "photo",
+    "title": "Carina Nebula.jpg",
+    "credit": "Image: ESO/T. Preibisch / Wikimedia Commons (CC BY 4.0)",
+    "width": 3840,
+    "height": 2618,
+    "source": "wikimedia",
+    "source_id": "wiki-21748655"
+  },
+  {
+    "beat_id": 1,
+    "file": "videos/voyager-1/media/b1_3.mp4",
     "kind": "video",
     "title": "nebula, universe, space, cosmos, galaxy, astronomy, stars, celestial, cosmic, astrophotography, interstellar, outer-space, stellar, astrophysics, galactic, deep-space, space-exploration, star-cluster, astral, spacescape",
     "credit": "Video: Pixabay/AiVreaSaStii",
@@ -22,17 +33,6 @@
     "source": "pixabay",
     "source_id": "video-137084",
     "duration": 30.04
-  },
-  {
-    "beat_id": 1,
-    "file": "videos/voyager-1/media/b1_3.jpg",
-    "kind": "photo",
-    "title": "Six Deep Space Network Antennas in Madrid Arrayed For the First Time",
-    "credit": "Image: NASA/JPL",
-    "width": 2000,
-    "height": 1500,
-    "source": "nasa",
-    "source_id": "PIA26147"
   },
   {
     "beat_id": 2,
@@ -61,39 +61,16 @@
     "beat_id": 2,
     "file": "videos/voyager-1/media/b2_3.jpg",
     "kind": "photo",
-    "title": "Carina Nebula.jpg",
-    "credit": "Image: ESO/T. Preibisch / Wikimedia Commons (CC BY 4.0)",
+    "title": "Dramatic Views of Hurricane Florence from the International Space Station From 9 12 (42828603210).jpg",
+    "credit": "Image: NASA/Goddard Space Flight Center / Wikimedia Commons (CC BY 2.0)",
     "width": 3840,
-    "height": 2618,
+    "height": 2560,
     "source": "wikimedia",
-    "source_id": "wiki-21748655"
+    "source_id": "wiki-72682414"
   },
   {
     "beat_id": 3,
     "file": "videos/voyager-1/media/b3_1.mp4",
-    "kind": "video",
-    "title": "astronomy, space, planets, solar-system, orbit, stars, galaxy, cosmos, universe, celestial, orbits, starry-sky, astrophysics, astronomical, motion, milky-way, space-science, interstellar, planetary, solar",
-    "credit": "Video: Pixabay/993199",
-    "width": 1920,
-    "height": 1080,
-    "source": "pixabay",
-    "source_id": "video-2619",
-    "duration": 32.09
-  },
-  {
-    "beat_id": 3,
-    "file": "videos/voyager-1/media/b3_2.jpg",
-    "kind": "photo",
-    "title": "Solar System planets, dual scale.jpg",
-    "credit": "Image: NASAEdited by Jonathan Chone and PlanetUser / Wikimedia Commons (Public domain)",
-    "width": 3840,
-    "height": 59,
-    "source": "wikimedia",
-    "source_id": "wiki-44995868"
-  },
-  {
-    "beat_id": 3,
-    "file": "videos/voyager-1/media/b3_3.mp4",
     "kind": "video",
     "title": "Earth Views from the International Space Station",
     "credit": "Video: NASA",
@@ -104,19 +81,20 @@
     "duration": 200.8
   },
   {
-    "beat_id": 4,
-    "file": "videos/voyager-1/media/b4_1.jpg",
-    "kind": "photo",
-    "title": "Voyager 2 Launch",
-    "credit": "Image: NASA/JPL",
-    "width": 2012,
-    "height": 2994,
-    "source": "nasa",
-    "source_id": "PIA01480"
+    "beat_id": 3,
+    "file": "videos/voyager-1/media/b3_2.mp4",
+    "kind": "video",
+    "title": "planet, solar-system, orbit, orbital-motion, celestial-body, astronomy, outer-space, planetary-system, gold, metallic, sphere, orbital-path, 3D-animation, computer-generated, universe, science, education, abstract, black-background, cosmic",
+    "credit": "Video: Pixabay/Luis_Humanoide",
+    "width": 1920,
+    "height": 1080,
+    "source": "pixabay",
+    "source_id": "video-220606",
+    "duration": 59.99
   },
   {
-    "beat_id": 4,
-    "file": "videos/voyager-1/media/b4_2.mp4",
+    "beat_id": 3,
+    "file": "videos/voyager-1/media/b3_3.mp4",
     "kind": "video",
     "title": "NISAR: Tracking Earth’s Changes From Space (Mission Overview)",
     "credit": "Video: NASA/JPL",
@@ -128,14 +106,36 @@
   },
   {
     "beat_id": 4,
+    "file": "videos/voyager-1/media/b4_1.jpg",
+    "kind": "photo",
+    "title": "Titan: Kraken and Ligeia In Sharper Focus",
+    "credit": "Image: NASA/JPL-Caltech/Space Science Institute",
+    "width": 1828,
+    "height": 1200,
+    "source": "nasa",
+    "source_id": "PIA21434"
+  },
+  {
+    "beat_id": 4,
+    "file": "videos/voyager-1/media/b4_2.jpg",
+    "kind": "photo",
+    "title": "Apollo Contour Rocket Nozzle in the Propulsion Systems Laboratory",
+    "credit": "Image: NASA/GRC",
+    "width": 2048,
+    "height": 1536,
+    "source": "nasa",
+    "source_id": "GRC-1964-C-70929"
+  },
+  {
+    "beat_id": 4,
     "file": "videos/voyager-1/media/b4_3.jpg",
     "kind": "photo",
-    "title": "Dramatic Views of Hurricane Florence from the International Space Station From 9 12 (42828603210).jpg",
-    "credit": "Image: NASA/Goddard Space Flight Center / Wikimedia Commons (CC BY 2.0)",
-    "width": 3840,
-    "height": 2560,
-    "source": "wikimedia",
-    "source_id": "wiki-72682414"
+    "title": "n/a",
+    "credit": "Image: NASA/MSFC",
+    "width": 2435,
+    "height": 3000,
+    "source": "nasa",
+    "source_id": "9141925"
   },
   {
     "beat_id": 5,
@@ -182,6 +182,28 @@
     "source_id": "A79-7021"
   },
   {
+    "beat_id": 6,
+    "file": "videos/voyager-1/media/b6_2.jpg",
+    "kind": "photo",
+    "title": "Jupiter Great Red Spot Mosaic",
+    "credit": "Image: NASA/JPL",
+    "width": 2798,
+    "height": 2030,
+    "source": "nasa",
+    "source_id": "PIA00022"
+  },
+  {
+    "beat_id": 6,
+    "file": "videos/voyager-1/media/b6_3.jpg",
+    "kind": "photo",
+    "title": "Cylindrical Projection of Jupiter",
+    "credit": "Image: NASA/JPL",
+    "width": 2000,
+    "height": 536,
+    "source": "nasa",
+    "source_id": "PIA00011"
+  },
+  {
     "beat_id": 7,
     "file": "videos/voyager-1/media/b7_1.jpg",
     "kind": "photo",
@@ -194,15 +216,14 @@
   },
   {
     "beat_id": 7,
-    "file": "videos/voyager-1/media/b7_2.mp4",
-    "kind": "video",
-    "title": "First Images from the James Webb Space Telescope (Official NASA Highlights)",
-    "credit": "Video: NASA",
-    "width": 1280,
-    "height": 720,
+    "file": "videos/voyager-1/media/b7_2.jpg",
+    "kind": "photo",
+    "title": "Six Deep Space Network Antennas in Madrid Arrayed For the First Time",
+    "credit": "Image: NASA/JPL",
+    "width": 2000,
+    "height": 1500,
     "source": "nasa",
-    "source_id": "First Images from the James Webb Space Telescope (Official NASA Highlights)",
-    "duration": 190.23
+    "source_id": "PIA26147"
   },
   {
     "beat_id": 7,
@@ -220,39 +241,49 @@
     "beat_id": 8,
     "file": "videos/voyager-1/media/b8_1.jpg",
     "kind": "photo",
-    "title": "Cone Nebula (NGC 2264) Star-Forming Pillar of Gas and Dust.jpg",
-    "credit": "Image: NASA, H. Ford (JHU), G. Illingworth (UCSC/LO), M.C / Wikimedia Commons (CC BY 4.0)",
-    "width": 3690,
-    "height": 3743,
+    "title": "MESSENGER Solar System Family Portrait.jpg",
+    "credit": "Image: NASA, Johns Hopkins University Applied Physics Lab / Wikimedia Commons (Public domain)",
+    "width": 2100,
+    "height": 540,
     "source": "wikimedia",
-    "source_id": "wiki-1727941"
+    "source_id": "wiki-13361811"
   },
   {
     "beat_id": 8,
     "file": "videos/voyager-1/media/b8_2.jpg",
     "kind": "photo",
-    "title": "Crab Nebula.jpg",
-    "credit": "Image: NASA, ESA, J. Hester and A. Loll (Arizona State Un / Wikimedia Commons (Public domain)",
+    "title": "Family portrait (Voyager 1).png",
+    "credit": "Image: NASA, Voyager 1 / Wikimedia Commons (Public domain)",
     "width": 3840,
-    "height": 3840,
+    "height": 1152,
     "source": "wikimedia",
-    "source_id": "wiki-516106"
+    "source_id": "wiki-2469125"
   },
   {
     "beat_id": 8,
-    "file": "videos/voyager-1/media/b8_3.mp4",
-    "kind": "video",
-    "title": "galaxy, universe, cosmos, planets, nebula, astronomy, stars, space, celestial, milky way, astrophotography, stardust, cosmic, outer space, star cluster, deep space, astronomical, stellar, astral, interstellar",
-    "credit": "Video: Pixabay/AiVreaSaStii",
-    "width": 1920,
-    "height": 1080,
-    "source": "pixabay",
-    "source_id": "video-129936",
-    "duration": 20.0
+    "file": "videos/voyager-1/media/b8_3.jpg",
+    "kind": "photo",
+    "title": "Family portrait wac.png",
+    "credit": "Image: NASA / APL / Wikimedia Commons (Public domain)",
+    "width": 3840,
+    "height": 987,
+    "source": "wikimedia",
+    "source_id": "wiki-13387398"
   },
   {
     "beat_id": 9,
     "file": "videos/voyager-1/media/b9_1.jpg",
+    "kind": "photo",
+    "title": "Pale Blue Dot Revisited",
+    "credit": "Image: NASA/JPL-Caltech",
+    "width": 3840,
+    "height": 3800,
+    "source": "nasa",
+    "source_id": "PIA23645"
+  },
+  {
+    "beat_id": 9,
+    "file": "videos/voyager-1/media/b9_2.jpg",
     "kind": "photo",
     "title": "Voyager 1 Perspective for Family Portrait",
     "credit": "Image: NASA/JPL-Caltech",
@@ -263,41 +294,18 @@
   },
   {
     "beat_id": 9,
-    "file": "videos/voyager-1/media/b9_2.jpg",
+    "file": "videos/voyager-1/media/b9_3.jpg",
     "kind": "photo",
-    "title": "ESO - The Carina Nebula (by).jpg",
-    "credit": "Image: ESO/IDA/Danish 1.5 m/R.Gendler, J-E. Ovaldsen, C.  / Wikimedia Commons (CC BY 4.0)",
+    "title": "The Day the Earth Smiled",
+    "credit": "Image: NASA/JPL-Caltech/SSI",
     "width": 3840,
-    "height": 2322,
-    "source": "wikimedia",
-    "source_id": "wiki-5254504"
-  },
-  {
-    "beat_id": 9,
-    "file": "videos/voyager-1/media/b9_3.mp4",
-    "kind": "video",
-    "title": "nebula, space, universe, galaxy, stars, cosmos, interstellar, gas-cloud, astro-photography, outer-space, star-cluster, astronomy, science, astrophysics, celestial, planet, night-sky, deep-space, cosmic, theoretical",
-    "credit": "Video: Pixabay/UniverseUnique",
-    "width": 1920,
-    "height": 1080,
-    "source": "pixabay",
-    "source_id": "video-210884",
-    "duration": 10.0
+    "height": 1493,
+    "source": "nasa",
+    "source_id": "PIA17172"
   },
   {
     "beat_id": 10,
     "file": "videos/voyager-1/media/b10_1.jpg",
-    "kind": "photo",
-    "title": "Dramatic Views of Hurricane Florence from the International Space Station From 9 12 (42828603210) (cropped).jpg",
-    "credit": "Image: NASA/Goddard Space Flight Center / Wikimedia Commons (CC BY 2.0)",
-    "width": 3840,
-    "height": 2627,
-    "source": "wikimedia",
-    "source_id": "wiki-155163327"
-  },
-  {
-    "beat_id": 10,
-    "file": "videos/voyager-1/media/b10_2.jpg",
     "kind": "photo",
     "title": "Etna eruption seen from the International Space Station.jpg",
     "credit": "Image: NASA / Wikimedia Commons (Public domain)",
@@ -308,7 +316,7 @@
   },
   {
     "beat_id": 10,
-    "file": "videos/voyager-1/media/b10_3.jpg",
+    "file": "videos/voyager-1/media/b10_2.jpg",
     "kind": "photo",
     "title": "Earth Observation from the International Space Station",
     "credit": "Image: NASA/JSC",
@@ -318,8 +326,8 @@
     "source_id": "iss045e013851"
   },
   {
-    "beat_id": 11,
-    "file": "videos/voyager-1/media/b11_1.jpg",
+    "beat_id": 10,
+    "file": "videos/voyager-1/media/b10_3.jpg",
     "kind": "photo",
     "title": "First photo from space.jpg",
     "credit": "Image: U.S. Army / Wikimedia Commons (Public domain)",
@@ -330,7 +338,7 @@
   },
   {
     "beat_id": 11,
-    "file": "videos/voyager-1/media/b11_2.jpg",
+    "file": "videos/voyager-1/media/b11_1.jpg",
     "kind": "photo",
     "title": "Good Morning From the International Space Station.jpg",
     "credit": "Image: Scott Kelly / Wikimedia Commons (Public domain)",
@@ -338,6 +346,17 @@
     "height": 2556,
     "source": "wikimedia",
     "source_id": "wiki-42268051"
+  },
+  {
+    "beat_id": 11,
+    "file": "videos/voyager-1/media/b11_2.jpg",
+    "kind": "photo",
+    "title": "Partial view of the Federal District, Brazil seen from space in 2001 (3).jpg",
+    "credit": "Image: NASA Earth Observatory image created by Jesse Alle / Wikimedia Commons (Public domain)",
+    "width": 3169,
+    "height": 2998,
+    "source": "wikimedia",
+    "source_id": "wiki-133778815"
   },
   {
     "beat_id": 11,
@@ -366,17 +385,6 @@
     "beat_id": 12,
     "file": "videos/voyager-1/media/b12_2.jpg",
     "kind": "photo",
-    "title": "Inside a Big Dish",
-    "credit": "Image: NASA/JPL-Caltech",
-    "width": 3840,
-    "height": 2880,
-    "source": "nasa",
-    "source_id": "PIA23795"
-  },
-  {
-    "beat_id": 12,
-    "file": "videos/voyager-1/media/b12_3.jpg",
-    "kind": "photo",
     "title": "Swinging the Cone Into Place",
     "credit": "Image: NASA/JPL-Caltech",
     "width": 1920,
@@ -388,23 +396,23 @@
     "beat_id": 13,
     "file": "videos/voyager-1/media/b13_1.jpg",
     "kind": "photo",
-    "title": "Solar System Montage with Eight Planets Artist Concept",
+    "title": "Our Solar System Features Eight Planets",
     "credit": "Image: NASA/JPL",
-    "width": 1600,
-    "height": 1600,
+    "width": 3840,
+    "height": 2412,
     "source": "nasa",
-    "source_id": "PIA10969"
+    "source_id": "PIA11800"
   },
   {
     "beat_id": 13,
     "file": "videos/voyager-1/media/b13_2.jpg",
     "kind": "photo",
-    "title": "Moons of solar system v7.jpg",
-    "credit": "Image: Originally uploaded from NASA by Bricktop; edited  / Wikimedia Commons (Public domain)",
-    "width": 1700,
-    "height": 1200,
+    "title": "Magnificent CME Erupts on the Sun - August 31.jpg",
+    "credit": "Image: NASA Goddard Space Flight Center / Wikimedia Commons (CC BY 2.0)",
+    "width": 1920,
+    "height": 1080,
     "source": "wikimedia",
-    "source_id": "wiki-1641353"
+    "source_id": "wiki-21422679"
   },
   {
     "beat_id": 13,
@@ -421,17 +429,6 @@
     "beat_id": 14,
     "file": "videos/voyager-1/media/b14_1.jpg",
     "kind": "photo",
-    "title": "Astronomy; the corona of the sun, viewed during a total sola Wellcome V0024739.jpg",
-    "credit": "Image: Unknown / Wikimedia Commons (CC BY 4.0)",
-    "width": 3272,
-    "height": 2255,
-    "source": "wikimedia",
-    "source_id": "wiki-36571642"
-  },
-  {
-    "beat_id": 14,
-    "file": "videos/voyager-1/media/b14_2.jpg",
-    "kind": "photo",
     "title": "A Break in the Milky Way's Sagittarius Arm",
     "credit": "Image: NASA/JPL-Caltech",
     "width": 3840,
@@ -441,49 +438,58 @@
   },
   {
     "beat_id": 14,
+    "file": "videos/voyager-1/media/b14_2.jpg",
+    "kind": "photo",
+    "title": "Starfield - Abandoned Hangar.jpg",
+    "credit": "Image: Xbox BR / Wikimedia Commons (CC BY 3.0)",
+    "width": 1920,
+    "height": 1080,
+    "source": "wikimedia",
+    "source_id": "wiki-176962436"
+  },
+  {
+    "beat_id": 14,
     "file": "videos/voyager-1/media/b14_3.jpg",
     "kind": "photo",
-    "title": "Astronomy; the corona of the sun, viewed during a total sola Wellcome V0024741.jpg",
-    "credit": "Image: Unknown / Wikimedia Commons (CC BY 4.0)",
-    "width": 2111,
-    "height": 3078,
-    "source": "wikimedia",
-    "source_id": "wiki-36571652"
+    "title": "A Milky Way Mixer Amongst the Stars",
+    "credit": "Image: ESA/NASA/JPL-Caltech",
+    "width": 3840,
+    "height": 1993,
+    "source": "nasa",
+    "source_id": "PIA18912"
   },
   {
     "beat_id": 15,
-    "file": "videos/voyager-1/media/b15_1.mp4",
-    "kind": "video",
-    "title": "The Sun’s Mysteriously Hot Atmosphere",
-    "credit": "Video: NASA/GSFC",
-    "width": 1280,
-    "height": 720,
-    "source": "nasa",
-    "source_id": "GSFC_20180725_Parker_m12903_CoronalHeating_Short",
-    "duration": 110.85
+    "file": "videos/voyager-1/media/b15_1.jpg",
+    "kind": "photo",
+    "title": "Starfield - Build menu.jpg",
+    "credit": "Image: Xbox BR / Wikimedia Commons (CC BY 3.0)",
+    "width": 1920,
+    "height": 1080,
+    "source": "wikimedia",
+    "source_id": "wiki-176962435"
   },
   {
     "beat_id": 15,
     "file": "videos/voyager-1/media/b15_2.mp4",
     "kind": "video",
-    "title": "Discovering the Sun’s Mysteriously Hot Atmosphere",
-    "credit": "Video: NASA/GSFC",
-    "width": 1280,
-    "height": 720,
-    "source": "nasa",
-    "source_id": "GSFC_20180725_Parker_m12903_CoronalHeating",
-    "duration": 204.42
+    "title": "galaxy, universe, cosmos, planets, nebula, astronomy, stars, space, celestial, milky way, astrophotography, stardust, cosmic, outer space, star cluster, deep space, astronomical, stellar, astral, interstellar",
+    "credit": "Video: Pixabay/AiVreaSaStii",
+    "width": 1920,
+    "height": 1080,
+    "source": "pixabay",
+    "source_id": "video-129936",
+    "duration": 20.0
   },
   {
     "beat_id": 15,
-    "file": "videos/voyager-1/media/b15_3.mp4",
-    "kind": "video",
-    "title": "Snapshots from the Edge of the Sun",
-    "credit": "Video: NASA/GSFC",
-    "width": 1280,
-    "height": 720,
-    "source": "nasa",
-    "source_id": "GSFC_20160901_STEREO_m12329_SolarWind",
-    "duration": 131.97
+    "file": "videos/voyager-1/media/b15_3.jpg",
+    "kind": "photo",
+    "title": "Starfield - Character creator.jpg",
+    "credit": "Image: Xbox BR / Wikimedia Commons (CC BY 3.0)",
+    "width": 1920,
+    "height": 1080,
+    "source": "wikimedia",
+    "source_id": "wiki-176962434"
   }
 ]
