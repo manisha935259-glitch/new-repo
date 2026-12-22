@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -18,6 +19,9 @@ MIN_W, LOW_W, MAX_SIDE = 1600, 800, 3840
 MIN_VIDEO_W, LOW_VIDEO_W, MIN_VIDEO_SEC = 1280, 640, 3.0
 # GitHub 100 MB se badi file push nahi hone deta, isliye video 60 MB tak
 MAX_PHOTO_MB, MAX_VIDEO_MB = 60, 60
+# Photo ka w/h: isse zyada lambi ya patli ho to reject (patti jaisi)
+MAX_RATIO, MIN_RATIO = 4.5, 0.4
+DUP_BITS = 8  # 64 mein se itne bits tak ka farak = duplicate
 
 
 def nasa_urls(c):
@@ -63,7 +67,12 @@ def dhash(img):
 
 
 def is_dup(h, hashes):
-    return any(bin(h ^ o).count("1") <= 4 for o in hashes)
+    return any(bin(h ^ o).count("1") <= DUP_BITS for o in hashes)
+
+
+def norm_title(t):
+    t = re.sub(r"\.(jpe?g|png|tiff?)$", "", (t or "").lower().strip())
+    return re.sub(r"[^a-z0-9]+", "", t)
 
 
 def open_photo(raw):
@@ -96,18 +105,26 @@ def video_thumb(path, ts=1.0):
         return None
 
 
+def mean_bright(g):
+    px = g.tobytes()
+    return sum(px) / len(px)
+
+
 def bad_video(path, dur, first):
-    """Khali safed screen ya ruki hui (text card jaisi) video pehchanta hai."""
+    """Khali safed/kaali screen ya ruki hui (text card jaisi) video pehchanta hai."""
     g1 = first.convert("L").resize((64, 36))
     px = list(g1.tobytes())
     if sum(1 for p in px if p > 235) / len(px) > 0.8:
         return "safed khali screen"
     second = video_thumb(path, round(dur * 0.6, 1))
-    if second is not None:
-        g2 = second.convert("L").resize((64, 36))
-        diff = list(ImageChops.difference(g1, g2).tobytes())
-        if sum(diff) / len(diff) < 1.5:
-            return "ruki hui video (text card jaisi)"
+    if second is None:
+        return None
+    g2 = second.convert("L").resize((64, 36))
+    if mean_bright(g1) < 10 and mean_bright(g2) < 10:
+        return "kaali screen"
+    diff = list(ImageChops.difference(g1, g2).tobytes())
+    if sum(diff) / len(diff) < 1.5:
+        return "ruki hui video (text card jaisi)"
     return None
 
 
@@ -153,8 +170,13 @@ def try_candidate(c, dest_stem, seen, min_w, min_vw):
         if img is None or img.width < min_w:
             print(f"    - {c['source_id']}: photo chhoti ya padhi nahi gayi")
             continue
+        ratio = img.width / max(img.height, 1)
+        if ratio > MAX_RATIO or ratio < MIN_RATIO:
+            print(f"    - {c['source_id']}: photo ka shape ajeeb ({img.width}x{img.height}), reject")
+            return None
         ph = dhash(img)
         if is_dup(ph, seen["phash"]):
+            print(f"    - {c['source_id']}: pehle jaisi photo, skip")
             return None
         img.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
         path = dest_stem.with_suffix(".jpg")
@@ -191,7 +213,7 @@ def main(video_id):
     media.mkdir(parents=True)
 
     index, cells, missing = [], [], []
-    seen = {"md5": set(), "phash": [], "id": set()}
+    seen = {"md5": set(), "phash": [], "id": set(), "title": set()}
 
     for beat in beats:
         num = str(beat["beat_id"]).lstrip("b")
@@ -204,11 +226,17 @@ def main(video_id):
                     return
                 if c["source_id"] in seen["id"]:
                     continue
+                # NASA/Wikimedia ka same title dobara nahi (Pixabay ke title sirf tags hote hain)
+                tkey = norm_title(c["title"]) if c["source"] in ("nasa", "wikimedia") else ""
+                if tkey and tkey in seen["title"]:
+                    continue
                 res = try_candidate(c, media / f"b{num}_{got + 1}", seen, min_w, min_vw)
                 if not res:
                     continue
                 path, w, h, thumb, extra = res
                 seen["id"].add(c["source_id"])
+                if tkey:
+                    seen["title"].add(tkey)
                 got += 1
                 index.append({
                     "beat_id": beat["beat_id"],
