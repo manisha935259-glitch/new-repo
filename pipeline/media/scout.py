@@ -16,21 +16,32 @@ WIKI_API = "https://commons.wikimedia.org/w/api.php"
 MAX_PER_BEAT = 40
 MIN_NASA_OK = 2  # real beat mein isse kam NASA mile to stock se bharo
 
-# Real (Voyager) beats par apne aap lagte hain
+# Real (Voyager) beats par apne aap lagte hain (title, tags, description mein)
 GLOBAL_AVOID = ["patch", "crew-11", "crew 11", "artemis", "hubble", "logo", "sls",
                 "solar sail", "kuiper", "sedna", "transneptunian", "ibex"]
+# Real beats: sirf title mein ye aaye to hata do (anya mission ki photo)
+REAL_TITLE_AVOID = ["messenger", "apollo", "cassini", "starfield", "kraken", "ligeia",
+                    "new horizons", "juno", "n/a"]
 # Stock par halka filter (Hubble/Webb ki nebula photo yahan theek hain)
 STOCK_AVOID = ["patch", "crew-11", "crew 11", "artemis", "logo", "sls", "astronaut",
                "rocket"]
-# Stock mein ye shabd title/tags mein aaye to hata do (chart, map, purane chhape sketch)
+# Stock mein ye shabd title mein aaye to hata do (chart, map, game, purane chhape sketch)
 STOCK_TITLE_AVOID = ["chart", "diagram", "map", "maps", "comparison", "scale", "montage",
                      "engraving", "plate", "viewed", "eclipse", "official", "infographic",
-                     "moons", "poster", "sketch", "drawing", "spectrum", "graph"]
+                     "moons", "poster", "sketch", "drawing", "spectrum", "graph",
+                     "untangled", "mixer", "projection", "starfield", "game", "screenshot",
+                     "menu", "creator", "hangar", "n/a"]
 # Title mein ye text aaye to hata do (text card, talk, log, news, anya mission)
 GLOBAL_TITLE_SUBSTR = ["?", "segment", "introduction to", "sciencecast", "@nasa",
                        "this week", "interview", "briefing", "anniversary", "museum",
                        "reacts", "test system", "atmospheric", "solar sail", "kuiper",
                        "sedna", "transneptunian"]
+# Wikimedia: category mein inme se kuch ho (space wali photo), aur BAD wala na ho
+WIKI_SPACE_CAT = ["space", "astronomy", "astronomical", "nasa", "nebula", "nebulae", "galaxy",
+                  "galaxies", "planet", "planets", "solar system", "sun", "moon", "stars",
+                  "telescope", "spacecraft", "satellite", "cosmos", "earth observation"]
+WIKI_BAD_CAT = ["video game", "video games", "screenshot", "screenshots", "games", "game",
+                "cartoon", "logo", "posters"]
 # Stock queries (beat ke hisaab se ghoomte hain, taaki sab beats mein ek jaisa na aaye)
 STOCK_POOL = ["deep space stars", "nebula", "galaxy", "earth from space",
               "solar system planets", "milky way", "sun corona", "starfield"]
@@ -91,6 +102,8 @@ def has(term, text):
 def passes(title, desc, tags, must, avoid, title_must, text_must=(), title_avoid=()):
     title, desc, tags = title.lower(), desc.lower(), tags.lower()
     full = f"{title} {desc} {tags}"
+    if title.strip() in ("", "n/a"):
+        return False
     if any(s in title for s in GLOBAL_TITLE_SUBSTR):
         return False
     if not all(has(m, full) for m in must):
@@ -109,8 +122,9 @@ def passes(title, desc, tags, must, avoid, title_must, text_must=(), title_avoid
             continue
         if has(a, title) or has(a, tags) or has(a, desc):
             return False
+    # title_avoid: sirf title mein dekhte hain
     for a in title_avoid:
-        if has(a, title) or has(a, tags):
+        if has(a, title):
             return False
     return True
 
@@ -206,11 +220,21 @@ def strip_html(s):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).strip()
 
 
+def wiki_space_ok(page, title):
+    """Category mein space wali cheez ho aur game/screenshot na ho."""
+    cats = " ".join((c.get("title") or "") for c in (page.get("categories") or [])).lower()
+    text = f"{cats} {title.lower()}"
+    if any(has(b, text) for b in WIKI_BAD_CAT):
+        return False
+    return any(has(s, cats) for s in WIKI_SPACE_CAT)
+
+
 def search_wikimedia(keyword, avoid):
     data = get_json(WIKI_API, {
         "action": "query", "format": "json", "generator": "search",
         "gsrnamespace": 6, "gsrsearch": f"{keyword} filetype:bitmap", "gsrlimit": 20,
-        "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 2560,
+        "prop": "imageinfo|categories", "cllimit": "max",
+        "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 2560,
     })
     pages = ((data or {}).get("query") or {}).get("pages") or {}
     out = []
@@ -227,6 +251,8 @@ def search_wikimedia(keyword, avoid):
         title = (p.get("title") or "").replace("File:", "")
         tl = title.lower()
         if any(s in tl for s in GLOBAL_TITLE_SUBSTR) or any(has(a, tl) for a in avoid):
+            continue
+        if not wiki_space_ok(p, title):
             continue
         artist = strip_html((meta.get("Artist") or {}).get("value"))[:50] or "Unknown"
         url = ii.get("thumburl") or ii.get("url")
@@ -309,18 +335,18 @@ def main(video_id):
             print(f"Beat {beat['id']}: {len(ranked)} stock ({show_type})")
         else:
             for kw in keywords:
-                add(search_nasa(kw, kind, must, avoid, title_must, text_must))
+                add(search_nasa(kw, kind, must, avoid, title_must, text_must, REAL_TITLE_AVOID))
             # kuch nahi mila: photo+video dono mein dhundho
             if not found and kind != "any":
                 print(f"  beat {beat['id']}: {kind} nahi mila, photo+video try")
                 for kw in keywords:
-                    add(search_nasa(kw, "any", must, avoid, title_must, text_must))
+                    add(search_nasa(kw, "any", must, avoid, title_must, text_must, REAL_TITLE_AVOID))
             # phir bhi nahi: chhota keyword (baaki filters ab bhi lagte hain)
             if not found:
                 print(f"  beat {beat['id']}: chhota keyword try")
                 for kw in keywords:
                     short = " ".join(kw.split()[:2])
-                    add(search_nasa(short, "any", [], avoid, title_must, text_must))
+                    add(search_nasa(short, "any", [], avoid, title_must, text_must, REAL_TITLE_AVOID))
             ranked = sorted(found.values(), key=lambda c: -c["score"])[:MAX_PER_BEAT]
             # NASA se bahut kam mila: stock se bharo
             if len(ranked) < MIN_NASA_OK:
