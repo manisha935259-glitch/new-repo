@@ -14,23 +14,23 @@
     "beat_id": 1,
     "file": "videos/voyager-test/media/b1_2.jpg",
     "kind": "photo",
-    "title": "Voyager 1 Launch",
-    "credit": "Image: NASA/JPL-Caltech/KSC",
-    "width": 1833,
-    "height": 2304,
-    "source": "nasa",
-    "source_id": "PIA21747"
-  },
-  {
-    "beat_id": 1,
-    "file": "videos/voyager-test/media/b1_3.jpg",
-    "kind": "photo",
     "title": "Voyager 1's Launch Vehicle",
     "credit": "Image: NASA/JPL-Caltech/KSC",
     "width": 1760,
     "height": 2227,
     "source": "nasa",
     "source_id": "PIA21739"
+  },
+  {
+    "beat_id": 1,
+    "file": "videos/voyager-test/media/b1_3.jpg",
+    "kind": "photo",
+    "title": "Voyager 1 Launch 1977",
+    "credit": "Image: NASA/KSC",
+    "width": 2355,
+    "height": 3000,
+    "source": "nasa",
+    "source_id": "PIA17464"
   },
   {
     "beat_id": 2,
@@ -46,17 +46,6 @@
   {
     "beat_id": 2,
     "file": "videos/voyager-test/media/b2_2.jpg",
-    "kind": "photo",
-    "title": "Voyager 1's Launch Vehicle",
-    "credit": "Image: NASA/JPL-Caltech",
-    "width": 2256,
-    "height": 1792,
-    "source": "nasa",
-    "source_id": "PIA21740"
-  },
-  {
-    "beat_id": 2,
-    "file": "videos/voyager-test/media/b2_3.jpg",
     "kind": "photo",
     "title": "Voyager in Interstellar Space",
     "credit": "Image: NASA",
@@ -124,36 +113,35 @@
     "beat_id": 5,
     "file": "videos/voyager-test/media/b5_1.mp4",
     "kind": "video",
-    "title": "starry, sky, mountains, milky, way, night, clouds, scenic, nature, landscape, forest, beautiful, outdoors, celestial, photography, dark, hiking, majestic, cosmos, galaxy",
-    "credit": "Video: Pixabay/Kanenori",
+    "title": "astronomy, space, planets, solar-system, orbit, stars, galaxy, cosmos, universe, celestial, orbits, starry-sky, astrophysics, astronomical, motion, milky-way, space-science, interstellar, planetary, solar",
+    "credit": "Video: Pixabay/993199",
     "width": 1920,
     "height": 1080,
     "source": "pixabay",
-    "source_id": "video-169951",
-    "duration": 11.78
+    "source_id": "video-2619",
+    "duration": 32.09
   },
   {
     "beat_id": 5,
     "file": "videos/voyager-test/media/b5_2.mp4",
     "kind": "video",
-    "title": "nightscape, rice-paddy, terraced-field, Milky Way, star, night-sky, water-reflection, water, rice-cultivation, rural-landscape, mountain, twilight, astronomy, landscape, Japan, green, serenity, agriculture, irrigation, stargazing",
-    "credit": "Video: Pixabay/Kanenori",
-    "width": 1440,
-    "height": 2560,
-    "source": "pixabay",
-    "source_id": "video-283431",
-    "duration": 8.97
+    "title": "Stars of Cepheus as Seen by NASA's Spitzer Space Telescope",
+    "credit": "Video: NASA/JPL",
+    "width": 1280,
+    "height": 720,
+    "source": "nasa",
+    "source_id": "20190530-SPITZRf-0001-Stars of Cephus",
+    "duration": 118.44
   },
   {
     "beat_id": 5,
-    "file": "videos/voyager-test/media/b5_3.mp4",
-    "kind": "video",
-    "title": "night, sky, stars, milky-way, tent, astronomy, outdoors, camping, nature, galaxy, mountains, landscape, travelling, universe, stargazing, cosmos, tent-glow, darkness, adventure, celestial",
-    "credit": "Video: Pixabay/Relaxing_Guru",
-    "width": 1920,
-    "height": 1080,
-    "source": "pixabay",
-    "source_id": "video-31569",
-    "duration": 11.18
+    "file": "videos/voyager-test/media/b5_3.jpg",
+    "kind": "photo",
+    "title": "NASA's Hubble Space Telescope Finds Dead Stars 'Polluted with Planet Debris'",
+    "credit": "Image: NASA/GSFC",
+    "width": 3600,
+    "height": 2880,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001500"
   }
 ]
