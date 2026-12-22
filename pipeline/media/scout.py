@@ -21,7 +21,11 @@ GLOBAL_AVOID = ["patch", "crew-11", "crew 11", "artemis", "hubble", "logo", "sls
                 "solar sail", "kuiper", "sedna", "transneptunian", "ibex"]
 # Stock par halka filter (Hubble/Webb ki nebula photo yahan theek hain)
 STOCK_AVOID = ["patch", "crew-11", "crew 11", "artemis", "logo", "sls", "astronaut",
-               "rocket", "diagram", "chart", "poster"]
+               "rocket"]
+# Stock mein ye shabd title/tags mein aaye to hata do (chart, map, purane chhape sketch)
+STOCK_TITLE_AVOID = ["chart", "diagram", "map", "maps", "comparison", "scale", "montage",
+                     "engraving", "plate", "viewed", "eclipse", "official", "infographic",
+                     "moons", "poster", "sketch", "drawing", "spectrum", "graph"]
 # Title mein ye text aaye to hata do (text card, talk, log, news, anya mission)
 GLOBAL_TITLE_SUBSTR = ["?", "segment", "introduction to", "sciencecast", "@nasa",
                        "this week", "interview", "briefing", "anniversary", "museum",
@@ -84,20 +88,29 @@ def has(term, text):
     return False
 
 
-def passes(title, desc, tags, must, avoid, title_must):
+def passes(title, desc, tags, must, avoid, title_must, text_must=(), title_avoid=()):
     title, desc, tags = title.lower(), desc.lower(), tags.lower()
     full = f"{title} {desc} {tags}"
     if any(s in title for s in GLOBAL_TITLE_SUBSTR):
         return False
     if not all(has(m, full) for m in must):
         return False
+    if not all(has(m, full) for m in text_must):
+        return False
     if not all(has(m, title) for m in title_must):
         return False
     for a in avoid:
-        # "Voyager 2" tabhi chalega jab title mein "Voyager 1" bhi ho
-        if a.lower() == "voyager 2" and has("voyager 1", title):
+        if a.lower() == "voyager 2":
+            # Voyager 2 tabhi chalega jab saath mein Voyager 1 bhi likha ho
+            if has(a, title) and not has("voyager 1", title):
+                return False
+            if (has(a, tags) or has(a, desc)) and not has("voyager 1", full):
+                return False
             continue
         if has(a, title) or has(a, tags) or has(a, desc):
+            return False
+    for a in title_avoid:
+        if has(a, title) or has(a, tags):
             return False
     return True
 
@@ -120,7 +133,7 @@ def nasa_credit(d, kind):
     return f"{label}: {who[:60]}"
 
 
-def search_nasa(keyword, kind, must, avoid, title_must):
+def search_nasa(keyword, kind, must, avoid, title_must, text_must=(), title_avoid=()):
     media = {"photo": "image", "video": "video", "any": "image,video"}[kind]
     data = get_json(NASA_SEARCH, {"q": keyword, "media_type": media, "page_size": 100})
     if not data:
@@ -136,7 +149,7 @@ def search_nasa(keyword, kind, must, avoid, title_must):
         rights = f"{d.get('secondary_creator', '')} {d.get('photographer', '')} {desc}".lower()
         if "©" in rights or "copyright" in rights:
             continue
-        if not passes(title, desc, tags, must, avoid, title_must):
+        if not passes(title, desc, tags, must, avoid, title_must, text_must, title_avoid):
             continue
         k = "video" if d.get("media_type") == "video" else "photo"
         out.append({
@@ -241,14 +254,15 @@ def stock_candidates(idx, keywords, avoid, key):
     queries = [k for k in keywords[:1] if "voyager" not in k.lower()]
     queries += [STOCK_POOL[(idx + j) % len(STOCK_POOL)] for j in range(3)]
     av = STOCK_AVOID + avoid
+    av_title = av + STOCK_TITLE_AVOID
     pix, nasa, wiki = {}, {}, {}
     for q in queries:
         if key:
-            for c in search_pixabay(q, "any", av, key):
+            for c in search_pixabay(q, "any", av_title, key):
                 pix[c["source_id"]] = max(c, pix.get(c["source_id"], c), key=lambda z: z["score"])
-        for c in search_nasa(q, "any", [], av, []):
+        for c in search_nasa(q, "any", [], av, [], title_avoid=STOCK_TITLE_AVOID):
             nasa[c["source_id"]] = max(c, nasa.get(c["source_id"], c), key=lambda z: z["score"])
-        for c in search_wikimedia(q, av):
+        for c in search_wikimedia(q, av_title):
             wiki[c["source_id"]] = max(c, wiki.get(c["source_id"], c), key=lambda z: z["score"])
 
     def top(d):
@@ -272,13 +286,12 @@ def main(video_id):
         keywords = kw_list(v.get("keywords"))
         # must: sirf list ho to filter. Lambi text line filter nahi banti.
         must = as_list(v["must"]) if isinstance(v.get("must"), list) else []
-        avoid = as_list(v.get("avoid")) + GLOBAL_AVOID
+        avoid = as_list(v.get("avoid")) + GLOBAL_AVOID + ["voyager 2"]
         title_must = as_list(v.get("title_must"))
-        # Keyword mein Voyager hai to title mein bhi Voyager (apne aap)
+        # Keyword mein Voyager hai to title/description/tags mein Voyager (apne aap)
+        text_must = []
         if not title_must and any("voyager" in k.lower() for k in keywords):
-            title_must = ["voyager"]
-        if title_must and "voyager" in [t.lower() for t in title_must]:
-            avoid.append("voyager 2")
+            text_must = ["voyager"]
         blocked = set(as_list(v.get("block")))
         found = {}
 
@@ -296,18 +309,18 @@ def main(video_id):
             print(f"Beat {beat['id']}: {len(ranked)} stock ({show_type})")
         else:
             for kw in keywords:
-                add(search_nasa(kw, kind, must, avoid, title_must))
+                add(search_nasa(kw, kind, must, avoid, title_must, text_must))
             # kuch nahi mila: photo+video dono mein dhundho
             if not found and kind != "any":
                 print(f"  beat {beat['id']}: {kind} nahi mila, photo+video try")
                 for kw in keywords:
-                    add(search_nasa(kw, "any", must, avoid, title_must))
-            # phir bhi nahi: chhota keyword (title_must aur avoid ab bhi lagte hain)
+                    add(search_nasa(kw, "any", must, avoid, title_must, text_must))
+            # phir bhi nahi: chhota keyword (baaki filters ab bhi lagte hain)
             if not found:
                 print(f"  beat {beat['id']}: chhota keyword try")
                 for kw in keywords:
                     short = " ".join(kw.split()[:2])
-                    add(search_nasa(short, "any", [], avoid, title_must))
+                    add(search_nasa(short, "any", [], avoid, title_must, text_must))
             ranked = sorted(found.values(), key=lambda c: -c["score"])[:MAX_PER_BEAT]
             # NASA se bahut kam mila: stock se bharo
             if len(ranked) < MIN_NASA_OK:
