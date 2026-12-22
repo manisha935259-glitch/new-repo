@@ -20,7 +20,7 @@ MIN_VIDEO_W, LOW_VIDEO_W, MIN_VIDEO_SEC = 1280, 640, 3.0
 # GitHub 100 MB se badi file push nahi hone deta, isliye video 60 MB tak
 MAX_PHOTO_MB, MAX_VIDEO_MB = 60, 60
 # Photo ka w/h: isse zyada lambi ya patli ho to reject (patti jaisi)
-MAX_RATIO, MIN_RATIO = 4.5, 0.4
+REAL_MAX_RATIO, STOCK_MAX_RATIO, MIN_RATIO = 3.5, 3.0, 0.4
 DUP_BITS = 8  # 64 mein se itne bits tak ka farak = duplicate
 
 
@@ -116,19 +116,23 @@ def bad_video(path, dur, first):
     px = list(g1.tobytes())
     if sum(1 for p in px if p > 235) / len(px) > 0.8:
         return "safed khali screen"
-    second = video_thumb(path, round(dur * 0.6, 1))
-    if second is None:
-        return None
-    g2 = second.convert("L").resize((64, 36))
-    if mean_bright(g1) < 10 and mean_bright(g2) < 10:
+    # 4 jagah se frame lekar dekho: sab kaale hon to reject
+    frames = [g1]
+    for frac in (0.25, 0.5, 0.75):
+        f = video_thumb(path, round(dur * frac, 1))
+        if f is not None:
+            frames.append(f.convert("L").resize((64, 36)))
+    if all(mean_bright(g) < 12 for g in frames):
         return "kaali screen"
-    diff = list(ImageChops.difference(g1, g2).tobytes())
-    if sum(diff) / len(diff) < 1.5:
-        return "ruki hui video (text card jaisi)"
+    if len(frames) > 1:
+        last = frames[-1]
+        diff = list(ImageChops.difference(g1, last).tobytes())
+        if sum(diff) / len(diff) < 1.5:
+            return "ruki hui video (text card jaisi)"
     return None
 
 
-def try_candidate(c, dest_stem, seen, min_w, min_vw):
+def try_candidate(c, dest_stem, seen, min_w, min_vw, max_ratio):
     urls = c.get("urls") or nasa_urls(c)
     if not urls:
         print(f"    - {c['source_id']}: koi {c['kind']} link nahi mila")
@@ -171,7 +175,7 @@ def try_candidate(c, dest_stem, seen, min_w, min_vw):
             print(f"    - {c['source_id']}: photo chhoti ya padhi nahi gayi")
             continue
         ratio = img.width / max(img.height, 1)
-        if ratio > MAX_RATIO or ratio < MIN_RATIO:
+        if ratio > max_ratio or ratio < MIN_RATIO:
             print(f"    - {c['source_id']}: photo ka shape ajeeb ({img.width}x{img.height}), reject")
             return None
         ph = dhash(img)
@@ -218,6 +222,7 @@ def main(video_id):
     for beat in beats:
         num = str(beat["beat_id"]).lstrip("b")
         got = 0
+        max_ratio = STOCK_MAX_RATIO if beat.get("mood") else REAL_MAX_RATIO
 
         def run(cands, limit, min_w, min_vw=MIN_VIDEO_W):
             nonlocal got
@@ -230,7 +235,7 @@ def main(video_id):
                 tkey = norm_title(c["title"]) if c["source"] in ("nasa", "wikimedia") else ""
                 if tkey and tkey in seen["title"]:
                     continue
-                res = try_candidate(c, media / f"b{num}_{got + 1}", seen, min_w, min_vw)
+                res = try_candidate(c, media / f"b{num}_{got + 1}", seen, min_w, min_vw, max_ratio)
                 if not res:
                     continue
                 path, w, h, thumb, extra = res
