@@ -1,0 +1,34 @@
+name: Convert
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "Video id (jaise voyager-1)"
+        required: true
+        default: voyager-1
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Convert
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: python pipeline/script/convert_script.py "$VIDEO_ID"
+      - name: Commit
+        if: always()
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A "src/videos/$VIDEO_ID" || true
+          git commit -m "convert: $VIDEO_ID script.json" || echo "kuch badla nahi"
+          git push || echo "push nahi hua"
