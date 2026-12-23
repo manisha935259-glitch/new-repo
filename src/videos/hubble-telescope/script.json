@@ -1,226 +1,259 @@
 {
-  "title": "Hubble: Space Ki Woh Aankh Jisne Universe Ki Tasveer Badal Di",
+  "title": "Hubble Space Telescope: Woh Telescope Jisne Universe Ki Tasveer Badal Di",
   "roadmap": [
-    "Hubble ko space mein bhejne ki zaroorat kyun padi?",
-    "Iska camera kaise kaam karta hai?",
-    "Shuruaat mein itni badi galti kya hui?",
-    "Isne universe ke baare mein kya badla?"
+    "Hubble ko space mein kyun bheja gaya?",
+    "Hubble tasveerein kaise capture karta hai?",
+    "Pehli galti ko kaise theek kiya gaya?"
   ],
-  "terms": [],
-  "verify": [],
-  "sources": [],
+  "terms": [
+    {"term": "orbit", "explained_in": 4},
+    {"term": "ultraviolet", "explained_in": 6},
+    {"term": "primary mirror", "explained_in": 7},
+    {"term": "secondary mirror", "explained_in": 7},
+    {"term": "near-infrared", "explained_in": 9},
+    {"term": "corrective optics", "explained_in": 11},
+    {"term": "spacewalk", "explained_in": 12},
+    {"term": "servicing mission", "explained_in": 12}
+  ],
+  "verify": [
+    "24 April 1990: Hubble Space Telescope ki launch date aur Space Shuttle Discovery ka naam verify karein.",
+    "Lagbhag 95 minute: Earth ka ek orbit poora karne ka samay verify karein.",
+    "2.4 meter: Hubble ke primary mirror ka diameter verify karein.",
+    "December 1993: Pehli servicing mission ki tareekh verify karein.",
+    "Paanch spacewalks: Pehli servicing mission ke dauran kiye gaye spacewalks ki sankhya verify karein.",
+    "Paanch servicing missions: 1993 se 2009 ke beech hui servicing missions ki sankhya verify karein.",
+    "1.7 million se zyada observations: NASA ke Hubble statistics se verify karein.",
+    "Lagbhag 13 billion saal purani roshni: sabse door galaxy ki doori NASA source se check karo"
+  ],
+  "sources": [
+    "https://science.nasa.gov/mission/hubble/observatory/",
+    "https://science.nasa.gov/mission/hubble/observatory/design/",
+    "https://esahubble.org/about/general/operations/",
+    "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/",
+    "https://science.nasa.gov/mission/hubble/overview/about-hubble/"
+  ],
   "target_sec": 180,
   "beats": [
     {
       "id": 1,
       "chapter": "hook",
-      "text": "1995 mein [NASA] ke [Hubble Space Telescope] ne space ke ek aise hisse ki tasveer li, jahan pehli nazar mein kuch bhi nazar nahi aata tha. Lekin us tasveer mein hazaaron galaxies thi.",
+      "text": "24 April 1990. Space Shuttle Discovery se ek telescope space mein bheja gaya. Uska naam tha [Hubble Space Telescope]. Mission ka maksad tha door ki galaxies ki asli tasveerein lena.",
       "show": {
         "type": "footage",
-        "scene": "Hubble ki asli tasveer aur uski li hui deep field image",
+        "scene": "Space Shuttle Discovery se Hubble ki launch ki asli NASA footage.",
         "data": ""
       },
       "visual": {
         "keywords": [
-          "Hubble Deep Field",
           "Hubble Space Telescope",
-          "distant galaxies"
+          "Hubble launch"
         ],
         "must": [],
         "avoid": [
           "James Webb",
-          "JWST"
+          "cartoon"
         ],
-        "title_must": [],
+        "title_must": [
+          "Hubble"
+        ],
         "kind": "photo",
         "mood": false
       }
     },
     {
       "id": 2,
-      "chapter": "roadmap",
-      "text": "Ek telescope itni door ki galaxies ko kaise dekh sakta hai? Ise space mein bhejne ka faisla kyun hua? Kya hota agar iski sabse zaroori cheez hi galat bani hoti?",
+      "chapter": "hook",
+      "text": "Lekin pehli tasveerein aane ke baad scientists ke saamne ek aisi dikkat thi, jiski ummeed kisi ne nahi ki thi. Mission ko bachane ke liye ek repair mission ki zaroorat padne wali thi.",
       "show": {
-        "type": "text",
-        "scene": "Screen par chaar sawal ek-ek karke",
-        "data": "Screen par chaar sawal ek-ek karke"
+        "type": "footage",
+        "scene": "Hubble ki shuruati images aur NASA control team ki asli photographs.",
+        "data": ""
       },
       "visual": {
         "keywords": [
-          "deep space nebula"
+          "Hubble first images",
+          "Hubble NASA team"
         ],
         "must": [],
-        "avoid": [],
-        "title_must": [],
+        "avoid": [
+          "James Webb",
+          "cartoon"
+        ],
+        "title_must": [
+          "Hubble"
+        ],
         "kind": "photo",
         "mood": false
       }
     },
     {
       "id": 3,
-      "chapter": "c1",
-      "text": "24 April 1990 ko [Space Shuttle Discovery] Hubble ko lekar Earth se nikla. Is mission ka maksad sirf tasveerein lena nahi, balki universe ko pehle se zyada saaf samajhna tha.",
+      "chapter": "roadmap",
+      "text": "Zameen se upar Hubble ko kya faayda mila? Iska mirror roshni ko kaise tasveer banata hai? Aur pehli galti ko astronauts ne kaise sudhaara?",
       "show": {
-        "type": "footage",
-        "scene": "24 April 1990 ko Space Shuttle Discovery ka asli launch footage",
-        "data": ""
+        "type": "text",
+        "scene": "Screen par documentary ke teen research questions ek-ek karke appear hon.",
+        "data": "Hubble ko space mein kyun bheja gaya? | Hubble tasveerein kaise capture karta hai? | Pehli galti ko kaise theek kiya gaya?"
       },
       "visual": {
         "keywords": [
-          "Space Shuttle Discovery launch",
-          "STS-31 launch Hubble",
-          "Discovery liftoff"
+          "deep space stars"
         ],
         "must": [],
-        "avoid": [
-          "Challenger",
-          "Columbia"
-        ],
+        "avoid": [],
         "title_must": [],
-        "kind": "photo",
+        "kind": "any",
         "mood": false
       }
     },
     {
       "id": 4,
       "chapter": "c1",
-      "text": "Hubble Earth se lagbhag 483 kilometer upar ghoomta hai. Yahan atmosphere ka asar kam hota hai, isliye space ki tasveerein zameen ke kai telescopes se zyada saaf mil sakti hain.",
+      "text": "[Hubble Space Telescope] ko 24 April 1990 ko [Space Shuttle Discovery] se launch kiya gaya. Ye Earth ke ird-gird orbit mein gaya, yaani ek tay raaste par lagataar chakkar lagata hai.",
       "show": {
-        "type": "number",
-        "scene": "Earth se Hubble ki orbit ka distance",
-        "data": "Earth se Hubble ki orbit ka distance"
+        "type": "footage",
+        "scene": "Space Shuttle Discovery se Hubble ki launch aur deployment ki asli NASA footage.",
+        "data": ""
       },
       "visual": {
         "keywords": [
-          "Earth orbit view"
+          "Hubble Discovery launch",
+          "Hubble deployment NASA"
         ],
         "must": [],
-        "avoid": [],
-        "title_must": [],
-        "kind": "photo",
+        "avoid": [
+          "James Webb",
+          "Voyager"
+        ],
+        "title_must": [
+          "Hubble"
+        ],
+        "kind": "video",
         "mood": false
       }
     },
     {
       "id": 5,
       "chapter": "c1",
-      "text": "Zameen par atmosphere roshni ko modta aur distort karta hai. Isi wajah se stars ki tasveer dhundhli ho sakti hai. Hubble is dikkat se kaafi had tak bachkar observations karta hai.",
+      "text": "Earth ka atmosphere sitaaron ki roshni ko hilata aur kuch roshni ko rokta hai. Hubble iske upar kaam karta hai, isliye use zameen ke telescope se kai baar zyada saaf view milta hai.",
       "show": {
         "type": "diagram",
-        "scene": "Earth ka atmosphere aur Hubble ki orbit ka comparison",
+        "scene": "Earth ke atmosphere ke through aati roshni aur atmosphere ke upar Hubble ko compare karein.",
         "data": ""
       },
       "visual": {
         "keywords": [
-          "Earth atmosphere space"
+          "earth from space"
         ],
         "must": [],
         "avoid": [],
         "title_must": [],
-        "kind": "photo",
+        "kind": "any",
         "mood": false
       }
     },
     {
       "id": 6,
-      "chapter": "c2",
-      "text": "Hubble ke andar ek 2.4 meter ka *primary mirror* hai. Yeh door ki objects se aane wali roshni ko collect karke scientific instruments tak pahunchata hai, jo usse image aur data mein badalte hain.",
+      "chapter": "c1",
+      "text": "NASA ke mutabik Hubble lagbhag har 95 minute mein Earth ka ek chakkar poora karta hai. Ye ultraviolet yaani aankhon se na dikhne wali roshni bhi record kar sakta hai.",
       "show": {
-        "type": "model3d",
-        "scene": "Hubble ka 3D model, main mirror aur scientific instruments par zoom",
-        "data": ""
+        "type": "number",
+        "scene": "Earth ke around Hubble ki orbital movement aur ultraviolet observation ka number screen par dikhe.",
+        "data": "Lagbhag 95 minute per orbit"
       },
       "visual": {
         "keywords": [
-          "Hubble telescope orbit"
+          "earth from space"
         ],
         "must": [],
         "avoid": [],
         "title_must": [],
-        "kind": "photo",
+        "kind": "any",
         "mood": false
       }
     },
     {
       "id": 7,
       "chapter": "c2",
-      "text": "Iska system ultraviolet, visible aur near-infrared light dekh sakta hai. Yaani woh roshni bhi jise hamari aankhein nahi dekh sakti. Isi se scientists stars aur galaxies ke naye details samajhte hain.",
+      "text": "Ab telescope ke andar dekho. Hubble ka 2.4 meter ka primary mirror, yaani bada aaina, aane wali roshni jama karta hai. Phir roshni chhote secondary mirror, yaani doosre aaine, se takrati hai.",
       "show": {
-        "type": "diagram",
-        "scene": "Light rays ka mirror se camera tak pahunchne ka 3D animation",
+        "type": "model3d",
+        "scene": "Hubble ka detailed 3D model. Telescope ke andar primary mirror aur secondary mirror par zoom karein.",
         "data": ""
       },
       "visual": {
         "keywords": [
-          "spiral galaxy space"
+          "nebula"
         ],
         "must": [],
         "avoid": [],
         "title_must": [],
-        "kind": "photo",
+        "kind": "any",
         "mood": false
       }
     },
     {
       "id": 8,
       "chapter": "c2",
-      "text": "Hubble Earth ka ek chakkar lagbhag 95 minute mein poora karta hai. Matlab ek din mein kareeb 15 baar Earth ke chakkar. Is dauran yeh lagataar scientific observations karta rehta hai.",
+      "text": "Is 3D diagram mein roshni ka raasta dekho: primary mirror se secondary mirror, phir science instruments tak. Camera roshni ko digital data mein badalta hai, jise computer Earth par bhejne ke liye taiyaar karta hai.",
       "show": {
-        "type": "scale",
-        "scene": "Hubble ki 95 minute wali orbit ka animated Earth comparison",
-        "data": "Hubble ki 95 minute wali orbit ka animated Earth comparison"
+        "type": "diagram",
+        "scene": "3D diagram mein light rays ko primary mirror se secondary mirror aur phir camera tak jaate hue dikhayein.",
+        "data": ""
       },
       "visual": {
         "keywords": [
-          "planet Earth from space"
+          "galaxy"
         ],
         "must": [],
         "avoid": [],
         "title_must": [],
-        "kind": "photo",
+        "kind": "any",
         "mood": false
       }
     },
     {
       "id": 9,
-      "chapter": "c3",
-      "text": "Lekin launch ke kuch hi mahine baad ek badi problem saamne aayi. Hubble ki tasveerein dhundhli thi. Jis telescope se duniya ko universe dikhna tha, wahi theek se focus nahi kar paa raha tha.",
+      "chapter": "c2",
+      "text": "Alag instruments alag tarah ki roshni record karte hain. Hubble near-infrared yaani aankhon se na dikhne wali infrared roshni ke saath visible light bhi observe karta hai. Isi se door ki galaxies ki tasveerein mumkin hui.",
       "show": {
-        "type": "footage",
-        "scene": "Hubble ki pehli blurry images aur NASA ki asli mirror investigation footage",
+        "type": "diagram",
+        "scene": "Ultraviolet, visible aur near-infrared light ke alag sections ko Hubble ke observation range mein dikhayein.",
         "data": ""
       },
       "visual": {
         "keywords": [
-          "Hubble blurry first light",
-          "Hubble spherical aberration",
-          "Hubble mirror inspection"
+          "solar system"
         ],
         "must": [],
-        "avoid": [
-          "artist concept"
-        ],
+        "avoid": [],
         "title_must": [],
-        "kind": "photo",
+        "kind": "any",
         "mood": false
       }
     },
     {
       "id": 10,
       "chapter": "c3",
-      "text": "Jaanch mein pata chala ki main mirror ka curve galat bana tha. Isse roshni ek jagah focus nahi ho rahi thi. Galti bahut chhoti thi, lekin uska asar poore mission par pada.",
+      "text": "Launch ke baad pata chala ki primary mirror mein ek optical flaw tha. Roshni sahi jagah focus nahi ho rahi thi, isliye Hubble ki shuruati images dhundhli aayi. Ye ek serious engineering failure tha.",
       "show": {
-        "type": "diagram",
-        "scene": "Primary mirror ki galat curvature aur sahi curvature ka comparison",
+        "type": "footage",
+        "scene": "Hubble ke original primary mirror aur NASA engineers ki testing ki asli photographs.",
         "data": ""
       },
       "visual": {
         "keywords": [
-          "starfield nebula"
+          "Hubble mirror flaw",
+          "Hubble mirror inspection"
         ],
         "must": [],
-        "avoid": [],
-        "title_must": [],
+        "avoid": [
+          "James Webb",
+          "cartoon"
+        ],
+        "title_must": [
+          "Hubble"
+        ],
         "kind": "photo",
         "mood": false
       }
@@ -228,136 +261,111 @@
     {
       "id": 11,
       "chapter": "c3",
-      "text": "NASA ke saamne mushkil faisla tha. Telescope ko wapas lana mumkin nahi tha. December 1993 mein [Space Shuttle Endeavour] ke astronauts Hubble tak pahunche aur uske optical system ko theek karne ke liye spacewalk ki.",
+      "text": "NASA ke engineers ne camera mein corrective optics jode, yaani extra aaine jo mirror ki galti ke bawajood roshni ko focus kar sakein. Naya camera [Wide Field and Planetary Camera Two] tha.",
       "show": {
-        "type": "footage",
-        "scene": "December 1993 mein Endeavour astronauts ki asli servicing footage",
+        "type": "diagram",
+        "scene": "Original blurred light path aur corrective optics lagne ke baad sahi focus hone wale light path ka comparison.",
         "data": ""
       },
       "visual": {
         "keywords": [
-          "STS-61 spacewalk Hubble",
-          "Hubble servicing mission",
-          "Endeavour astronaut repair"
+          "deep space stars"
         ],
         "must": [],
-        "avoid": [
-          "ISS spacewalk"
-        ],
+        "avoid": [],
         "title_must": [],
-        "kind": "photo",
+        "kind": "any",
         "mood": false
       }
     },
     {
       "id": 12,
       "chapter": "c3",
-      "text": "Astronauts ne naye camera aur *corrective optics* install kiye. Yaani aise optical parts jo mirror ki galti ka asar theek kar sakte the. Hubble ki sabse badi problem ka hal mil chuka tha.",
+      "text": "December 1993 mein pehli servicing mission, yaani astronauts ka orbit mein jaakar repair, hui. Astronauts ne paanch spacewalks, yaani spacecraft ke bahar kiye gaye kaam, ke dauran naya camera aur corrective system install kiya.",
       "show": {
-        "type": "model3d",
-        "scene": "Corrective Optics aur naye camera ko Hubble mein install karte hue 3D animation",
+        "type": "footage",
+        "scene": "Astronauts ko Hubble ki repair karte hue dikhane wali December 1993 ki asli NASA footage.",
         "data": ""
       },
       "visual": {
         "keywords": [
-          "Hubble Space Telescope"
+          "Hubble servicing mission",
+          "Hubble astronaut repair"
         ],
         "must": [],
-        "avoid": [],
-        "title_must": [],
+        "avoid": [
+          "James Webb",
+          "cartoon"
+        ],
+        "title_must": [
+          "Hubble"
+        ],
         "kind": "photo",
         "mood": false
       }
     },
     {
       "id": 13,
-      "chapter": "c4",
-      "text": "Repair ke baad Hubble ki tasveeron mein zabardast sudhaar aaya. 1993 se 2009 ke beech paanch servicing missions ne iske instruments aur systems ko upgrade kiya, jisse iska scientific kaam aage badhta raha.",
+      "chapter": "c3",
+      "text": "Baad ke chaar servicing missions mein instruments aur purze upgrade hue. Ab tak jaankari ke mutabik, Hubble ne 1.7 million se zyada observations kiye hain. Inse scientists ko universe ko samajhne mein madad mili.",
       "show": {
-        "type": "footage",
-        "scene": "Hubble ki repaired camera se li gayi pehli saaf tasveerein",
-        "data": ""
+        "type": "number",
+        "scene": "Hubble ke paanch servicing missions aur total observations ka visual timeline.",
+        "data": "5 servicing missions | 1.7 million+ observations"
       },
       "visual": {
         "keywords": [
-          "Hubble sharp galaxy",
-          "M100 before after Hubble",
-          "Hubble repaired image"
+          "galaxy"
         ],
         "must": [],
-        "avoid": [
-          "James Webb"
-        ],
+        "avoid": [],
         "title_must": [],
-        "kind": "photo",
+        "kind": "any",
         "mood": false
       }
     },
     {
       "id": 14,
-      "chapter": "c4",
-      "text": "Hubble ne universe ke bahut door tak dekha. Iski observations mein 13.4 billion light-years se bhi zyada door ki galaxies shamil hain. In tasveeron ne universe ke purane daur ko samajhne mein madad ki.",
+      "chapter": "outro",
+      "text": "Hubble ne universe mein bahut door tak dekha hai. Kuch galaxies ki roshni lagbhag 13 billion saal purani hai. Yaani hum unhe us daur mein dekh rahe hain, jab universe bilkul shuruaati halat mein tha.",
       "show": {
-        "type": "footage",
-        "scene": "Hubble Deep Field aur Ultra Deep Field ki asli images",
-        "data": ""
+        "type": "number",
+        "scene": "Hubble ki door tak dekhi gayi galaxies aur unki purani roshni ko screen par dikhayein.",
+        "data": "lagbhag 13 billion saal purani roshni"
       },
       "visual": {
         "keywords": [
-          "Hubble Ultra Deep Field",
-          "Hubble Deep Field galaxies",
-          "Hubble eXtreme Deep Field"
+          "galaxy"
         ],
         "must": [],
-        "avoid": [
-          "James Webb",
-          "JWST"
-        ],
+        "avoid": [],
         "title_must": [],
-        "kind": "photo",
+        "kind": "any",
         "mood": false
       }
     },
     {
       "id": 15,
-      "chapter": "c4",
-      "text": "Ab tak jaankari ke mutabik, Hubble 1.7 million se zyada observations kar chuka hai. Iske data par hazaaron scientific research papers likhe gaye hain. Iska asar modern astronomy par gehra raha hai.",
-      "show": {
-        "type": "number",
-        "scene": "Hubble ki total observations ka bada number, background mein galaxy images",
-        "data": "Hubble ki total observations ka bada number, background mein galaxy images"
-      },
-      "visual": {
-        "keywords": [
-          "deep space galaxies"
-        ],
-        "must": [],
-        "avoid": [],
-        "title_must": [],
-        "kind": "photo",
-        "mood": false
-      }
-    },
-    {
-      "id": 16,
       "chapter": "outro",
-      "text": "Hubble ki kahani sirf door ki galaxies dekhne ki nahi hai. Yeh ek aise scientific mission ki kahani hai jiski galti ko sudhaara gaya, aur jisne hamari nazar universe ke ateet tak pahucha di.",
+      "text": "Shuruat mein ek galat mirror ne mission ko rokne ki dhamki di thi. Lekin repair aur upgrades ke baad wahi telescope universe ki samajh badhata raha. Uski kahani engineering mein chhupe ek sabak par khatam hoti hai.",
       "show": {
         "type": "footage",
-        "scene": "Hubble ki Earth orbit se door jaati cinematic asli footage aur deep field image",
+        "scene": "Hubble ki asli photograph Earth ke curved horizon ke upar, phir uski captured deep space galaxy images ka montage.",
         "data": ""
       },
       "visual": {
         "keywords": [
-          "Hubble over Earth",
-          "Hubble Space Telescope orbit",
-          "Hubble deployed Discovery"
+          "Hubble telescope orbit",
+          "Hubble deep field"
         ],
         "must": [],
         "avoid": [
-          "artist concept"
+          "James Webb",
+          "cartoon"
         ],
-        "title_must": [],
+        "title_must": [
+          "Hubble"
+        ],
         "kind": "photo",
         "mood": false
       }
