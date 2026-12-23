@@ -16,7 +16,8 @@ WIKI_API = "https://commons.wikimedia.org/w/api.php"
 MAX_PER_BEAT = 40
 MIN_NASA_OK = 2  # real beat mein isse kam NASA mile to stock se bharo
 
-# Real (Voyager) beats par apne aap lagte hain (title, tags, description mein)
+# Real beats par apne aap lagte hain (title, tags, description mein).
+# Jo shabd beat ke apne keywords/title_must mein ho, wo yahan se hat jaata hai.
 GLOBAL_AVOID = ["patch", "crew-11", "crew 11", "artemis", "hubble", "logo", "sls",
                 "solar sail", "kuiper", "sedna", "transneptunian", "ibex"]
 # Real beats: sirf title mein ye aaye to hata do (anya mission ki photo)
@@ -312,8 +313,12 @@ def main(video_id):
         keywords = kw_list(v.get("keywords"))
         # must: sirf list ho to filter. Lambi text line filter nahi banti.
         must = as_list(v["must"]) if isinstance(v.get("must"), list) else []
-        avoid = as_list(v.get("avoid")) + GLOBAL_AVOID + ["voyager 2"]
         title_must = as_list(v.get("title_must"))
+        # Beat ke apne keywords/title_must mein jo naam ho (jaise Hubble), use block mat karo
+        own = " ".join(keywords + title_must).lower()
+        base_avoid = [a for a in GLOBAL_AVOID if not has(a, own)]
+        real_title_avoid = [a for a in REAL_TITLE_AVOID if not has(a, own)]
+        avoid = as_list(v.get("avoid")) + base_avoid + ["voyager 2"]
         # Keyword mein Voyager hai to title/description/tags mein Voyager (apne aap)
         text_must = []
         if not title_must and any("voyager" in k.lower() for k in keywords):
@@ -335,18 +340,18 @@ def main(video_id):
             print(f"Beat {beat['id']}: {len(ranked)} stock ({show_type})")
         else:
             for kw in keywords:
-                add(search_nasa(kw, kind, must, avoid, title_must, text_must, REAL_TITLE_AVOID))
+                add(search_nasa(kw, kind, must, avoid, title_must, text_must, real_title_avoid))
             # kuch nahi mila: photo+video dono mein dhundho
             if not found and kind != "any":
                 print(f"  beat {beat['id']}: {kind} nahi mila, photo+video try")
                 for kw in keywords:
-                    add(search_nasa(kw, "any", must, avoid, title_must, text_must, REAL_TITLE_AVOID))
+                    add(search_nasa(kw, "any", must, avoid, title_must, text_must, real_title_avoid))
             # phir bhi nahi: chhota keyword (baaki filters ab bhi lagte hain)
             if not found:
                 print(f"  beat {beat['id']}: chhota keyword try")
                 for kw in keywords:
                     short = " ".join(kw.split()[:2])
-                    add(search_nasa(short, "any", [], avoid, title_must, text_must, REAL_TITLE_AVOID))
+                    add(search_nasa(short, "any", [], avoid, title_must, text_must, real_title_avoid))
             ranked = sorted(found.values(), key=lambda c: -c["score"])[:MAX_PER_BEAT]
             # NASA se bahut kam mila: stock se bharo
             if len(ranked) < MIN_NASA_OK:
