@@ -15,23 +15,27 @@ NASA_SEARCH = "https://images-api.nasa.gov/search"
 WIKI_API = "https://commons.wikimedia.org/w/api.php"
 MAX_PER_BEAT = 40
 MIN_NASA_OK = 2  # real beat mein isse kam NASA mile to stock se bharo
+STOCK_TOP = 40   # har source se kitne stock candidates rakhne hain
 
 # Real beats par apne aap lagte hain (title, tags, description mein).
 # Jo shabd beat ke apne keywords/title_must mein ho, wo yahan se hat jaata hai.
 GLOBAL_AVOID = ["patch", "crew-11", "crew 11", "artemis", "hubble", "logo", "sls",
                 "solar sail", "kuiper", "sedna", "transneptunian", "ibex"]
-# Real beats: sirf title mein ye aaye to hata do (anya mission ki photo)
+# Real beats: sirf title mein ye aaye to hata do (anya mission ki photo, log ki photo)
 REAL_TITLE_AVOID = ["messenger", "apollo", "cassini", "starfield", "kraken", "ligeia",
-                    "new horizons", "juno", "n/a"]
+                    "new horizons", "juno", "n/a", "conference", "pilot", "commander",
+                    "portrait", "pose", "poses", "panel", "press"]
 # Stock par halka filter (Hubble/Webb ki nebula photo yahan theek hain)
 STOCK_AVOID = ["patch", "crew-11", "crew 11", "artemis", "logo", "sls", "astronaut",
                "rocket"]
-# Stock mein ye shabd title mein aaye to hata do (chart, map, game, purane chhape sketch)
+# Stock mein ye shabd title mein aaye to hata do (chart, map, game, poster, log, model)
 STOCK_TITLE_AVOID = ["chart", "diagram", "map", "maps", "comparison", "scale", "montage",
                      "engraving", "plate", "viewed", "eclipse", "official", "infographic",
                      "moons", "poster", "sketch", "drawing", "spectrum", "graph",
                      "untangled", "mixer", "projection", "starfield", "game", "screenshot",
-                     "menu", "creator", "hangar", "n/a"]
+                     "menu", "creator", "hangar", "n/a", "network", "antenna", "antennas",
+                     "model", "skylab", "tracing", "history", "legacy", "proxies",
+                     "conference", "pilot", "press", "portrait"]
 # Title mein ye text aaye to hata do (text card, talk, log, news, anya mission)
 GLOBAL_TITLE_SUBSTR = ["?", "segment", "introduction to", "sciencecast", "@nasa",
                        "this week", "interview", "briefing", "anniversary", "museum",
@@ -45,7 +49,9 @@ WIKI_BAD_CAT = ["video game", "video games", "screenshot", "screenshots", "games
                 "cartoon", "logo", "posters"]
 # Stock queries (beat ke hisaab se ghoomte hain, taaki sab beats mein ek jaisa na aaye)
 STOCK_POOL = ["deep space stars", "nebula", "galaxy", "earth from space",
-              "solar system planets", "milky way", "sun corona", "starfield"]
+              "solar system planets", "milky way", "sun corona", "starfield",
+              "star cluster", "supernova remnant", "jupiter planet", "saturn rings",
+              "moon surface", "night sky stars"]
 
 session = requests.Session()
 session.headers["User-Agent"] = "new-repo-media/1.0 (video project; GitHub Actions)"
@@ -111,7 +117,9 @@ def passes(title, desc, tags, must, avoid, title_must, text_must=(), title_avoid
         return False
     if not all(has(m, full) for m in text_must):
         return False
-    if not all(has(m, title) for m in title_must):
+    # title_must: ab title, description aur tags, teeno mein dekhte hain
+    # (servicing mission jaisi photos ke title mein aksar mission ka naam nahi hota)
+    if not all(has(m, full) for m in title_must):
         return False
     for a in avoid:
         if a.lower() == "voyager 2":
@@ -279,7 +287,8 @@ def interleave(*lists):
 def stock_candidates(idx, keywords, avoid, key):
     """Stock: Pixabay + NASA generic + Wikimedia, ek-ek karke mix."""
     queries = [k for k in keywords[:1] if "voyager" not in k.lower()]
-    queries += [STOCK_POOL[(idx + j) % len(STOCK_POOL)] for j in range(3)]
+    n = len(STOCK_POOL)
+    queries += [STOCK_POOL[(idx * 3 + j) % n] for j in range(3)]
     av = STOCK_AVOID + avoid
     av_title = av + STOCK_TITLE_AVOID
     pix, nasa, wiki = {}, {}, {}
@@ -293,7 +302,7 @@ def stock_candidates(idx, keywords, avoid, key):
             wiki[c["source_id"]] = max(c, wiki.get(c["source_id"], c), key=lambda z: z["score"])
 
     def top(d):
-        return sorted(d.values(), key=lambda c: -c["score"])[:15]
+        return sorted(d.values(), key=lambda c: -c["score"])[:STOCK_TOP]
 
     return interleave(top(pix), top(nasa), top(wiki))
 
@@ -336,7 +345,7 @@ def main(video_id):
 
         if stock_beat:
             ranked = [c for c in stock_candidates(idx, keywords, as_list(v.get("avoid")), key)
-                      if c["source_id"] not in blocked][:MAX_PER_BEAT]
+                      if c["source_id"] not in blocked][:MAX_PER_BEAT * 2]
             print(f"Beat {beat['id']}: {len(ranked)} stock ({show_type})")
         else:
             for kw in keywords:
@@ -357,7 +366,7 @@ def main(video_id):
             if len(ranked) < MIN_NASA_OK:
                 print(f"  beat {beat['id']}: NASA kam ({len(ranked)}), stock se bharte hain")
                 ranked += [c for c in stock_candidates(idx, keywords, as_list(v.get("avoid")), key)
-                           if c["source_id"] not in blocked][:15]
+                           if c["source_id"] not in blocked][:40]
             print(f"Beat {beat['id']}: {len(ranked)} candidates (real)")
         result.append({"beat_id": beat["id"], "mood": stock_beat, "candidates": ranked})
 
