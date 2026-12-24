@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 
-from PIL import Image, ImageChops, ImageDraw, ImageOps
+from PIL import Image, ImageDraw, ImageOps, ImageChops
 
 from scout import ROOT, get_json, session
 
@@ -22,6 +22,10 @@ MAX_PHOTO_MB, MAX_VIDEO_MB = 60, 60
 # Photo ka w/h: isse zyada lambi ya patli ho to reject (patti jaisi)
 REAL_MAX_RATIO, STOCK_MAX_RATIO, MIN_RATIO = 3.5, 3.0, 0.4
 DUP_BITS = 8  # 64 mein se itne bits tak ka farak = duplicate
+# Pixel is value se neeche = bahut dark; itna hissa dark ho to frame kaala
+DARK_PIXEL, DARK_SHARE = 32, 0.98
+# Title mein ye shabd ho to logo / card maana jayega
+LOGO_WORDS = re.compile(r"\b(logo|insignia|emblem|mission patch|title card|bumper)\b", re.I)
 
 
 def nasa_urls(c):
@@ -105,34 +109,55 @@ def video_thumb(path, ts=1.0):
         return None
 
 
-def mean_bright(g):
+def small_gray(img):
+    return img.convert("L").resize((160, 90))
+
+
+def is_dark(g):
     px = g.tobytes()
-    return sum(px) / len(px)
+    return sum(1 for p in px if p < DARK_PIXEL) / len(px) >= DARK_SHARE
+
+
+def is_flat_card(g):
+    """Ek hi rang ke (non-dark) background wala frame: logo ya text card."""
+    hist = g.histogram()
+    peak = max(range(256), key=hist.__getitem__)
+    share = sum(hist[max(peak - 6, 0):peak + 7]) / sum(hist)
+    return peak >= DARK_PIXEL and share > 0.75
 
 
 def bad_video(path, dur, first):
-    """Khali safed/kaali screen ya ruki hui (text card jaisi) video pehchanta hai."""
-    g1 = first.convert("L").resize((64, 36))
-    px = list(g1.tobytes())
-    if sum(1 for p in px if p > 235) / len(px) > 0.8:
-        return "safed khali screen"
-    # 4 jagah se frame lekar dekho: sab kaale hon to reject
-    frames = [g1]
-    for frac in (0.25, 0.5, 0.75):
+    """Kaali, safed, logo/card ya ruki hui video pehchanta hai."""
+    frames = []
+    for frac in (0.1, 0.3, 0.5, 0.7, 0.9):
         f = video_thumb(path, round(dur * frac, 1))
         if f is not None:
-            frames.append(f.convert("L").resize((64, 36)))
-    if all(mean_bright(g) < 12 for g in frames):
+            frames.append(small_gray(f))
+    if not frames:
+        frames = [small_gray(first)]
+    half = len(frames) // 2 + 1
+    # contact sheet wala frame ya zyadatar frames kaale = reject
+    if is_dark(small_gray(first)) or sum(map(is_dark, frames)) >= half:
         return "kaali screen"
+    px = small_gray(first).tobytes()
+    if sum(1 for p in px if p > 235) / len(px) > 0.8:
+        return "safed khali screen"
+    if sum(map(is_flat_card, frames)) >= half:
+        return "logo ya text card video"
     if len(frames) > 1:
-        last = frames[-1]
-        diff = list(ImageChops.difference(g1, last).tobytes())
-        if sum(diff) / len(diff) < 1.5:
+        diffs = []
+        for f in frames[1:]:
+            d = ImageChops.difference(frames[0], f).tobytes()
+            diffs.append(sum(d) / len(d))
+        if max(diffs) < 1.5:
             return "ruki hui video (text card jaisi)"
     return None
 
 
 def try_candidate(c, dest_stem, seen, min_w, min_vw, max_ratio):
+    if LOGO_WORDS.search(c.get("title") or ""):
+        print(f"    - {c['source_id']}: title mein logo/card, reject")
+        return None
     urls = c.get("urls") or nasa_urls(c)
     if not urls:
         print(f"    - {c['source_id']}: koi {c['kind']} link nahi mila")
