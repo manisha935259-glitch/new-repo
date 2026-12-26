@@ -1,0 +1,40 @@
+name: Director
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: video id
+        required: true
+        default: hubble-telescope
+      beats:
+        description: kitne beats (0 = poora video)
+        required: true
+        default: '5'
+permissions:
+  contents: write
+jobs:
+  director:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install pillow
+      - run: python pipeline/director/director.py "$VIDEO_ID" "$BEATS"
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
+          BEATS: ${{ inputs.beats }}
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add src/videos
+          git diff --cached --quiet || git commit -m "Director: $VIDEO_ID"
+          git pull --rebase
+          git push
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
