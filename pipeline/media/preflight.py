@@ -36,7 +36,7 @@ MAX_SIDE = 3840
 MIN_VIDEO_SEC = gate.MIN_VIDEO_SEC
 MAX_PHOTO_MB, MAX_VIDEO_MB = 60, 60
 REAL_MAX_RATIO, STOCK_MAX_RATIO, MIN_RATIO = 3.5, 3.0, 0.4
-DUP_BITS = 8
+DUP_BITS = 4  # 64 mein se itne bits tak = duplicate (space photos mein shor kam)
 DARK_PIXEL, DARK_SHARE = 32, 0.98
 VISION_MAX = int(os.environ.get("VISION_MAX") or 70)   # ek run mein itni vision calls
 VISION_WAIT = float(os.environ.get("VISION_WAIT") or 4)  # free tier gap (sec)
@@ -181,9 +181,19 @@ def ocr_gate(frames):
 
 
 class Gate:
-    """Ek run ke counters: vision calls, cache."""
+    """Ek run ke counters + committed verdict cache."""
 
-    def __init__(self):
+    def __init__(self, cache_path=None):
+        self.cache_path = Path(cache_path) if cache_path else None
+        self.persist = {}
+        if self.cache_path and self.cache_path.exists():
+            try:
+                self.persist = json.loads(self.cache_path.read_text("utf-8"))
+            except ValueError:
+                self.persist = {}
+        self.stats = {"calls": 0, "pass": 0, "fail": 0, "unchecked": 0, "last_error": "",
+                      "off_reason": ""}
+        self.fails = 0
         self.key = os.environ.get("GEMINI_KEY", "").strip()
         self.model = (os.environ.get("GEMINI_VISION_MODEL")
                       or os.environ.get("GEMINI_MODEL") or "gemini-3.8-flash")
@@ -200,27 +210,45 @@ class Gate:
             return "UNCHECKED", f"vision budget khatam ({VISION_MAX})"
         return None, None
 
-    def vision(self, img, beat_text, cls):
+    def vision(self, img, beat_text, cls, file_md5=""):
         st, why = self.status()
         if st:
             return st, why
-        h = hashlib.md5(img.convert("RGB").resize((160, 90)).tobytes()).hexdigest()
-        if h in self.cache:
-            return self.cache[h]
+        # committed cache: ek hi file par dobara vision call nahi
+        if file_md5 and file_md5 in self.persist:
+            c = self.persist[file_md5]
+            return c.get("status", "UNCHECKED"), c.get("note", "cache")
         if self.calls:
             time.sleep(VISION_WAIT)
         st, why = gate.vision_check(img, beat_text, cls, self.key, self.model)
         self.calls += 1
-        self.cache[h] = (st, why)
+        self.stats["calls"] += 1
+        self.stats["last_error"] = why[:120]
+        if st == "UNCHECKED":
+            self.fails += 1
+            if self.fails >= 6 and not self.off:
+                self.off = True
+                self.stats["off_reason"] = "vision service lagataar fail: " + why[:80]
+                print("  ! vision service kaam nahi kar rahi, aage sirf deterministic rules")
+        else:
+            self.fails = 0
+        key = {"PASS": "pass", "FAIL": "fail"}.get(st, "unchecked")
+        self.stats[key] += 1
+        if file_md5 and st in ("PASS", "FAIL"):
+            self.persist[file_md5] = {"status": st, "note": why[:160]}
         return st, why
 
+    def save(self):
+        if self.cache_path:
+            self.cache_path.write_text(json.dumps(self.persist, indent=1), "utf-8")
 
-def judge_photo(img, c, cls, beat_text, g):
+
+def judge_photo(img, c, cls, beat_text, g, file_md5=""):
     """(ok, reasons, gate_status, extra)"""
     txt_st, txt_why = ocr_gate([img])
     if txt_st == "FAIL":
         return False, [txt_why], "FAIL", {}
-    v_st, v_why = g.vision(img, beat_text, cls)
+    v_st, v_why = g.vision(img, beat_text, cls, file_md5)
     if v_st == "FAIL":
         return False, [v_why], "FAIL", {}
     status = "PASS" if (txt_st == "PASS" and v_st == "PASS") else "UNCHECKED"
@@ -229,7 +257,7 @@ def judge_photo(img, c, cls, beat_text, g):
                                                         "vision_note": v_why[:120]}
 
 
-def judge_video(path, dur, cls, beat_text, g):
+def judge_video(path, dur, cls, beat_text, g, file_md5=""):
     frames = video_frames(path, dur)
     why = bad_video(frames, frames[0] if frames else None)
     if why:
@@ -240,7 +268,7 @@ def judge_video(path, dur, cls, beat_text, g):
     mid = frames[len(frames) // 2] if frames else None
     if mid is None:
         return False, ["video frames nahi mile"], "FAIL", {}
-    v_st, v_why = g.vision(mid, beat_text, cls)
+    v_st, v_why = g.vision(mid, beat_text, cls, file_md5)
     if v_st == "FAIL":
         return False, [v_why], "FAIL", {}
     status = "PASS" if (txt_st == "PASS" and v_st == "PASS") else "UNCHECKED"
@@ -294,7 +322,7 @@ def check_candidate(c, cls, beat_text, g, seen, seen_titles, stage, num, must=()
             if info[2] < MIN_VIDEO_SEC:
                 tmp.unlink(missing_ok=True)
                 return False, {"reason": f"video {info[2]:.1f}s chhoti"}
-            ok, reasons, status, extra = judge_video(tmp, info[2], cls, beat_text, g)
+            ok, reasons, status, extra = judge_video(tmp, info[2], cls, beat_text, g, md5)
             if not ok:
                 tmp.unlink(missing_ok=True)
                 return False, {"reason": "; ".join(reasons)}
@@ -320,7 +348,7 @@ def check_candidate(c, cls, beat_text, g, seen, seen_titles, stage, num, must=()
         tkey = norm_title(c.get("title")) if c.get("source") in ("nasa", "wikimedia") else ""
         if tkey and tkey in seen_titles:
             return False, {"reason": "duplicate title"}
-        ok, reasons, status, extra = judge_photo(img, c, cls, beat_text, g)
+        ok, reasons, status, extra = judge_photo(img, c, cls, beat_text, g, md5)
         if not ok:
             return False, {"reason": "; ".join(reasons)}
         img.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
@@ -351,7 +379,7 @@ def recheck_existing(entry, cls, beat_text, g):
             return False, {"reason": "video padh nahi paye"}
         if info[0] < MIN_VIDEO_W:
             return False, {"reason": f"video {info[0]}px < {MIN_VIDEO_W}px"}
-        ok, reasons, status, extra = judge_video(path, info[2], cls, beat_text, g)
+        ok, reasons, status, extra = judge_video(path, info[2], cls, beat_text, g, entry.get("md5", ""))
         if not ok:
             return False, {"reason": "; ".join(reasons)}
         return True, {"status": status, "gates": extra, "width": info[0], "height": info[1]}
@@ -361,7 +389,7 @@ def recheck_existing(entry, cls, beat_text, g):
         return False, {"reason": "photo padhi nahi gayi"}
     if img.width < MIN_W:
         return False, {"reason": f"photo {img.width}px < {MIN_W}px"}
-    ok, reasons, status, extra = judge_photo(img, entry, cls, beat_text, g)
+    ok, reasons, status, extra = judge_photo(img, entry, cls, beat_text, g, entry.get("md5", ""))
     if not ok:
         return False, {"reason": "; ".join(reasons)}
     return True, {"status": status, "gates": extra, "width": img.width, "height": img.height}
@@ -401,7 +429,7 @@ def main(video_id):
     shutil.rmtree(stage, ignore_errors=True)
     stage.mkdir(parents=True)
 
-    g = Gate()
+    g = Gate(ROOT / "src/videos" / video_id / "vision_cache.json")
     seen = {"md5": set(), "phash": []}
     seen_titles = set()
     index, cells, missing, changed, kept = [], [], [], [], []
@@ -451,7 +479,8 @@ def main(video_id):
                 pass
             got += 1
             kept.append(e["file"])
-            index.append({**e, "file": f"videos/{video_id}/media/{dest.name}",
+            idx_md5 = hashlib.md5(dest.read_bytes()).hexdigest()
+            index.append({**e, "file": f"videos/{video_id}/media/{dest.name}", "md5": idx_md5,
                           "width": info["width"], "height": info["height"],
                           "gate": info["status"], "gates": info["gates"]})
             thumb = video_thumb(dest) if e.get("kind") == "video" else open_photo(dest.read_bytes())
@@ -480,7 +509,7 @@ def main(video_id):
                 "width": info["width"], "height": info["height"],
                 "source": c["source"], "source_id": c["source_id"],
                 "url": gate.page_url(c), "license": gate.license_for(c),
-                "gate": info["status"], "gates": info["gates"],
+                "gate": info["status"], "gates": info["gates"], "md5": info["md5"],
                 **({"duration": info["duration"]} if "duration" in info else {}),
             })
             if info.get("thumb") is not None:
@@ -503,6 +532,7 @@ def main(video_id):
             shutil.move(str(p), str(media / p.name))
     shutil.rmtree(stage, ignore_errors=True)
 
+    g.save()
     index_path.write_text(json.dumps(index, indent=2, ensure_ascii=False), "utf-8")
     rejects_path.write_text(json.dumps(rejects, indent=2, ensure_ascii=False), "utf-8")
     contact_sheets(cells, out)
@@ -513,6 +543,9 @@ def main(video_id):
     (ROOT / "src/videos" / video_id / "media_gate.json").write_text(json.dumps({
         "script_md5": sha, "files": len(index), "pass": passed, "unchecked": unchecked,
         "rejects": len(rejects), "missing_beats": missing,
+        "vision": g.stats, "vision_cache": len(g.persist),
+        "ocr": "available" if gate.ocr_words(Image.new("RGB", (80, 40), (0, 0, 0))) is not None else "missing",
+        "vision_model": g.model,
     }, indent=2), "utf-8")
 
     lines = [

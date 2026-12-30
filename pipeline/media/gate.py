@@ -27,9 +27,11 @@ PROOF, MOOD = "proof", "mood"
 MIN_PHOTO_W, MIN_VIDEO_W = 1600, 1280
 MIN_VIDEO_SEC = 3.0
 OCR_FRAMES = (0.1, 0.3, 0.5, 0.7, 0.9)  # video ke 5 frames
-OCR_MIN_WORDS = 3  # ek frame mein itne bade shabd = burned-in text
+OCR_MIN_WORDS = 3  # ek frame mein itne bharosemand shabd = burned-in text
+OCR_MIN_CONF = 70  # tesseract confidence isse kam = shor
 OCR_WORD_LEN = 3
-VISION_MAX_SIDE = 1024  # vision ko isse bada frame nahi bhejte
+VISION_MAX_SIDE = 768  # vision ko isse bada frame nahi bhejte
+VISION_TRIES = 4  # 429/5xx/timeout par dobara
 
 # Title / metadata wale reject shabd (case ignore)
 BAD_TITLE = re.compile(
@@ -89,16 +91,30 @@ def pixabay_ai(tags):
 
 
 def ocr_words(img):
-    """Frame ke shabd. OCR na ho to None (UNCHECKED, PASS nahi)."""
+    """Frame ke bharosemand shabd. OCR na ho to None (UNCHECKED, PASS nahi).
+
+    Space photos par tesseract shor (dhundhle dhabbe) ko bhi shabd samajh
+    leta hai, isliye sirf high-confidence shabd ginte hain - asli title card
+    saaf text deta hai, shor nahi.
+    """
     try:
         import pytesseract
     except ImportError:
         return None
     try:
-        txt = pytesseract.image_to_string(img, config="--psm 11")
+        data = pytesseract.image_to_data(img, config="--psm 11",
+                                         output_type=pytesseract.Output.DICT)
     except Exception:
         return None
-    words = [w for w in re.findall(r"[A-Za-z]{%d,}" % OCR_WORD_LEN, txt)]
+    words = []
+    for txt, conf in zip(data.get("text", []), data.get("conf", [])):
+        w = (txt or "").strip()
+        try:
+            c = float(conf)
+        except (TypeError, ValueError):
+            c = -1
+        if c >= OCR_MIN_CONF and len(re.findall(r"[A-Za-z]", w)) >= OCR_WORD_LEN:
+            words.append(w)
     return words
 
 
@@ -156,16 +172,27 @@ def vision_check(img, beat_text, cls, key, model, timeout=90):
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0},
     }
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-    try:
-        import requests
-        r = requests.post(url, headers={"x-goog-api-key": key, "Content-Type": "application/json"},
-                          json=body, timeout=timeout)
-    except Exception as e:  # network
-        return "UNCHECKED", f"vision call fail: {type(e).__name__}"
-    if r.status_code != 200:
-        if r.status_code in (429, 403):
-            return "UNCHECKED", f"vision quota/limit (HTTP {r.status_code})"
+    import time as _t
+    r = None
+    last = "vision call fail"
+    for attempt in range(VISION_TRIES):
+        try:
+            import requests
+            r = requests.post(url, headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+                              json=body, timeout=timeout)
+        except Exception as e:  # network / timeout
+            last = f"vision call fail: {type(e).__name__}"
+            _t.sleep(8 * (attempt + 1))
+            continue
+        if r.status_code == 200:
+            break
+        if r.status_code in (429, 500, 502, 503, 504):
+            last = f"vision HTTP {r.status_code}"
+            _t.sleep(15 * (attempt + 1))
+            continue
         return "UNCHECKED", f"vision HTTP {r.status_code}"
+    if r is None or r.status_code != 200:
+        return "UNCHECKED", last
     try:
         part = r.json()["candidates"][0]["content"]["parts"][0]["text"]
         data = json.loads(part)
