@@ -15,6 +15,10 @@ on:
         description: "Sirf review sheet banao (jaise 1,2,12). Khali = normal media run"
         required: false
         default: ""
+      review_queries:
+        description: 'Review ke naye search shabd: {"12":"q1|q2"}'
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -26,6 +30,7 @@ jobs:
       VIDEO_ID: ${{ inputs.video_id }}
       PER_BEAT: ${{ inputs.per_beat }}
       REVIEW_BEATS: ${{ inputs.review_beats }}
+      REVIEW_QUERIES: ${{ inputs.review_queries }}
       PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
       GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
       VISION_MAX: "45"
@@ -53,7 +58,7 @@ jobs:
 
       - name: Shortlist review sheet
         if: inputs.review_beats != ''
-        run: python pipeline/media/shortlist.py "$VIDEO_ID" "$REVIEW_BEATS"
+        run: python pipeline/media/shortlist.py "$VIDEO_ID" "$REVIEW_BEATS" "$REVIEW_QUERIES"
 
       - name: Commit review sheets
         if: inputs.review_beats != ''

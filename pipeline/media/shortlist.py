@@ -48,8 +48,12 @@ def grab(url):
         return None
 
 
-def beat_candidates(beat, limit):
-    """scout ke wahi rules, sirf review ke liye."""
+def beat_candidates(beat, limit, override=None):
+    """scout ke wahi rules, sirf review ke liye.
+
+    override = naye search shabd (pipe se alag), taaki galat subject wale
+    shots ke liye behtar candidates dekh sakein.
+    """
     v = beat.get("visual") or {}
     cls = gate.beat_class(beat)
     keywords = scout.kw_list(v.get("keywords"))
@@ -57,7 +61,8 @@ def beat_candidates(beat, limit):
     avoid = scout.as_list(v.get("avoid")) + ["voyager 2"]
     scene = str((beat.get("show") or {}).get("scene") or "")
     text = str(beat.get("text") or "")
-    queries = scout.alt_queries(keywords, title_must, text + " " + scene)
+    queries = [q.strip() for q in (override or "").split("|") if q.strip()] \
+        or scout.alt_queries(keywords, title_must, text + " " + scene)
     found = {}
     for q in queries:
         for c in scout.search_nasa(q, "any", [], avoid, title_must):
@@ -93,18 +98,19 @@ def sheet(img_rows, path, beat_num):
     canvas.save(path, quality=88)
 
 
-def main(video_id, beats_arg):
+def main(video_id, beats_arg, queries_json=""):
     script = json.loads((ROOT / "src/videos" / video_id / "script.json").read_text("utf-8"))
     beats = {re.sub(r"\D", "", str(b["id"])): b for b in script["beats"]}
     out_dir = ROOT / "reports/shortlist"
     out_dir.mkdir(parents=True, exist_ok=True)
     wanted = [b.strip() for b in beats_arg.split(",") if b.strip()]
+    overrides = json.loads(queries_json) if queries_json.strip() else {}
     for num in wanted:
         beat = beats.get(num)
         if not beat:
             print(f"beat {num} script mein nahi")
             continue
-        cls, cands = beat_candidates(beat, MAX_PER_BEAT)
+        cls, cands = beat_candidates(beat, MAX_PER_BEAT, overrides.get(num))
         print(f"Beat {num} ({cls}): {len(cands)} candidates")
         rows, meta = [], []
         for i, c in enumerate(cands, 1):
@@ -127,4 +133,5 @@ def main(video_id, beats_arg):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "")
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "",
+         sys.argv[3] if len(sys.argv) > 3 else "")
