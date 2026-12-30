@@ -52,6 +52,13 @@ jobs:
       - name: Preflight
         run: python pipeline/media/preflight.py "$VIDEO_ID"
 
+      - name: Preflight (naye search shabd)
+        run: |
+          if python pipeline/media/round2_needed.py "$VIDEO_ID"; then
+            SCOUT_ROUND=2 python pipeline/media/scout.py "$VIDEO_ID"
+            python pipeline/media/preflight.py "$VIDEO_ID"
+          fi
+
       - name: Contact sheet
         if: always()
         uses: actions/upload-artifact@v4
