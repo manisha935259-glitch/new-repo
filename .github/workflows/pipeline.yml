@@ -30,6 +30,10 @@ on:
         description: "Voice: is run mein kitne naye beats (limit 1-10)"
         required: false
         default: "5"
+      stills_frames:
+        description: "Kaun se frames ke stills (comma se, khali = default 300,940,1620)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -48,6 +52,7 @@ jobs:
       MAX_CALLS: ${{ github.event.inputs.max_calls || '5' }}
       RESOLUTION: ${{ github.event.inputs.resolution || 'half' }}
       VIDEO_ID_IN: ${{ github.event.inputs.video_id || '' }}
+      STILLS_FRAMES: ${{ github.event.inputs.stills_frames || '300,940,1620' }}
       # vision sirf thoda: voice ka quota bacha rahe, baaki agle cron run mein
       VISION_MAX: "6"
       VISION_WAIT: "7"
@@ -135,7 +140,7 @@ jobs:
             echo "--- proof stills (report ke liye)"
             mkdir -p "reports/stills"
             : > "reports/stills/$ID-stills.log"
-            for F in 300 940 1620; do
+            for F in $(echo "$STILLS_FRAMES" | tr ',' ' '); do
               if npx remotion still src/index.ts "video-$ID" \
                    "reports/stills/$ID-frame-$F.png" --frame="$F"; then
                 echo "frame $F: ok" >> "reports/stills/$ID-stills.log"
