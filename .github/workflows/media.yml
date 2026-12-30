@@ -23,8 +23,8 @@ jobs:
       PER_BEAT: ${{ inputs.per_beat }}
       PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
       GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
-      VISION_MAX: "140"
-      VISION_WAIT: "3"
+      VISION_MAX: "25"
+      VISION_WAIT: "2"
     steps:
       - uses: actions/checkout@v4
 
@@ -45,42 +45,6 @@ jobs:
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
 
 
-      - name: Vision probe (temporary)
-        run: |
-          python - <<'PROBE'
-          import base64, io, json, os, requests
-          from PIL import Image
-          key = os.environ.get("GEMINI_KEY","").strip()
-          out = {"key_present": bool(key)}
-          buf = io.BytesIO(); Image.new("RGB",(64,64),(20,20,60)).save(buf,"JPEG")
-          img64 = base64.b64encode(buf.getvalue()).decode()
-          cases = {}
-          for model in ("gemini-3.8-flash",):
-              for name, parts, cfg in (
-                  ("text", [{"text":"say ok"}], {}),
-                  ("text_json", [{"text":"say ok"}], {"responseMimeType":"application/json"}),
-                  ("image", [{"text":"what colour is this?"},
-                             {"inlineData":{"mimeType":"image/jpeg","data":img64}}], {}),
-                  ("image_json", [{"text":"answer JSON"}, {"inlineData":{"mimeType":"image/jpeg","data":img64}}],
-                   {"responseMimeType":"application/json"}),
-                  ("image_768", [{"text":"what colour is this?"},
-                             {"inlineData":{"mimeType":"image/jpeg","data":img64}}],
-                   {"responseMimeType":"application/json","temperature":0}),
-              ):
-                  url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-                  body = {"contents":[{"role":"user","parts":parts}], "generationConfig": cfg}
-                  try:
-                      r = requests.post(url, headers={"x-goog-api-key":key,"Content-Type":"application/json"},
-                                        json=body, timeout=60)
-                      try: msg = json.dumps(r.json().get("error",{}))[:220]
-                      except ValueError: msg = r.text[:220]
-                      cases[f"{name}"] = {"status": r.status_code, "msg": msg}
-                  except Exception as e:
-                      cases[f"{name}"] = {"status": 0, "msg": type(e).__name__}
-          out["cases"] = cases
-          open(f"src/videos/{os.environ['VIDEO_ID']}/vision_probe.json","w").write(json.dumps(out, indent=2))
-          print(json.dumps(out, indent=2)[:1200])
-          PROBE
 
       - name: Scout
         run: python pipeline/media/scout.py "$VIDEO_ID"
@@ -102,8 +66,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A "public/videos/$VIDEO_ID" "src/videos/$VIDEO_ID/media_index.json" \
-            "src/videos/$VIDEO_ID/media_rejects.json" "src/videos/$VIDEO_ID/media_gate.json" \
-            "src/videos/$VIDEO_ID/vision_probe.json"
+            "src/videos/$VIDEO_ID/media_rejects.json" "src/videos/$VIDEO_ID/media_gate.json"
           git diff --cached --quiet && exit 0
           git commit -m "media: $VIDEO_ID"
           git pull --rebase

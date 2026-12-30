@@ -78,6 +78,34 @@ def official_ok(c, cls):
     return False
 
 
+# Mission/subject naam (hubble, sts, voyager...) match karne layak hain,
+# sirf generic English aur file-type shabd chhodte hain.
+SUBJECT_STOP = {"from", "with", "over", "into", "that", "this", "and", "the", "for",
+                "are", "its", "their", "space", "nasa", "image", "images",
+                "video", "videos", "photo", "photos"}
+
+
+def keyword_words(keywords):
+    """Beat ke keywords ke asli shabd (chhote/generic chhod ke)."""
+    words = set()
+    for k in keywords or []:
+        for w in re.findall(r"[a-z]{4,}", str(k).lower()):
+            if w not in SUBJECT_STOP:
+                words.add(w)
+    return words
+
+
+def subject_ok(c, keywords):
+    """Deterministic subject check: title/tags mein beat ka koi shabd ho."""
+    words = keyword_words(keywords)
+    if not words:
+        return True, ""
+    text = (str(c.get("title") or "") + " " + str(c.get("credit") or "")).lower()
+    if any(w in text for w in words):
+        return True, ""
+    return False, "subject match nahi (chahiye: " + ", ".join(sorted(words)[:5]) + ")"
+
+
 def title_bad(title):
     t = str(title or "")
     if BAD_TITLE.search(t) or BAD_EXTRA.search(t):
@@ -221,10 +249,22 @@ def license_for(c):
 
 
 def page_url(c):
+    """Har file ka source page. Purani entry mein url na ho to source_id se banata hai."""
     src = str(c.get("source") or "").lower()
     sid = str(c.get("source_id") or "")
+    if c.get("url"):
+        return str(c["url"])
     if src == "nasa":
         return f"https://images.nasa.gov/details/{sid}"
     if src == "pixabay":
-        return str(c.get("page_url") or f"https://pixabay.com/ (id {sid})")
-    return str(c.get("page_url") or "")
+        if c.get("page_url"):
+            return str(c["page_url"])
+        num = re.sub(r"\D", "", sid)
+        kind = "videos" if sid.startswith("video") else "images"
+        return f"https://pixabay.com/{kind}/id-{num}/" if num else "UNKNOWN"
+    if c.get("page_url"):
+        return str(c["page_url"])
+    if src == "wikimedia":
+        num = re.sub(r"\D", "", sid)
+        return f"https://commons.wikimedia.org/?curid={num}" if num else "UNKNOWN"
+    return "UNKNOWN"

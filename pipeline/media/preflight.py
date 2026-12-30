@@ -38,7 +38,7 @@ MAX_PHOTO_MB, MAX_VIDEO_MB = 60, 60
 REAL_MAX_RATIO, STOCK_MAX_RATIO, MIN_RATIO = 3.5, 3.0, 0.4
 DUP_BITS = 4  # 64 mein se itne bits tak = duplicate (space photos mein shor kam)
 DARK_PIXEL, DARK_SHARE = 32, 0.98
-VISION_MAX = int(os.environ.get("VISION_MAX") or 70)   # ek run mein itni vision calls
+VISION_MAX = int(os.environ.get("VISION_MAX") or 25)   # ek run mein itni vision calls
 VISION_WAIT = float(os.environ.get("VISION_WAIT") or 4)  # free tier gap (sec)
 
 
@@ -226,7 +226,7 @@ class Gate:
         self.stats["last_error"] = why[:120]
         if st == "UNCHECKED":
             self.fails += 1
-            if self.fails >= 6 and not self.off:
+            if self.fails >= 3 and not self.off:
                 self.off = True
                 self.stats["off_reason"] = "vision service lagataar fail: " + why[:80]
                 print("  ! vision service kaam nahi kar rahi, aage sirf deterministic rules")
@@ -277,7 +277,7 @@ def judge_video(path, dur, cls, beat_text, g, file_md5=""):
                                                         "vision_note": v_why[:120]}
 
 
-def meta_reject(c, cls, must=()):
+def meta_reject(c, cls, must=(), keywords=()):
     """Title/official-source se pakde jaane wale reject."""
     bad = gate.title_bad(c.get("title"))
     if bad:
@@ -290,12 +290,15 @@ def meta_reject(c, cls, must=()):
         terms = [str(x) for x in (must or [])]
         if terms and not any(m.lower() in str(c.get("title") or "").lower() for m in terms):
             return "title mein subject nahi"
+    ok, why = gate.subject_ok(c, keywords)
+    if not ok:
+        return why
     return None
 
 
-def check_candidate(c, cls, beat_text, g, seen, seen_titles, stage, num, must=()):
+def check_candidate(c, cls, beat_text, g, seen, seen_titles, stage, num, must=(), keywords=()):
     """Ek candidate ko poora gate se guzaar ke (ok, info) deta hai."""
-    why = meta_reject(c, cls, must)
+    why = meta_reject(c, cls, must, keywords)
     if why:
         return False, {"reason": why}
     urls = c.get("urls") or nasa_urls(c)
@@ -363,7 +366,7 @@ def check_candidate(c, cls, beat_text, g, seen, seen_titles, stage, num, must=()
     return False, {"reason": "download fail"}
 
 
-def recheck_existing(entry, cls, beat_text, g):
+def recheck_existing(entry, cls, beat_text, g, keywords=()):
     """Pehle se maujood file ko dobara gate se guzaaro."""
     path = ROOT / "public" / entry["file"]
     if not path.exists():
@@ -371,6 +374,9 @@ def recheck_existing(entry, cls, beat_text, g):
     why = gate.title_bad(entry.get("title"))
     if why:
         return False, {"reason": f"title mein '{why}'"}
+    ok_sub, why_sub = gate.subject_ok(entry, keywords)
+    if not ok_sub:
+        return False, {"reason": why_sub}
     if not gate.official_ok({"source": entry.get("source"), "credit": entry.get("credit")}, cls):
         return False, {"reason": "proof beat par non-official source"}
     if entry.get("kind") == "video":
@@ -417,6 +423,8 @@ def main(video_id):
     beats = json.loads((out / "candidates.json").read_text("utf-8"))
     script = json.loads((ROOT / "src/videos" / video_id / "script.json").read_text("utf-8"))
     texts = {str(b["id"]): str(b.get("text") or "") for b in script["beats"]}
+    keywords = {re.sub(r"\D", "", str(b["id"])): (b.get("visual") or {}).get("keywords") or []
+                for b in script["beats"]}
     media = ROOT / "public/videos" / video_id / "media"
     index_path = ROOT / "src/videos" / video_id / "media_index.json"
     rejects_path = ROOT / "src/videos" / video_id / "media_rejects.json"
@@ -456,7 +464,7 @@ def main(video_id):
                 break
             if e.get("source_id") in rejected_ids:
                 continue
-            ok, info = recheck_existing(e, cls, text, g)
+            ok, info = recheck_existing(e, cls, text, g, keywords.get(num, []))
             if not ok:
                 add_reject(e, info["reason"], beat["beat_id"])
                 changed.append(e["file"])
@@ -480,6 +488,7 @@ def main(video_id):
             got += 1
             kept.append(e["file"])
             idx_md5 = hashlib.md5(dest.read_bytes()).hexdigest()
+            e = {**e, "url": gate.page_url(e), "license": gate.license_for(e)}
             index.append({**e, "file": f"videos/{video_id}/media/{dest.name}", "md5": idx_md5,
                           "width": info["width"], "height": info["height"],
                           "gate": info["status"], "gates": info["gates"]})
@@ -495,7 +504,7 @@ def main(video_id):
             if c.get("source_id") in rejected_ids:
                 continue
             ok, info = check_candidate(c, cls, text, g, seen, seen_titles, stage, num,
-                                       beat.get("title_must") or [])
+                                       beat.get("title_must") or [], keywords.get(num, []))
             if not ok:
                 add_reject(c, info["reason"], beat["beat_id"])
                 continue
