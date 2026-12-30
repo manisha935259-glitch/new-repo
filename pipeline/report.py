@@ -155,9 +155,15 @@ MARK_B = "<!-- pipeline:end -->"
 
 def update_status(video_id, total, vsec, problems):
     import datetime
+    import os
+    run = os.environ.get("GITHUB_RUN_ID", "")
     path = ROOT / "STATUS.md"
     text = path.read_text("utf-8") if path.exists() else "# STATUS\n"
-    block = [MARK_A, "", f"## Pipeline status (auto, {datetime.date.today().isoformat()})", "",
+    block = [MARK_A, "", f"## Pipeline status (auto, {datetime.date.today().isoformat()})", ""]
+    if run:
+        block += [f"- Last pipeline run: {run} "
+                  f"(github.com/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{run})", ""]
+    block += [
              f"- {video_id}: spec {total:.2f} sec, voice_full "
              f"{f'{vsec:.2f}' if vsec else 'MISSING'} sec, problems: "
              f"{len(problems)}",
