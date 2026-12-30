@@ -1,0 +1,10 @@
+{
+  "script_md5": "8a9381c2f089a6972fb4eaa4a1671ad8",
+  "files": 39,
+  "pass": 0,
+  "unchecked": 39,
+  "rejects": 244,
+  "missing_beats": [
+    "4"
+  ]
+}
