@@ -1,0 +1,359 @@
+[
+  {
+    "beat_id": 1,
+    "source": "nasa",
+    "source_id": "GSFC-2015-5027-014_018 ",
+    "title": "Hubble Space Telescope Control Room Goddard Space Flight Center",
+    "reason": "title mein 'Control Room'"
+  },
+  {
+    "beat_id": 1,
+    "source": "nasa",
+    "source_id": "PIA01267",
+    "title": "Hubble Space Telescope Resolves Volcanoes on Io",
+    "reason": "photo 800px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20150818_2015-13870_046",
+    "title": "Hubble Operations Control Center, NASA Deputy Administrator Dr. ",
+    "reason": "title mein 'Control Center'"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e000403",
+    "title": "http://www.nasa.gov/feature/goddard/2016/hubble-team-breaks-cosmic-distance-record",
+    "reason": "photo 1200px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e000402",
+    "title": "http://www.nasa.gov/feature/goddard/2016/hubble-team-breaks-cosmic-distance-record",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001743",
+    "title": "Hubble Images Searchlight Beams from a Preplanetary Nebula",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001921",
+    "title": "NASA's Hubble Zooms in on a Space Oddity",
+    "reason": "photo 1194px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e002105",
+    "title": "NASA's Hubble Universe in 3-D",
+    "reason": "photo 1000px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001059",
+    "title": "Grand Swirls from NASA's Hubble",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001327",
+    "title": "NASA Hubble Sees Sparring Antennae Galaxies",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001779",
+    "title": "NASA's Hubble Spots a Relic from a Shredded Galaxy",
+    "reason": "photo 1381px < 1600px"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "JPL-20231010-PSYCHEf-0002-Psyche Animations Media Reel",
+    "title": "Psyche Mission and Deep Space Optical Communications Animations Media Reel",
+    "reason": "video 640px < 1280px"
+  },
+  {
+    "beat_id": 3,
+    "source": "wikimedia",
+    "source_id": "wiki-21422679",
+    "title": "Magnificent CME Erupts on the Sun - August 31.jpg",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 6,
+    "source": "pixabay",
+    "source_id": "photo-7195480",
+    "title": "Earth, planet, Moon, sunrise, horizon, outer space, atmosphere, cloud, orbit, Sun, sunlight, cosmos, astronomy, space exploration, blue planet, celestial, Earth",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 6,
+    "source": "pixabay",
+    "source_id": "photo-8946917",
+    "title": "Earth, planet, outer space, moon, sunlight, atmosphere, blue glow, horizon, orbit, cosmos, astronomy, celestial body, continent, ocean, cloud, Earth from space,",
+    "reason": "title mein 'illustration'"
+  },
+  {
+    "beat_id": 6,
+    "source": "nasa",
+    "source_id": "JPL-20240109-NISARf-0001-Tracking Earth's Changes from Space",
+    "title": "NISAR: Tracking Earth’s Changes From Space (Mission Overview)",
+    "reason": "burned-in text: Satish Dhawan Space Centre Sriharikota Andhra Pradesh, India"
+  },
+  {
+    "beat_id": 6,
+    "source": "pixabay",
+    "source_id": "photo-6703759",
+    "title": "Earth, planet, space, globe, atmosphere, sunrise, sunlight, lens flare, horizon, blue planet, outer space, cosmos, astronomy, orbit, continent, Asia, night, day",
+    "reason": "title mein 'illustration'"
+  },
+  {
+    "beat_id": 9,
+    "source": "pixabay",
+    "source_id": "photo-1365995",
+    "title": "earth, moon, space, planet, globe, world, orbit, atmosphere, astronomy, cosmos, universe, satellite, africa, europe, blue, black, celestial, sphere, solar-syste",
+    "reason": "title mein 'illustration'"
+  },
+  {
+    "beat_id": 9,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001171",
+    "title": "Solar System, in Perspective",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-161577210",
+    "title": "Early-solar-system-artistic-representation.png",
+    "reason": "photo ka shape ajeeb (3840x1223)"
+  },
+  {
+    "beat_id": 9,
+    "source": "pixabay",
+    "source_id": "photo-11012",
+    "title": "mars, planet, red-planet, surface, crater, space, astronomy, solar-system, celestial, orb, sphere, geology, terrain, dust, rocky, science, cosmos, isolated, bla",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 9,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e002157",
+    "title": "Saturn's Rings in Ultraviolet Light",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "pixabay",
+    "source_id": "photo-9746537",
+    "title": "saturn, planet, ringed-planet, space, astronomy, solar-system, cosmos, celestial, orbit, star, galaxy, universe, icon, cartoon, flat, orange, yellow, isolated, ",
+    "reason": "title mein 'cartoon'"
+  },
+  {
+    "beat_id": 9,
+    "source": "nasa",
+    "source_id": "as8-14-2392",
+    "title": "High-oblique view of Moon's surface showing earth rising above horizon",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "pixabay",
+    "source_id": "photo-148300",
+    "title": "saturn, planet, ringed-planet, ring, solar-system, astronomy, space, celestial-body, gas-giant, orbit, cosmic, isolated, cutout, brown, beige, sphere, science, ",
+    "reason": "title mein 'illustration'"
+  },
+  {
+    "beat_id": 9,
+    "source": "nasa",
+    "source_id": "STS053-105-002",
+    "title": "STS-53 view of OV-103's payload bay (PLB), the Moon, and Earth's surface",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "pixabay",
+    "source_id": "photo-67672",
+    "title": "saturn, planet, ringed-planet, ring, solar-system, astronomy, space, cosmos, celestial, gas-giant, orbit, astrophotography, telescope, black-background, isolate",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 9,
+    "source": "nasa",
+    "source_id": "PIA22193",
+    "title": "Kepler-90 System Compared to Our Solar System (Artist's Concept)",
+    "reason": "title mein 'Artist's Concept'"
+  },
+  {
+    "beat_id": 9,
+    "source": "pixabay",
+    "source_id": "photo-8233220",
+    "title": "saturn, rings, planet, space, solar system, ball, sphere, gas, giant, saturn, planet, planet, planet, planet, space, space, space, space, space, solar system",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 9,
+    "source": "nasa",
+    "source_id": "PIA02241",
+    "title": "Saturn Rings",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "pixabay",
+    "source_id": "photo-4641363",
+    "title": "space, universe, solar, system, astronomy, galaxy, star, science, planet, earth, globe, stars, moon, mars, venus, mercury, jupiter, asteroid, belt, uranus, natu",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 9,
+    "source": "nasa",
+    "source_id": "PIA09210",
+    "title": "Mapping Clumps in Saturn Rings",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "pixabay",
+    "source_id": "photo-3880590",
+    "title": "sky, stars, planets, space, nature, moon, star, solar system, galaxy, astronomy, universe, night sky, black sky, black moon, black stars, black galaxy, black un",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 9,
+    "source": "nasa",
+    "source_id": "PIA01275",
+    "title": "Saturn Rings Edge-on",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "pixabay",
+    "source_id": "photo-1506019",
+    "title": "sun, solar-system, planet, space, astronomy, star, mercury, venus, earth, mars, jupiter, saturn, uranus, neptune, alignment, orbit, celestial, universe, cosmos,",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 9,
+    "source": "nasa",
+    "source_id": "PIA02275",
+    "title": "Saturn Rings - High Resolution",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "pixabay",
+    "source_id": "photo-4824604",
+    "title": "solar, solar energy, solar power, renewable energy, energy, electricity, sustainable, renewable, tenant electricity, cooperatives, property, power supply, energ",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 9,
+    "source": "nasa",
+    "source_id": "PIA02285",
+    "title": "Saturn Shadow Upon the Rings",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "pixabay",
+    "source_id": "photo-1515503",
+    "title": "sun, mercury, transit, mercury-transit, solar, astronomy, space, planet, star, sunspot, corona, heliosphere, solar-system, celestial, science, orbital, cosmos, ",
+    "reason": "title mein 'illustration'"
+  },
+  {
+    "beat_id": 9,
+    "source": "nasa",
+    "source_id": "PIA01270",
+    "title": "Sunset on Saturn Rings",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "nasa",
+    "source_id": "PIA11142",
+    "title": "A Full Sweep of Saturn Rings",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "nasa",
+    "source_id": "PIA10081",
+    "title": "Saturn Recycling Rings",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "pixabay",
+    "source_id": "video-225198",
+    "title": "sun, star, planet, solar-system, planetary-system, orbit, astronomy, outer-space, universe, galaxy, celestial-body, exoplanet, cosmic-web, space-animation, comp",
+    "reason": "title mein 'animation'"
+  },
+  {
+    "beat_id": 9,
+    "source": "nasa",
+    "source_id": "PIA07872",
+    "title": "Small Particles in Saturn Rings",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 11,
+    "source": "pixabay",
+    "source_id": "video-5",
+    "title": "space, galaxies, stars, deep-space, universe, nasa, astronomy, exploration, cosmos, travel, starlight, astronautics, flight, planets, cosmic, astrophysics, extr",
+    "reason": "duplicate (same file pehle aa chuki)"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "Earth Views from the International Space Station",
+    "title": "Earth Views from the International Space Station",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "wikimedia",
+    "source_id": "wiki-205158089",
+    "title": "Galactic Center (1532620) by Nancy Grace Roman Space Telescope, 2026.jpg",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "pixabay",
+    "source_id": "video-6044",
+    "title": "nebula, galaxy, space, fantasy, exploration, cosmos, cosmic, imagination, stars, andromeda, creation, discovery, deep, universe, astronomy, colorful, celestial,",
+    "reason": "duplicate (same file pehle aa chuki)"
+  },
+  {
+    "beat_id": 11,
+    "source": "wikimedia",
+    "source_id": "wiki-4397018",
+    "title": "Hubble Deep Field by Spitzer.jpg",
+    "reason": "burned-in text: Wee thd Sse"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "iss045e013851",
+    "title": "Earth Observation from the International Space Station",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 12,
+    "source": "nasa",
+    "source_id": "201404230002HQ",
+    "title": "Repairing Hubble Exhibit Reception",
+    "reason": "title mein 'Reception'"
+  }
+]

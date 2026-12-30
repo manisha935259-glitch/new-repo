@@ -3,26 +3,6 @@
     "beat_id": 1,
     "file": "videos/hubble-telescope/media/b1_1.jpg",
     "kind": "photo",
-    "title": "Hubble Space Telescope Control Room Goddard Space Flight Center",
-    "credit": "Image: NASA/GSFC",
-    "width": 3300,
-    "height": 2550,
-    "source": "nasa",
-    "source_id": "GSFC-2015-5027-014_018 ",
-    "url": "https://images.nasa.gov/details/GSFC-2015-5027-014_018 ",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 429"
-    },
-    "md5": "5927a4af95cef22da3387ae5a4bb673f"
-  },
-  {
-    "beat_id": 1,
-    "file": "videos/hubble-telescope/media/b1_2.jpg",
-    "kind": "photo",
     "title": "Composite image of the planet Mars taken by Hubble Space Telescope (HST)",
     "credit": "Image: NASA/JSC",
     "width": 3050,
@@ -37,7 +17,47 @@
       "vision": "UNCHECKED",
       "vision_note": "vision HTTP 429"
     },
-    "md5": "966418b8732eeb526927f6054bcb5c6f"
+    "md5": "d054b0670acb139038b6d9d57cd054a4"
+  },
+  {
+    "beat_id": 1,
+    "file": "videos/hubble-telescope/media/b1_2.jpg",
+    "kind": "photo",
+    "title": "Saturn from Far and Near Hubble Space Telescope",
+    "credit": "Image: NASA, ESA and Erich Karkoschka University of Arizona",
+    "width": 2814,
+    "height": 1458,
+    "source": "nasa",
+    "source_id": "PIA05982",
+    "url": "https://images.nasa.gov/details/PIA05982",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "vision HTTP 429"
+    },
+    "md5": "4a7b87e41b9c3dd4301dacb227ef5ea4"
+  },
+  {
+    "beat_id": 1,
+    "file": "videos/hubble-telescope/media/b1_3.jpg",
+    "kind": "photo",
+    "title": "Hubble Space Telescope",
+    "credit": "Image: NASA/GSFC",
+    "width": 3072,
+    "height": 2040,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e002151",
+    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002151",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "vision HTTP 429"
+    },
+    "md5": "7d812db1dd751253146b7cf686c36f90"
   },
   {
     "beat_id": 2,
@@ -63,26 +83,6 @@
     "beat_id": 2,
     "file": "videos/hubble-telescope/media/b2_2.jpg",
     "kind": "photo",
-    "title": "Hubble Operations Control Center, NASA Deputy Administrator Dr. ",
-    "credit": "Image: NASA/GSFC",
-    "width": 3300,
-    "height": 2550,
-    "source": "nasa",
-    "source_id": "GSFC_20150818_2015-13870_046",
-    "url": "https://images.nasa.gov/details/GSFC_20150818_2015-13870_046",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 429"
-    },
-    "md5": "1c0ab4205c09a4466cb3ac7513f205f4"
-  },
-  {
-    "beat_id": 2,
-    "file": "videos/hubble-telescope/media/b2_3.jpg",
-    "kind": "photo",
     "title": "NASA's Hubble Finds Life is Too Fast, Too Furious for This Runaway Galaxy",
     "credit": "Image: NASA/GSFC",
     "width": 3840,
@@ -97,7 +97,27 @@
       "vision": "UNCHECKED",
       "vision_note": "vision HTTP 429"
     },
-    "md5": "ec1fdab26dc422430bf09c66b426ded3"
+    "md5": "1f9080d8cd4bab31beb303d30ae226e6"
+  },
+  {
+    "beat_id": 2,
+    "file": "videos/hubble-telescope/media/b2_3.jpg",
+    "kind": "photo",
+    "title": "NASA’s Hubble Sees a Cosmic Caterpillar",
+    "credit": "Image: NASA/GSFC",
+    "width": 2835,
+    "height": 1824,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001397",
+    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001397",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "vision HTTP 429"
+    },
+    "md5": "0e7bdaa117e4d94174a86823784aa283"
   },
   {
     "beat_id": 3,
@@ -115,10 +135,52 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 429"
+      "vision_note": "GEMINI_KEY nahi mila"
     },
     "md5": "027d07e88133ee9da5d006f7f7d73b75",
     "duration": 35.05
+  },
+  {
+    "beat_id": 3,
+    "file": "videos/hubble-telescope/media/b3_2.mp4",
+    "kind": "video",
+    "title": "space, galaxies, stars, deep-space, universe, nasa, astronomy, exploration, cosmos, travel, starlight, astronautics, flight, planets, cosmic, astrophysics, extraterrestrial, comets, asteroids, science",
+    "credit": "Video: Pixabay/NASA-Imagery",
+    "width": 1920,
+    "height": 1080,
+    "source": "pixabay",
+    "source_id": "video-5",
+    "url": "https://pixabay.com/videos/id-5/",
+    "license": "Pixabay Content License",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "a13417a4832cd09cd75e839d229d9a89",
+    "duration": 5.48
+  },
+  {
+    "beat_id": 3,
+    "file": "videos/hubble-telescope/media/b3_3.mp4",
+    "kind": "video",
+    "title": "nebula, galaxy, space, fantasy, exploration, cosmos, cosmic, imagination, stars, andromeda, creation, discovery, deep, universe, astronomy, colorful, celestial, ethereal, stunning, visual",
+    "credit": "Video: Pixabay/tommyvideo",
+    "width": 1920,
+    "height": 1080,
+    "source": "pixabay",
+    "source_id": "video-6044",
+    "url": "https://pixabay.com/videos/id-6044/",
+    "license": "Pixabay Content License",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "09e8bce09fdefc313057086f7ba416a3",
+    "duration": 15.21
   },
   {
     "beat_id": 4,
@@ -185,27 +247,7 @@
   },
   {
     "beat_id": 5,
-    "file": "videos/hubble-telescope/media/b5_1.jpg",
-    "kind": "photo",
-    "title": "NASA-Apollo8-Dec24-Earthrise.jpg",
-    "credit": "Image: NASA/Bill Anders / Wikimedia Commons (Public domain)",
-    "width": 2400,
-    "height": 2400,
-    "source": "wikimedia",
-    "source_id": "wiki-306267",
-    "url": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg",
-    "license": "Public domain",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "GEMINI_KEY nahi mila"
-    },
-    "md5": "ecaf458c8fdb5e756895ca92ad97948b"
-  },
-  {
-    "beat_id": 5,
-    "file": "videos/hubble-telescope/media/b5_2.mp4",
+    "file": "videos/hubble-telescope/media/b5_1.mp4",
     "kind": "video",
     "title": "Earth, planet, globe, world, space, rotation, celestial-body, atmosphere, cloud-cover, ocean, continent, blue-planet, Earth-from-space, black-background, astronomy, cosmos, universe, spherical, science, planetary-motion",
     "credit": "Video: Pixabay/CreatorForgeLab",
@@ -226,7 +268,7 @@
   },
   {
     "beat_id": 5,
-    "file": "videos/hubble-telescope/media/b5_3.mp4",
+    "file": "videos/hubble-telescope/media/b5_2.mp4",
     "kind": "video",
     "title": "aurora, borealis, northern, lights, sky, night, stars, celestial, nature, glow, green, atmospheric, phenomenon, earth, celestial, motion, astronomy, beautiful, scene, cosmic",
     "credit": "Video: Pixabay/6696758",
@@ -246,6 +288,26 @@
     "duration": 30.04
   },
   {
+    "beat_id": 5,
+    "file": "videos/hubble-telescope/media/b5_3.jpg",
+    "kind": "photo",
+    "title": "NASA-Apollo8-Dec24-Earthrise.jpg",
+    "credit": "Image: NASA/Bill Anders / Wikimedia Commons (Public domain)",
+    "width": 2400,
+    "height": 2400,
+    "source": "wikimedia",
+    "source_id": "wiki-306267",
+    "url": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg",
+    "license": "Public domain",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "7c4e83b24efd60ce3f943ea3439bc7f2"
+  },
+  {
     "beat_id": 6,
     "file": "videos/hubble-telescope/media/b6_1.jpg",
     "kind": "photo",
@@ -263,7 +325,48 @@
       "vision": "UNCHECKED",
       "vision_note": "GEMINI_KEY nahi mila"
     },
-    "md5": "5a2a2d747682345aa6b74172025078ac"
+    "md5": "6e96c4ec4c832fde3f417e7b59e49624"
+  },
+  {
+    "beat_id": 6,
+    "file": "videos/hubble-telescope/media/b6_2.mp4",
+    "kind": "video",
+    "title": "Earth Views from the International Space Station",
+    "credit": "Video: NASA",
+    "width": 1280,
+    "height": 720,
+    "source": "nasa",
+    "source_id": "Earth Views from the International Space Station",
+    "url": "https://images.nasa.gov/details/Earth Views from the International Space Station",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "ed19d24d08da150dc3a456b100585981",
+    "duration": 200.8
+  },
+  {
+    "beat_id": 6,
+    "file": "videos/hubble-telescope/media/b6_3.jpg",
+    "kind": "photo",
+    "title": "Earth Observation from the International Space Station",
+    "credit": "Image: NASA/JSC",
+    "width": 3840,
+    "height": 2556,
+    "source": "nasa",
+    "source_id": "iss045e013851",
+    "url": "https://images.nasa.gov/details/iss045e013851",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "1b5a1c7c43137780b98333cbed26ee45"
   },
   {
     "beat_id": 7,
@@ -283,7 +386,7 @@
       "vision": "UNCHECKED",
       "vision_note": "GEMINI_KEY nahi mila"
     },
-    "md5": "3dd4f879583c1c43a284f329027650c8"
+    "md5": "db15d7d809db0b8ab537a1d3de8c217d"
   },
   {
     "beat_id": 7,
@@ -303,7 +406,7 @@
       "vision": "UNCHECKED",
       "vision_note": "GEMINI_KEY nahi mila"
     },
-    "md5": "5c4aacea4e93693aaa9f793063b24625"
+    "md5": "833c3909b8fada31e4352c80e56523f7"
   },
   {
     "beat_id": 7,
@@ -323,7 +426,7 @@
       "vision": "UNCHECKED",
       "vision_note": "GEMINI_KEY nahi mila"
     },
-    "md5": "c52c2746be9c0214481db730e42433cf"
+    "md5": "af93f58f6b9ea98b3bf9eb3175de275f"
   },
   {
     "beat_id": 8,
@@ -387,6 +490,69 @@
     "md5": "e347112e4ca4d11f68723322489b901c"
   },
   {
+    "beat_id": 9,
+    "file": "videos/hubble-telescope/media/b9_1.mp4",
+    "kind": "video",
+    "title": "astronomy, space, planets, solar-system, orbit, stars, galaxy, cosmos, universe, celestial, orbits, starry-sky, astrophysics, astronomical, motion, milky-way, space-science, interstellar, planetary, solar",
+    "credit": "Video: Pixabay/993199",
+    "width": 1920,
+    "height": 1080,
+    "source": "pixabay",
+    "source_id": "video-2619",
+    "url": "https://pixabay.com/videos/id-2619/",
+    "license": "Pixabay Content License",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "8c7856a85da00967b87119f14eacb3fc",
+    "duration": 32.09
+  },
+  {
+    "beat_id": 9,
+    "file": "videos/hubble-telescope/media/b9_2.mp4",
+    "kind": "video",
+    "title": "Earth, rotation, planet, space, 3D, universe, solar-system, blue, cosmos, orbit, NASA, galaxy, Earth-view, global, Earth-from-space, planetary, atmosphere, celestial, astronomy, space-exploration",
+    "credit": "Video: Pixabay/RPXStudio",
+    "width": 1920,
+    "height": 1080,
+    "source": "pixabay",
+    "source_id": "video-8947",
+    "url": "https://pixabay.com/videos/id-8947/",
+    "license": "Pixabay Content License",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "463dca58a407749f0da2017442556755",
+    "duration": 15.02
+  },
+  {
+    "beat_id": 9,
+    "file": "videos/hubble-telescope/media/b9_3.mp4",
+    "kind": "video",
+    "title": "sun, space, backlight, solar system, earth, milky way, astronomy, universe, planet, galaxy, outer space, solar flare, horizon, globe, stars, world, blue, cosmos, orb, light",
+    "credit": "Video: Pixabay/RPXStudio",
+    "width": 1920,
+    "height": 1080,
+    "source": "pixabay",
+    "source_id": "video-15299",
+    "url": "https://pixabay.com/videos/id-15299/",
+    "license": "Pixabay Content License",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "e468d66043d32e83a3bcc6af7ff053d5",
+    "duration": 14.05
+  },
+  {
     "beat_id": 10,
     "file": "videos/hubble-telescope/media/b10_1.jpg",
     "kind": "photo",
@@ -404,7 +570,7 @@
       "vision": "UNCHECKED",
       "vision_note": "GEMINI_KEY nahi mila"
     },
-    "md5": "8ec39770b0a129cf1b1153c236bf5090"
+    "md5": "b9fa4cae254cfa894fe55f90300fc5af"
   },
   {
     "beat_id": 10,
@@ -424,7 +590,89 @@
       "vision": "UNCHECKED",
       "vision_note": "GEMINI_KEY nahi mila"
     },
-    "md5": "aefcdabed54a473a151725ab94f1d666"
+    "md5": "5e2536feacb67aae61faf05acde5470a"
+  },
+  {
+    "beat_id": 10,
+    "file": "videos/hubble-telescope/media/b10_3.jpg",
+    "kind": "photo",
+    "title": "History of Hubble Space Telescope (HST)",
+    "credit": "Image: NASA/MSFC",
+    "width": 3000,
+    "height": 2359,
+    "source": "nasa",
+    "source_id": "8218871",
+    "url": "https://images.nasa.gov/details/8218871",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "3b15bfa1653d72b04e482ec41a2d53ee"
+  },
+  {
+    "beat_id": 11,
+    "file": "videos/hubble-telescope/media/b11_1.mp4",
+    "kind": "video",
+    "title": "nebula, universe, space, cosmos, galaxy, astronomy, stars, celestial, cosmic, astrophotography, interstellar, outer-space, stellar, astrophysics, galactic, deep-space, space-exploration, star-cluster, astral, spacescape",
+    "credit": "Video: Pixabay/AiVreaSaStii",
+    "width": 1920,
+    "height": 1080,
+    "source": "pixabay",
+    "source_id": "video-137084",
+    "url": "https://pixabay.com/videos/id-137084/",
+    "license": "Pixabay Content License",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "f4692231fb7fd6f59a528fcd3a243247",
+    "duration": 30.04
+  },
+  {
+    "beat_id": 11,
+    "file": "videos/hubble-telescope/media/b11_2.jpg",
+    "kind": "photo",
+    "title": "Hubble ultra deep field.jpg",
+    "credit": "Image: NASA and the European Space Agency. / Wikimedia Commons (Public domain)",
+    "width": 3100,
+    "height": 3100,
+    "source": "wikimedia",
+    "source_id": "wiki-1499793",
+    "url": "https://commons.wikimedia.org/wiki/File:Hubble_ultra_deep_field.jpg",
+    "license": "Public domain",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "31d042f3ad2a165f1da0f3a192f232a7"
+  },
+  {
+    "beat_id": 11,
+    "file": "videos/hubble-telescope/media/b11_3.mp4",
+    "kind": "video",
+    "title": "nebula, space, galaxy, cosmos, stars, hydrogen, constellation, universe, astronomy, astrophysics, celestial, purple, blue, star-cluster, outer-space, stellar, night-sky, cosmic, astro-photo, deep-space",
+    "credit": "Video: Pixabay/Mikkehouse",
+    "width": 1920,
+    "height": 1080,
+    "source": "pixabay",
+    "source_id": "video-25047",
+    "url": "https://pixabay.com/videos/id-25047/",
+    "license": "Pixabay Content License",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "6621c8434a22e715c6296dcf572484f0",
+    "duration": 30.04
   },
   {
     "beat_id": 12,
@@ -470,13 +718,13 @@
     "beat_id": 12,
     "file": "videos/hubble-telescope/media/b12_3.jpg",
     "kind": "photo",
-    "title": "Repairing Hubble Exhibit Reception",
-    "credit": "Image: NASA",
-    "width": 3840,
-    "height": 2374,
+    "title": "KENNEDY SPACE CENTER, FLA. -  Workers in KSC's Vertical Processing Facility stow cable and adapters into a protective enclosure for the second Hubble Space Telescope servicing mission, STS-82.  Liftoff aboard Discovery is targeted Feb. 11 with a crew of seven.",
+    "credit": "Image: NASA/KSC",
+    "width": 2274,
+    "height": 1536,
     "source": "nasa",
-    "source_id": "201404230002HQ",
-    "url": "https://images.nasa.gov/details/201404230002HQ",
+    "source_id": "KSC-97pc176",
+    "url": "https://images.nasa.gov/details/KSC-97pc176",
     "license": "Public Domain (NASA)",
     "gate": "UNCHECKED",
     "gates": {
@@ -484,7 +732,7 @@
       "vision": "UNCHECKED",
       "vision_note": "GEMINI_KEY nahi mila"
     },
-    "md5": "65f7d61b7102f0782f765af75cb288b3"
+    "md5": "b9012901138b84c21cfa0f4a82b1029e"
   },
   {
     "beat_id": 13,
@@ -628,7 +876,7 @@
       "vision": "UNCHECKED",
       "vision_note": "GEMINI_KEY nahi mila"
     },
-    "md5": "89f377138de86a44052b58044fac858e"
+    "md5": "15945b2589e74b3982e785127dcfb202"
   },
   {
     "beat_id": 15,
@@ -648,7 +896,7 @@
       "vision": "UNCHECKED",
       "vision_note": "GEMINI_KEY nahi mila"
     },
-    "md5": "02e314367d6efa2b3a7285596beba806"
+    "md5": "38cb994b74734334d18edd81f9d9554a"
   },
   {
     "beat_id": 15,
@@ -668,6 +916,6 @@
       "vision": "UNCHECKED",
       "vision_note": "GEMINI_KEY nahi mila"
     },
-    "md5": "836bfe045193b871afba5ffb79a1ef10"
+    "md5": "6df8a26b64c87c055acd4131de28af0e"
   }
 ]

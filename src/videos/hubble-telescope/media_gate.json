@@ -1,13 +1,10 @@
 {
   "script_md5": "8a9381c2f089a6972fb4eaa4a1671ad8",
-  "files": 33,
+  "files": 45,
   "pass": 0,
-  "unchecked": 33,
-  "rejects": 564,
-  "missing_beats": [
-    "9",
-    "11"
-  ],
+  "unchecked": 45,
+  "rejects": 51,
+  "missing_beats": [],
   "vision": {
     "calls": 6,
     "pass": 0,
@@ -16,7 +13,7 @@
     "last_error": "vision HTTP 429",
     "off_reason": "vision service lagataar fail: vision HTTP 429"
   },
-  "vision_cache": 1,
+  "vision_cache": 0,
   "ocr": "available",
   "vision_model": "gemini-3.8-flash"
 }
