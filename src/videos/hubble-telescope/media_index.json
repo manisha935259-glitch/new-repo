@@ -13,7 +13,7 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 503"
+      "vision_note": "vision HTTP 429"
     },
     "md5": "02d4aaf573abc72debd3778ed209ce41"
   },
@@ -31,7 +31,7 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 503"
+      "vision_note": "vision HTTP 429"
     },
     "md5": "954f14a4a55fcdc0eea859746fad17cf"
   },
@@ -51,7 +51,7 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 503"
+      "vision_note": "vision HTTP 429"
     },
     "md5": "3bfb553f94c444855a63d8c657d1df15"
   },
@@ -69,33 +69,13 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision call fail: ReadTimeout"
+      "vision_note": "vision HTTP 429"
     },
     "md5": "7ef1cb30f3e7bdebd362a14c435e4083"
   },
   {
     "beat_id": 2,
     "file": "videos/hubble-telescope/media/b2_2.jpg",
-    "kind": "photo",
-    "title": "NASA’s Hubble Sees a Cosmic Caterpillar",
-    "credit": "Image: NASA/GSFC",
-    "width": 2835,
-    "height": 1824,
-    "source": "nasa",
-    "source_id": "GSFC_20171208_Archive_e001397",
-    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001397",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 503"
-    },
-    "md5": "1cd6a0e18ee0244c1c9b9ab9480a9e24"
-  },
-  {
-    "beat_id": 2,
-    "file": "videos/hubble-telescope/media/b2_3.jpg",
     "kind": "photo",
     "title": "NASA Hubble Space Telescope (HST) Research Project Capstone Even",
     "credit": "Image: NASA",
@@ -109,9 +89,29 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 503"
+      "vision_note": "vision HTTP 429"
     },
     "md5": "e7f9e4f8f9fbae18b2fe50ea8c7f339b"
+  },
+  {
+    "beat_id": 2,
+    "file": "videos/hubble-telescope/media/b2_3.jpg",
+    "kind": "photo",
+    "title": "NASA's Hubble Sees A New Supernova Remnant Light Up",
+    "credit": "Image: NASA/GSFC",
+    "width": 2382,
+    "height": 1816,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001896",
+    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001896",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "vision HTTP 429"
+    },
+    "md5": "608fe76abf6e83285ad1f8a241b51595"
   },
   {
     "beat_id": 3,
@@ -129,7 +129,7 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "GEMINI_KEY nahi mila"
+      "vision_note": "vision HTTP 429"
     },
     "duration": 30.04,
     "md5": "6621c8434a22e715c6296dcf572484f0"
@@ -150,7 +150,7 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "GEMINI_KEY nahi mila"
+      "vision_note": "vision HTTP 429"
     },
     "duration": 10.0,
     "md5": "078a89cd213d269652cd183046387eb7"
@@ -169,7 +169,7 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "GEMINI_KEY nahi mila"
+      "vision_note": "vision HTTP 429"
     },
     "md5": "1c0c166d708788d25138d6439b8d519b"
   },
@@ -189,7 +189,7 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "GEMINI_KEY nahi mila"
+      "vision_note": "vision HTTP 429"
     },
     "duration": 25.94,
     "md5": "6ec543b99172d6e3421621bda5f62a79"
@@ -520,7 +520,7 @@
       "vision": "UNCHECKED",
       "vision_note": "GEMINI_KEY nahi mila"
     },
-    "md5": "83b5a80e1535c582d687575647247acd"
+    "md5": "9fde4aa4442a453c7cee4278856e87e3"
   },
   {
     "beat_id": 11,
@@ -764,26 +764,6 @@
     "beat_id": 15,
     "file": "videos/hubble-telescope/media/b15_1.jpg",
     "kind": "photo",
-    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
-    "credit": "Image: NASA",
-    "width": 3840,
-    "height": 2560,
-    "source": "nasa",
-    "source_id": "NHQ202606050001",
-    "url": "https://images.nasa.gov/details/NHQ202606050001",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "GEMINI_KEY nahi mila"
-    },
-    "md5": "6bfc2a714ae8d278b09575eaa02bfaef"
-  },
-  {
-    "beat_id": 15,
-    "file": "videos/hubble-telescope/media/b15_2.jpg",
-    "kind": "photo",
     "title": "Hubble Deep Field Image Unveils Myriad Galaxies Back to the Beginning of Time",
     "credit": "Image: NASA/JPL/STScI Hubble Deep Field Team",
     "width": 1771,
@@ -798,6 +778,6 @@
       "vision": "UNCHECKED",
       "vision_note": "GEMINI_KEY nahi mila"
     },
-    "md5": "e43c68c9c5d421e15e2c855d4a6cc1af"
+    "md5": "0ba4c9e9f7d4391fd1d1354497907b04"
   }
 ]

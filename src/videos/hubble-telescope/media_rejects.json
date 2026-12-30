@@ -376,5 +376,138 @@
     "source_id": "NHQ202606050023",
     "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
     "reason": "duplicate title"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001397",
+    "title": "NASA’s Hubble Sees a Cosmic Caterpillar",
+    "reason": "vision: subject match nahi - Image shows protostellar cloud IRAS 20324+4057 taken in 2013, not Hubble's initial flawed/blurry images from 1990 or the spherical aberration issue mentioned in"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e000403",
+    "title": "http://www.nasa.gov/feature/goddard/2016/hubble-team-breaks-cosmic-distance-record",
+    "reason": "photo 1200px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e000402",
+    "title": "http://www.nasa.gov/feature/goddard/2016/hubble-team-breaks-cosmic-distance-record",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001743",
+    "title": "Hubble Images Searchlight Beams from a Preplanetary Nebula",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001921",
+    "title": "NASA's Hubble Zooms in on a Space Oddity",
+    "reason": "photo 1194px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e002105",
+    "title": "NASA's Hubble Universe in 3-D",
+    "reason": "photo 1000px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001059",
+    "title": "Grand Swirls from NASA's Hubble",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001327",
+    "title": "NASA Hubble Sees Sparring Antennae Galaxies",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001779",
+    "title": "NASA's Hubble Spots a Relic from a Shredded Galaxy",
+    "reason": "photo 1381px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "201405050009HQ",
+    "title": "NASA Hubble Space Telescope (HST) Research Project Capstone Even",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "201405050011HQ",
+    "title": "NASA Hubble Space Telescope (HST) Research Project Capstone Even",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "201405050007HQ",
+    "title": "NASA Hubble Space Telescope (HST) Research Project Capstone Even",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001956",
+    "title": "NASA's Hubble Sees A Majestic Disk of Stars",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "201405050010HQ",
+    "title": "NASA Hubble Space Telescope (HST) Research Project Capstone Even",
+    "reason": "duplicate (milta julta frame pehle aa chuka)"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "201405050003HQ",
+    "title": "NASA Hubble Space Telescope (HST) Research Project Capstone Even",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "201405050001HQ",
+    "title": "NASA Hubble Space Telescope (HST) Research Project Capstone Even",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "201405050004HQ",
+    "title": "NASA Hubble Space Telescope (HST) Research Project Capstone Even",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "201405050005HQ",
+    "title": "NASA Hubble Space Telescope (HST) Research Project Capstone Even",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "PIA12110",
+    "title": "Hubble Deep Field Image Unveils Myriad Galaxies Back to the Beginning of Time",
+    "reason": "duplicate (milta julta frame pehle aa chuka)"
   }
 ]
