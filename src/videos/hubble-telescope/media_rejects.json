@@ -355,5 +355,96 @@
     "source_id": "201404230002HQ",
     "title": "Repairing Hubble Exhibit Reception",
     "reason": "title mein 'Reception'"
+  },
+  {
+    "beat_id": 2,
+    "source": "wikimedia",
+    "source_id": "wiki-366695",
+    "title": "Improvement in Hubble images after SMM1.jpg",
+    "reason": "download fail"
+  },
+  {
+    "beat_id": 2,
+    "source": "wikimedia",
+    "source_id": "wiki-6459870",
+    "title": "Hubble Images of M100 Before and After Mirror Repair - GPN-2002-000064.jpg",
+    "reason": "download fail"
+  },
+  {
+    "beat_id": 3,
+    "source": "wikimedia",
+    "source_id": "wiki-177880511",
+    "title": "37-Star-Cluster.png",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001831",
+    "title": "SDO Spots Extra Energy in the Sun's Corona",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "wikimedia",
+    "source_id": "wiki-163699680",
+    "title": "M44-Star-Cluster.png",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001832",
+    "title": "SDO Spots Extra Energy in the Sun's Corona [detail]",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "wikimedia",
+    "source_id": "wiki-137740718",
+    "title": "The Hyades star cluster (noirlab2018e).jpg",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 6,
+    "source": "pixabay",
+    "source_id": "photo-7885584",
+    "title": "Earth, globe, planet, hologram, digital-art, cyan, blue, glowing, space, astronomy, continent, Africa, Europe, Asia, ocean, technology, futuristic, sphere, blac",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 6,
+    "source": "nasa",
+    "source_id": "NHQ_2019_0626_Earth Views from the ISS",
+    "title": "Earth Views from the ISS",
+    "reason": "download fail"
+  },
+  {
+    "beat_id": 6,
+    "source": "pixabay",
+    "source_id": "photo-7471157",
+    "title": "earth, world, globe, 3d earth render, world americas, americas from space, world from space, earth from space, globe from space, realistic 3d world, real world,",
+    "reason": "title mein 'render'"
+  },
+  {
+    "beat_id": 6,
+    "source": "pixabay",
+    "source_id": "photo-6780993",
+    "title": "Earth, planet, space, outer space, globe, crescent, horizon, atmosphere, blue planet, cloud, ocean, continent, sunlight, shadow, night, day and night, Earth fro",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 12,
+    "source": "nasa",
+    "source_id": "STS061-098-0K",
+    "title": "Astronaut Kathryn Thornton during servicing of HST",
+    "reason": "title mein subject nahi"
+  },
+  {
+    "beat_id": 12,
+    "source": "nasa",
+    "source_id": "sts061-105-026",
+    "title": "Astronaut Jeffrey Hoffman on RMS during third of five HST EVAs",
+    "reason": "title mein subject nahi"
   }
 ]

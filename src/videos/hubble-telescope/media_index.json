@@ -1,7 +1,7 @@
 [
   {
     "beat_id": 1,
-    "file": "videos/hubble-telescope/media/b1_2.jpg",
+    "file": "videos/hubble-telescope/media/b1_1.jpg",
     "kind": "photo",
     "title": "Saturn from Far and Near Hubble Space Telescope",
     "credit": "Image: NASA, ESA and Erich Karkoschka University of Arizona",
@@ -17,11 +17,11 @@
       "vision": "UNCHECKED",
       "vision_note": "vision HTTP 429"
     },
-    "md5": "4a7b87e41b9c3dd4301dacb227ef5ea4"
+    "md5": "02d4aaf573abc72debd3778ed209ce41"
   },
   {
     "beat_id": 1,
-    "file": "videos/hubble-telescope/media/b1_3.jpg",
+    "file": "videos/hubble-telescope/media/b1_2.jpg",
     "kind": "photo",
     "title": "Hubble Space Telescope",
     "credit": "Image: NASA/GSFC",
@@ -37,7 +37,87 @@
       "vision": "UNCHECKED",
       "vision_note": "vision HTTP 429"
     },
-    "md5": "7d812db1dd751253146b7cf686c36f90"
+    "md5": "954f14a4a55fcdc0eea859746fad17cf"
+  },
+  {
+    "beat_id": 1,
+    "file": "videos/hubble-telescope/media/b1_3.jpg",
+    "kind": "photo",
+    "title": "History of Hubble Space Telescope (HST)",
+    "credit": "Image: NASA/MSFC",
+    "width": 3000,
+    "height": 2490,
+    "source": "nasa",
+    "source_id": "7994361",
+    "url": "https://images.nasa.gov/details/7994361",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "vision HTTP 429"
+    },
+    "md5": "df878505e5aa24d3ebd190f5bdb1e107"
+  },
+  {
+    "beat_id": 2,
+    "file": "videos/hubble-telescope/media/b2_1.jpg",
+    "kind": "photo",
+    "title": "History of Hubble Space Telescope (HST)",
+    "credit": "Image: NASA/MSFC",
+    "width": 2998,
+    "height": 2311,
+    "source": "nasa",
+    "source_id": "9015550",
+    "url": "https://images.nasa.gov/details/9015550",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "vision HTTP 429"
+    },
+    "md5": "d4529c97c58c476fd32dced8255d8161"
+  },
+  {
+    "beat_id": 2,
+    "file": "videos/hubble-telescope/media/b2_2.jpg",
+    "kind": "photo",
+    "title": "NASA’s Hubble Sees a Cosmic Caterpillar",
+    "credit": "Image: NASA/GSFC",
+    "width": 2835,
+    "height": 1824,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001397",
+    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001397",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "vision HTTP 429"
+    },
+    "md5": "0e7bdaa117e4d94174a86823784aa283"
+  },
+  {
+    "beat_id": 2,
+    "file": "videos/hubble-telescope/media/b2_3.jpg",
+    "kind": "photo",
+    "title": "NASA Hubble Space Telescope (HST) Research Project Capstone Even",
+    "credit": "Image: NASA",
+    "width": 2608,
+    "height": 3840,
+    "source": "nasa",
+    "source_id": "201405050009HQ",
+    "url": "https://images.nasa.gov/details/201405050009HQ",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "vision HTTP 429"
+    },
+    "md5": "ca12eb6a14c98b0b862c558c3b2f44e7"
   },
   {
     "beat_id": 3,
@@ -64,13 +144,13 @@
     "beat_id": 3,
     "file": "videos/hubble-telescope/media/b3_2.mp4",
     "kind": "video",
-    "title": "space, galaxies, stars, deep-space, universe, nasa, astronomy, exploration, cosmos, travel, starlight, astronautics, flight, planets, cosmic, astrophysics, extraterrestrial, comets, asteroids, science",
-    "credit": "Video: Pixabay/NASA-Imagery",
+    "title": "nebula, universe, space, cosmos, galaxy, astronomy, stars, celestial, cosmic, astrophotography, interstellar, outer-space, stellar, astrophysics, galactic, deep-space, space-exploration, star-cluster, astral, spacescape",
+    "credit": "Video: Pixabay/AiVreaSaStii",
     "width": 1920,
     "height": 1080,
     "source": "pixabay",
-    "source_id": "video-5",
-    "url": "https://pixabay.com/videos/id-5/",
+    "source_id": "video-137084",
+    "url": "https://pixabay.com/videos/id-137084/",
     "license": "Pixabay Content License",
     "gate": "UNCHECKED",
     "gates": {
@@ -78,20 +158,20 @@
       "vision": "UNCHECKED",
       "vision_note": "GEMINI_KEY nahi mila"
     },
-    "md5": "a13417a4832cd09cd75e839d229d9a89",
-    "duration": 5.48
+    "md5": "f4692231fb7fd6f59a528fcd3a243247",
+    "duration": 30.04
   },
   {
     "beat_id": 3,
     "file": "videos/hubble-telescope/media/b3_3.mp4",
     "kind": "video",
-    "title": "nebula, galaxy, space, fantasy, exploration, cosmos, cosmic, imagination, stars, andromeda, creation, discovery, deep, universe, astronomy, colorful, celestial, ethereal, stunning, visual",
-    "credit": "Video: Pixabay/tommyvideo",
+    "title": "nebula, space, galaxy, cosmos, stars, hydrogen, constellation, universe, astronomy, astrophysics, celestial, purple, blue, star-cluster, outer-space, stellar, night-sky, cosmic, astro-photo, deep-space",
+    "credit": "Video: Pixabay/Mikkehouse",
     "width": 1920,
     "height": 1080,
     "source": "pixabay",
-    "source_id": "video-6044",
-    "url": "https://pixabay.com/videos/id-6044/",
+    "source_id": "video-25047",
+    "url": "https://pixabay.com/videos/id-25047/",
     "license": "Pixabay Content License",
     "gate": "UNCHECKED",
     "gates": {
@@ -99,8 +179,8 @@
       "vision": "UNCHECKED",
       "vision_note": "GEMINI_KEY nahi mila"
     },
-    "md5": "09e8bce09fdefc313057086f7ba416a3",
-    "duration": 15.21
+    "md5": "6621c8434a22e715c6296dcf572484f0",
+    "duration": 30.04
   },
   {
     "beat_id": 4,
@@ -249,15 +329,15 @@
   },
   {
     "beat_id": 6,
-    "file": "videos/hubble-telescope/media/b6_2.mp4",
-    "kind": "video",
-    "title": "Earth Views from the International Space Station",
-    "credit": "Video: NASA",
-    "width": 1280,
-    "height": 720,
+    "file": "videos/hubble-telescope/media/b6_2.jpg",
+    "kind": "photo",
+    "title": "Galileo view of Moon orbiting the Earth taken from 3.9 million miles",
+    "credit": "Image: NASA/JSC",
+    "width": 3626,
+    "height": 2900,
     "source": "nasa",
-    "source_id": "Earth Views from the International Space Station",
-    "url": "https://images.nasa.gov/details/Earth Views from the International Space Station",
+    "source_id": "S92-52043",
+    "url": "https://images.nasa.gov/details/S92-52043",
     "license": "Public Domain (NASA)",
     "gate": "UNCHECKED",
     "gates": {
@@ -265,20 +345,19 @@
       "vision": "UNCHECKED",
       "vision_note": "GEMINI_KEY nahi mila"
     },
-    "md5": "ed19d24d08da150dc3a456b100585981",
-    "duration": 200.8
+    "md5": "e687225dd73a5d04141ff999e3e58648"
   },
   {
     "beat_id": 6,
     "file": "videos/hubble-telescope/media/b6_3.jpg",
     "kind": "photo",
-    "title": "Earth Observation from the International Space Station",
+    "title": "GEMINI-6 - EARTH-SKY - ETHIOPIA - OUTER SPACE",
     "credit": "Image: NASA/JSC",
     "width": 3840,
-    "height": 2556,
+    "height": 2969,
     "source": "nasa",
-    "source_id": "iss045e013851",
-    "url": "https://images.nasa.gov/details/iss045e013851",
+    "source_id": "s65-63162",
+    "url": "https://images.nasa.gov/details/s65-63162",
     "license": "Public Domain (NASA)",
     "gate": "UNCHECKED",
     "gates": {
@@ -286,7 +365,7 @@
       "vision": "UNCHECKED",
       "vision_note": "GEMINI_KEY nahi mila"
     },
-    "md5": "1b5a1c7c43137780b98333cbed26ee45"
+    "md5": "0b1d3f5805c5c6f47012ba69cb5c263e"
   },
   {
     "beat_id": 7,
@@ -530,7 +609,7 @@
       "vision": "UNCHECKED",
       "vision_note": "GEMINI_KEY nahi mila"
     },
-    "md5": "3b15bfa1653d72b04e482ec41a2d53ee"
+    "md5": "2b71d6b6f7d1d64525c0d75053ba08f6"
   },
   {
     "beat_id": 11,
@@ -555,27 +634,7 @@
   },
   {
     "beat_id": 11,
-    "file": "videos/hubble-telescope/media/b11_2.jpg",
-    "kind": "photo",
-    "title": "Hubble ultra deep field.jpg",
-    "credit": "Image: NASA and the European Space Agency. / Wikimedia Commons (Public domain)",
-    "width": 3100,
-    "height": 3100,
-    "source": "wikimedia",
-    "source_id": "wiki-1499793",
-    "url": "https://commons.wikimedia.org/wiki/File:Hubble_ultra_deep_field.jpg",
-    "license": "Public domain",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "GEMINI_KEY nahi mila"
-    },
-    "md5": "31d042f3ad2a165f1da0f3a192f232a7"
-  },
-  {
-    "beat_id": 11,
-    "file": "videos/hubble-telescope/media/b11_3.mp4",
+    "file": "videos/hubble-telescope/media/b11_2.mp4",
     "kind": "video",
     "title": "nebula, space, galaxy, cosmos, stars, hydrogen, constellation, universe, astronomy, astrophysics, celestial, purple, blue, star-cluster, outer-space, stellar, night-sky, cosmic, astro-photo, deep-space",
     "credit": "Video: Pixabay/Mikkehouse",
@@ -593,6 +652,86 @@
     },
     "md5": "6621c8434a22e715c6296dcf572484f0",
     "duration": 30.04
+  },
+  {
+    "beat_id": 11,
+    "file": "videos/hubble-telescope/media/b11_3.jpg",
+    "kind": "photo",
+    "title": "Hubble ultra deep field.jpg",
+    "credit": "Image: NASA and the European Space Agency. / Wikimedia Commons (Public domain)",
+    "width": 3100,
+    "height": 3100,
+    "source": "wikimedia",
+    "source_id": "wiki-1499793",
+    "url": "https://commons.wikimedia.org/wiki/File:Hubble_ultra_deep_field.jpg",
+    "license": "Public domain",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "e44b8fde8f80dec3920e669e50327bf4"
+  },
+  {
+    "beat_id": 12,
+    "file": "videos/hubble-telescope/media/b12_1.jpg",
+    "kind": "photo",
+    "title": "Astronaut Story Musgrave during first of five Hubble Space Telescope EVAs",
+    "credit": "Image: NASA/JSC",
+    "width": 2987,
+    "height": 3000,
+    "source": "nasa",
+    "source_id": "sts061-104-007",
+    "url": "https://images.nasa.gov/details/sts061-104-007",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "2c0c5e353b53206c08b0392a87c98486"
+  },
+  {
+    "beat_id": 12,
+    "file": "videos/hubble-telescope/media/b12_2.jpg",
+    "kind": "photo",
+    "title": "KENNEDY SPACE CENTER, FLA. -  Workers in KSC's Vertical Processing Facility stow cable and adapters into a protective enclosure for the second Hubble Space Telescope servicing mission, STS-82.  Liftoff aboard Discovery is targeted Feb. 11 with a crew of seven.",
+    "credit": "Image: NASA/KSC",
+    "width": 2274,
+    "height": 1536,
+    "source": "nasa",
+    "source_id": "KSC-97pc176",
+    "url": "https://images.nasa.gov/details/KSC-97pc176",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "b9012901138b84c21cfa0f4a82b1029e"
+  },
+  {
+    "beat_id": 12,
+    "file": "videos/hubble-telescope/media/b12_3.jpg",
+    "kind": "photo",
+    "title": "KENNEDY SPACE CENTER, FLA. - Workers in KSC's Vertical Processing Facility make final prelaunch prepartions to various payload elements that are part of the second Hubble Space Telescope (HST) servicing mission, STS-82.  Liftoff is targeted Feb. 11 aboard Discovery with a crew of seven.",
+    "credit": "Image: NASA/KSC",
+    "width": 2268,
+    "height": 1524,
+    "source": "nasa",
+    "source_id": "KSC-97pc170",
+    "url": "https://images.nasa.gov/details/KSC-97pc170",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "f3abc9dd4f0995b4d9358bb708543189"
   },
   {
     "beat_id": 13,
