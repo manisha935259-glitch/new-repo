@@ -1,19 +1,46 @@
 {
   "script_md5": "8a9381c2f089a6972fb4eaa4a1671ad8",
-  "files": 45,
+  "files": 31,
   "pass": 0,
-  "unchecked": 45,
-  "rejects": 51,
+  "unchecked": 31,
+  "rejects": 65,
   "missing_beats": [],
   "vision": {
-    "calls": 6,
+    "calls": 8,
     "pass": 0,
-    "fail": 0,
-    "unchecked": 6,
+    "fail": 1,
+    "unchecked": 7,
+    "cached": 0,
+    "budget": 8,
     "last_error": "vision HTTP 429",
-    "off_reason": "vision service lagataar fail: vision HTTP 429"
+    "off_reason": ""
   },
-  "vision_cache": 0,
+  "vision_cache": 8,
   "ocr": "available",
-  "vision_model": "gemini-3.8-flash"
+  "vision_model": "gemini-3.8-flash",
+  "picks": {
+    "1": {
+      "used": [
+        "GSFC_20171208_Archive_e001651"
+      ],
+      "failed": []
+    },
+    "2": {
+      "used": [
+        "GSFC_20171208_Archive_e000226",
+        "9400368"
+      ],
+      "failed": [
+        "GSFC_20171208_Archive_e001955"
+      ]
+    },
+    "12": {
+      "used": [
+        "sts061-74-046",
+        "sts061-99-009",
+        "sts061-99-002"
+      ],
+      "failed": []
+    }
+  }
 }

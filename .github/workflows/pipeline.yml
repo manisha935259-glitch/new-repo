@@ -1,7 +1,8 @@
 name: Pipeline
 
-# Ek hi workflow: script.json add/change hone par checks -> media -> voice ->
-# director -> preview, saare beats ke liye.
+# Ek hi workflow: script.json add/change hone par checks -> voice -> media ->
+# director -> preview, saare beats ke liye. Voice pehle chalta hai, taaki media
+# ki vision usi Gemini quota ko na kha jaye.
 # Voice ki daily limit ho to bacche beats agle scheduled run (cron) mein
 # apne aap poore hote hain - bane hue wav dobara nahi bante.
 # Preview default aadhe size (960x540) par. Poora 1080p sirf manual input se.
@@ -29,6 +30,10 @@ on:
         description: "Voice: is run mein kitne naye beats (limit 1-10)"
         required: false
         default: "5"
+      stills_frames:
+        description: "Kaun se frames ke stills (comma se, khali = default 300,940,1620)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -47,8 +52,11 @@ jobs:
       MAX_CALLS: ${{ github.event.inputs.max_calls || '5' }}
       RESOLUTION: ${{ github.event.inputs.resolution || 'half' }}
       VIDEO_ID_IN: ${{ github.event.inputs.video_id || '' }}
-      VISION_MAX: "45"
-      VISION_WAIT: "6"
+      STILLS_FRAMES: ${{ github.event.inputs.stills_frames || '300,940,1620' }}
+      # vision sirf thoda: voice ka quota bacha rahe, baaki agle cron run mein
+      VISION_MAX: "6"
+      VISION_WAIT: "7"
+      VISION_RETRY_DAYS: "3"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -89,7 +97,7 @@ jobs:
         if: steps.ids.outputs.ids != ''
         run: npx tsc --noEmit
 
-      - name: Checks -> Media -> Voice -> Director -> Preview
+      - name: Checks -> Voice -> Media -> Director -> Preview
         if: steps.ids.outputs.ids != ''
         run: |
           set -e
@@ -100,7 +108,17 @@ jobs:
             echo "--- checks"
             python pipeline/script/check_script.py "$ID"
 
-            echo "--- media gate"
+            echo "--- voice (pehle: media ki vision iska quota na khaye)"
+            python pipeline/voice/voice.py "$ID"
+            BEATS=$(python -c "import json;print(len(json.load(open('src/videos/$ID/script.json'))['beats']))")
+            WAVS=$(ls public/videos/$ID/voice/beat_*.wav 2>/dev/null | wc -l || true)
+            if [ "$WAVS" -ne "$BEATS" ] || [ ! -f "public/videos/$ID/voice/voice_full.wav" ]; then
+              echo "Voice adhoori ($WAVS/$BEATS). Agle scheduled run mein aage badhegi."
+              python pipeline/report.py "$ID" "Voice adhoori: $WAVS/$BEATS beats, director/preview baaki"
+              continue
+            fi
+
+            echo "--- media gate (vision quota voice ke baad hi, thoda hi)"
             if python pipeline/media/needs_media.py "$ID"; then
               python pipeline/media/scout.py "$ID"
               python pipeline/media/preflight.py "$ID"
@@ -109,16 +127,6 @@ jobs:
                 SCOUT_ROUND=2 python pipeline/media/scout.py "$ID"
                 python pipeline/media/preflight.py "$ID"
               fi
-            fi
-
-            echo "--- voice"
-            python pipeline/voice/voice.py "$ID"
-            BEATS=$(python -c "import json;print(len(json.load(open('src/videos/$ID/script.json'))['beats']))")
-            WAVS=$(ls public/videos/$ID/voice/beat_*.wav 2>/dev/null | wc -l || true)
-            if [ "$WAVS" -ne "$BEATS" ] || [ ! -f "public/videos/$ID/voice/voice_full.wav" ]; then
-              echo "Voice adhoori ($WAVS/$BEATS). Agle scheduled run mein aage badhegi."
-              python pipeline/report.py "$ID" "Voice adhoori: $WAVS/$BEATS beats, director/preview baaki"
-              continue
             fi
 
             echo "--- director (saare beats)"
@@ -132,7 +140,7 @@ jobs:
             echo "--- proof stills (report ke liye)"
             mkdir -p "reports/stills"
             : > "reports/stills/$ID-stills.log"
-            for F in 300 940 1620; do
+            for F in $(echo "$STILLS_FRAMES" | tr ',' ' '); do
               if npx remotion still src/index.ts "video-$ID" \
                    "reports/stills/$ID-frame-$F.png" --frame="$F"; then
                 echo "frame $F: ok" >> "reports/stills/$ID-stills.log"

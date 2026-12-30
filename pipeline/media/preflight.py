@@ -38,8 +38,9 @@ MAX_PHOTO_MB, MAX_VIDEO_MB = 60, 60
 REAL_MAX_RATIO, STOCK_MAX_RATIO, MIN_RATIO = 3.5, 3.0, 0.4
 DUP_BITS = 4  # 64 mein se itne bits tak = duplicate (space photos mein shor kam)
 DARK_PIXEL, DARK_SHARE = 32, 0.98
-VISION_MAX = int(os.environ.get("VISION_MAX") or 25)   # ek run mein itni vision calls
-VISION_WAIT = float(os.environ.get("VISION_WAIT") or 6)  # free tier ~10 call/min
+VISION_MAX = int(os.environ.get("VISION_MAX") or 6)    # ek run mein itni vision calls (thoda hi)
+VISION_WAIT = float(os.environ.get("VISION_WAIT") or 7)  # free tier ~10 call/min
+VISION_RETRY_DAYS = float(os.environ.get("VISION_RETRY_DAYS") or 3)  # UNCHECKED dobara kab
 
 
 def nasa_urls(c):
@@ -191,8 +192,8 @@ class Gate:
                 self.persist = json.loads(self.cache_path.read_text("utf-8"))
             except ValueError:
                 self.persist = {}
-        self.stats = {"calls": 0, "pass": 0, "fail": 0, "unchecked": 0, "last_error": "",
-                      "off_reason": ""}
+        self.stats = {"calls": 0, "pass": 0, "fail": 0, "unchecked": 0, "cached": 0,
+                      "budget": VISION_MAX, "last_error": "", "off_reason": ""}
         self.fails = 0
         self.key = os.environ.get("GEMINI_KEY", "").strip()
         self.model = (os.environ.get("GEMINI_VISION_MODEL")
@@ -214,10 +215,16 @@ class Gate:
         st, why = self.status()
         if st:
             return st, why
-        # committed cache: ek hi file par dobara vision call nahi
+        # committed cache: ek hi file par dobara vision call nahi.
+        # UNCHECKED bhi cache hoti hai (3 din ke liye), warna har cron run
+        # wahi shuru ki files dobara poochta rehta aur aage kabhi na pahunchta.
         if file_md5 and file_md5 in self.persist:
             c = self.persist[file_md5]
-            return c.get("status", "UNCHECKED"), c.get("note", "cache")
+            st_c = c.get("status", "UNCHECKED")
+            age = time.time() - float(c.get("ts") or 0)
+            if st_c in ("PASS", "FAIL") or age < VISION_RETRY_DAYS * 86400:
+                self.stats["cached"] = self.stats.get("cached", 0) + 1
+                return st_c, (c.get("note") or "cache")[:120] + " [cache]"
         if self.calls:
             time.sleep(VISION_WAIT)
         st, why = gate.vision_check(img, beat_text, cls, self.key, self.model)
@@ -234,8 +241,8 @@ class Gate:
             self.fails = 0
         key = {"PASS": "pass", "FAIL": "fail"}.get(st, "unchecked")
         self.stats[key] += 1
-        if file_md5 and st in ("PASS", "FAIL"):
-            self.persist[file_md5] = {"status": st, "note": why[:160]}
+        if file_md5:
+            self.persist[file_md5] = {"status": st, "note": why[:160], "ts": int(time.time())}
         return st, why
 
     def save(self):
@@ -427,6 +434,25 @@ def main(video_id):
     index_path = ROOT / "src/videos" / video_id / "media_index.json"
     rejects_path = ROOT / "src/videos" / video_id / "media_rejects.json"
 
+    # beat ke kitne shots hain - usse zyada file us beat ke liye bekaar hai
+    slots = {}
+    spec_path = ROOT / "src/videos" / video_id / "spec.json"
+    if spec_path.exists():
+        try:
+            for sh in json.loads(spec_path.read_text("utf-8")).get("shots") or []:
+                m = re.match(r"videos/[^/]+/media/b(\d+)_", str(sh.get("file") or ""))
+                if m:
+                    slots[m.group(1)] = slots.get(m.group(1), 0) + 1
+        except ValueError:
+            slots = {}
+    if slots:
+        print(f"  shots ke hisaab se slot: {', '.join(f'b{k}={v}' for k, v in sorted(slots.items()))}")
+
+    picks_path = ROOT / "src/videos" / video_id / "media_picks.json"
+    picks = json.loads(picks_path.read_text("utf-8")) if picks_path.exists() else {}
+    if picks:
+        print(f"  media_picks.json mila: beats {', '.join(sorted(picks))}")
+
     old_index = json.loads(index_path.read_text("utf-8")) if index_path.exists() else []
     old_by_file = {e["file"]: e for e in old_index}
     rejects = json.loads(rejects_path.read_text("utf-8")) if rejects_path.exists() else []
@@ -439,6 +465,7 @@ def main(video_id):
     seen = {"md5": set(), "phash": []}
     seen_titles = set()  # ab cross-beat title dedupe nahi (sirf exact file dedupe)
     index, cells, missing, changed, kept = [], [], [], [], []
+    pick_log = {}
     rejected_ids = {r.get("source_id") for r in rejects}
 
     def add_reject(c, reason, beat_id):
@@ -453,12 +480,13 @@ def main(video_id):
         cls = beat.get("class") or gate.MOOD
         text = texts.get(str(beat["beat_id"]), "")
         got = 0
+        want = min(per_beat, slots.get(num) or per_beat)  # shot se zyada nahi
 
         # 1) pehle se maujood files dobara check karo
         existing = [e for e in old_index if str(e["beat_id"]).lstrip("b") == num]
         existing.sort(key=lambda e: (bool(e.get("low_res")), e.get("kind") != "video"))
         for e in existing:
-            if got >= per_beat:
+            if got >= want:
                 break
             if e.get("source_id") in rejected_ids:
                 continue
@@ -495,14 +523,21 @@ def main(video_id):
                 cells.append((thumb, f"{dest.name}  {info['width']}x{info['height']}",
                               e.get("title") or ""))
 
-        # 2) naye candidates (naye search shabd bhi inme hain)
-        for c in beat["candidates"]:
-            if got >= per_beat:
+        # 2) naye candidates - pehle insaan ke chune hue (media_picks.json)
+        chosen = picks.get(num) or []
+        chosen_ids = {c.get("source_id") for c in chosen}
+        cands = list(chosen) + [c for c in beat["candidates"] if c.get("source_id") not in chosen_ids]
+        for c in cands:
+            if got >= want:
                 break
             if c.get("source_id") in rejected_ids:
                 continue
             ok, info = check_candidate(c, cls, text, g, seen, seen_titles, stage, num,
                                        beat.get("title_must") or [], keywords.get(num, []))
+            if c.get("source_id") in chosen_ids:
+                pick_log.setdefault(num, {"used": [], "failed": []})
+                pick_log[num]["used" if ok else "failed"].append(
+                    c.get("source_id") or "")
             if not ok:
                 add_reject(c, info["reason"], beat["beat_id"])
                 continue
@@ -552,11 +587,14 @@ def main(video_id):
         "rejects": len(rejects), "missing_beats": missing,
         "vision": g.stats, "vision_cache": len(g.persist),
         "ocr": "available" if gate.ocr_words(Image.new("RGB", (80, 40), (0, 0, 0))) is not None else "missing",
-        "vision_model": g.model,
+        "vision_model": g.model, "picks": pick_log,
     }, indent=2), "utf-8")
 
+    left = sum(1 for e in index if (e.get("gates") or {}).get("vision") == "UNCHECKED")
     lines = [
-        f"Files: {len(index)} (PASS {passed}, UNCHECKED {unchecked}) | vision calls: {g.calls}",
+        f"Files: {len(index)} (PASS {passed}, UNCHECKED {unchecked}) | vision calls: {g.calls}"
+        f" / budget {VISION_MAX} | cache se {g.stats.get('cached', 0)}"
+        + (f" | {left} file agle run par (cron resume)" if left and g.calls >= VISION_MAX else ""),
         f"Purani files jo pass hui: {len(kept)} | badli/bahar hui: {len(changed)}",
         f"Reject list mein: {len(rejects)} | khali beats: {', '.join(missing) or 'koi nahi'}",
     ]
