@@ -13,8 +13,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision call fail: ReadTimeout"
-    }
+      "vision_note": "vision HTTP 503"
+    },
+    "md5": "02d4aaf573abc72debd3778ed209ce41"
   },
   {
     "beat_id": 1,
@@ -30,8 +31,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision call fail: ReadTimeout"
-    }
+      "vision_note": "vision HTTP 503"
+    },
+    "md5": "954f14a4a55fcdc0eea859746fad17cf"
   },
   {
     "beat_id": 1,
@@ -50,7 +52,8 @@
       "ocr": "PASS",
       "vision": "UNCHECKED",
       "vision_note": "vision HTTP 503"
-    }
+    },
+    "md5": "3bfb553f94c444855a63d8c657d1df15"
   },
   {
     "beat_id": 2,
@@ -66,8 +69,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 503"
-    }
+      "vision_note": "vision call fail: ReadTimeout"
+    },
+    "md5": "7ef1cb30f3e7bdebd362a14c435e4083"
   },
   {
     "beat_id": 2,
@@ -85,8 +89,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision call fail: ReadTimeout"
-    }
+      "vision_note": "vision HTTP 503"
+    },
+    "md5": "1cd6a0e18ee0244c1c9b9ab9480a9e24"
   },
   {
     "beat_id": 2,
@@ -105,28 +110,12 @@
       "ocr": "PASS",
       "vision": "UNCHECKED",
       "vision_note": "vision HTTP 503"
-    }
+    },
+    "md5": "e7f9e4f8f9fbae18b2fe50ea8c7f339b"
   },
   {
     "beat_id": 3,
-    "file": "videos/hubble-telescope/media/b3_1.jpg",
-    "kind": "photo",
-    "title": "37-Star-Cluster.png",
-    "credit": "Image: Chuck Ayoub / Wikimedia Commons (CC0)",
-    "width": 1791,
-    "height": 1296,
-    "source": "wikimedia",
-    "source_id": "wiki-177880511",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 503"
-    }
-  },
-  {
-    "beat_id": 3,
-    "file": "videos/hubble-telescope/media/b3_2.mp4",
+    "file": "videos/hubble-telescope/media/b3_1.mp4",
     "kind": "video",
     "title": "nebula, space, galaxy, cosmos, stars, hydrogen, constellation, universe, astronomy, astrophysics, celestial, purple, blue, star-cluster, outer-space, stellar, night-sky, cosmic, astro-photo, deep-space",
     "credit": "Video: Pixabay/Mikkehouse",
@@ -140,13 +129,14 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 503"
+      "vision_note": "GEMINI_KEY nahi mila"
     },
-    "duration": 30.04
+    "duration": 30.04,
+    "md5": "6621c8434a22e715c6296dcf572484f0"
   },
   {
     "beat_id": 3,
-    "file": "videos/hubble-telescope/media/b3_3.mp4",
+    "file": "videos/hubble-telescope/media/b3_2.mp4",
     "kind": "video",
     "title": "nebula, space, universe, galaxy, stars, cosmos, interstellar, gas-cloud, astro-photography, outer-space, star-cluster, astronomy, science, astrophysics, celestial, planet, night-sky, deep-space, cosmic, theoretical",
     "credit": "Video: Pixabay/UniverseUnique",
@@ -160,51 +150,32 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 503"
+      "vision_note": "GEMINI_KEY nahi mila"
     },
-    "duration": 10.0
+    "duration": 10.0,
+    "md5": "078a89cd213d269652cd183046387eb7"
   },
   {
-    "beat_id": 5,
-    "file": "videos/hubble-telescope/media/b5_1.jpg",
+    "beat_id": 3,
+    "file": "videos/hubble-telescope/media/b3_3.jpg",
     "kind": "photo",
-    "title": "Galileo view of Moon orbiting the Earth taken from 3.9 million miles",
-    "credit": "Image: NASA/JSC",
-    "width": 3626,
-    "height": 2900,
-    "source": "nasa",
-    "source_id": "S92-52043",
-    "url": "https://images.nasa.gov/details/S92-52043",
-    "license": "Public Domain (NASA)",
+    "title": "37-Star-Cluster.png",
+    "credit": "Image: Chuck Ayoub / Wikimedia Commons (CC0)",
+    "width": 1791,
+    "height": 1296,
+    "source": "wikimedia",
+    "source_id": "wiki-177880511",
     "gate": "UNCHECKED",
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision call fail: ReadTimeout"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "1c0c166d708788d25138d6439b8d519b"
   },
   {
     "beat_id": 5,
-    "file": "videos/hubble-telescope/media/b5_2.jpg",
-    "kind": "photo",
-    "title": "Photograph of Earth taken from Apollo 13 spacecraft during transearth journey",
-    "credit": "Image: NASA/JSC",
-    "width": 3840,
-    "height": 3840,
-    "source": "nasa",
-    "source_id": "as13-60-8588",
-    "url": "https://images.nasa.gov/details/as13-60-8588",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision call fail: ReadTimeout"
-    }
-  },
-  {
-    "beat_id": 5,
-    "file": "videos/hubble-telescope/media/b5_3.mp4",
+    "file": "videos/hubble-telescope/media/b5_1.mp4",
     "kind": "video",
     "title": "earth, universe, space, planet, world, astronomy, cosmos, planet-earth, blue, atmosphere, orbit, earth-from-space, horizon, view, earth-glow, outer-space, celestial, earth-horizon, science, orbital-view",
     "credit": "Video: Pixabay/Vimeo-Free-Videos",
@@ -218,9 +189,50 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision call fail: ReadTimeout"
+      "vision_note": "GEMINI_KEY nahi mila"
     },
-    "duration": 25.94
+    "duration": 25.94,
+    "md5": "6ec543b99172d6e3421621bda5f62a79"
+  },
+  {
+    "beat_id": 5,
+    "file": "videos/hubble-telescope/media/b5_2.jpg",
+    "kind": "photo",
+    "title": "Galileo view of Moon orbiting the Earth taken from 3.9 million miles",
+    "credit": "Image: NASA/JSC",
+    "width": 3626,
+    "height": 2900,
+    "source": "nasa",
+    "source_id": "S92-52043",
+    "url": "https://images.nasa.gov/details/S92-52043",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "8b08e523c48ba1e071b9d7033eff097b"
+  },
+  {
+    "beat_id": 5,
+    "file": "videos/hubble-telescope/media/b5_3.jpg",
+    "kind": "photo",
+    "title": "Photograph of Earth taken from Apollo 13 spacecraft during transearth journey",
+    "credit": "Image: NASA/JSC",
+    "width": 3840,
+    "height": 3840,
+    "source": "nasa",
+    "source_id": "as13-60-8588",
+    "url": "https://images.nasa.gov/details/as13-60-8588",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "957f8bd1f499081bec1c889ff4a5bdc8"
   },
   {
     "beat_id": 6,
@@ -238,8 +250,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 503"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "ef62cfe3f0e24d5e8421060ca7465d89"
   },
   {
     "beat_id": 6,
@@ -257,8 +270,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision call fail: ReadTimeout"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "205e27d82b288674a74c386b2845c05b"
   },
   {
     "beat_id": 6,
@@ -276,8 +290,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 503"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "cc2f72143e726648e6119d357f710469"
   },
   {
     "beat_id": 7,
@@ -293,8 +308,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision call fail: ReadTimeout"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "08a05239381b1c5764fdce958fe2e37d"
   },
   {
     "beat_id": 7,
@@ -312,8 +328,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision call fail: ReadTimeout"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "43bd0c988230acacff4a51bc7eb49cfc"
   },
   {
     "beat_id": 7,
@@ -331,8 +348,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 503"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "35146ad95be6fab2465bbae04fe73322"
   },
   {
     "beat_id": 8,
@@ -348,8 +366,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision call fail: ReadTimeout"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "fe863e6f31287cebbb183cd8e97a31a6"
   },
   {
     "beat_id": 8,
@@ -365,8 +384,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 503"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "014dfbf86bd9ccd06eb8578f73152039"
   },
   {
     "beat_id": 8,
@@ -384,8 +404,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision quota/limit (HTTP 429)"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "9120a1e9f14a2c4a6ca14177dc87b22f"
   },
   {
     "beat_id": 9,
@@ -401,8 +422,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 503"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "238d06ce55995c13c71810459b4631b8"
   },
   {
     "beat_id": 9,
@@ -418,8 +440,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision quota/limit (HTTP 429)"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "0ffcbb4f1a6ec9ea247c62d849e2baaf"
   },
   {
     "beat_id": 9,
@@ -437,8 +460,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision call fail: ReadTimeout"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "bbf164207eb711dbd76589b05fb81f98"
   },
   {
     "beat_id": 10,
@@ -454,8 +478,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision quota/limit (HTTP 429)"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "ec6b73e5684d768583c73f38798ba3d4"
   },
   {
     "beat_id": 10,
@@ -473,8 +498,29 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision quota/limit (HTTP 429)"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "f90a2789199d285fb8b2bdd1e6df5602"
+  },
+  {
+    "beat_id": 10,
+    "file": "videos/hubble-telescope/media/b10_3.jpg",
+    "kind": "photo",
+    "title": "STS-61 Hubble Space Telescope Mirrors for Wide Field/Planetary Camera",
+    "credit": "Image: NASA/JSC",
+    "width": 3840,
+    "height": 2959,
+    "source": "nasa",
+    "source_id": "s93-33257",
+    "url": "https://images.nasa.gov/details/s93-33257",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "83b5a80e1535c582d687575647247acd"
   },
   {
     "beat_id": 11,
@@ -491,31 +537,13 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 503"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "6621c8434a22e715c6296dcf572484f0"
   },
   {
     "beat_id": 11,
-    "file": "videos/hubble-telescope/media/b11_2.jpg",
-    "kind": "photo",
-    "title": "Earth Observation",
-    "credit": "Image: NASA/JSC",
-    "width": 3840,
-    "height": 2555,
-    "source": "nasa",
-    "source_id": "iss040e117941",
-    "url": "https://images.nasa.gov/details/iss040e117941",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision quota/limit (HTTP 429)"
-    }
-  },
-  {
-    "beat_id": 11,
-    "file": "videos/hubble-telescope/media/b11_3.mp4",
+    "file": "videos/hubble-telescope/media/b11_2.mp4",
     "kind": "video",
     "title": "Earth, planet, globe, Africa, Europe, continent, ocean, cloud, atmosphere, space, star, universe, night, sunlight, blue, black, sphere, astronomy, cosmos, Earth from space",
     "credit": "Video: Pixabay/sujankudari02",
@@ -529,9 +557,30 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision quota/limit (HTTP 429)"
+      "vision_note": "GEMINI_KEY nahi mila"
     },
-    "duration": 5.08
+    "duration": 5.08,
+    "md5": "f456c93507f0d3449c8a9e29e28a42d9"
+  },
+  {
+    "beat_id": 11,
+    "file": "videos/hubble-telescope/media/b11_3.jpg",
+    "kind": "photo",
+    "title": "Earth Observation",
+    "credit": "Image: NASA/JSC",
+    "width": 3840,
+    "height": 2555,
+    "source": "nasa",
+    "source_id": "iss040e117941",
+    "url": "https://images.nasa.gov/details/iss040e117941",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "52bf3d4f205182e35769ec92bc07db7f"
   },
   {
     "beat_id": 12,
@@ -547,8 +596,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision quota/limit (HTTP 429)"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "b0982fed08555aa7927d572c22ec8f3e"
   },
   {
     "beat_id": 12,
@@ -566,8 +616,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision call fail: ReadTimeout"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "ca75a63d27650ed3ad7d443c671e6dbe"
   },
   {
     "beat_id": 12,
@@ -585,8 +636,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision quota/limit (HTTP 429)"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "65f7d61b7102f0782f765af75cb288b3"
   },
   {
     "beat_id": 13,
@@ -602,8 +654,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision call fail: ReadTimeout"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "1c19b7a28b33e155e3bff5e9bbbb7e3f"
   },
   {
     "beat_id": 13,
@@ -621,8 +674,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision quota/limit (HTTP 429)"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "287667a2083e246afba9434d495dcba1"
   },
   {
     "beat_id": 13,
@@ -640,8 +694,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision call fail: ReadTimeout"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "f80da9b83783b3a28741545df9910726"
   },
   {
     "beat_id": 14,
@@ -659,9 +714,10 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision quota/limit (HTTP 429)"
+      "vision_note": "GEMINI_KEY nahi mila"
     },
-    "duration": 11.18
+    "duration": 11.18,
+    "md5": "ead32b8ec0e3bf649434615801da308e"
   },
   {
     "beat_id": 14,
@@ -679,9 +735,10 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision quota/limit (HTTP 429)"
+      "vision_note": "GEMINI_KEY nahi mila"
     },
-    "duration": 22.52
+    "duration": 22.52,
+    "md5": "92c013222611631caf8ec91bfd3a1087"
   },
   {
     "beat_id": 14,
@@ -699,8 +756,9 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision quota/limit (HTTP 429)"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "92601eed5e7de9aa897b44086b094fa0"
   },
   {
     "beat_id": 15,
@@ -718,7 +776,28 @@
     "gates": {
       "ocr": "PASS",
       "vision": "UNCHECKED",
-      "vision_note": "vision quota/limit (HTTP 429)"
-    }
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "6bfc2a714ae8d278b09575eaa02bfaef"
+  },
+  {
+    "beat_id": 15,
+    "file": "videos/hubble-telescope/media/b15_2.jpg",
+    "kind": "photo",
+    "title": "Hubble Deep Field Image Unveils Myriad Galaxies Back to the Beginning of Time",
+    "credit": "Image: NASA/JPL/STScI Hubble Deep Field Team",
+    "width": 1771,
+    "height": 1819,
+    "source": "nasa",
+    "source_id": "PIA12110",
+    "url": "https://images.nasa.gov/details/PIA12110",
+    "license": "Public Domain (NASA)",
+    "gate": "UNCHECKED",
+    "gates": {
+      "ocr": "PASS",
+      "vision": "UNCHECKED",
+      "vision_note": "GEMINI_KEY nahi mila"
+    },
+    "md5": "e43c68c9c5d421e15e2c855d4a6cc1af"
   }
 ]

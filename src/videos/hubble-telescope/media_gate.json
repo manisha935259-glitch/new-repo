@@ -1,10 +1,21 @@
 {
   "script_md5": "8a9381c2f089a6972fb4eaa4a1671ad8",
-  "files": 39,
+  "files": 41,
   "pass": 0,
-  "unchecked": 39,
-  "rejects": 244,
+  "unchecked": 41,
+  "rejects": 54,
   "missing_beats": [
     "4"
-  ]
+  ],
+  "vision": {
+    "calls": 6,
+    "pass": 0,
+    "fail": 0,
+    "unchecked": 6,
+    "last_error": "vision HTTP 503",
+    "off_reason": "vision service lagataar fail: vision HTTP 503"
+  },
+  "vision_cache": 0,
+  "ocr": "available",
+  "vision_model": "gemini-3.8-flash"
 }

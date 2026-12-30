@@ -1,0 +1,380 @@
+[
+  {
+    "beat_id": 4,
+    "source": "nasa",
+    "source_id": "GSFC_20190514_HST_m13179_TTSM3B",
+    "title": "Hubble Tool Time Episode 5 - Servicing Mission 3B",
+    "reason": "video 640px < 1280px"
+  },
+  {
+    "beat_id": 4,
+    "source": "nasa",
+    "source_id": "GSFC_20190430_HST_m13177_TTSM2",
+    "title": "Hubble Tool Time Episode 3 - Servicing Mission 2",
+    "reason": "video 640px < 1280px"
+  },
+  {
+    "beat_id": 4,
+    "source": "nasa",
+    "source_id": "GSFC_20190507_HST_m13178_TTSM3A",
+    "title": "Hubble Tool Time Episode 4 - Servicing Mission 3A",
+    "reason": "video 320px < 1280px"
+  },
+  {
+    "beat_id": 4,
+    "source": "nasa",
+    "source_id": "GSFC_20190521_HST_m13180_TTSMFOUR",
+    "title": "Hubble Tool Time Episode 6 - Servicing Mission 4",
+    "reason": "video 320px < 1280px"
+  },
+  {
+    "beat_id": 4,
+    "source": "nasa",
+    "source_id": "GSFC_20190416_HST_m13175_TTAstronautTraining",
+    "title": "Hubble Tool Time Episode 1 - Astronaut Training",
+    "reason": "video 640px < 1280px"
+  },
+  {
+    "beat_id": 4,
+    "source": "nasa",
+    "source_id": "GSFC_20190423_HST_m13176_TTSM1",
+    "title": "Hubble Tool Time Episode 2 - Servicing Mission 1",
+    "reason": "video 640px < 1280px"
+  },
+  {
+    "beat_id": 4,
+    "source": "nasa",
+    "source_id": "ksc_102910_sts133_webcast",
+    "title": "KSC-10-S-00082",
+    "reason": "title mein subject nahi"
+  },
+  {
+    "beat_id": 4,
+    "source": "nasa",
+    "source_id": "KSC-20200501-VP-MWC01-001-INSIDEKSC-3248605",
+    "title": "Inside KSC! for May 1, 2020",
+    "reason": "title mein subject nahi"
+  },
+  {
+    "beat_id": 4,
+    "source": "nasa",
+    "source_id": "ksc_050504_honored",
+    "title": "KSC-04-S-00160",
+    "reason": "title mein subject nahi"
+  },
+  {
+    "beat_id": 4,
+    "source": "nasa",
+    "source_id": "ksc_062708_ssm",
+    "title": "KSC-08-S-00054",
+    "reason": "title mein subject nahi"
+  },
+  {
+    "beat_id": 4,
+    "source": "nasa",
+    "source_id": "ksc_042310_hubble",
+    "title": "KSC-10-S-00043",
+    "reason": "title mein subject nahi"
+  },
+  {
+    "beat_id": 10,
+    "source": "nasa",
+    "source_id": "8218871",
+    "title": "History of Hubble Space Telescope (HST)",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 10,
+    "source": "nasa",
+    "source_id": "8109563",
+    "title": "History of Hubble Space Telescope (HST)",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 10,
+    "source": "nasa",
+    "source_id": "7995584",
+    "title": "History of Hubble Space Telescope (HST)",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 10,
+    "source": "nasa",
+    "source_id": "8108126",
+    "title": "History of Hubble Space Telescope (HST)",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606040044",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050001",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate (milta julta frame pehle aa chuka)"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050011",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050007",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606040042",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606040048",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050004",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606040047",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606040046",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606040045",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050003",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050008",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606040043",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050002",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606040041",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606040009",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050005",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606040050",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606040005",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606040007",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050009",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050020",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606040006",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050025",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606040049",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050017",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050029",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050026",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050024",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606040004",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050022",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050028",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050027",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606040002",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050006",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050021",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050010",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606040003",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "NHQ202606050023",
+    "title": "Beyond the Deep Field: Hubble’s Legacy and the Future of Cosmi",
+    "reason": "duplicate title"
+  }
+]
