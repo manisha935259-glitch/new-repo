@@ -33,8 +33,9 @@ jobs:
       REVIEW_QUERIES: ${{ inputs.review_queries }}
       PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
       GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
-      VISION_MAX: "45"
-      VISION_WAIT: "6"
+      VISION_MAX: "8"
+      VISION_WAIT: "7"
+      VISION_RETRY_DAYS: "3"
     steps:
       - uses: actions/checkout@v4
 

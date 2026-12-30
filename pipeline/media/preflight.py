@@ -38,8 +38,9 @@ MAX_PHOTO_MB, MAX_VIDEO_MB = 60, 60
 REAL_MAX_RATIO, STOCK_MAX_RATIO, MIN_RATIO = 3.5, 3.0, 0.4
 DUP_BITS = 4  # 64 mein se itne bits tak = duplicate (space photos mein shor kam)
 DARK_PIXEL, DARK_SHARE = 32, 0.98
-VISION_MAX = int(os.environ.get("VISION_MAX") or 25)   # ek run mein itni vision calls
-VISION_WAIT = float(os.environ.get("VISION_WAIT") or 6)  # free tier ~10 call/min
+VISION_MAX = int(os.environ.get("VISION_MAX") or 6)    # ek run mein itni vision calls (thoda hi)
+VISION_WAIT = float(os.environ.get("VISION_WAIT") or 7)  # free tier ~10 call/min
+VISION_RETRY_DAYS = float(os.environ.get("VISION_RETRY_DAYS") or 3)  # UNCHECKED dobara kab
 
 
 def nasa_urls(c):
@@ -191,8 +192,8 @@ class Gate:
                 self.persist = json.loads(self.cache_path.read_text("utf-8"))
             except ValueError:
                 self.persist = {}
-        self.stats = {"calls": 0, "pass": 0, "fail": 0, "unchecked": 0, "last_error": "",
-                      "off_reason": ""}
+        self.stats = {"calls": 0, "pass": 0, "fail": 0, "unchecked": 0, "cached": 0,
+                      "budget": VISION_MAX, "last_error": "", "off_reason": ""}
         self.fails = 0
         self.key = os.environ.get("GEMINI_KEY", "").strip()
         self.model = (os.environ.get("GEMINI_VISION_MODEL")
@@ -214,10 +215,16 @@ class Gate:
         st, why = self.status()
         if st:
             return st, why
-        # committed cache: ek hi file par dobara vision call nahi
+        # committed cache: ek hi file par dobara vision call nahi.
+        # UNCHECKED bhi cache hoti hai (3 din ke liye), warna har cron run
+        # wahi shuru ki files dobara poochta rehta aur aage kabhi na pahunchta.
         if file_md5 and file_md5 in self.persist:
             c = self.persist[file_md5]
-            return c.get("status", "UNCHECKED"), c.get("note", "cache")
+            st_c = c.get("status", "UNCHECKED")
+            age = time.time() - float(c.get("ts") or 0)
+            if st_c in ("PASS", "FAIL") or age < VISION_RETRY_DAYS * 86400:
+                self.stats["cached"] = self.stats.get("cached", 0) + 1
+                return st_c, (c.get("note") or "cache")[:120] + " [cache]"
         if self.calls:
             time.sleep(VISION_WAIT)
         st, why = gate.vision_check(img, beat_text, cls, self.key, self.model)
@@ -234,8 +241,8 @@ class Gate:
             self.fails = 0
         key = {"PASS": "pass", "FAIL": "fail"}.get(st, "unchecked")
         self.stats[key] += 1
-        if file_md5 and st in ("PASS", "FAIL"):
-            self.persist[file_md5] = {"status": st, "note": why[:160]}
+        if file_md5:
+            self.persist[file_md5] = {"status": st, "note": why[:160], "ts": int(time.time())}
         return st, why
 
     def save(self):
@@ -563,8 +570,11 @@ def main(video_id):
         "vision_model": g.model,
     }, indent=2), "utf-8")
 
+    left = sum(1 for e in index if (e.get("gates") or {}).get("vision") == "UNCHECKED")
     lines = [
-        f"Files: {len(index)} (PASS {passed}, UNCHECKED {unchecked}) | vision calls: {g.calls}",
+        f"Files: {len(index)} (PASS {passed}, UNCHECKED {unchecked}) | vision calls: {g.calls}"
+        f" / budget {VISION_MAX} | cache se {g.stats.get('cached', 0)}"
+        + (f" | {left} file agle run par (cron resume)" if left and g.calls >= VISION_MAX else ""),
         f"Purani files jo pass hui: {len(kept)} | badli/bahar hui: {len(changed)}",
         f"Reject list mein: {len(rejects)} | khali beats: {', '.join(missing) or 'koi nahi'}",
     ]
