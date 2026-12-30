@@ -9,7 +9,10 @@
   "page_url": "https://images.nasa.gov/details/GSFC_20190521_HST_m13180_TTSMFOUR",
   "license": "Public Domain (NASA)",
   "urls": [],
-  "class": "proof"
+  "class": "proof",
+  "width": 0,
+  "height": 0,
+  "full_url": ""
  },
  {
   "label": "b12-02",
@@ -21,7 +24,10 @@
   "page_url": "https://images.nasa.gov/details/GSFC_20190514_HST_m13179_TTSM3B",
   "license": "Public Domain (NASA)",
   "urls": [],
-  "class": "proof"
+  "class": "proof",
+  "width": 0,
+  "height": 0,
+  "full_url": ""
  },
  {
   "label": "b12-03",
@@ -33,7 +39,10 @@
   "page_url": "https://images.nasa.gov/details/GSFC_20190430_HST_m13177_TTSM2",
   "license": "Public Domain (NASA)",
   "urls": [],
-  "class": "proof"
+  "class": "proof",
+  "width": 0,
+  "height": 0,
+  "full_url": ""
  },
  {
   "label": "b12-04",
@@ -45,7 +54,10 @@
   "page_url": "https://images.nasa.gov/details/GSFC_20190507_HST_m13178_TTSM3A",
   "license": "Public Domain (NASA)",
   "urls": [],
-  "class": "proof"
+  "class": "proof",
+  "width": 0,
+  "height": 0,
+  "full_url": ""
  },
  {
   "label": "b12-05",
@@ -57,7 +69,10 @@
   "page_url": "https://images.nasa.gov/details/GSFC_20190416_HST_m13175_TTAstronautTraining",
   "license": "Public Domain (NASA)",
   "urls": [],
-  "class": "proof"
+  "class": "proof",
+  "width": 0,
+  "height": 0,
+  "full_url": ""
  },
  {
   "label": "b12-06",
@@ -69,7 +84,10 @@
   "page_url": "https://images.nasa.gov/details/GSFC_20190423_HST_m13176_TTSM1",
   "license": "Public Domain (NASA)",
   "urls": [],
-  "class": "proof"
+  "class": "proof",
+  "width": 0,
+  "height": 0,
+  "full_url": ""
  },
  {
   "label": "b12-07",
@@ -81,7 +99,10 @@
   "page_url": "https://images.nasa.gov/details/9400368",
   "license": "Public Domain (NASA)",
   "urls": [],
-  "class": "proof"
+  "class": "proof",
+  "width": 1994,
+  "height": 3000,
+  "full_url": "https://images-assets.nasa.gov/image/9400368/9400368~orig.jpg"
  },
  {
   "label": "b12-08",
@@ -93,7 +114,10 @@
   "page_url": "https://images.nasa.gov/details/9015550",
   "license": "Public Domain (NASA)",
   "urls": [],
-  "class": "proof"
+  "class": "proof",
+  "width": 2998,
+  "height": 2311,
+  "full_url": "https://images-assets.nasa.gov/image/9015550/9015550~orig.jpg"
  },
  {
   "label": "b12-09",
@@ -105,7 +129,10 @@
   "page_url": "https://images.nasa.gov/details/KSC-97pc203",
   "license": "Public Domain (NASA)",
   "urls": [],
-  "class": "proof"
+  "class": "proof",
+  "width": 1524,
+  "height": 2268,
+  "full_url": "https://images-assets.nasa.gov/image/KSC-97pc203/KSC-97pc203~orig.jpg"
  },
  {
   "label": "b12-10",
@@ -117,22 +144,13 @@
   "page_url": "https://images.nasa.gov/details/sts051-06-023",
   "license": "Public Domain (NASA)",
   "urls": [],
-  "class": "proof"
+  "class": "proof",
+  "width": 4288,
+  "height": 2820,
+  "full_url": "https://images-assets.nasa.gov/image/sts051-06-023/sts051-06-023~orig.jpg"
  },
  {
   "label": "b12-11",
-  "source": "nasa",
-  "source_id": "sts051-06-037",
-  "kind": "photo",
-  "title": "Astronauts Newman and Walz evaluate tools for use on HST servicing mission",
-  "credit": "Image: NASA/JSC",
-  "page_url": "https://images.nasa.gov/details/sts051-06-037",
-  "license": "Public Domain (NASA)",
-  "urls": [],
-  "class": "proof"
- },
- {
-  "label": "b12-12",
   "source": "nasa",
   "source_id": "sts061-s-093",
   "kind": "photo",
@@ -141,7 +159,25 @@
   "page_url": "https://images.nasa.gov/details/sts061-s-093",
   "license": "Public Domain (NASA)",
   "urls": [],
-  "class": "proof"
+  "class": "proof",
+  "width": 4324,
+  "height": 2832,
+  "full_url": "https://images-assets.nasa.gov/image/sts061-s-093/sts061-s-093~orig.jpg"
+ },
+ {
+  "label": "b12-12",
+  "source": "nasa",
+  "source_id": "sts051-06-037",
+  "kind": "photo",
+  "title": "Astronauts Newman and Walz evaluate tools for use on HST servicing mission",
+  "credit": "Image: NASA/JSC",
+  "page_url": "https://images.nasa.gov/details/sts051-06-037",
+  "license": "Public Domain (NASA)",
+  "urls": [],
+  "class": "proof",
+  "width": 2846,
+  "height": 4380,
+  "full_url": "https://images-assets.nasa.gov/image/sts051-06-037/sts051-06-037~orig.jpg"
  },
  {
   "label": "b12-13",
@@ -153,7 +189,10 @@
   "page_url": "https://images.nasa.gov/details/STS061-098-0K",
   "license": "Public Domain (NASA)",
   "urls": [],
-  "class": "proof"
+  "class": "proof",
+  "width": 4095,
+  "height": 4082,
+  "full_url": "https://images-assets.nasa.gov/image/STS061-098-0K/STS061-098-0K~orig.jpg"
  },
  {
   "label": "b12-14",
@@ -165,7 +204,10 @@
   "page_url": "https://images.nasa.gov/details/sts061-104-007",
   "license": "Public Domain (NASA)",
   "urls": [],
-  "class": "proof"
+  "class": "proof",
+  "width": 2987,
+  "height": 3000,
+  "full_url": "https://images-assets.nasa.gov/image/sts061-104-007/sts061-104-007~orig.jpg"
  },
  {
   "label": "b12-15",
@@ -177,7 +219,10 @@
   "page_url": "https://images.nasa.gov/details/sts061-s-088",
   "license": "Public Domain (NASA)",
   "urls": [],
-  "class": "proof"
+  "class": "proof",
+  "width": 3395,
+  "height": 7132,
+  "full_url": "https://images-assets.nasa.gov/image/sts061-s-088/sts061-s-088~orig.jpg"
  },
  {
   "label": "b12-16",
@@ -189,7 +234,10 @@
   "page_url": "https://images.nasa.gov/details/sts061-s-089",
   "license": "Public Domain (NASA)",
   "urls": [],
-  "class": "proof"
+  "class": "proof",
+  "width": 4656,
+  "height": 4643,
+  "full_url": "https://images-assets.nasa.gov/image/sts061-s-089/sts061-s-089~orig.jpg"
  },
  {
   "label": "b12-17",
@@ -201,7 +249,10 @@
   "page_url": "https://images.nasa.gov/details/sts061-95-028",
   "license": "Public Domain (NASA)",
   "urls": [],
-  "class": "proof"
+  "class": "proof",
+  "width": 6675,
+  "height": 6675,
+  "full_url": "https://images-assets.nasa.gov/image/sts061-95-028/sts061-95-028~orig.jpg"
  },
  {
   "label": "b12-18",
@@ -213,6 +264,9 @@
   "page_url": "https://images.nasa.gov/details/sts061-105-026",
   "license": "Public Domain (NASA)",
   "urls": [],
-  "class": "proof"
+  "class": "proof",
+  "width": 3719,
+  "height": 4200,
+  "full_url": "https://images-assets.nasa.gov/image/sts061-105-026/sts061-105-026~orig.jpg"
  }
 ]
