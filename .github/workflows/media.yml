@@ -22,6 +22,9 @@ jobs:
       VIDEO_ID: ${{ inputs.video_id }}
       PER_BEAT: ${{ inputs.per_beat }}
       PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+      GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+      VISION_MAX: "45"
+      VISION_WAIT: "6"
     steps:
       - uses: actions/checkout@v4
 
@@ -37,14 +40,24 @@ jobs:
 
       - name: Tools
         run: |
-          pip install requests pillow
+          pip install requests pillow pytesseract
+          command -v tesseract || (sudo apt-get update && sudo apt-get install -y tesseract-ocr)
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+
 
       - name: Scout
         run: python pipeline/media/scout.py "$VIDEO_ID"
 
       - name: Preflight
         run: python pipeline/media/preflight.py "$VIDEO_ID"
+
+      - name: Preflight (naye search shabd)
+        run: |
+          if python pipeline/media/round2_needed.py "$VIDEO_ID"; then
+            SCOUT_ROUND=2 python pipeline/media/scout.py "$VIDEO_ID"
+            python pipeline/media/preflight.py "$VIDEO_ID"
+          fi
 
       - name: Contact sheet
         if: always()
@@ -59,7 +72,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A "public/videos/$VIDEO_ID" "src/videos/$VIDEO_ID/media_index.json"
+          git add -A "public/videos/$VIDEO_ID" "src/videos/$VIDEO_ID/media_index.json" \
+            "src/videos/$VIDEO_ID/media_rejects.json" "src/videos/$VIDEO_ID/media_gate.json"
           git diff --cached --quiet && exit 0
           git commit -m "media: $VIDEO_ID"
           git pull --rebase

@@ -1,0 +1,169 @@
+name: Pipeline
+
+# Ek hi workflow: script.json add/change hone par checks -> media -> voice ->
+# director -> preview, saare beats ke liye.
+# Voice ki daily limit ho to bacche beats agle scheduled run (cron) mein
+# apne aap poore hote hain - bane hue wav dobara nahi bante.
+# Preview default aadhe size (960x540) par. Poora 1080p sirf manual input se.
+
+on:
+  push:
+    paths:
+      - "src/videos/*/script.json"
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "Sirf ek video id (khali = sabhi)"
+        required: false
+        default: ""
+      resolution:
+        description: "half = 960x540 (default), final1080 = poora 1080p"
+        type: choice
+        options:
+          - half
+          - final1080
+        default: half
+      max_calls:
+        description: "Voice: is run mein kitne naye beats (limit 1-10)"
+        required: false
+        default: "5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+      PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+      MAX_CALLS: ${{ github.event.inputs.max_calls || '5' }}
+      RESOLUTION: ${{ github.event.inputs.resolution || 'half' }}
+      VIDEO_ID_IN: ${{ github.event.inputs.video_id || '' }}
+      VISION_MAX: "45"
+      VISION_WAIT: "6"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg tesseract-ocr
+          pip install requests pillow pytesseract
+          npm install
+
+      - name: Kaun se video
+        id: ids
+        run: |
+          set -e
+          if [ -n "$VIDEO_ID_IN" ]; then
+            IDS="$VIDEO_ID_IN"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            IDS=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" \
+                  | sed -n 's#^src/videos/\([^/]*\)/script\.json$#\1#p' | tr '\n' ' ')
+          else
+            IDS=$(ls src/videos/*/script.json 2>/dev/null \
+                  | sed 's#src/videos/\([^/]*\)/script.json#\1#' | tr '\n' ' ')
+          fi
+          echo "ids=$IDS" >> "$GITHUB_OUTPUT"
+          echo "Video: $IDS"
+
+      - name: Type check
+        if: steps.ids.outputs.ids != ''
+        run: npx tsc --noEmit
+
+      - name: Checks -> Media -> Voice -> Director -> Preview
+        if: steps.ids.outputs.ids != ''
+        run: |
+          set -e
+          SCALE=0.5
+          [ "$RESOLUTION" = "final1080" ] && SCALE=1
+          for ID in ${{ steps.ids.outputs.ids }}; do
+            echo "========== $ID =========="
+            echo "--- checks"
+            python pipeline/script/check_script.py "$ID"
+
+            echo "--- media gate"
+            if python pipeline/media/needs_media.py "$ID"; then
+              python pipeline/media/scout.py "$ID"
+              python pipeline/media/preflight.py "$ID"
+              if python pipeline/media/round2_needed.py "$ID"; then
+                echo "--- naye search shabd (round 2)"
+                SCOUT_ROUND=2 python pipeline/media/scout.py "$ID"
+                python pipeline/media/preflight.py "$ID"
+              fi
+            fi
+
+            echo "--- voice"
+            python pipeline/voice/voice.py "$ID"
+            BEATS=$(python -c "import json;print(len(json.load(open('src/videos/$ID/script.json'))['beats']))")
+            WAVS=$(ls public/videos/$ID/voice/beat_*.wav 2>/dev/null | wc -l || true)
+            if [ "$WAVS" -ne "$BEATS" ] || [ ! -f "public/videos/$ID/voice/voice_full.wav" ]; then
+              echo "Voice adhoori ($WAVS/$BEATS). Agle scheduled run mein aage badhegi."
+              python pipeline/report.py "$ID" "Voice adhoori: $WAVS/$BEATS beats, director/preview baaki"
+              continue
+            fi
+
+            echo "--- director (saare beats)"
+            python pipeline/director/director.py "$ID" 0
+
+            echo "--- preview (scale $SCALE)"
+            mkdir -p out
+            npx remotion render src/index.ts "video-$ID" "out/video-$ID.mp4" \
+              --scale="$SCALE" --concurrency=2
+
+            echo "--- proof stills (report ke liye)"
+            mkdir -p "reports/stills"
+            PPT=$(python -c "import json;print(round(len(json.load(open('src/videos/$ID/spec.json'))['shots'])>0 and 940 or 940))")
+            for F in 300 940 1620; do
+              npx remotion still src/index.ts "video-$ID" "reports/stills/$ID-frame-$F.png" \
+                --frame="$F" --scale="$SCALE" || echo "still $F nahi bana"
+            done
+            python pipeline/report.py "$ID" "Preview: out/video-$ID.mp4 (scale $SCALE)"
+          done
+
+      - name: Preview file
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-previews-${{ github.run_number }}
+          path: out/*
+          if-no-files-found: warn
+
+      - name: Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-reports-${{ github.run_number }}
+          path: |
+            reports
+            src/videos/*/media_gate.json
+          if-no-files-found: warn
+
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A src/videos public/videos reports STATUS.md pipeline/media/out || true
+          git diff --cached --quiet && echo "kuch naya nahi" && exit 0
+          git commit -m "pipeline: media/voice/spec/report update"
+          git pull --rebase
+          git push
