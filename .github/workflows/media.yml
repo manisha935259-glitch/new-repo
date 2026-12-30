@@ -23,8 +23,8 @@ jobs:
       PER_BEAT: ${{ inputs.per_beat }}
       PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
       GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
-      VISION_MAX: "25"
-      VISION_WAIT: "2"
+      VISION_MAX: "45"
+      VISION_WAIT: "6"
     steps:
       - uses: actions/checkout@v4
 

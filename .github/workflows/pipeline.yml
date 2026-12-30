@@ -47,8 +47,8 @@ jobs:
       MAX_CALLS: ${{ github.event.inputs.max_calls || '5' }}
       RESOLUTION: ${{ github.event.inputs.resolution || 'half' }}
       VIDEO_ID_IN: ${{ github.event.inputs.video_id || '' }}
-      VISION_MAX: "140"
-      VISION_WAIT: "3"
+      VISION_MAX: "45"
+      VISION_WAIT: "6"
     steps:
       - uses: actions/checkout@v4
         with:

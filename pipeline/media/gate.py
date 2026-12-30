@@ -31,7 +31,7 @@ OCR_MIN_WORDS = 3  # ek frame mein itne bharosemand shabd = burned-in text
 OCR_MIN_CONF = 70  # tesseract confidence isse kam = shor
 OCR_WORD_LEN = 3
 VISION_MAX_SIDE = 768  # vision ko isse bada frame nahi bhejte
-VISION_TRIES = 4  # 429/5xx/timeout par dobara
+VISION_TRIES = 3  # 429/5xx/timeout par dobara
 
 # Title / metadata wale reject shabd (case ignore)
 BAD_TITLE = re.compile(
@@ -182,7 +182,7 @@ def vision_prompt(beat_text, cls):
     )
 
 
-def vision_check(img, beat_text, cls, key, model, timeout=90):
+def vision_check(img, beat_text, cls, key, model, timeout=120):
     """(status, reason). status: PASS / FAIL / UNCHECKED"""
     if not key:
         return "UNCHECKED", "GEMINI_KEY nahi mila"

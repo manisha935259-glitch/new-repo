@@ -39,7 +39,7 @@ REAL_MAX_RATIO, STOCK_MAX_RATIO, MIN_RATIO = 3.5, 3.0, 0.4
 DUP_BITS = 4  # 64 mein se itne bits tak = duplicate (space photos mein shor kam)
 DARK_PIXEL, DARK_SHARE = 32, 0.98
 VISION_MAX = int(os.environ.get("VISION_MAX") or 25)   # ek run mein itni vision calls
-VISION_WAIT = float(os.environ.get("VISION_WAIT") or 4)  # free tier gap (sec)
+VISION_WAIT = float(os.environ.get("VISION_WAIT") or 6)  # free tier ~10 call/min
 
 
 def nasa_urls(c):
@@ -226,7 +226,7 @@ class Gate:
         self.stats["last_error"] = why[:120]
         if st == "UNCHECKED":
             self.fails += 1
-            if self.fails >= 3 and not self.off:
+            if self.fails >= 6 and not self.off:
                 self.off = True
                 self.stats["off_reason"] = "vision service lagataar fail: " + why[:80]
                 print("  ! vision service kaam nahi kar rahi, aage sirf deterministic rules")
