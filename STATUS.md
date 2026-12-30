@@ -29,11 +29,10 @@ Date: 2026-12-30
 ## What is pending
 
 - Gemini vision relevance: every media file is currently UNCHECKED because the GEMINI_KEY free
-  quota returns HTTP 429 / ReadTimeout (probe results recorded in the run log). Files stay
-  UNCHECKED, never PASS. Re-running the pipeline after the quota resets fills verdicts into
-  `src/videos/<id>/vision_cache.json` without re-downloading media.
-- `pipeline.yml` first automatic run happens on main after merge (workflow_dispatch needs the
-  file on the default branch).
+  quota returns HTTP 429 / ReadTimeout. Files stay UNCHECKED, never PASS. Re-running the
+  pipeline after the quota resets fills verdicts into `src/videos/<id>/vision_cache.json`
+  without re-downloading media.
+- Nothing else is pending: the pipeline has run end to end on main (see Last run IDs).
 
 ## Last run IDs
 
@@ -41,6 +40,9 @@ Date: 2026-12-30
 - Director (beats=15): 52729495400 - success, 2026-12-30, 31 shots, 173.03 sec
 - Preview (video, 1080p): 52729994567 - success, artifact `preview-video-hubble-telescope`,
   160203182 bytes, 2026-12-30T10:34:43Z
+- Pipeline (first on main): 52732313602 - success, 7m40s
+- Pipeline (after commit fix): 52733764788 - success, 7m6s, half-size preview artifact
+  `pipeline-previews-1` 63699981 bytes, committed reports + STATUS + proof stills
 
 ## Known problems
 
