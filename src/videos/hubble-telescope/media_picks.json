@@ -1,0 +1,68 @@
+{
+  "1": [
+    {
+      "source": "nasa",
+      "source_id": "7994361",
+      "kind": "photo",
+      "title": "History of Hubble Space Telescope (HST)",
+      "credit": "Image: NASA/MSFC",
+      "urls": []
+    }
+  ],
+  "2": [
+    {
+      "source": "wikimedia",
+      "source_id": "wiki-366695",
+      "kind": "photo",
+      "title": "Improvement in Hubble images after SMM1.jpg",
+      "credit": "Image: NASA / Wikimedia Commons (Public domain)",
+      "urls": [
+        "https://upload.wikimedia.org/wikipedia/commons/1/12/Improvement_in_Hubble_images_after_SMM1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      ]
+    },
+    {
+      "source": "wikimedia",
+      "source_id": "wiki-6459870",
+      "kind": "photo",
+      "title": "Hubble Images of M100 Before and After Mirror Repair - GPN-2002-000064.jpg",
+      "credit": "Image: NASA / Wikimedia Commons (Public domain)",
+      "urls": [
+        "https://upload.wikimedia.org/wikipedia/commons/6/66/Hubble_Images_of_M100_Before_and_After_Mirror_Repair_-_GPN-2002-000064.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      ]
+    },
+    {
+      "source": "nasa",
+      "source_id": "9015550",
+      "kind": "photo",
+      "title": "History of Hubble Space Telescope (HST)",
+      "credit": "Image: NASA/MSFC",
+      "urls": []
+    }
+  ],
+  "12": [
+    {
+      "source": "nasa",
+      "source_id": "sts061-104-007",
+      "kind": "photo",
+      "title": "Astronaut Story Musgrave during first of five Hubble Space Telescope EVAs",
+      "credit": "Image: NASA/JSC",
+      "urls": []
+    },
+    {
+      "source": "nasa",
+      "source_id": "STS061-098-0K",
+      "kind": "photo",
+      "title": "Astronaut Kathryn Thornton during servicing of HST",
+      "credit": "Image: NASA/JSC",
+      "urls": []
+    },
+    {
+      "source": "nasa",
+      "source_id": "sts061-105-026",
+      "kind": "photo",
+      "title": "Astronaut Jeffrey Hoffman on RMS during third of five HST EVAs",
+      "credit": "Image: NASA/JSC",
+      "urls": []
+    }
+  ]
+}

@@ -1,26 +1,6 @@
 [
   {
     "beat_id": 1,
-    "file": "videos/hubble-telescope/media/b1_1.jpg",
-    "kind": "photo",
-    "title": "Composite image of the planet Mars taken by Hubble Space Telescope (HST)",
-    "credit": "Image: NASA/JSC",
-    "width": 3050,
-    "height": 3840,
-    "source": "nasa",
-    "source_id": "S91-32389",
-    "url": "https://images.nasa.gov/details/S91-32389",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 429"
-    },
-    "md5": "d054b0670acb139038b6d9d57cd054a4"
-  },
-  {
-    "beat_id": 1,
     "file": "videos/hubble-telescope/media/b1_2.jpg",
     "kind": "photo",
     "title": "Saturn from Far and Near Hubble Space Telescope",
@@ -58,66 +38,6 @@
       "vision_note": "vision HTTP 429"
     },
     "md5": "7d812db1dd751253146b7cf686c36f90"
-  },
-  {
-    "beat_id": 2,
-    "file": "videos/hubble-telescope/media/b2_1.jpg",
-    "kind": "photo",
-    "title": "NASA Hubble Finds a True Blue Planet",
-    "credit": "Image: NASA/GSFC",
-    "width": 3840,
-    "height": 2743,
-    "source": "nasa",
-    "source_id": "GSFC_20171208_Archive_e001427",
-    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001427",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 429"
-    },
-    "md5": "a2e04e290624cec388bdc3fa3d994413"
-  },
-  {
-    "beat_id": 2,
-    "file": "videos/hubble-telescope/media/b2_2.jpg",
-    "kind": "photo",
-    "title": "NASA's Hubble Finds Life is Too Fast, Too Furious for This Runaway Galaxy",
-    "credit": "Image: NASA/GSFC",
-    "width": 3840,
-    "height": 3822,
-    "source": "nasa",
-    "source_id": "GSFC_20171208_Archive_e001178",
-    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001178",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 429"
-    },
-    "md5": "1f9080d8cd4bab31beb303d30ae226e6"
-  },
-  {
-    "beat_id": 2,
-    "file": "videos/hubble-telescope/media/b2_3.jpg",
-    "kind": "photo",
-    "title": "NASA’s Hubble Sees a Cosmic Caterpillar",
-    "credit": "Image: NASA/GSFC",
-    "width": 2835,
-    "height": 1824,
-    "source": "nasa",
-    "source_id": "GSFC_20171208_Archive_e001397",
-    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001397",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 429"
-    },
-    "md5": "0e7bdaa117e4d94174a86823784aa283"
   },
   {
     "beat_id": 3,
@@ -673,66 +593,6 @@
     },
     "md5": "6621c8434a22e715c6296dcf572484f0",
     "duration": 30.04
-  },
-  {
-    "beat_id": 12,
-    "file": "videos/hubble-telescope/media/b12_1.jpg",
-    "kind": "photo",
-    "title": "KENNEDY SPACE CENTER, FLA. -  Workers in KSC's Vertical Processing Facility prepare a solid state recorder for installation in a protective enclosure as part of the prelaunch preparations for STS-82, the second Hubble Space Telescope servicing mission.  The digital solid state recorder will replace one of three engineering/science tape recorders on Hubble.  The solid state recorder has no moving parts to wear out.  It also is more flexible than a reel-to-reel recorder and can store 10 times as much data.  Liftoff aboard Discovery is targeted Feb. 11 with a crew of seven.",
-    "credit": "Image: NASA/KSC",
-    "width": 2274,
-    "height": 1530,
-    "source": "nasa",
-    "source_id": "KSC-97pc174",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "GEMINI_KEY nahi mila"
-    },
-    "md5": "b0982fed08555aa7927d572c22ec8f3e",
-    "url": "https://images.nasa.gov/details/KSC-97pc174",
-    "license": "Public Domain (NASA)"
-  },
-  {
-    "beat_id": 12,
-    "file": "videos/hubble-telescope/media/b12_2.jpg",
-    "kind": "photo",
-    "title": "KENNEDY SPACE CENTER, FLA. -  The rising sun and some scattered clouds provide a picturesque backdrop for the Space Shuttle Discovery as it travels along the crawlerway toward Launch Pad 39A in preparation for the STS-82 mission.  The Shuttle is on a Mobile Launcher Platform, and the entire assemblage is being carried by a large, tracked vehicle called the crawler transporter.  A seven-member crew will perform the second servicing of the orbiting Hubble Space Telescope (HST) during the 10-day STS-82 flight, whcih is targeted for a Feb. 11 liftoff.",
-    "credit": "Image: NASA/KSC",
-    "width": 2280,
-    "height": 1578,
-    "source": "nasa",
-    "source_id": "KSC-97pc159",
-    "url": "https://images.nasa.gov/details/KSC-97pc159",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "GEMINI_KEY nahi mila"
-    },
-    "md5": "ca75a63d27650ed3ad7d443c671e6dbe"
-  },
-  {
-    "beat_id": 12,
-    "file": "videos/hubble-telescope/media/b12_3.jpg",
-    "kind": "photo",
-    "title": "KENNEDY SPACE CENTER, FLA. -  Workers in KSC's Vertical Processing Facility stow cable and adapters into a protective enclosure for the second Hubble Space Telescope servicing mission, STS-82.  Liftoff aboard Discovery is targeted Feb. 11 with a crew of seven.",
-    "credit": "Image: NASA/KSC",
-    "width": 2274,
-    "height": 1536,
-    "source": "nasa",
-    "source_id": "KSC-97pc176",
-    "url": "https://images.nasa.gov/details/KSC-97pc176",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "GEMINI_KEY nahi mila"
-    },
-    "md5": "b9012901138b84c21cfa0f4a82b1029e"
   },
   {
     "beat_id": 13,
