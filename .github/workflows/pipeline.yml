@@ -128,6 +128,14 @@ jobs:
             mkdir -p out
             npx remotion render src/index.ts "video-$ID" "out/video-$ID.mp4" \
               --scale="$SCALE" --concurrency=2
+
+            echo "--- proof stills (report ke liye)"
+            mkdir -p "reports/stills"
+            PPT=$(python -c "import json;print(round(len(json.load(open('src/videos/$ID/spec.json'))['shots'])>0 and 940 or 940))")
+            for F in 300 940 1620; do
+              npx remotion still src/index.ts "video-$ID" "reports/stills/$ID-frame-$F.png" \
+                --frame="$F" --scale="$SCALE" || echo "still $F nahi bana"
+            done
             python pipeline/report.py "$ID" "Preview: out/video-$ID.mp4 (scale $SCALE)"
           done
 
