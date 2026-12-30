@@ -7,6 +7,7 @@ mein daal do - preflight unhe pehle uthata hai.
 Chalane ka tarika:
   python pipeline/media/shortlist.py hubble-telescope 1,2,12
 """
+import io
 import json
 import re
 import sys
@@ -35,6 +36,35 @@ def thumb_urls(c):
             if hit:
                 return hit[:1]
     return []
+
+
+def full_urls(c):
+    """Asli file ke links (jo preflight download karega)."""
+    import preflight
+    if c.get("urls"):
+        return list(c["urls"])
+    if c.get("source") == "nasa":
+        return preflight.nasa_urls(c)
+    return []
+
+
+def probe_size(c):
+    """Asli file ka pixel size (quality gate se pehle pata hona chahiye)."""
+    for url in full_urls(c)[:2]:
+        for budget in (400_000, 16 * 1024 * 1024):
+            try:
+                with scout.session.get(url, timeout=90, stream=True) as r:
+                    r.raise_for_status()
+                    buf = b""
+                    for chunk in r.iter_content(65536):
+                        buf += chunk
+                        if len(buf) >= budget:
+                            break
+                im = Image.open(io.BytesIO(buf))
+                return im.size, url
+            except Exception:
+                continue
+    return None, ""
 
 
 def grab(url):
@@ -116,13 +146,18 @@ def main(video_id, beats_arg, queries_json=""):
         for i, c in enumerate(cands, 1):
             urls = thumb_urls(c)
             im = grab(urls[0]) if urls else None
-            label = f"b{num}-{i:02d}  {c['source']}  {c['kind']}"
+            size, full = probe_size(c)
+            label = f"b{num}-{i:02d}  {c['source']}  {c['kind']}" + (
+                f"  {size[0]}x{size[1]}" if size else "  size?")
+            print("   ", label, "|", (c.get("title") or "")[:60])
             rows.append((im, label, c.get("title") or ""))
             meta.append({"label": f"b{num}-{i:02d}", "source": c["source"],
                          "source_id": c["source_id"], "kind": c["kind"],
                          "title": c.get("title") or "", "credit": c.get("credit") or "",
                          "page_url": gate.page_url(c), "license": gate.license_for(c),
-                         "urls": c.get("urls") or [], "class": cls})
+                         "urls": c.get("urls") or [], "class": cls,
+                         "width": size[0] if size else 0, "height": size[1] if size else 0,
+                         "full_url": full})
         for page in range(0, len(rows), PER_SHEET):
             n = page // PER_SHEET + 1
             jpg = out_dir / f"{video_id}-b{num}-{n}.jpg"
