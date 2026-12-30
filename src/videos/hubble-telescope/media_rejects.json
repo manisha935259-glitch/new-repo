@@ -2203,5 +2203,1748 @@
     "source_id": "KSC-20191031-PH-GEB01_0002",
     "title": "Creative Photography - Night Sky",
     "reason": "subject match nahi (chahiye: galaxy)"
+  },
+  {
+    "beat_id": 1,
+    "source": "nasa",
+    "source_id": "9009375",
+    "title": "History of Hubble Space Telescope (HST)",
+    "reason": "duplicate (milta julta frame pehle aa chuka)"
+  },
+  {
+    "beat_id": 1,
+    "source": "nasa",
+    "source_id": "200909090013HQ",
+    "title": "Upgraded Hubble Space Telescope Images",
+    "reason": "duplicate (milta julta frame pehle aa chuka)"
+  },
+  {
+    "beat_id": 1,
+    "source": "nasa",
+    "source_id": "200909090015HQ",
+    "title": "Upgraded Hubble Space Telescope Images",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 1,
+    "source": "nasa",
+    "source_id": "200909090020HQ",
+    "title": "Upgraded Hubble Space Telescope Images",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 1,
+    "source": "nasa",
+    "source_id": "200909090019HQ",
+    "title": "Upgraded Hubble Space Telescope Images",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 1,
+    "source": "nasa",
+    "source_id": "200909090016HQ",
+    "title": "Upgraded Hubble Space Telescope Images",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 1,
+    "source": "nasa",
+    "source_id": "0301098",
+    "title": "History of Hubble Space Telescope (HST)",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 1,
+    "source": "nasa",
+    "source_id": "8330773",
+    "title": "History of Hubble Space Telescope (HST)",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 1,
+    "source": "nasa",
+    "source_id": "9705170",
+    "title": "History of Hubble Space Telescope (HST)",
+    "reason": "photo 836px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e000018",
+    "title": "NASA’s Hubble Sees Martian Moon Orbiting the Red Planet",
+    "reason": "duplicate (milta julta frame pehle aa chuka)"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001500",
+    "title": "NASA's Hubble Space Telescope Finds Dead Stars 'Polluted with Planet Debris'",
+    "reason": "duplicate (milta julta frame pehle aa chuka)"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001095",
+    "title": "NASA's Hubble Shows Jupiter's Great Red Spot is Smaller than Ever",
+    "reason": "photo 800px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001094",
+    "title": "NASA's Hubble Shows Jupiter's Great Red Spot is Smaller than Ever",
+    "reason": "photo 1000px < 1600px"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e000019",
+    "title": "NASA’s Hubble Sees Martian Moon Orbiting the Red Planet",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001093",
+    "title": "NASA's Hubble Shows Jupiter's Great Red Spot is Smaller than Ever",
+    "reason": "burned-in text: WFC3 UVIS April"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "JPL-20231010-PSYCHEf-0002-Psyche Animations Media Reel",
+    "title": "Psyche Mission and Deep Space Optical Communications Animations Media Reel",
+    "reason": "video 640px < 1280px"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20180725_Parker_m12903_CoronalHeating_Short",
+    "title": "The Sun’s Mysteriously Hot Atmosphere",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "photo-11188",
+    "title": "nebula, space, cosmos, universe, star, stardust, interstellar, astronomy, galaxy, celestial, cloud, gas, glow, orange, red, dark, deep-space, supernova, dust, n",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20180725_Parker_m12903_CoronalHeating",
+    "title": "Discovering the Sun’s Mysteriously Hot Atmosphere",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "photo-1837306",
+    "title": "milky-way, galaxy, star, night, night-sky, starry-sky, cosmos, space, astronomy, astrophotography, universe, nebula, constellation, deep-space, celestial, starl",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20160901_STEREO_m12329_SolarWind",
+    "title": "Snapshots from the Edge of the Sun",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "photo-2750627",
+    "title": "milky-way, star, night-sky, starry-sky, galaxy, space, cosmos, universe, astronomy, astrophotography, celestial, constellation, nebula, deep-space, blue, panora",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20121023_SDO_m11120_Flare",
+    "title": "Active Region on the Sun Emits Another Flare",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "photo-4984262",
+    "title": "space, star, night-sky, milky-way, galaxy, universe, cosmos, astronomy, astrophotography, constellation, starlight, celestial, deep-space, nebula, blue, dark, b",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "photo-2179083",
+    "title": "milky-way, night-sky, star, galaxy, astronomy, cosmos, space, constellation, stargazing, astrophotography, celestial, universe, dark, blue, night, sky, stellar,",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "photo-5905903",
+    "title": "milky-way, galaxy, star, night-sky, astronomy, space, cosmos, universe, starlight, constellation, celestial, astrophotography, deep-space, nebula, infinity, dar",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "photo-2638126",
+    "title": "galaxy, nebula, space, star, cosmos, universe, astronomy, celestial, deep-space, night-sky, spiral, stardust, interstellar, glow, blue, purple, background, wall",
+    "reason": "title mein 'illustration'"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "photo-1548139",
+    "title": "space, galaxy, universe, planet, cosmos, star, nebula, celestial, astronomy, interstellar, deep-space, outer-space, night-sky, fantasy, sci-fi, glow, purple, bl",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "photo-2401967",
+    "title": "spiral-galaxy, galaxy, nebula, space, cosmos, universe, swirl, vortex, star, starlight, deep-space, astronomy, celestial, interstellar, glow, abstract, red, blu",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "PIA04231",
+    "title": "White Dwarf Stars",
+    "reason": "photo 1100px < 1600px"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "JPL-20250401-WHATSUf-0001-Whats_Up_April_2025cc",
+    "title": "What's Up: April 2025 Skywatching Tips from NASA",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "video-208576",
+    "title": "star, star formation, protostar, accretion disk, nebula, cosmic dust, outer space, universe, astronomy, celestial, stellar, glowing, orange, yellow, light flare",
+    "reason": "title mein 'animation'"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "JPL-20250409-NUSTARf-0001-Hunting_Hidden_Black_Holes_2160cc",
+    "title": "NuSTAR-Hunting Hidden Black Holes",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "video-139105",
+    "title": "star, space, universe, astronomy, celestial-body, blue-star, stellar-flare, star-surface, glow, light, deep-space, cosmic, night-sky, sparkle, energy, animation",
+    "reason": "title mein 'animation'"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "0203045",
+    "title": "Space Science",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "video-215696",
+    "title": "nebula, space, beautiful wallpaper, universe, cosmos, galaxy, star, interstellar, astronomy, celestial, dust, gas, glow, pink, purple, cloud, background, animat",
+    "reason": "title mein 'animation'"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "0203046",
+    "title": "Space Science",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001061",
+    "title": "Hubble Team Unveils Most Colorful View of Universe Captured by Space Telescope",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "photo-11582",
+    "title": "sun, star, solar, solar-flare, sunspot, corona, photosphere, plasma, astronomy, astrophotography, space, outer-space, cosmos, universe, celestial, orb, glowing,",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e002070",
+    "title": "Hubble Sees 'Island Universe' in the Coma Cluster",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "photo-1494070",
+    "title": "sun, star, solar, surface, plasma, flare, corona, space, astronomy, cosmic, heat, fire, glow, orange, red, energy, sphere, texture, close-up, background",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "PIA09322",
+    "title": "Close-up View of an Active Region of the Sun, March 23, 2007",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "photo-1497205",
+    "title": "sun, star, solar, plasma, fire, glowing, burning, heat, energy, flare, corona, sphere, orange, yellow, space, astronomy, celestial, cosmic, isolated, black-back",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "PIA09320",
+    "title": "Full Disk Image of the Sun, March 26, 2007",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "photo-2515252",
+    "title": "sun, star, solar, sphere, fire, flame, plasma, heat, energy, glow, radiant, burning, astronomy, space, celestial, surface, corona, orange, red, isolated",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "PIA09321",
+    "title": "Full Disk Image of the Sun, March 26, 2007 Anaglyph",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "video-160401",
+    "title": "sun, star, solar-corona, sunspot, plasma, stellar-surface, celestial-body, astronomy, astrophysics, outer-space, cosmos, universe, galaxy, cosmic-background, an",
+    "reason": "title mein 'animation'"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_NSL_Parker_Solar_Probe_Ep61",
+    "title": "NASA Science Live: Parker Solar Probe Nears Historic Close Encounter with the Sun [Episode 61]",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001677",
+    "title": "Hubble Watches Star Clusters on a Collision Course",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "video-145149",
+    "title": "sun, star, space, universe, celestial, sphere, glowing, fiery, plasma, solar-flare, corona, astronomy, cosmic, energy, heat, yellow, orange, black-background, a",
+    "reason": "title mein 'animation'"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e000846",
+    "title": "Hubble Sees an Ancient Globular Cluster",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "video-44698",
+    "title": "sun, space, star, astronomy, solar surface, corona, plasma, rotation, animation, loop, glow, fiery, yellow, orange, red, black background, solar flare, celestia",
+    "reason": "title mein 'animation'"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001017",
+    "title": "Hubble Revisits a Globular Cluster’s Age",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "video-298956",
+    "title": "sun, astronomy, star, light, universe, cosmos, space, corona, fire, energy, solar system",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e000275",
+    "title": "Hubble Hotbed of Vigorous Star Formation",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "video-186849",
+    "title": "sun, space, cosmos, star, solar, 3d, cosmic, 4k, solar corona, sci-fi",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e002021",
+    "title": "Hubble:WFPC2 and ESO:2.2-m Composite Image of 30 Dor Runaway Star",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "video-24859",
+    "title": "sun, star, space, astronomy, solar system, plasma, solar flare, corona, glowing, sphere, energy, cosmos, universe, space background, stellar surface, heat, anim",
+    "reason": "title mein 'animation'"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e000161",
+    "title": "Hubble Takes Flight with the Toucan and the Cluster",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "video-191326",
+    "title": "sun, solar flare, solar prominence, coronal mass ejection, solar corona, plasma, star, astronomy, space, solar activity, planetary transit, planet, silhouette, ",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "PIA21114",
+    "title": "Goldstone Tracking the Echo Satelloon.",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "video-28677",
+    "title": "sun, star, space, astronomy, universe, celestial, plasma, sunspot, solar surface, corona, glow, sphere, rotation, animation, yellow, orange, red, energy, scienc",
+    "reason": "title mein 'animation'"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20150211_SDO_m11742_Year5",
+    "title": "SDO: Year 5",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "video-56972",
+    "title": "abstract, fire, flame, plasma, solar, sun, corona, energy, explosion, heat, glowing, orange, red, particle, turbulence, cloud, nebula, space, background, motion",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20160212_SDO_m12144_Year6",
+    "title": "SDO: Year 6",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "video-54074",
+    "title": "Sun, solar surface, solar prominence, plasma, star, space, astronomy, astrophysics, solar corona, celestial, close-up, glowing, orange, yellow, red, light, heat",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_2013_IRIS_m11256_Mission_Trailer",
+    "title": "IRIS: Studying the Energy Flow that Powers the Solar Atmosphere",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20160624_STEREO_m12292_Image",
+    "title": "Solar Highlights of 2016/2017: NASA STEREO Image",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20160624_IRIS_m12292_PlasmaRain",
+    "title": "Solar Highlights of 2016/2017: Plasma Rain",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20170211_SDO_m12500_Year7",
+    "title": "SDO: Year 7",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "nasa",
+    "source_id": "GSFC_20171206_Parker_m12795_LaserTestingSolarPanels",
+    "title": "Parker Solar Probe: Environmental Testing",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 6,
+    "source": "pixabay",
+    "source_id": "photo-8946917",
+    "title": "Earth, planet, outer space, moon, sunlight, atmosphere, blue glow, horizon, orbit, cosmos, astronomy, celestial body, continent, ocean, cloud, Earth from space,",
+    "reason": "title mein 'illustration'"
+  },
+  {
+    "beat_id": 6,
+    "source": "pixabay",
+    "source_id": "photo-6703759",
+    "title": "Earth, planet, space, globe, atmosphere, sunrise, sunlight, lens flare, horizon, blue planet, outer space, cosmos, astronomy, orbit, continent, Asia, night, day",
+    "reason": "title mein 'illustration'"
+  },
+  {
+    "beat_id": 6,
+    "source": "pixabay",
+    "source_id": "photo-7885584",
+    "title": "Earth, globe, planet, hologram, digital-art, cyan, blue, glowing, space, astronomy, continent, Africa, Europe, Asia, ocean, technology, futuristic, sphere, blac",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 6,
+    "source": "pixabay",
+    "source_id": "photo-7471157",
+    "title": "earth, world, globe, 3d earth render, world americas, americas from space, world from space, earth from space, globe from space, realistic 3d world, real world,",
+    "reason": "title mein 'render'"
+  },
+  {
+    "beat_id": 6,
+    "source": "nasa",
+    "source_id": "S92-52043",
+    "title": "Galileo view of Moon orbiting the Earth taken from 3.9 million miles",
+    "reason": "duplicate (milta julta frame pehle aa chuka)"
+  },
+  {
+    "beat_id": 6,
+    "source": "wikimedia",
+    "source_id": "wiki-42268051",
+    "title": "Good Morning From the International Space Station.jpg",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 6,
+    "source": "pixabay",
+    "source_id": "photo-6780993",
+    "title": "Earth, planet, space, outer space, globe, crescent, horizon, atmosphere, blue planet, cloud, ocean, continent, sunlight, shadow, night, day and night, Earth fro",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 7,
+    "source": "wikimedia",
+    "source_id": "wiki-196031555",
+    "title": "5 panel mosaic of the northern summer Milky Way.jpg",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "wikimedia",
+    "source_id": "wiki-24958921",
+    "title": "Center of the Milky Way Galaxy IV – Composite.jpg",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "pixabay",
+    "source_id": "photo-2051448",
+    "title": "milky-way, night-sky, starry-sky, galaxy, astronomy, astrophotography, cosmos, universe, space, starlight, constellation, nebula, long-exposure, nightscape, hor",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 7,
+    "source": "wikimedia",
+    "source_id": "wiki-9559670",
+    "title": "ESO - Milky Way.jpg",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "wikimedia",
+    "source_id": "wiki-7841465",
+    "title": "Guisard - Milky Way.jpg",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "pixabay",
+    "source_id": "video-24623",
+    "title": "nebula, cosmos, stars, galaxy, astronomy, fantasy, space, sky, universe, starry, night, celestial, astrophotography, interstellar, milky-way, stellar, dark, cos",
+    "reason": "duplicate (same file pehle aa chuki)"
+  },
+  {
+    "beat_id": 7,
+    "source": "wikimedia",
+    "source_id": "wiki-2098328",
+    "title": "Milky Way IR Spitzer.jpg",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "wikimedia",
+    "source_id": "wiki-132162731",
+    "title": "Milky way in Elbrus.jpg",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "wikimedia",
+    "source_id": "wiki-15503008",
+    "title": "Stars Gather in 'Downtown' Milky Way.jpg",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "wikimedia",
+    "source_id": "wiki-151882562",
+    "title": "Ramsau bei Berchtesgaden (DE), Milchstraße über Hochkalter & Hintersee -- 2024 -- 1018-50.jpg",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "pixabay",
+    "source_id": "video-30300",
+    "title": "planet, space, stars, cosmos, astronomy, black-and-white, celestial, universe, solar-system, orbit, asteroids, nebula, astronomical, night-sky, satellite, galax",
+    "reason": "duplicate (same file pehle aa chuki)"
+  },
+  {
+    "beat_id": 7,
+    "source": "nasa",
+    "source_id": "GSFC_20190522_M13212_NSL",
+    "title": "NASA Science Live: Storms Across the Solar System [Episode 4]",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "pixabay",
+    "source_id": "photo-6811874",
+    "title": "milky-way, night, star, galaxy, sky, desert, dune, sand, landscape, astronomy, astrophotography, cosmos, space, starlight, horizon, nature, dark, outdoor, celes",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "nasa",
+    "source_id": "PIA12365",
+    "title": "A Color View of the Solar System Innermost Planet",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "pixabay",
+    "source_id": "photo-3605547",
+    "title": "milky-way, sailboat, night, starry-sky, reflection, seascape, water, cloud, horizon, silhouette, serene, astronomy, galaxy, starlight, calm, panorama, wallpaper",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "nasa",
+    "source_id": "PIA24373",
+    "title": "TRAPPIST-1 and Solar System Planet Stats",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "pixabay",
+    "source_id": "photo-8175062",
+    "title": "milky-way, night, starry-sky, galaxy, astrophotography, tree, grass, field, landscape, nature, nightscape, starlight, cosmos, outer-space, dark, blue, sky, long",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "nasa",
+    "source_id": "PIA17000",
+    "title": "Kepler-69 and the Solar System",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "nasa",
+    "source_id": "PIA02973",
+    "title": "The New Solar System",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "pixabay",
+    "source_id": "photo-6834164",
+    "title": "milky-way, night-sky, star, starry, galaxy, astronomy, astrophotography, seascape, coast, cove, rocky, shore, pebble, cliff, sea, water, nature, dark, blue, swe",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "nasa",
+    "source_id": "JPL-20230905-PSYCHEf-0001-Behind the Spacecraft Ben Inouye Psyche",
+    "title": "Psyche Power System Engineer Ben Inouye – Behind the Spacecraft",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "pixabay",
+    "source_id": "photo-4726119",
+    "title": "snow, dune, milky-way, star, night, sky, winter, landscape, nature, pastel, pink, blue, dreamy, serene, minimal, horizon, snowdrift, galaxy, cosmos, fantasy",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "nasa",
+    "source_id": "PIA16889",
+    "title": "Kepler-62 and the Solar System",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "pixabay",
+    "source_id": "photo-8162449",
+    "title": "waterfall, night, jungle, forest, fantasy, magical, mystical, glowing, blue, moonlight, mist, river, cliff, starry-sky, milky-way, bioluminescent, fairytale, en",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "nasa",
+    "source_id": "PIA18000",
+    "title": "Kepler-186 and the Solar System",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "pixabay",
+    "source_id": "photo-2048727",
+    "title": "moon, night, space, galaxy, milky-way, star, starry-sky, mountain, landscape, cosmos, astronomy, celestial, planet, lunar, crater, surreal, fantasy, dark, glow,",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "nasa",
+    "source_id": "PIA15805",
+    "title": "Ice from the Solar System Edge Artist Concept",
+    "reason": "title mein 'Artist Concept'"
+  },
+  {
+    "beat_id": 7,
+    "source": "pixabay",
+    "source_id": "photo-1164739",
+    "title": "heart, moon, heart-shaped, night, star, starry, sky, galaxy, milky-way, space, cosmic, romantic, love, valentine, fantasy, surreal, dark, blue, glowing, backgro",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "nasa",
+    "source_id": "PIA07096",
+    "title": "A Distant Solar System Artist Concept",
+    "reason": "title mein 'Artist Concept'"
+  },
+  {
+    "beat_id": 7,
+    "source": "pixabay",
+    "source_id": "photo-10528056",
+    "title": "milky-way, night-sky, star, astrophotography, galaxy, space, cosmos, starlight, long-exposure, dark, sky, celestial, universe, night, horizon, silhouette, cloud",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "nasa",
+    "source_id": "PIA08003",
+    "title": "Newest Member of Our Solar System Artist Concept",
+    "reason": "title mein 'Artist Concept'"
+  },
+  {
+    "beat_id": 7,
+    "source": "pixabay",
+    "source_id": "photo-9263545",
+    "title": "night, sky, star, milky-way, mountain, landscape, cloud, fog, mist, silhouette, forest, pine, horizon, wilderness, nature, scenic, dark, blue, winter, starlight",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "nasa",
+    "source_id": "PIA17247",
+    "title": "Big Brother to the Milky Way",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "pixabay",
+    "source_id": "photo-4851331",
+    "title": "surreal, fantasy, girl, child, balloon, planet, moon, starry, night, milky-way, dream, imagination, cosmic, celestial, path, dune, seaside, travel, wonder, illu",
+    "reason": "title mein 'illustration'"
+  },
+  {
+    "beat_id": 7,
+    "source": "nasa",
+    "source_id": "PIA04267",
+    "title": "SST and the Milky Way, an Artist Concept",
+    "reason": "title mein 'Artist Concept'"
+  },
+  {
+    "beat_id": 7,
+    "source": "pixabay",
+    "source_id": "photo-5442598",
+    "title": "star, night, sky, starry, milky-way, mountain, silhouette, forest, pine, landscape, nature, wilderness, astronomy, cosmos, blue, glow, cloud, nightscape, outdoo",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "nasa",
+    "source_id": "PIA15412",
+    "title": "Finding Bubbles in the Milky Way",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "pixabay",
+    "source_id": "photo-8336497",
+    "title": "landscape, night, star, milky-way, sky, cloud, iceberg, glacier, lagoon, lake, mountain, snow, winter, arctic, water, reflection, nature, scenic, cold, horizon",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 8,
+    "source": "pixabay",
+    "source_id": "photo-1654074",
+    "title": "star, night, night-sky, astronomy, astrophotography, space, cosmos, universe, galaxy, andromeda, andromeda-galaxy, constellation, celestial, stellar, dark, blac",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 8,
+    "source": "pixabay",
+    "source_id": "photo-10066583",
+    "title": "galaxy, nebula, cosmos, universe, star, starlight, dust, particle, cloud, celestial, space, cosmic, light-ray, radiance, glow, energy, dreamlike, fantasy, abstr",
+    "reason": "title mein 'AI-generated'"
+  },
+  {
+    "beat_id": 8,
+    "source": "pixabay",
+    "source_id": "photo-11098",
+    "title": "galaxy, space, universe, cosmos, starburst, starlight, nebula, interstellar, astronomy, astrophotography, deep-space, celestial, luminous, glowing, blue, red, d",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 8,
+    "source": "pixabay",
+    "source_id": "photo-4997724",
+    "title": "eye, blue-eye, iris, galaxy, cosmos, space, surreal, floral, flower, blossom, watercolor, painting, illustration, artistic, fantasy, celestial, universe, colorf",
+    "reason": "title mein 'painting'"
+  },
+  {
+    "beat_id": 8,
+    "source": "pixabay",
+    "source_id": "photo-8435340",
+    "title": "girl, woman, backview, painting, brush, artist, canvas, sky, cloud, star, night, galaxy, fantasy, dreamy, surreal, blue, illustration, anime, creative, artwork",
+    "reason": "title mein 'painting'"
+  },
+  {
+    "beat_id": 8,
+    "source": "pixabay",
+    "source_id": "photo-2183637",
+    "title": "night, sky, starry, starlight, flashlight, beam, silhouette, person, long-exposure, astronomy, cosmos, galaxy, dark, purple, violet, landscape, outdoor, horizon",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 8,
+    "source": "pixabay",
+    "source_id": "photo-5831252",
+    "title": "light-bulb, heart, glowing, love, idea, creativity, inspiration, conceptual, surreal, space, starry, cosmic, galaxy, universe, dark, black, yellow, romantic, va",
+    "reason": "title mein 'illustration'"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-161577210",
+    "title": "Early-solar-system-artistic-representation.png",
+    "reason": "photo ka shape ajeeb (3840x1223)"
+  },
+  {
+    "beat_id": 9,
+    "source": "pixabay",
+    "source_id": "video-191253",
+    "title": "sun, space, universe, explosion, solar-system, supernova, cosmos, galaxy, nebula, astronomy, celestial, cosmic, star, light, energy, fire, bright, glow, heat, a",
+    "reason": "duplicate (same file pehle aa chuki)"
+  },
+  {
+    "beat_id": 9,
+    "source": "pixabay",
+    "source_id": "video-127578",
+    "title": "space, asteroid, comet, meteorite, Jupiter, Earth, planet, universe, cosmos, celestial, rings, sunlight, galaxy, stars, nebula, orbit, astronomy, space-dust, so",
+    "reason": "duplicate (same file pehle aa chuki)"
+  },
+  {
+    "beat_id": 9,
+    "source": "pixabay",
+    "source_id": "video-218740",
+    "title": "saturn, space, galaxy, universe, stars, night, planet, fantasy, cosmos, celestial, astronomy, rings, nebula, outer-space, constellations, glowing, dark, mystica",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 11,
+    "source": "pixabay",
+    "source_id": "video-6044",
+    "title": "nebula, galaxy, space, fantasy, exploration, cosmos, cosmic, imagination, stars, andromeda, creation, discovery, deep, universe, astronomy, colorful, celestial,",
+    "reason": "duplicate (same file pehle aa chuki)"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "s65-63162",
+    "title": "GEMINI-6 - EARTH-SKY - ETHIOPIA - OUTER SPACE",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "wikimedia",
+    "source_id": "wiki-133778815",
+    "title": "Partial view of the Federal District, Brazil seen from space in 2001 (3).jpg",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "s65-63136",
+    "title": "GEMINI-6 - EARTH-SKY VIEW - AUSTRALIA - OUTER SPACE",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "wikimedia",
+    "source_id": "wiki-41419847",
+    "title": "Rose Center for Earth and Space by Frederick Phineas and Sandra Priest, New York, 04003a.jpg",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "as13-60-8588",
+    "title": "Photograph of Earth taken from Apollo 13 spacecraft during transearth journey",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "wikimedia",
+    "source_id": "wiki-43894484",
+    "title": "The Earth seen from Apollo 17.jpg",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001871",
+    "title": "NASA's IMAGE Spacecraft View of Aurora Australis from Space",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001928",
+    "title": "Van Gogh from Space",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "s66-38275",
+    "title": "Earth's limb at sunrise as seen from the Gemini 9-A spacecraft",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "s65-34670",
+    "title": "GEMINI-TITAN (GT)-4 - EARTH-SKY - OUTER SPACE",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "wikimedia",
+    "source_id": "wiki-43894504",
+    "title": "Africa and Europe from a Million Miles Away.png",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "pixabay",
+    "source_id": "video-26070",
+    "title": "earth, planet, space, world, earth-day, 3d, astronomy, globe, planetary-system, space-view, night, darkness, ocean, science, nasa, astronautics, celestial, eart",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "jsc2022m000172_Earth_in_4K_Expedition_65_Edition",
+    "title": "Earth from Space in 4K – Expedition 65 Edition",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "wikimedia",
+    "source_id": "wiki-233702",
+    "title": "Earth's City Lights by DMSP, 1994-1995 (large).jpg",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "pixabay",
+    "source_id": "video-732",
+    "title": "earth, universe, space, planet, world, globe, science, astronomy, cosmos, planet-earth, blue, atmosphere, light, orbit, earth-from-space, horizon, view, night, ",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "jsc2021m000225-VF_Russian_Trio_Returns_To_Earth_From_The_International_Space_Station",
+    "title": "Video File Russian Trio Returns To Earth From The International Space Station",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "wikimedia",
+    "source_id": "wiki-40771371",
+    "title": "Earth, Moon and Lunar Module, AS11-44-6643.jpg",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "pixabay",
+    "source_id": "video-733",
+    "title": "earth, universe, space, planet, world, astronomy, cosmos, planet-earth, blue, atmosphere, orbit, earth-from-space, horizon, view, earth-glow, outer-space, celes",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "PIA14411",
+    "title": "Covering Jupiter from Earth and Space",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "wikimedia",
+    "source_id": "wiki-169898704",
+    "title": "Gigantic jet photographed by Nichole Ayers on the International Space Station, some edits.jpg",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "pixabay",
+    "source_id": "video-145367",
+    "title": "Earth, planet, space, outer space, space station, satellite, orbit, orbiting, blue planet, globe, atmosphere, cosmos, astronomy, spacecraft, city light, night s",
+    "reason": "title mein 'rendering'"
+  },
+  {
+    "beat_id": 11,
+    "source": "wikimedia",
+    "source_id": "wiki-18168673",
+    "title": "North America from low orbiting satellite Suomi NPP.jpg",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "pixabay",
+    "source_id": "video-135988",
+    "title": "Earth, planet, outer space, Earth from space, blue planet, globe, atmosphere, orbit, rotation, spacecraft, spacecraft window, reflection, cloud, city light, nig",
+    "reason": "title mein 'render'"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "sts075-722-013",
+    "title": "Earth observations taken during STS-75",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "wikimedia",
+    "source_id": "wiki-199486",
+    "title": "Space Shuttle Columbia launching.jpg",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "pixabay",
+    "source_id": "video-204738",
+    "title": "Earth, planet, space, Earth from space, blue planet, globe, horizon, atmosphere, cloud, ocean, continent, land, orbit, astronomy, outer space, day and night, cu",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "iss043e003041",
+    "title": "Earth observation taken by the Expedition 43 crew.",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "pixabay",
+    "source_id": "video-216981",
+    "title": "Earth, outer space, space station, orbit, solar panel, satellite, planet, night side, city light, atmosphere, horizon, star, spacecraft, science, space explorat",
+    "reason": "title mein 'animation'"
+  },
+  {
+    "beat_id": 11,
+    "source": "pixabay",
+    "source_id": "video-236652",
+    "title": "Earth, planet, space, sun, sunrise, horizon, atmosphere, orbit, Europe, city light, night, star, galaxy, universe, astronomy, outer space, blue glow, dawn, digi",
+    "reason": "title mein 'rendering'"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "iss040e007403",
+    "title": "Earth Observation",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "pixabay",
+    "source_id": "video-228976",
+    "title": "Earth, Planet, Outer space, Orbit, Earth horizon, Atmosphere, View from space, Orbital view, Aerial view, Desert, Arid landscape, Cloud, Terrain, Landform, Geol",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "iss040e123845",
+    "title": "Earth Observation",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "pixabay",
+    "source_id": "video-228972",
+    "title": "Earth, space, planet, orbit, horizon, atmosphere, cloud, cloud-cover, space-view, curvature, blue, white, orbital-view, cloudscape, Earth-from-space, aerial-vie",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "iss040e117958",
+    "title": "Earth Observation",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "pixabay",
+    "source_id": "video-20623",
+    "title": "Earth, Planet, Globe, Outer space, Sunrise, Sunlight, City light, Night, Atmosphere, Rotation, Animation, Digital rendering, Continent, Orbit, Blue planet, Spac",
+    "reason": "title mein 'Animation'"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "GSFC_20170515_Sunglints_m12600",
+    "title": "EPIC Observations of Ice in Earth's Atmosphere, from a Million Miles Away",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "pixabay",
+    "source_id": "video-41881",
+    "title": "Earth, planet, globe, rotation, space, outer-space, Earth-from-space, blue, ocean, continent, cloud, atmosphere, orbit, digital-render, animation, black-backgro",
+    "reason": "title mein 'render'"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "iss040e006193",
+    "title": "Earth Observation",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "pixabay",
+    "source_id": "video-52517",
+    "title": "Earth, Planet, Globe, Space, Universe, Astronomy, Earth-from-space, Planet-Earth, Rotation, Day-night, Europe, City-light, Night, Star, Continent, Atmosphere, B",
+    "reason": "title mein 'render'"
+  },
+  {
+    "beat_id": 11,
+    "source": "nasa",
+    "source_id": "s65-63256",
+    "title": "Earth Sky",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 1,
+    "source": "nasa",
+    "source_id": "GSFC-2015-5027-014_018 ",
+    "title": "Hubble Space Telescope Control Room Goddard Space Flight Center",
+    "reason": "duplicate (milta julta frame pehle aa chuka)"
+  },
+  {
+    "beat_id": 1,
+    "source": "nasa",
+    "source_id": "9700401",
+    "title": "History of Hubble Space Telescope (HST)",
+    "reason": "burned-in text: Lagoon Nebula Space Telescope WFPC2 Scl january Caulet"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001427",
+    "title": "NASA Hubble Finds a True Blue Planet",
+    "reason": "duplicate (milta julta frame pehle aa chuka)"
+  },
+  {
+    "beat_id": 3,
+    "source": "wikimedia",
+    "source_id": "wiki-21422679",
+    "title": "Magnificent CME Erupts on the Sun - August 31.jpg",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "wikimedia",
+    "source_id": "wiki-175379718",
+    "title": "Four-Clusters.jpg",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "wikimedia",
+    "source_id": "wiki-7805481",
+    "title": "Pleiades large.jpg",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "video-25168",
+    "title": "nebula, star, constellation, cosmos, space, fantasy, astronomy, galaxy, purple, pink, cloud, celestial, universe, cosmic, night, ethereal, mystical, planet, col",
+    "reason": "duplicate (same file pehle aa chuki)"
+  },
+  {
+    "beat_id": 3,
+    "source": "pixabay",
+    "source_id": "video-209690",
+    "title": "space, galaxy, spiral-galaxy, universe, star, nebula, planet, astronomy, cosmos, deep-space, starlight, interstellar, galaxy-core, cosmic-dust, asteroid, comet,",
+    "reason": "title mein 'illustration'"
+  },
+  {
+    "beat_id": 4,
+    "source": "nasa",
+    "source_id": "GSFC_20080822_HST_m10329_Bottom_Shot_014",
+    "title": "HST SM4 Rendezvous and Capture Bottom View of Shuttle",
+    "reason": "title mein subject nahi"
+  },
+  {
+    "beat_id": 4,
+    "source": "nasa",
+    "source_id": "GSFC_20080822_HST_m10329_Top_Shot_008",
+    "title": "HST SM4 Rendezvous and Capture Top View of Shuttle",
+    "reason": "title mein subject nahi"
+  },
+  {
+    "beat_id": 4,
+    "source": "nasa",
+    "source_id": "GSFC_20080822_HST_m10329_Side_Shot_011",
+    "title": "HST SM4 Rendezvous and Capture Side View of Shuttle",
+    "reason": "title mein subject nahi"
+  },
+  {
+    "beat_id": 4,
+    "source": "nasa",
+    "source_id": "GSFC_20080822_HST_m10329_Shuttle_Intro",
+    "title": "HST SM4 Rendezvous and Capture Sequence Shuttle Intro",
+    "reason": "title mein subject nahi"
+  },
+  {
+    "beat_id": 5,
+    "source": "nasa",
+    "source_id": "KSC-20191031-PH-GEB01_0003",
+    "title": "Creative Photography - Night Sky",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 5,
+    "source": "nasa",
+    "source_id": "KSC-20191031-PH-GEB01_0006",
+    "title": "Creative Photography - Night Sky",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 5,
+    "source": "wikimedia",
+    "source_id": "wiki-15942935",
+    "title": "STS-135 final flyaround of ISS 1.jpg",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 5,
+    "source": "nasa",
+    "source_id": "KSC-20191031-PH-GEB01_0004",
+    "title": "Creative Photography - Night Sky",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 5,
+    "source": "wikimedia",
+    "source_id": "wiki-12063659",
+    "title": "Tracy Caldwell Dyson in Cupola ISS.jpg",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 5,
+    "source": "nasa",
+    "source_id": "KSC-20191031-PH-GEB01_0005",
+    "title": "Creative Photography - Night Sky",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 5,
+    "source": "pixabay",
+    "source_id": "video-31569",
+    "title": "night, sky, stars, milky-way, tent, astronomy, outdoors, camping, nature, galaxy, mountains, landscape, travelling, universe, stargazing, cosmos, tent-glow, dar",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 6,
+    "source": "wikimedia",
+    "source_id": "wiki-21748655",
+    "title": "Carina Nebula.jpg",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 6,
+    "source": "wikimedia",
+    "source_id": "wiki-1727941",
+    "title": "Cone Nebula (NGC 2264) Star-Forming Pillar of Gas and Dust.jpg",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 6,
+    "source": "wikimedia",
+    "source_id": "wiki-516106",
+    "title": "Crab Nebula.jpg",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 6,
+    "source": "wikimedia",
+    "source_id": "wiki-5254504",
+    "title": "ESO - The Carina Nebula (by).jpg",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 6,
+    "source": "wikimedia",
+    "source_id": "wiki-176978131",
+    "title": "Eagle Nebula M16 and Comet C2025 R2 SWAN.png",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 6,
+    "source": "wikimedia",
+    "source_id": "wiki-129538",
+    "title": "Eagle nebula pillars.jpg",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 6,
+    "source": "wikimedia",
+    "source_id": "wiki-36216344",
+    "title": "Eta Carinae Nebula 1.jpg",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 6,
+    "source": "pixabay",
+    "source_id": "video-131857",
+    "title": "Earth, planet, globe, world, space, rotation, celestial-body, atmosphere, cloud-cover, ocean, continent, blue-planet, Earth-from-space, black-background, astron",
+    "reason": "duplicate (same file pehle aa chuki)"
+  },
+  {
+    "beat_id": 6,
+    "source": "wikimedia",
+    "source_id": "wiki-164538590",
+    "title": "Flaming Star Nebula, IC 405.png",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 6,
+    "source": "pixabay",
+    "source_id": "photo-8944931",
+    "title": "planet, earth, exoplanet, cosmos, universe, outer space, nature, globe, home, world, alien world, science fiction, space travel, fantasy, clouds, astronomy, ast",
+    "reason": "title mein 'ai generated'"
+  },
+  {
+    "beat_id": 6,
+    "source": "wikimedia",
+    "source_id": "wiki-155739988",
+    "title": "Flying-Dragon-Nebula Sh 2-113.png",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 6,
+    "source": "pixabay",
+    "source_id": "photo-8656811",
+    "title": "ai generated, earth, space, galaxy, globe, planet, stars, atmosphere, orbit, outer space, sphere, universe, night, night sky, nature, sky",
+    "reason": "title mein 'ai generated'"
+  },
+  {
+    "beat_id": 6,
+    "source": "wikimedia",
+    "source_id": "wiki-1164360",
+    "title": "Orion Nebula - Hubble 2006 mosaic 18000.jpg",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 6,
+    "source": "pixabay",
+    "source_id": "photo-4654564",
+    "title": "earth, planet, night sky, space, universe, globe, astronomy, astronautics, dark, nature, stars, atmosphere, galaxy, cosmos, sky, infinity, science, wallpaper, b",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 6,
+    "source": "wikimedia",
+    "source_id": "wiki-188073103",
+    "title": "Orion Nebula multiband 2x2 mosaic - HOO.jpg",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 6,
+    "source": "pixabay",
+    "source_id": "photo-5630690",
+    "title": "planet, earth, world, space, universe, continent, america, stars, cosmos",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 6,
+    "source": "wikimedia",
+    "source_id": "wiki-188073106",
+    "title": "Orion Nebula multiband 2x2 mosaic - HaRGBOIII.jpg",
+    "reason": "subject match nahi (chahiye: earth)"
+  },
+  {
+    "beat_id": 6,
+    "source": "pixabay",
+    "source_id": "photo-5153531",
+    "title": "globe, world, nature, earth, planet, earth globe, blue, sphere, ocean, africa, blue globe, blue planet",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 6,
+    "source": "nasa",
+    "source_id": "iss036e025746",
+    "title": "Earth Observation",
+    "reason": "duplicate title"
+  },
+  {
+    "beat_id": 7,
+    "source": "wikimedia",
+    "source_id": "wiki-39642502",
+    "title": "Solar system size comparisons.jpg",
+    "reason": "subject match nahi (chahiye: nebula)"
+  },
+  {
+    "beat_id": 7,
+    "source": "wikimedia",
+    "source_id": "wiki-188073116",
+    "title": "Orion Nebula multiband 2x2 mosaic - IHO.jpg",
+    "reason": "duplicate (milta julta frame pehle aa chuka)"
+  },
+  {
+    "beat_id": 7,
+    "source": "wikimedia",
+    "source_id": "wiki-188073096",
+    "title": "Orion Nebula multiband 2x2 mosaic - IR(G+B).jpg",
+    "reason": "duplicate (milta julta frame pehle aa chuka)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-98866262",
+    "title": "Rings of Saturn -1 (4078770532).jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-98866259",
+    "title": "Rings of Saturn -2 (4078016073).jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-15599416",
+    "title": "Saturn's Rings in Ultraviolet Light.png",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-2949249",
+    "title": "Saturn's rings in visible light and radio.jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-6327462",
+    "title": "Saturn Rings annotated.jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-185206653",
+    "title": "Saturn global view from Cassini, rings open Better Colour.png",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-205562367",
+    "title": "Saturn rings and north pole hexagon 3D render.jpg",
+    "reason": "title mein 'render'"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-29232326",
+    "title": "Top view of the rings of Saturn by Cassini - October 10, 2013.jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-7544271",
+    "title": "Unraveling Saturn's Rings.jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-180028565",
+    "title": "Moon surface 10k.png",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-122264531",
+    "title": "Jupiter Showcases Auroras, Hazes (NIRCam Closeup).jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-64488850",
+    "title": "PIA21972 Jupiter Blues.jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-66610979",
+    "title": "PIA17218 – A Farewell to Saturn, Brightened Version.jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-7228953",
+    "title": "Saturn during Equinox.jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-1756414",
+    "title": "Saturn from Cassini Orbiter (2004-10-06).jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-188333089",
+    "title": "A New View of the Moon.jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-10688162",
+    "title": "Apollo 17 Moon Panorama.jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-179966251",
+    "title": "Far side of the moon 4k.png",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-3962435",
+    "title": "Moon Crescent - False Color Mosaic.jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-179966248",
+    "title": "Near side of the moon 4k.png",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-32049",
+    "title": "Aldrin Apollo 11.jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-189395",
+    "title": "Apollo 15 flag, rover, LM, Irwin.jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-171454045",
+    "title": "Apollo 17 Harrison H. Schmitt and Tracy's Rock - AS17-140-21493+AS17-140-21497 2025.jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 9,
+    "source": "wikimedia",
+    "source_id": "wiki-12872",
+    "title": "NASA Apollo 17 Lunar Roving Vehicle.jpg",
+    "reason": "subject match nahi (chahiye: solar, system)"
+  },
+  {
+    "beat_id": 10,
+    "source": "nasa",
+    "source_id": "GSFC_20150818_2015-13870_046",
+    "title": "Hubble Operations Control Center, NASA Deputy Administrator Dr. ",
+    "reason": "duplicate (same file pehle aa chuki)"
+  },
+  {
+    "beat_id": 10,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001178",
+    "title": "NASA's Hubble Finds Life is Too Fast, Too Furious for This Runaway Galaxy",
+    "reason": "duplicate (same file pehle aa chuki)"
+  },
+  {
+    "beat_id": 10,
+    "source": "nasa",
+    "source_id": "PIA18153",
+    "title": "NASA Hubble Sees Comet ISON Intact",
+    "reason": "photo 946px < 1600px"
+  },
+  {
+    "beat_id": 10,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e000791",
+    "title": "Hubble Sees A Smiling Lens",
+    "reason": "photo 1280px < 1600px"
+  },
+  {
+    "beat_id": 10,
+    "source": "nasa",
+    "source_id": "GSFCRR2021071539",
+    "title": "NASA Begins Switch to Backup Spacecraft Hardware",
+    "reason": "title mein subject nahi"
+  },
+  {
+    "beat_id": 10,
+    "source": "nasa",
+    "source_id": "GSFCRR2021071550",
+    "title": "NASA Begins Switch to Backup Spacecraft Hardware",
+    "reason": "title mein subject nahi"
+  },
+  {
+    "beat_id": 10,
+    "source": "nasa",
+    "source_id": "GSFCRR2021071551",
+    "title": "NASA Begins Switch to Backup Spacecraft Hardware",
+    "reason": "title mein subject nahi"
+  },
+  {
+    "beat_id": 11,
+    "source": "wikimedia",
+    "source_id": "wiki-155282319",
+    "title": "Planets Imagemap image.png",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "wikimedia",
+    "source_id": "wiki-155282745",
+    "title": "Planets Imagemap image (Latin).png",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 11,
+    "source": "wikimedia",
+    "source_id": "wiki-155283129",
+    "title": "Planets Imagemap image (no text).png",
+    "reason": "subject match nahi (chahiye: deep, stars)"
+  },
+  {
+    "beat_id": 14,
+    "source": "pixabay",
+    "source_id": "video-10339",
+    "title": "milkyway, sky, starry, night, stars, evening, space, nighttime, reflection, mountains, landscape, nature, photography, dark, galaxy, astronomy, silhouette, outd",
+    "reason": "duplicate (same file pehle aa chuki)"
+  },
+  {
+    "beat_id": 14,
+    "source": "pixabay",
+    "source_id": "video-183279",
+    "title": "stars, night, sky, glowing, loop, sparkle, background, blue, dark, twinkling, universe, cosmic, shimmer, midnight, space, celestial, galaxy, luminous, serene, i",
+    "reason": "duplicate (same file pehle aa chuki)"
+  },
+  {
+    "beat_id": 14,
+    "source": "pixabay",
+    "source_id": "video-285663",
+    "title": "starry, night, sky, milky-way, clouds, log-cabin, forest, nature, astronomy, galaxy, stars, trees, wooden-house, night-sky, stargazing, dark, outdoor, cabin, ce",
+    "reason": "download fail"
+  },
+  {
+    "beat_id": 14,
+    "source": "pixabay",
+    "source_id": "video-90877",
+    "title": "aurora, borealis, northern, lights, sky, night, stars, celestial, nature, glow, green, atmospheric, phenomenon, earth, celestial, motion, astronomy, beautiful, ",
+    "reason": "subject match nahi (chahiye: galaxy)"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "s90-34002",
+    "title": "Artist concept of Hubble Space Telescope (HST) orbiting Earth after deploy",
+    "reason": "title mein 'Artist concept'"
+  },
+  {
+    "beat_id": 15,
+    "source": "nasa",
+    "source_id": "PIA03154",
+    "title": "Hubble Captures Best View of Mars Ever Obtained from Earth",
+    "reason": "photo 500px < 1600px"
   }
 ]

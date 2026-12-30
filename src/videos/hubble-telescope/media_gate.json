@@ -1,22 +1,22 @@
 {
   "script_md5": "8a9381c2f089a6972fb4eaa4a1671ad8",
-  "files": 37,
-  "pass": 2,
-  "unchecked": 35,
-  "rejects": 315,
+  "files": 33,
+  "pass": 0,
+  "unchecked": 33,
+  "rejects": 564,
   "missing_beats": [
-    "4",
-    "15"
+    "9",
+    "11"
   ],
   "vision": {
-    "calls": 12,
-    "pass": 2,
-    "fail": 7,
-    "unchecked": 3,
-    "last_error": "vision call fail: ReadTimeout",
-    "off_reason": "vision service lagataar fail: vision call fail: ReadTimeout"
+    "calls": 6,
+    "pass": 0,
+    "fail": 0,
+    "unchecked": 6,
+    "last_error": "vision HTTP 429",
+    "off_reason": "vision service lagataar fail: vision HTTP 429"
   },
-  "vision_cache": 9,
+  "vision_cache": 1,
   "ocr": "available",
   "vision_model": "gemini-3.8-flash"
 }
