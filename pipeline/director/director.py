@@ -28,9 +28,16 @@ def is_dark(img):
     return sum(p < 32 for p in px) / len(px) >= 0.98
 
 
-def usable(item, skip):
+def usable(item, skip, rejected_ids=(), rejected_titles=()):
+    """Sirf quality gate pass (ya UNCHECKED) media. Reject hui file kabhi nahi."""
     path = ROOT / "public" / item["file"]
     if path.name in skip or not path.exists() or BAD_TITLE.search(item.get("title") or ""):
+        return False
+    if item.get("source_id") in rejected_ids:
+        return False
+    if (item.get("title") or "").strip().lower() in rejected_titles:
+        return False
+    if item.get("gate") not in (None, "PASS", "UNCHECKED"):
         return False
     try:
         if item["kind"] != "video":
@@ -84,20 +91,58 @@ def to_number(value):
     return int(n) if n.is_integer() else n
 
 
+def numbers_in(value):
+    """Data string se saare number (kram se)."""
+    out = []
+    for m in re.findall(r"-?\d[\d,]*(?:\.\d+)?", str(value)):
+        n = float(m.replace(",", ""))
+        out.append(int(n) if n.is_integer() else n)
+    return out
+
+
+def label_for(text, number):
+    """Beat ke apne vaakya se chhota label. Number text mein na ho to khali."""
+    tokens = clean(text).split()
+    idx = None
+    for i, t in enumerate(tokens):
+        core = re.sub(r"[^\d.]", "", t)
+        if not core:
+            continue
+        try:
+            if abs(float(core) - float(number)) < 1e-9:
+                idx = i
+                break
+        except ValueError:
+            continue
+    if idx is None:
+        return ""
+    window = tokens[max(0, idx - 2):idx + 5]
+    label = " ".join(window).strip(" ,.;:?!()\"'*")
+    words = [w for w in label.split() if w]
+    return " ".join(words[:7])
+
+
 def decimals(*nums):
     return 0 if all(isinstance(n, int) for n in nums) else 1
 
 
-def overlay_for(show):
-    """show.type ke hisaab se style; data samajh na aaye to None."""
+def overlay_for(show, beat_text=""):
+    """show.type ke hisaab se style; data samajh na aaye to None.
+
+    Big number ka rule: label script ke apne vaakya se aana chahiye.
+    Label na mile to number overlay nahi banta.
+    """
     kind, data = show.get("type"), show.get("data")
     d = data if isinstance(data, dict) else {}
     if kind == "number":
-        n = to_number(d.get("value", "" if d else data))
-        if n is None:
-            return None
-        return "bignumber", {"value": n, "decimals": decimals(n), "prefix": d.get("prefix", ""),
-                             "unit": d.get("unit", ""), "label": d.get("label", "")}
+        raw = d.get("value") if (d and "value" in d) else data
+        for n in numbers_in(raw):
+            label = d.get("label") or label_for(beat_text, n)
+            if not label:
+                continue
+            return "bignumber", {"value": n, "decimals": decimals(n), "prefix": d.get("prefix", ""),
+                                 "unit": d.get("unit", ""), "label": label}
+        return None
     if kind == "scale":
         a, b = d.get("a"), d.get("b")
         if not (isinstance(a, dict) and isinstance(b, dict)):
@@ -122,6 +167,8 @@ def pick(pools, i, chapters, used, need, last):
     order = sorted(range(len(pools)), key=lambda j: (j != i, chapters[j] != chapters[i], abs(j - i)))
     items = [m for j in order for m in pools[j]]
     fits = [m for m in items if m["kind"] != "video" or m.get("duration", 0) >= need + 0.2]
+    if not fits:  # chhoti video hi hai: photo pehle, warna jo hai
+        fits = [m for m in items if m["kind"] != "video"] or items
     fresh = [m for m in fits if m["file"] not in used]
     if fresh:
         return fresh[0]
@@ -158,12 +205,18 @@ def main(video_id, limit=0):
 
     skip_file = base / "skip.txt"
     skip = set(skip_file.read_text("utf-8").split()) if skip_file.exists() else set()
+    rejects_file = base / "media_rejects.json"
+    rejects = json.loads(rejects_file.read_text("utf-8")) if rejects_file.exists() else []
+    rejected_ids = {r.get("source_id") for r in rejects}
+    rejected_titles = {(r.get("title") or "").strip().lower() for r in rejects}
     pools = []
     for beat in beats:
-        items = [m for m in index if str(m["beat_id"]) == str(beat["id"]).lstrip() and usable(m, skip)]
+        items = [m for m in index if str(m["beat_id"]) == str(beat["id"]).lstrip()
+                 and usable(m, skip, rejected_ids, rejected_titles)]
         if not items:  # script mein "b3" aur index mein 3 jaisa farak
             num = re.sub(r"\D", "", str(beat["id"]))
-            items = [m for m in index if re.sub(r"\D", "", str(m["beat_id"])) == num and usable(m, skip)]
+            items = [m for m in index if re.sub(r"\D", "", str(m["beat_id"])) == num
+                     and usable(m, skip, rejected_ids, rejected_titles)]
         items.sort(key=lambda m: (bool(m.get("low_res")), m["kind"] != "video", -m.get("width", 0)))
         pools.append(items)
     if not any(pools):
@@ -177,12 +230,43 @@ def main(video_id, limit=0):
         t += length + gap
     end = total if count == len(beats) else starts[count]
 
-    cuts, overlays, words, segments, seen_chapters = [], [], [], [], set()
+    def stop_at(i):
+        return starts[i + 1] if i + 1 < count else end
+
+    # Approved media wale beats ke "runs". Jis beat par koi approved file nahi,
+    # uska time padosi approved shot mein chala jaata hai (khali shot nahi banta).
+    runs = []
+    i = 0
+    while i < count:
+        if pools[i]:
+            runs.append({"i": i, "s": starts[i], "stop": stop_at(i), "pool": pools[i]})
+            i += 1
+        elif runs:
+            runs[-1]["stop"] = stop_at(i)
+            NOTES.append(f"Beat {beats[i]['id']}: approved media nahi, pichla shot aage badha")
+            i += 1
+        else:
+            j = i
+            while j < count and not pools[j]:
+                j += 1
+            if j >= count:
+                sys.exit("Koi approved media nahi mila. Pehle Media workflow chalao.")
+            runs.append({"i": j, "s": starts[i], "stop": stop_at(j), "pool": pools[j]})
+            NOTES.append(f"Beat {beats[j]['id']}: shuru ke khali beats is shot mein aaye")
+            i = j + 1
+
+    cuts = []
+    for k, run in enumerate(runs):
+        span = run["stop"] - run["s"]
+        fade = FADE if k + 1 < len(runs) else 0.0
+        usable_span = max(0.5, MAX_SHOT - fade)   # shot + fade kabhi 7.5 se bada nahi
+        n = max(1, math.ceil(span / usable_span))
+        for j in range(n):
+            cuts.append((run["i"], run["s"] + span * j / n, j == 0))
+
+    overlays, words, segments, seen_chapters = [], [], [], set()
     for i, beat in enumerate(beats[:count]):
         s, length = starts[i], lengths[i]
-        stop = starts[i + 1] if i + 1 < count else end
-        n = max(1, math.ceil((stop - s) / MAX_SHOT))
-        cuts += [(i, s + (stop - s) * k / n, k == 0) for k in range(n)]
         words += words_for(beat["text"], s, length)
         segments.append([round(s, 2), round(s + length, 2)])
 
@@ -197,7 +281,7 @@ def main(video_id, limit=0):
                                  "type": "chaptercard", "props": {"number": num, "title": roadmap[num - 1]}})
                 offset = 3.0
         show = beat.get("show") or {}
-        found = overlay_for(show)
+        found = overlay_for(show, beat.get("text", ""))
         if found and length > offset + 1.5:
             overlays.append({"t_from": round(s + offset, 2), "t_to": round(s + min(offset + 4, length), 2),
                              "type": found[0], "props": found[1]})

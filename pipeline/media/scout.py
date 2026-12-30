@@ -1,6 +1,11 @@
 """Beat-wise media candidates dhundhta hai.
-Real NASA sirf 'footage' beats ke liye. Baaki beats ke liye stock
-(Pixabay + NASA generic space + Wikimedia Commons)."""
+
+Do tarah ke beats (gate.py decide karta hai):
+  proof = event / date / object -> sirf NASA / ESA / ESA-Hubble official
+  mood  = mahol ka shot          -> Pixabay + NASA generic + Wikimedia allowed
+
+Har candidate ke saath source URL, credit aur license chalta hai, taaki
+aage kabhi pata rahe ki file kahan se aayi."""
 import json
 import os
 import re
@@ -9,6 +14,8 @@ import time
 from pathlib import Path
 
 import requests
+
+import gate
 
 ROOT = Path(__file__).resolve().parents[2]
 NASA_SEARCH = "https://images-api.nasa.gov/search"
@@ -178,6 +185,8 @@ def search_nasa(keyword, kind, must, avoid, title_must, text_must=(), title_avoi
         out.append({
             "source": "nasa", "source_id": d["nasa_id"], "kind": k, "title": title,
             "credit": nasa_credit(d, k), "score": score(title, tags, must, keyword),
+            "page_url": f"https://images.nasa.gov/details/{d['nasa_id']}",
+            "license": "Public Domain (NASA)",
         })
     return out
 
@@ -198,6 +207,7 @@ def search_pixabay(keyword, kind, avoid, key):
                 "source": "pixabay", "source_id": f"{k}-{h['id']}", "kind": k, "title": tags,
                 "credit": f"{'Video' if k == 'video' else 'Image'}: Pixabay/{h.get('user', '')}",
                 "score": score(tags, tags, [], keyword),
+                "page_url": h.get("pageURL") or "", "license": "Pixabay Content License",
             }
             if k == "video":
                 if h.get("duration", 0) < 3:
@@ -271,6 +281,7 @@ def search_wikimedia(keyword, avoid):
             "source": "wikimedia", "source_id": f"wiki-{p.get('pageid')}", "kind": "photo",
             "title": title, "credit": f"Image: {artist} / Wikimedia Commons ({lic})",
             "score": score(title, "", [], keyword), "urls": [url],
+            "page_url": ii.get("descriptionurl") or "", "license": lic,
         })
     return out
 
@@ -282,6 +293,69 @@ def interleave(*lists):
             if i < len(x):
                 out.append(x[i])
     return out
+
+
+def search_wikimedia_official(keyword, avoid):
+    """Proof beat ke liye sirf ESA / ESA-Hubble / NASA credited files."""
+    out = []
+    for c in search_wikimedia(keyword, avoid):
+        if gate.OFFICIAL_CREDIT.search(c["credit"]) or gate.ESA_HUBBLE_CREDIT.search(c["credit"]):
+            out.append(c)
+    return out
+
+
+GENERIC_WORDS = {"deep", "space", "stars", "star", "the", "and", "of", "from", "over", "with"}
+
+
+def alt_queries(keywords, title_must, text):
+    """Naye search shabd - sirf script ke apne fields se banate hain.
+
+    Kram: waise hi keyword, phir chhota keyword, phir saal ke saath,
+    phir title_must (jaise Hubble) ke saath. Koi apni marzi ka shabd nahi.
+    """
+    out = []
+
+    def add(q):
+        q = " ".join(str(q).split())
+        if q and q.lower() not in [o.lower() for o in out]:
+            out.append(q)
+
+    for k in keywords:
+        add(k)
+    years = re.findall(r"\b(?:19|20)\d{2}\b", text or "")
+    for k in keywords:
+        parts = k.split()
+        if len(parts) > 2:
+            add(" ".join(parts[:2]))
+        for y in years[:1]:
+            add(f"{k} {y}")
+        for t in title_must[:1]:
+            if t.lower() not in k.lower():
+                add(f"{t} {k}")
+    for k in keywords:
+        parts = [w for w in k.split() if w.lower() not in GENERIC_WORDS]
+        if parts and len(parts) != len(k.split()):
+            add(" ".join(parts))
+    return out[:6]
+
+
+def scene_queries(title_must, text, scene):
+    """Round 2 ke naye search shabd: scene/text ke naam (capitalised) + subject."""
+    words = re.findall(r"\b[A-Z][A-Za-z0-9-]{3,}\b", f"{scene} {text}")
+    skip = {"This", "That", "Then", "With", "From", "Their", "Where", "Which", "Screen", "Also"}
+    out = []
+
+    def add(q):
+        q = " ".join(q.split())
+        if q and q.lower() not in [o.lower() for o in out]:
+            out.append(q)
+
+    for w in words:
+        if w in skip:
+            continue
+        for t in (title_must[:1] or [""]):
+            add(f"{t} {w}" if t and t.lower() not in w.lower() else w)
+    return out[:6]
 
 
 def stock_candidates(idx, keywords, avoid, key):
@@ -315,25 +389,26 @@ def main(video_id):
     result = []
     for idx, beat in enumerate(script["beats"]):
         v = beat.get("visual") or {}
-        show_type = str((beat.get("show") or {}).get("type") or "footage").lower()
-        # Real sirf 'footage' beat ke liye. Baaki sab stock.
-        stock_beat = bool(v.get("mood")) or show_type != "footage"
+        cls = gate.beat_class(beat)
+        stock_beat = cls == gate.MOOD
         kind = norm_kind(v.get("kind"))
         keywords = kw_list(v.get("keywords"))
         # must: sirf list ho to filter. Lambi text line filter nahi banti.
         must = as_list(v["must"]) if isinstance(v.get("must"), list) else []
         title_must = as_list(v.get("title_must"))
-        # Beat ke apne keywords/title_must mein jo naam ho (jaise Hubble), use block mat karo
         own = " ".join(keywords + title_must).lower()
         base_avoid = [a for a in GLOBAL_AVOID if not has(a, own)]
         real_title_avoid = [a for a in REAL_TITLE_AVOID if not has(a, own)]
         avoid = as_list(v.get("avoid")) + base_avoid + ["voyager 2"]
-        # Keyword mein Voyager hai to title/description/tags mein Voyager (apne aap)
         text_must = []
         if not title_must and any("voyager" in k.lower() for k in keywords):
             text_must = ["voyager"]
         blocked = set(as_list(v.get("block")))
         found = {}
+        scene = str((beat.get("show") or {}).get("scene") or "")
+        queries = alt_queries(keywords, title_must, str(beat.get("text") or "") + " " + scene)
+        if os.environ.get("SCOUT_ROUND") == "2" and not stock_beat:
+            queries = scene_queries(title_must, str(beat.get("text") or ""), scene) or queries
 
         def add(items):
             for c in items:
@@ -346,29 +421,34 @@ def main(video_id):
         if stock_beat:
             ranked = [c for c in stock_candidates(idx, keywords, as_list(v.get("avoid")), key)
                       if c["source_id"] not in blocked][:MAX_PER_BEAT * 2]
-            print(f"Beat {beat['id']}: {len(ranked)} stock ({show_type})")
+            print(f"Beat {beat['id']}: {len(ranked)} stock candidates (mood)")
         else:
-            for kw in keywords:
+            # proof beat: sirf NASA / ESA official, naye search shabd bhi try
+            for kw in queries:
                 add(search_nasa(kw, kind, must, avoid, title_must, text_must, real_title_avoid))
-            # kuch nahi mila: photo+video dono mein dhundho
             if not found and kind != "any":
                 print(f"  beat {beat['id']}: {kind} nahi mila, photo+video try")
-                for kw in keywords:
+                for kw in queries:
                     add(search_nasa(kw, "any", must, avoid, title_must, text_must, real_title_avoid))
-            # phir bhi nahi: chhota keyword (baaki filters ab bhi lagte hain)
             if not found:
-                print(f"  beat {beat['id']}: chhota keyword try")
-                for kw in keywords:
+                print(f"  beat {beat['id']}: naye search shabd try")
+                for kw in queries:
                     short = " ".join(kw.split()[:2])
                     add(search_nasa(short, "any", [], avoid, title_must, text_must, real_title_avoid))
+            official = []
+            if len(found) < MIN_NASA_OK:
+                print(f"  beat {beat['id']}: NASA kam ({len(found)}), ESA/Hubble official dekhte hain")
+                for kw in queries[:3]:
+                    for c in search_wikimedia_official(kw, avoid):
+                        if c["source_id"] not in blocked:
+                            official.append(c)
             ranked = sorted(found.values(), key=lambda c: -c["score"])[:MAX_PER_BEAT]
-            # NASA se bahut kam mila: stock se bharo
-            if len(ranked) < MIN_NASA_OK:
-                print(f"  beat {beat['id']}: NASA kam ({len(ranked)}), stock se bharte hain")
-                ranked += [c for c in stock_candidates(idx, keywords, as_list(v.get("avoid")), key)
-                           if c["source_id"] not in blocked][:40]
-            print(f"Beat {beat['id']}: {len(ranked)} candidates (real)")
-        result.append({"beat_id": beat["id"], "mood": stock_beat, "candidates": ranked})
+            ranked += sorted(official, key=lambda c: -c["score"])[:MAX_PER_BEAT]
+            print(f"Beat {beat['id']}: {len(ranked)} candidates (proof)")
+        for c in ranked:
+            c["class"] = cls
+        result.append({"beat_id": beat["id"], "class": cls, "mood": stock_beat,
+                       "title_must": title_must, "queries": queries, "candidates": ranked})
 
     out = ROOT / "pipeline/media/out" / video_id
     out.mkdir(parents=True, exist_ok=True)

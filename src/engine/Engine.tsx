@@ -7,6 +7,7 @@ import {
   Sequence,
   staticFile,
   useCurrentFrame,
+  useVideoConfig,
 } from 'remotion';
 import {COLORS, FONTS, SAFE, VIDEO, sec} from '../design/tokens';
 import {Transition} from '../styles/transitions/TransitionStyles';
@@ -259,6 +260,27 @@ const TransitionWindow: React.FC<{prev: Slot; cur: Slot}> = ({prev, cur}) => {
   );
 };
 
+// Chapter card: solid #05070D parde ke saath, aur us waqt captions band
+const CHAPTER_FADE = 0.35;
+
+const SolidBackdrop: React.FC<{fade?: number}> = ({fade = CHAPTER_FADE}) => {
+  const frame = useCurrentFrame();
+  const {fps, durationInFrames} = useVideoConfig();
+  const step = Math.max(1, Math.round(fade * fps));
+  const a = Math.max(0, Math.min(1, frame / step, (durationInFrames - 1 - frame) / step));
+  return <AbsoluteFill style={{background: COLORS.space, opacity: a}} />;
+};
+
+// Captions ek hi component se aate hain, isliye chapter card ke waqt use chhupate hain
+const CaptionGate: React.FC<{
+  hidden: [number, number][];
+  children: React.ReactNode;
+}> = ({hidden, children}) => {
+  const frame = useCurrentFrame();
+  const off = hidden.some(([a, b]) => frame >= a && frame < b);
+  return off ? null : <>{children}</>;
+};
+
 // ---------- Video ----------
 export const VideoComposition: React.FC<{spec: VideoSpec}> = ({spec}) => {
   const errors = validateSpec(spec);
@@ -270,6 +292,9 @@ export const VideoComposition: React.FC<{spec: VideoSpec}> = ({spec}) => {
     ? Math.max(0, (VIDEO.height - VIDEO.width / look.letterbox) / 2)
     : 0;
   const Cap = spec.captions ? CAPTIONS[spec.captions.style] : null;
+  const chapterWindows = (spec.overlays ?? [])
+    .filter((o) => o.type === 'chaptercard')
+    .map((o) => [sec(o.t_from), sec(o.t_to)] as [number, number]);
 
   const shots = (
     <AbsoluteFill>
@@ -314,22 +339,27 @@ export const VideoComposition: React.FC<{spec: VideoSpec}> = ({spec}) => {
         {(spec.overlays ?? []).map((o, i) => {
           const entry = resolveOverlay(spec, o.type);
           if (!entry) return null;
+          // Bina label ka big number nahi dikhta
+          if (o.type === 'bignumber' && !(o.props as {label?: string})?.label) return null;
           const len = o.t_to - o.t_from;
           const props = entry.dur ? {durSec: len, ...(o.props ?? {})} : (o.props ?? {});
           const C = entry.c;
           return (
             <Sequence key={i} from={sec(o.t_from)} durationInFrames={Math.max(1, sec(len))}>
+              {o.type === 'chaptercard' ? <SolidBackdrop /> : null}
               <C {...props} />
             </Sequence>
           );
         })}
         {Cap && spec.captions ? (
-          <Cap
-            words={spec.captions.words}
-            tone={spec.captions.tone}
-            scrim={spec.captions.scrim}
-            maxWords={spec.captions.maxWords}
-          />
+          <CaptionGate hidden={chapterWindows}>
+            <Cap
+              words={spec.captions.words}
+              tone={spec.captions.tone}
+              scrim={spec.captions.scrim}
+              maxWords={spec.captions.maxWords}
+            />
+          </CaptionGate>
         ) : null}
       </div>
 
