@@ -2,67 +2,77 @@
   "1": [
     {
       "source": "nasa",
-      "source_id": "7994361",
+      "source_id": "GSFC_20171208_Archive_e001651",
       "kind": "photo",
-      "title": "History of Hubble Space Telescope (HST)",
-      "credit": "Image: NASA/MSFC",
-      "urls": []
+      "title": "Hubble Goes to the eXtreme to Assemble Farthest-Ever View of the Universe",
+      "credit": "Image: NASA/GSFC",
+      "urls": [
+        "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001651/GSFC_20171208_Archive_e001651~orig.jpg"
+      ]
     }
   ],
   "2": [
     {
-      "source": "wikimedia",
-      "source_id": "wiki-366695",
+      "source": "nasa",
+      "source_id": "GSFC_20171208_Archive_e000226",
       "kind": "photo",
-      "title": "Improvement in Hubble images after SMM1.jpg",
-      "credit": "Image: NASA / Wikimedia Commons (Public domain)",
+      "title": "Hubble Peers into the Storm",
+      "credit": "Image: NASA/GSFC",
       "urls": [
-        "https://upload.wikimedia.org/wikipedia/commons/1/12/Improvement_in_Hubble_images_after_SMM1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-      ]
-    },
-    {
-      "source": "wikimedia",
-      "source_id": "wiki-6459870",
-      "kind": "photo",
-      "title": "Hubble Images of M100 Before and After Mirror Repair - GPN-2002-000064.jpg",
-      "credit": "Image: NASA / Wikimedia Commons (Public domain)",
-      "urls": [
-        "https://upload.wikimedia.org/wikipedia/commons/6/66/Hubble_Images_of_M100_Before_and_After_Mirror_Repair_-_GPN-2002-000064.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000226/GSFC_20171208_Archive_e000226~orig.jpg"
       ]
     },
     {
       "source": "nasa",
-      "source_id": "9015550",
+      "source_id": "9400368",
       "kind": "photo",
       "title": "History of Hubble Space Telescope (HST)",
       "credit": "Image: NASA/MSFC",
-      "urls": []
+      "urls": [
+        "https://images-assets.nasa.gov/image/9400368/9400368~orig.jpg"
+      ]
+    },
+    {
+      "source": "nasa",
+      "source_id": "GSFC_20171208_Archive_e001955",
+      "kind": "photo",
+      "title": "Hubble reveals heart of Lagoon Nebula",
+      "credit": "Image: NASA/GSFC",
+      "urls": [
+        "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001955/GSFC_20171208_Archive_e001955~orig.jpg"
+      ]
     }
   ],
   "12": [
     {
       "source": "nasa",
-      "source_id": "sts061-104-007",
+      "source_id": "sts061-74-046",
       "kind": "photo",
-      "title": "Astronaut Story Musgrave during first of five Hubble Space Telescope EVAs",
+      "title": "Astronauts Hoffman and Musgrave during EVA to repair Hubble Space Telescope",
       "credit": "Image: NASA/JSC",
-      "urls": []
+      "urls": [
+        "https://images-assets.nasa.gov/image/sts061-74-046/sts061-74-046~orig.jpg"
+      ]
     },
     {
       "source": "nasa",
-      "source_id": "STS061-098-0K",
+      "source_id": "sts061-99-009",
       "kind": "photo",
-      "title": "Astronaut Kathryn Thornton during servicing of HST",
+      "title": "New set of solar arrays deployed on Hubble Space Telescope",
       "credit": "Image: NASA/JSC",
-      "urls": []
+      "urls": [
+        "https://images-assets.nasa.gov/image/sts061-99-009/sts061-99-009~orig.jpg"
+      ]
     },
     {
       "source": "nasa",
-      "source_id": "sts061-105-026",
+      "source_id": "sts061-99-002",
       "kind": "photo",
-      "title": "Astronaut Jeffrey Hoffman on RMS during third of five HST EVAs",
+      "title": "New set of solar arrays deployed on Hubble Space Telescope",
       "credit": "Image: NASA/JSC",
-      "urls": []
+      "urls": [
+        "https://images-assets.nasa.gov/image/sts061-99-002/sts061-99-002~orig.jpg"
+      ]
     }
   ]
 }

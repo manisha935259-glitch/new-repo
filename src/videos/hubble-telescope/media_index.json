@@ -1,26 +1,6 @@
 [
   {
     "beat_id": 1,
-    "file": "videos/hubble-telescope/media/b1_1.jpg",
-    "kind": "photo",
-    "title": "Saturn from Far and Near Hubble Space Telescope",
-    "credit": "Image: NASA, ESA and Erich Karkoschka University of Arizona",
-    "width": 2814,
-    "height": 1458,
-    "source": "nasa",
-    "source_id": "PIA05982",
-    "url": "https://images.nasa.gov/details/PIA05982",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 429"
-    },
-    "md5": "02d4aaf573abc72debd3778ed209ce41"
-  },
-  {
-    "beat_id": 1,
     "file": "videos/hubble-telescope/media/b1_2.jpg",
     "kind": "photo",
     "title": "Hubble Space Telescope",
@@ -38,86 +18,6 @@
       "vision_note": "vision HTTP 429"
     },
     "md5": "954f14a4a55fcdc0eea859746fad17cf"
-  },
-  {
-    "beat_id": 1,
-    "file": "videos/hubble-telescope/media/b1_3.jpg",
-    "kind": "photo",
-    "title": "History of Hubble Space Telescope (HST)",
-    "credit": "Image: NASA/MSFC",
-    "width": 3000,
-    "height": 2490,
-    "source": "nasa",
-    "source_id": "7994361",
-    "url": "https://images.nasa.gov/details/7994361",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 429"
-    },
-    "md5": "df878505e5aa24d3ebd190f5bdb1e107"
-  },
-  {
-    "beat_id": 2,
-    "file": "videos/hubble-telescope/media/b2_1.jpg",
-    "kind": "photo",
-    "title": "History of Hubble Space Telescope (HST)",
-    "credit": "Image: NASA/MSFC",
-    "width": 2998,
-    "height": 2311,
-    "source": "nasa",
-    "source_id": "9015550",
-    "url": "https://images.nasa.gov/details/9015550",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 429"
-    },
-    "md5": "d4529c97c58c476fd32dced8255d8161"
-  },
-  {
-    "beat_id": 2,
-    "file": "videos/hubble-telescope/media/b2_2.jpg",
-    "kind": "photo",
-    "title": "NASA’s Hubble Sees a Cosmic Caterpillar",
-    "credit": "Image: NASA/GSFC",
-    "width": 2835,
-    "height": 1824,
-    "source": "nasa",
-    "source_id": "GSFC_20171208_Archive_e001397",
-    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001397",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 429"
-    },
-    "md5": "0e7bdaa117e4d94174a86823784aa283"
-  },
-  {
-    "beat_id": 2,
-    "file": "videos/hubble-telescope/media/b2_3.jpg",
-    "kind": "photo",
-    "title": "NASA Hubble Space Telescope (HST) Research Project Capstone Even",
-    "credit": "Image: NASA",
-    "width": 2608,
-    "height": 3840,
-    "source": "nasa",
-    "source_id": "201405050009HQ",
-    "url": "https://images.nasa.gov/details/201405050009HQ",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 429"
-    },
-    "md5": "ca12eb6a14c98b0b862c558c3b2f44e7"
   },
   {
     "beat_id": 3,
@@ -672,66 +572,6 @@
       "vision_note": "GEMINI_KEY nahi mila"
     },
     "md5": "e44b8fde8f80dec3920e669e50327bf4"
-  },
-  {
-    "beat_id": 12,
-    "file": "videos/hubble-telescope/media/b12_1.jpg",
-    "kind": "photo",
-    "title": "Astronaut Story Musgrave during first of five Hubble Space Telescope EVAs",
-    "credit": "Image: NASA/JSC",
-    "width": 2987,
-    "height": 3000,
-    "source": "nasa",
-    "source_id": "sts061-104-007",
-    "url": "https://images.nasa.gov/details/sts061-104-007",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "GEMINI_KEY nahi mila"
-    },
-    "md5": "2c0c5e353b53206c08b0392a87c98486"
-  },
-  {
-    "beat_id": 12,
-    "file": "videos/hubble-telescope/media/b12_2.jpg",
-    "kind": "photo",
-    "title": "KENNEDY SPACE CENTER, FLA. -  Workers in KSC's Vertical Processing Facility stow cable and adapters into a protective enclosure for the second Hubble Space Telescope servicing mission, STS-82.  Liftoff aboard Discovery is targeted Feb. 11 with a crew of seven.",
-    "credit": "Image: NASA/KSC",
-    "width": 2274,
-    "height": 1536,
-    "source": "nasa",
-    "source_id": "KSC-97pc176",
-    "url": "https://images.nasa.gov/details/KSC-97pc176",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "GEMINI_KEY nahi mila"
-    },
-    "md5": "b9012901138b84c21cfa0f4a82b1029e"
-  },
-  {
-    "beat_id": 12,
-    "file": "videos/hubble-telescope/media/b12_3.jpg",
-    "kind": "photo",
-    "title": "KENNEDY SPACE CENTER, FLA. - Workers in KSC's Vertical Processing Facility make final prelaunch prepartions to various payload elements that are part of the second Hubble Space Telescope (HST) servicing mission, STS-82.  Liftoff is targeted Feb. 11 aboard Discovery with a crew of seven.",
-    "credit": "Image: NASA/KSC",
-    "width": 2268,
-    "height": 1524,
-    "source": "nasa",
-    "source_id": "KSC-97pc170",
-    "url": "https://images.nasa.gov/details/KSC-97pc170",
-    "license": "Public Domain (NASA)",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "GEMINI_KEY nahi mila"
-    },
-    "md5": "f3abc9dd4f0995b4d9358bb708543189"
   },
   {
     "beat_id": 13,
