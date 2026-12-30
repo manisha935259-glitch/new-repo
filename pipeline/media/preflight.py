@@ -427,6 +427,11 @@ def main(video_id):
     index_path = ROOT / "src/videos" / video_id / "media_index.json"
     rejects_path = ROOT / "src/videos" / video_id / "media_rejects.json"
 
+    picks_path = ROOT / "src/videos" / video_id / "media_picks.json"
+    picks = json.loads(picks_path.read_text("utf-8")) if picks_path.exists() else {}
+    if picks:
+        print(f"  media_picks.json mila: beats {', '.join(sorted(picks))}")
+
     old_index = json.loads(index_path.read_text("utf-8")) if index_path.exists() else []
     old_by_file = {e["file"]: e for e in old_index}
     rejects = json.loads(rejects_path.read_text("utf-8")) if rejects_path.exists() else []
@@ -495,8 +500,11 @@ def main(video_id):
                 cells.append((thumb, f"{dest.name}  {info['width']}x{info['height']}",
                               e.get("title") or ""))
 
-        # 2) naye candidates (naye search shabd bhi inme hain)
-        for c in beat["candidates"]:
+        # 2) naye candidates - pehle insaan ke chune hue (media_picks.json)
+        chosen = picks.get(num) or []
+        chosen_ids = {c.get("source_id") for c in chosen}
+        cands = list(chosen) + [c for c in beat["candidates"] if c.get("source_id") not in chosen_ids]
+        for c in cands:
             if got >= per_beat:
                 break
             if c.get("source_id") in rejected_ids:

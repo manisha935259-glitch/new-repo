@@ -11,6 +11,10 @@ on:
         description: "Har beat par kitni files"
         required: true
         default: "3"
+      review_beats:
+        description: "Sirf review sheet banao (jaise 1,2,12). Khali = normal media run"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -21,6 +25,7 @@ jobs:
     env:
       VIDEO_ID: ${{ inputs.video_id }}
       PER_BEAT: ${{ inputs.per_beat }}
+      REVIEW_BEATS: ${{ inputs.review_beats }}
       PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
       GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
       VISION_MAX: "45"
@@ -46,13 +51,31 @@ jobs:
 
 
 
+      - name: Shortlist review sheet
+        if: inputs.review_beats != ''
+        run: python pipeline/media/shortlist.py "$VIDEO_ID" "$REVIEW_BEATS"
+
+      - name: Commit review sheets
+        if: inputs.review_beats != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A reports/shortlist
+          git diff --cached --quiet && exit 0
+          git commit -m "review: shortlist sheets $VIDEO_ID ($REVIEW_BEATS)"
+          git pull --rebase
+          git push
+
       - name: Scout
+        if: inputs.review_beats == ''
         run: python pipeline/media/scout.py "$VIDEO_ID"
 
       - name: Preflight
+        if: inputs.review_beats == ''
         run: python pipeline/media/preflight.py "$VIDEO_ID"
 
       - name: Preflight (naye search shabd)
+        if: inputs.review_beats == ''
         run: |
           if python pipeline/media/round2_needed.py "$VIDEO_ID"; then
             SCOUT_ROUND=2 python pipeline/media/scout.py "$VIDEO_ID"
@@ -60,7 +83,7 @@ jobs:
           fi
 
       - name: Contact sheet
-        if: always()
+        if: inputs.review_beats == ''
         uses: actions/upload-artifact@v4
         with:
           name: media-${{ inputs.video_id }}
@@ -69,11 +92,18 @@ jobs:
             src/videos/${{ inputs.video_id }}/media_index.json
 
       - name: Commit
+        if: inputs.review_beats == ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A "public/videos/$VIDEO_ID" "src/videos/$VIDEO_ID/media_index.json" \
-            "src/videos/$VIDEO_ID/media_rejects.json" "src/videos/$VIDEO_ID/media_gate.json"
+          for pth in "public/videos/$VIDEO_ID" \
+                     "src/videos/$VIDEO_ID/media_index.json" \
+                     "src/videos/$VIDEO_ID/media_rejects.json" \
+                     "src/videos/$VIDEO_ID/media_gate.json" \
+                     "src/videos/$VIDEO_ID/media_picks.json" \
+                     "src/videos/$VIDEO_ID/vision_cache.json"; do
+            [ -e "$pth" ] && git add -A "$pth"
+          done
           git diff --cached --quiet && exit 0
           git commit -m "media: $VIDEO_ID"
           git pull --rebase
