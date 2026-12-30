@@ -434,6 +434,20 @@ def main(video_id):
     index_path = ROOT / "src/videos" / video_id / "media_index.json"
     rejects_path = ROOT / "src/videos" / video_id / "media_rejects.json"
 
+    # beat ke kitne shots hain - usse zyada file us beat ke liye bekaar hai
+    slots = {}
+    spec_path = ROOT / "src/videos" / video_id / "spec.json"
+    if spec_path.exists():
+        try:
+            for sh in json.loads(spec_path.read_text("utf-8")).get("shots") or []:
+                m = re.match(r"videos/[^/]+/media/b(\d+)_", str(sh.get("file") or ""))
+                if m:
+                    slots[m.group(1)] = slots.get(m.group(1), 0) + 1
+        except ValueError:
+            slots = {}
+    if slots:
+        print(f"  shots ke hisaab se slot: {', '.join(f'b{k}={v}' for k, v in sorted(slots.items()))}")
+
     picks_path = ROOT / "src/videos" / video_id / "media_picks.json"
     picks = json.loads(picks_path.read_text("utf-8")) if picks_path.exists() else {}
     if picks:
@@ -451,6 +465,7 @@ def main(video_id):
     seen = {"md5": set(), "phash": []}
     seen_titles = set()  # ab cross-beat title dedupe nahi (sirf exact file dedupe)
     index, cells, missing, changed, kept = [], [], [], [], []
+    pick_log = {}
     rejected_ids = {r.get("source_id") for r in rejects}
 
     def add_reject(c, reason, beat_id):
@@ -465,12 +480,13 @@ def main(video_id):
         cls = beat.get("class") or gate.MOOD
         text = texts.get(str(beat["beat_id"]), "")
         got = 0
+        want = min(per_beat, slots.get(num) or per_beat)  # shot se zyada nahi
 
         # 1) pehle se maujood files dobara check karo
         existing = [e for e in old_index if str(e["beat_id"]).lstrip("b") == num]
         existing.sort(key=lambda e: (bool(e.get("low_res")), e.get("kind") != "video"))
         for e in existing:
-            if got >= per_beat:
+            if got >= want:
                 break
             if e.get("source_id") in rejected_ids:
                 continue
@@ -512,12 +528,16 @@ def main(video_id):
         chosen_ids = {c.get("source_id") for c in chosen}
         cands = list(chosen) + [c for c in beat["candidates"] if c.get("source_id") not in chosen_ids]
         for c in cands:
-            if got >= per_beat:
+            if got >= want:
                 break
             if c.get("source_id") in rejected_ids:
                 continue
             ok, info = check_candidate(c, cls, text, g, seen, seen_titles, stage, num,
                                        beat.get("title_must") or [], keywords.get(num, []))
+            if c.get("source_id") in chosen_ids:
+                pick_log.setdefault(num, {"used": [], "failed": []})
+                pick_log[num]["used" if ok else "failed"].append(
+                    c.get("source_id") or "")
             if not ok:
                 add_reject(c, info["reason"], beat["beat_id"])
                 continue
@@ -567,7 +587,7 @@ def main(video_id):
         "rejects": len(rejects), "missing_beats": missing,
         "vision": g.stats, "vision_cache": len(g.persist),
         "ocr": "available" if gate.ocr_words(Image.new("RGB", (80, 40), (0, 0, 0))) is not None else "missing",
-        "vision_model": g.model,
+        "vision_model": g.model, "picks": pick_log,
     }, indent=2), "utf-8")
 
     left = sum(1 for e in index if (e.get("gates") or {}).get("vision") == "UNCHECKED")
