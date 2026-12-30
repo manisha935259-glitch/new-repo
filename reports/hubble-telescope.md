@@ -11,7 +11,7 @@
 - Rejected files (never used): 51
 - Captions: 490 words, script 490 words, mismatch 0
 
-Full preview run 52729994567 (artifact 160203182 bytes, 2026-12-30T10:34:43Z). Director 52729495400. Media 52726629383.
+Preview: out/video-hubble-telescope.mp4 (scale 0.5)
 
 ## Media (gate result)
 
