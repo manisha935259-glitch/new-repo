@@ -446,5 +446,12 @@
     "source_id": "sts061-105-026",
     "title": "Astronaut Jeffrey Hoffman on RMS during third of five HST EVAs",
     "reason": "title mein subject nahi"
+  },
+  {
+    "beat_id": 2,
+    "source": "nasa",
+    "source_id": "GSFC_20171208_Archive_e001955",
+    "title": "Hubble reveals heart of Lagoon Nebula",
+    "reason": "vision: subject match nahi - The image is a modern sharp Hubble image of the Lagoon Nebula, not the flawed/blurry first images showing spherical aberration or the repair mission mentioned i"
   }
 ]
