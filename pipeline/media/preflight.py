@@ -349,8 +349,6 @@ def check_candidate(c, cls, beat_text, g, seen, seen_titles, stage, num, must=()
         if is_dup(ph, seen["phash"]):
             return False, {"reason": "duplicate (milta julta frame pehle aa chuka)"}
         tkey = norm_title(c.get("title")) if c.get("source") in ("nasa", "wikimedia") else ""
-        if tkey and tkey in seen_titles:
-            return False, {"reason": "duplicate title"}
         ok, reasons, status, extra = judge_photo(img, c, cls, beat_text, g, md5)
         if not ok:
             return False, {"reason": "; ".join(reasons)}
@@ -439,7 +437,7 @@ def main(video_id):
 
     g = Gate(ROOT / "src/videos" / video_id / "vision_cache.json")
     seen = {"md5": set(), "phash": []}
-    seen_titles = set()
+    seen_titles = set()  # ab cross-beat title dedupe nahi (sirf exact file dedupe)
     index, cells, missing, changed, kept = [], [], [], [], []
     rejected_ids = {r.get("source_id") for r in rejects}
 

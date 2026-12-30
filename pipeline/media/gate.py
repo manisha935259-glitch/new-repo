@@ -45,6 +45,15 @@ BAD_TITLE = re.compile(
     r"stamp|coin|phone|wallpaper collage)\b",
     re.I,
 )
+# Log, control room, stage wali photo: kahani ka subject nahi hoti
+PEOPLE_TITLE = re.compile(
+    r"\b(control room|control center|control centre|mission control|reception|podium|"
+    r"ceremony|award|briefing|press conference|interview|speaker|audience|panel|meeting|"
+    r"administrator|deputy administrator|dr\.|senator|congressman|official portrait|"
+    r"group photo|team photo|staff|visitors|tour group)\b",
+    re.I,
+)
+
 # Inme se koi bhi ho to "animation/cartoon jaisa" maana jayega
 BAD_EXTRA = re.compile(r"\b(artist impression|impression of|artist rendering)\b", re.I)
 
@@ -108,8 +117,10 @@ def subject_ok(c, keywords):
 
 def title_bad(title):
     t = str(title or "")
-    if BAD_TITLE.search(t) or BAD_EXTRA.search(t):
-        return BAD_TITLE.search(t).group(0) if BAD_TITLE.search(t) else BAD_EXTRA.search(t).group(0)
+    for rx in (BAD_TITLE, BAD_EXTRA, PEOPLE_TITLE):
+        m = rx.search(t)
+        if m:
+            return m.group(0)
     return None
 
 
