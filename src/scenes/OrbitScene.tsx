@@ -43,7 +43,7 @@ const Earth: React.FC<{spec: Spec; t: number}> = ({spec, t}) => {
             varying vec3 vP;
             void main() {
               float rim = 1.0 - abs(dot(normalize(vN), normalize(-vP)));
-              float a = pow(clamp(rim, 0.0, 1.0), 4.0) * 0.45;
+              float a = pow(clamp(rim, 0.0, 1.0), 3.5) * 0.62;
               gl_FragColor = vec4(uColor, a);
             }
           `}

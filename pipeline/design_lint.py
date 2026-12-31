@@ -450,11 +450,24 @@ def check(spec):
                 if box["x0"] <= box["anchor"]["x"] <= box["x1"] and \
                         box["y0"] <= box["anchor"]["y"] <= box["y1"]:
                     fails.append(f"{tag} label '{lab['id']}' @{t:.1f}s: box apne anchor par (object ke upar)")
-            boxes.append((lab["id"], SG.label_box(lab, lab["at"] + 0.2, sc)))
+            boxes.append((lab, SG.label_box(lab, lab["at"] + 0.2, sc)))
         for i in range(len(boxes)):
             for j in range(i + 1, len(boxes)):
-                if SG.boxes_overlap(boxes[i][1], boxes[j][1], pad=8):
-                    fails.append(f"{tag}: labels '{boxes[i][0]}' aur '{boxes[j][0]}' takra rahe hain")
+                a, b = boxes[i][0], boxes[j][0]
+                lo = max(float(a["at"]), float(b["at"]))
+                hi = min(float(a["until"]), float(b["until"]))
+                if hi <= lo:
+                    continue
+                step = max(0.25, (hi - lo) / 6)
+                t = lo + 0.2
+                while t <= hi + 1e-6:
+                    ba = SG.label_box(a, t, sc)
+                    bb = SG.label_box(b, t, sc)
+                    if SG.boxes_overlap(ba, bb, pad=8):
+                        fails.append(f"{tag}: labels '{a['id']}' aur '{b['id']}' {t:.1f}s par "
+                                     f"takra rahe hain")
+                        break
+                    t += step
 
         # notes (disclosure)
         for note in sc.get("notes") or []:

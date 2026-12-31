@@ -52,9 +52,9 @@ const CutTube: React.FC<{spec: Spec}> = ({spec}) => {
   return (
     <mesh geometry={geo}>
       <meshStandardMaterial
-        color={COLORS.deep}
-        metalness={0.45}
-        roughness={0.55}
+        color={COLORS.soft}
+        metalness={0.25}
+        roughness={0.62}
         side={THREE.DoubleSide}
       />
     </mesh>
@@ -81,8 +81,8 @@ const PrimaryMirror: React.FC<{spec: Spec}> = ({spec}) => {
     <mesh geometry={geo} position={[0, 0, primary.z]}>
       <meshPhysicalMaterial
         color={COLORS.white}
-        metalness={1}
-        roughness={0.12}
+        metalness={0.55}
+        roughness={0.28}
         side={THREE.DoubleSide}
       />
     </mesh>
@@ -110,12 +110,12 @@ const SecondaryMirror: React.FC<{spec: Spec}> = ({spec}) => {
     <group>
       <mesh position={[0, 0, secondary.z]} rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[secondary.dia / 2, secondary.dia / 2, 0.06, 48]} />
-        <meshPhysicalMaterial color={COLORS.white} metalness={1} roughness={0.12} />
+        <meshPhysicalMaterial color={COLORS.white} metalness={0.55} roughness={0.28} />
       </mesh>
       {struts.map((s, i) => (
         <mesh key={i} position={s.mid} quaternion={s.q}>
-          <cylinderGeometry args={[0.03, 0.03, s.len, 12]} />
-          <meshStandardMaterial color={COLORS.muted} metalness={0.6} roughness={0.5} />
+          <cylinderGeometry args={[0.018, 0.018, s.len, 10]} />
+          <meshStandardMaterial color={COLORS.muted} metalness={0.3} roughness={0.6} />
         </mesh>
       ))}
     </group>
@@ -173,6 +173,20 @@ const Rays: React.FC<{spec: Spec; t: number}> = ({spec, t}) => {
   );
 };
 
+// Cutaway ka kinara: 2 px lines (technical drawing), isse shell padhna aasan hota hai
+const CutEdges: React.FC<{spec: Spec}> = ({spec}) => {
+  const {tube} = spec.optics;
+  const r = tube.dia / 2;
+  const l = tube.len / 2;
+  const a = r * Math.SQRT1_2;
+  return (
+    <group>
+      <FatLine points={[[a, a, -l], [a, a, l]]} width={2} color={COLORS.line} opacity={0.7} />
+      <FatLine points={[[a, -a, -l], [a, -a, l]]} width={2} color={COLORS.line} opacity={0.7} />
+    </group>
+  );
+};
+
 const Axis: React.FC<{spec: Spec}> = ({spec}) => (
   <FatLine
     points={[
@@ -191,6 +205,7 @@ export const LightPathBody: React.FC<{spec: Spec}> = ({spec}) => {
   return (
     <group>
       <CutTube spec={spec} />
+      <CutEdges spec={spec} />
       <PrimaryMirror spec={spec} />
       <SecondaryMirror spec={spec} />
       <Instruments spec={spec} />

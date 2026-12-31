@@ -75,7 +75,7 @@
       "source": "NASA: altitude ~483 km (300 miles), inclination 28.5°, period ~95 min — https://science.nasa.gov/mission/hubble/overview/about-hubble/"
     },
     "marker": {
-      "size": 0.075,
+      "size": 0.1,
       "deg_per_sec": 4.0,
       "start_deg": 18,
       "source": "marker bada kiya gaya hai (asli 13.2 m is scale par sub-pixel) — screen par 'NOT TO SCALE'"
