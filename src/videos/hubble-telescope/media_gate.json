@@ -3,42 +3,64 @@
   "files": 31,
   "pass": 0,
   "unchecked": 31,
-  "rejects": 65,
+  "rejects": 67,
   "missing_beats": [],
   "vision": {
-    "calls": 8,
+    "calls": 6,
     "pass": 0,
-    "fail": 1,
-    "unchecked": 7,
-    "cached": 0,
+    "fail": 0,
+    "unchecked": 6,
+    "cached": 6,
     "budget": 8,
     "last_error": "vision HTTP 429",
-    "off_reason": ""
+    "off_reason": "vision service lagataar fail: vision HTTP 429"
   },
-  "vision_cache": 8,
+  "vision_cache": 14,
   "ocr": "available",
   "vision_model": "gemini-3.8-flash",
   "picks": {
-    "1": {
+    "3": {
       "used": [
-        "GSFC_20171208_Archive_e001651"
+        "GSFC_20171208_Archive_e002166"
       ],
       "failed": []
     },
-    "2": {
+    "5": {
       "used": [
-        "GSFC_20171208_Archive_e000226",
-        "9400368"
+        "s66-38275"
       ],
-      "failed": [
-        "GSFC_20171208_Archive_e001955"
-      ]
+      "failed": []
     },
-    "12": {
+    "8": {
       "used": [
-        "sts061-74-046",
-        "sts061-99-009",
-        "sts061-99-002"
+        "PIA04209"
+      ],
+      "failed": []
+    },
+    "9": {
+      "used": [
+        "s31-76-016",
+        "sts061-102-010"
+      ],
+      "failed": []
+    },
+    "11": {
+      "used": [
+        "GSFC_20171208_Archive_e002039",
+        "GSFC_20171208_Archive_e000695"
+      ],
+      "failed": []
+    },
+    "13": {
+      "used": [
+        "PIA20054"
+      ],
+      "failed": []
+    },
+    "14": {
+      "used": [
+        "GSFC_20171208_Archive_e000033",
+        "GSFC_20171208_Archive_e001901"
       ],
       "failed": []
     }
