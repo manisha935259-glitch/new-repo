@@ -10,7 +10,8 @@
     "type": "pushin",
     "amount": 0.08,
     "ease": "linear"
-   }
+   },
+   "crop": 0.2
   },
   {
    "id": "s2",
@@ -240,7 +241,8 @@
    "transition": {
     "type": "cut",
     "dur": 0.0
-   }
+   },
+   "crop": 0.2
   },
   {
    "id": "s17",
@@ -255,7 +257,8 @@
    "transition": {
     "type": "cut",
     "dur": 0.0
-   }
+   },
+   "crop": 0.2
   },
   {
    "id": "s18",

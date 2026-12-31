@@ -270,9 +270,10 @@ jobs:
           375:sourcetag-dark
           420:sourcetag-bright
           87:focuspull-bright
-          565:lumafade-dark
+          556:lumafade-dark-1
+          570:lumafade-dark-2
           666:termcard-dark
-          735:termcard-bright
+          726:termcard-bright
           792:matchdissolve-bright
           FRAMES
           npx remotion still src/index.ts video-hubble-telescope reports/design/b2-hubble-datelocation.png --frame=30

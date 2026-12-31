@@ -643,6 +643,23 @@ def main(video_id, limit=0):
         if k:
             t = plan[k - 1]
             shot["transition"] = {"type": t["type"], "dur": round(t["dur"], 3)}
+    # Batch2 crop shift: jis shot par card aata hai, uska framing thoda upar
+    # khiskaata hai (subject card ki jagah se hatega). Sirf objectPosition —
+    # koi stretch nahi, koi zoom nahi. 16:9 photo par iska asar nahi hota,
+    # kyunki cover pehle se poori frame bharti hai.
+    CARD_TYPES = ("datelocation", "termcard", "sourcetag")
+    for k, shot in enumerate(shots):
+        s0 = cuts[k][1]
+        s1 = cuts[k + 1][1] if k + 1 < len(cuts) else end
+        for o in overlays:
+            if o["type"] not in CARD_TYPES:
+                continue
+            if float(o["t_to"]) > s0 + 0.25 and float(o["t_from"]) < s1 - 0.25:
+                if "crop" not in shot:
+                    shot["crop"] = 0.2
+                    NOTES.append(f"Batch2 crop shift: shot {shot['id']} upar khiska "
+                                 f"(card {o['type']} {o['t_from']:.1f}-{o['t_to']:.1f}s)")
+
     NOTES.append("transition mix: " + ", ".join(
         f"{t} {sum(1 for p_ in plan if p_['type'] == t)}" for t in
         ("cut", "dissolve", "dipBlack", "push", "zoomThrough", "softWipe", "matchDissolve",
