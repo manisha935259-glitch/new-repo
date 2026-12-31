@@ -261,6 +261,56 @@ jobs:
       - name: "Design lint (report: hubble)"
         run: python pipeline/design_lint.py hubble-telescope | tee reports/design/hubble-telescope-lint.txt || true
 
+      - name: "Scene specs (Batch 3: asli voice timing se)"
+        run: |
+          set -e
+          python pipeline/scene_spec.py scene-lightpath
+          python pipeline/scene_spec.py scene-orbit
+
+      - name: "Scene lint + sync (hard gate)"
+        run: |
+          set -e
+          python pipeline/design_lint.py --spec src/videos/scene-lightpath/spec.json | tee reports/design/scene-lightpath-lint.txt
+          python pipeline/design_lint.py --spec src/videos/scene-orbit/spec.json | tee reports/design/scene-orbit-lint.txt
+          python pipeline/check_sync.py scene-lightpath | tee reports/design/scene-lightpath-sync.txt
+          python pipeline/check_sync.py scene-orbit | tee reports/design/scene-orbit-sync.txt
+
+      - name: "Render scenes (half res, asli awaaz ke saath)"
+        run: |
+          set -e
+          START=$(date +%s)
+          npx remotion render src/index.ts video-scene-lightpath reports/design/b3-lightpath.mp4 --scale=0.5 --concurrency=2
+          MID=$(date +%s)
+          npx remotion render src/index.ts video-scene-orbit reports/design/b3-orbit.mp4 --scale=0.5 --concurrency=2
+          END=$(date +%s)
+          echo "render time: lightpath $((MID-START)) s, orbit $((END-MID)) s" | tee reports/design/scene-render-time.txt
+
+      - name: "Scene stills (6 per scene, full res)"
+        run: |
+          set -e
+          while IFS=":" read -r F NAME; do
+            [ -z "$F" ] && continue
+            npx remotion still src/index.ts video-scene-lightpath "reports/design/b3-lightpath-$NAME.png" --frame="$F"
+          done <<'FRAMES'
+          30:01-start
+          90:02-primary
+          115:03-secondary
+          165:04-instruments
+          240:05-mid
+          350:06-end
+          FRAMES
+          while IFS=":" read -r F NAME; do
+            [ -z "$F" ] && continue
+            npx remotion still src/index.ts video-scene-orbit "reports/design/b3-orbit-$NAME.png" --frame="$F"
+          done <<'FRAMES'
+          20:01-start
+          70:02-label
+          110:03-ring
+          170:04-mid
+          230:05-late
+          300:06-end
+          FRAMES
+
       - name: "Render demo (half res 960x540)"
         run: |
           npx remotion render src/index.ts video-design-demo reports/design/batch2-1-demo.mp4 \
@@ -293,7 +343,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: design-batch2-1-${{ github.run_number }}
+          name: design-batch3-${{ github.run_number }}
           path: reports/design
           if-no-files-found: warn
 
@@ -303,8 +353,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A reports/design
+          git add -A src/videos/scene-lightpath/spec.json src/videos/scene-orbit/spec.json
           git diff --cached --quiet && echo "kuch naya nahi" && exit 0
-          git commit -m "design: batch 2.1 proof (card side + lumaFade + stills)"
+          git commit -m "design: batch 3 proof (2 scenes, stills, render time)"
           # Pipeline job bhi saath hi push karta hai — 3 baar try
           for i in 1 2 3; do
             if git pull --rebase --autostash && git push; then exit 0; fi

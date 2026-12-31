@@ -1,0 +1,177 @@
+{
+  "video_id": "hubble-telescope",
+  "beat": 8,
+  "why": "Narration khud kehti hai: 'Is 3D diagram mein roshni ka raasta dekho: primary mirror se secondary mirror, phir science instruments tak.'",
+  "credit": "Diagram: NASA/STScI light path · 3D: three.js",
+  "scene": {
+    "kind": "lightpath",
+    "background": "#05070D",
+    "toneMapping": "ACESFilmic",
+    "exposure": 1.0,
+    "lights": [
+      {
+        "kind": "key",
+        "dir": [
+          -0.45,
+          0.78,
+          0.44
+        ],
+        "temp": "warm-white",
+        "intensity": 2.8
+      },
+      {
+        "kind": "fill",
+        "dir": [
+          0.62,
+          -0.2,
+          -0.75
+        ],
+        "temp": "warm-white",
+        "intensity": 0.42
+      }
+    ],
+    "camera": {
+      "from": {
+        "pos": [
+          19.0,
+          10.2,
+          20.6
+        ],
+        "target": [
+          0,
+          0.0,
+          0.4
+        ],
+        "fov": 32
+      },
+      "to": {
+        "pos": [
+          23.4,
+          12.6,
+          -4.6
+        ],
+        "target": [
+          0,
+          -0.1,
+          -0.9
+        ],
+        "fov": 32
+      },
+      "ease": "inOut"
+    },
+    "units": "m",
+    "optics": {
+      "primary": {
+        "dia": 2.4,
+        "hole": 0.61,
+        "sag": 0.14,
+        "z": -1.6,
+        "source": "NASA/GSFC HST optics: primary 2.4 m, 24 in hole — https://asd.gsfc.nasa.gov/archive/hubble/technology/optics.html"
+      },
+      "secondary": {
+        "dia": 0.3,
+        "z": 3.3,
+        "source": "NASA/GSFC HST optics: secondary 0.3 m — wahi URL; primary se doori (4.9 m) schematic hai, NASA source mein number nahi mila"
+      },
+      "tube": {
+        "len": 13.2,
+        "dia": 3.2,
+        "cut": 0.5,
+        "source": "NASA: Hubble 13.2 m lamba — https://science.nasa.gov/mission/hubble/overview/about-hubble/ ; tube ka vyas (3.2 m) schematic hai, asli 4.2 m maximum diameter aft shroud ka hai"
+      },
+      "instruments": {
+        "z": -5.0,
+        "count": 4,
+        "size": [
+          0.85,
+          0.85,
+          2.4
+        ],
+        "source": "NASA: chaar axial instruments 'immediately behind the primary mirror' — https://science.nasa.gov/asset/hubble/hubble-space-telescopes-internal-components-light-path/"
+      },
+      "axes": {
+        "axisColor": "line",
+        "radius": 0.06
+      }
+    },
+    "rays": {
+      "radius": [
+        1.12,
+        0.82,
+        0.5
+      ],
+      "width": 3,
+      "steps": [
+        {
+          "at": 1.84,
+          "draw": 0.6,
+          "label": "aage se andar"
+        },
+        {
+          "at": 2.46,
+          "draw": 1.0,
+          "label": "primary se secondary"
+        },
+        {
+          "at": 3.46,
+          "draw": 1.15,
+          "label": "secondary se hole ke through"
+        },
+        {
+          "at": 4.66,
+          "draw": 0.9,
+          "label": "hole se instruments tak"
+        }
+      ]
+    },
+    "labels": [
+      {
+        "id": "primary",
+        "text": "PRIMARY MIRROR 2.4 m",
+        "anchor": [
+          0.92,
+          0.78,
+          -1.6
+        ],
+        "dx": 430,
+        "dy": -350,
+        "side": "right",
+        "word": "primary",
+        "lead": 0.15,
+        "source": "nasa"
+      },
+      {
+        "id": "secondary",
+        "text": "SECONDARY MIRROR",
+        "anchor": [
+          0,
+          0.16,
+          3.3
+        ],
+        "dx": -800,
+        "dy": -350,
+        "side": "left",
+        "word": "secondary",
+        "lead": 0.15,
+        "source": "nasa"
+      },
+      {
+        "id": "instruments",
+        "text": "INSTRUMENTS",
+        "anchor": [
+          0.9,
+          -0.3,
+          -4.4
+        ],
+        "dx": 300,
+        "dy": -300,
+        "side": "right",
+        "word": "instruments",
+        "lead": 0.15,
+        "source": "nasa"
+      }
+    ],
+    "notes": [],
+    "camera_ticks": 2.5
+  }
+}

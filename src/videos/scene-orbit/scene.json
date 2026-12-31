@@ -1,0 +1,112 @@
+{
+  "video_id": "hubble-telescope",
+  "beat": 6,
+  "why": "Narration: 'NASA ke mutabik Hubble lagbhag har 95 minute mein Earth ka ek chakkar poora karta hai.' — orbit, altitude aur inclination isi mein.",
+  "credit": "Earth: NASA Blue Marble · orbit: NASA facts",
+  "scene": {
+    "kind": "orbit",
+    "background": "#05070D",
+    "toneMapping": "ACESFilmic",
+    "exposure": 1.0,
+    "lights": [
+      {
+        "kind": "key",
+        "dir": [
+          -0.72,
+          0.34,
+          0.6
+        ],
+        "temp": "warm-white",
+        "intensity": 3.1
+      },
+      {
+        "kind": "fill",
+        "dir": [
+          0.68,
+          -0.18,
+          -0.7
+        ],
+        "temp": "warm-white",
+        "intensity": 0.47
+      }
+    ],
+    "camera": {
+      "from": {
+        "pos": [
+          2.4,
+          5.2,
+          35.4
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "fov": 30
+      },
+      "to": {
+        "pos": [
+          1.2,
+          6.8,
+          30.6
+        ],
+        "target": [
+          0,
+          0.3,
+          0
+        ],
+        "fov": 30
+      },
+      "ease": "inOut"
+    },
+    "earth": {
+      "radius": 6.371,
+      "texture": "scenes/blue-marble.jpg",
+      "rim": 0.012,
+      "rotation_deg": 286,
+      "rotation_per_sec": 0.55,
+      "source": "NASA Blue Marble (Reto Stöckli, NASA Earth Observatory) — visibleearth.nasa.gov; yahan three-globe ke example assets se liya gaya (MIT repo), kyunki NASA host is sandbox se reachable nahi"
+    },
+    "orbit": {
+      "altitude": 483,
+      "radius_ratio": 1.0758,
+      "inclination_deg": 28.5,
+      "width": 3,
+      "source": "NASA: altitude ~483 km (300 miles), inclination 28.5°, period ~95 min — https://science.nasa.gov/mission/hubble/overview/about-hubble/"
+    },
+    "marker": {
+      "size": 0.075,
+      "deg_per_sec": 4.0,
+      "start_deg": 18,
+      "source": "marker bada kiya gaya hai (asli 13.2 m is scale par sub-pixel) — screen par 'NOT TO SCALE'"
+    },
+    "labels": [
+      {
+        "id": "orbit-period",
+        "text": "95 MINUTE ORBIT",
+        "anchor": "marker",
+        "dx": 430,
+        "dy": -300,
+        "side": "right",
+        "word": "95",
+        "lead": 0.15,
+        "source": "nasa"
+      }
+    ],
+    "notes": [
+      {
+        "id": "not-to-scale",
+        "text": "NOT TO SCALE",
+        "size": 20,
+        "x": 1520,
+        "y": 620,
+        "at": 0.8
+      }
+    ],
+    "disclosure": {
+      "text": "NOT TO SCALE",
+      "size": 20
+    },
+    "camera_ticks": 2.5
+  }
+}

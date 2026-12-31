@@ -1,0 +1,443 @@
+{
+  "id": "scene-lightpath",
+  "shots": [
+    {
+      "id": "s1",
+      "dur": 12.13,
+      "file": "scene:lightpath",
+      "motion": {
+        "type": "static"
+      },
+      "credit": "Diagram: NASA/STScI light path · 3D: three.js",
+      "scene": {
+        "kind": "lightpath",
+        "background": "#05070D",
+        "toneMapping": "ACESFilmic",
+        "exposure": 1.0,
+        "lights": [
+          {
+            "kind": "key",
+            "dir": [
+              -0.45,
+              0.78,
+              0.44
+            ],
+            "temp": "warm-white",
+            "intensity": 2.8
+          },
+          {
+            "kind": "fill",
+            "dir": [
+              0.62,
+              -0.2,
+              -0.75
+            ],
+            "temp": "warm-white",
+            "intensity": 0.42
+          }
+        ],
+        "camera": {
+          "from": {
+            "pos": [
+              19.0,
+              10.2,
+              20.6
+            ],
+            "target": [
+              0,
+              0.0,
+              0.4
+            ],
+            "fov": 32
+          },
+          "to": {
+            "pos": [
+              23.4,
+              12.6,
+              -4.6
+            ],
+            "target": [
+              0,
+              -0.1,
+              -0.9
+            ],
+            "fov": 32
+          },
+          "ease": "inOut"
+        },
+        "units": "m",
+        "optics": {
+          "primary": {
+            "dia": 2.4,
+            "hole": 0.61,
+            "sag": 0.14,
+            "z": -1.6,
+            "source": "NASA/GSFC HST optics: primary 2.4 m, 24 in hole — https://asd.gsfc.nasa.gov/archive/hubble/technology/optics.html"
+          },
+          "secondary": {
+            "dia": 0.3,
+            "z": 3.3,
+            "source": "NASA/GSFC HST optics: secondary 0.3 m — wahi URL; primary se doori (4.9 m) schematic hai, NASA source mein number nahi mila"
+          },
+          "tube": {
+            "len": 13.2,
+            "dia": 3.2,
+            "cut": 0.5,
+            "source": "NASA: Hubble 13.2 m lamba — https://science.nasa.gov/mission/hubble/overview/about-hubble/ ; tube ka vyas (3.2 m) schematic hai, asli 4.2 m maximum diameter aft shroud ka hai"
+          },
+          "instruments": {
+            "z": -5.0,
+            "count": 4,
+            "size": [
+              0.85,
+              0.85,
+              2.4
+            ],
+            "source": "NASA: chaar axial instruments 'immediately behind the primary mirror' — https://science.nasa.gov/asset/hubble/hubble-space-telescopes-internal-components-light-path/"
+          },
+          "axes": {
+            "axisColor": "line",
+            "radius": 0.06
+          }
+        },
+        "rays": {
+          "radius": [
+            1.12,
+            0.82,
+            0.5
+          ],
+          "width": 3,
+          "steps": [
+            {
+              "at": 1.84,
+              "draw": 0.6,
+              "label": "aage se andar"
+            },
+            {
+              "at": 2.46,
+              "draw": 1.0,
+              "label": "primary se secondary"
+            },
+            {
+              "at": 3.46,
+              "draw": 1.15,
+              "label": "secondary se hole ke through"
+            },
+            {
+              "at": 4.66,
+              "draw": 0.9,
+              "label": "hole se instruments tak"
+            }
+          ]
+        },
+        "labels": [
+          {
+            "id": "primary",
+            "text": "PRIMARY MIRROR 2.4 m",
+            "anchor": [
+              0.92,
+              0.78,
+              -1.6
+            ],
+            "dx": 430,
+            "dy": -350,
+            "side": "right",
+            "word": "primary",
+            "lead": 0.15,
+            "source": "nasa",
+            "at": 2.37,
+            "until": 12.03,
+            "spoken": 2.52
+          },
+          {
+            "id": "secondary",
+            "text": "SECONDARY MIRROR",
+            "anchor": [
+              0,
+              0.16,
+              3.3
+            ],
+            "dx": -800,
+            "dy": -350,
+            "side": "left",
+            "word": "secondary",
+            "lead": 0.15,
+            "source": "nasa",
+            "at": 3.37,
+            "until": 12.03,
+            "spoken": 3.52
+          },
+          {
+            "id": "instruments",
+            "text": "INSTRUMENTS",
+            "anchor": [
+              0.9,
+              -0.3,
+              -4.4
+            ],
+            "dx": 300,
+            "dy": -300,
+            "side": "right",
+            "word": "instruments",
+            "lead": 0.15,
+            "source": "nasa",
+            "at": 5.25,
+            "until": 12.03,
+            "spoken": 5.4
+          }
+        ],
+        "notes": [],
+        "camera_ticks": 2.5,
+        "dur": 12.13,
+        "events": [
+          {
+            "at": 0.0,
+            "what": "camera move shuru"
+          },
+          {
+            "at": 1.84,
+            "what": "ray aage se andar"
+          },
+          {
+            "at": 2.37,
+            "what": "label primary"
+          },
+          {
+            "at": 2.46,
+            "what": "ray primary se secondary"
+          },
+          {
+            "at": 2.5,
+            "what": "camera move jaari (ek hi continuous move)"
+          },
+          {
+            "at": 3.37,
+            "what": "label secondary"
+          },
+          {
+            "at": 3.46,
+            "what": "ray secondary se hole ke through"
+          },
+          {
+            "at": 4.66,
+            "what": "ray hole se instruments tak"
+          },
+          {
+            "at": 5.0,
+            "what": "camera move jaari (ek hi continuous move)"
+          },
+          {
+            "at": 5.25,
+            "what": "label instruments"
+          },
+          {
+            "at": 7.5,
+            "what": "camera move jaari (ek hi continuous move)"
+          },
+          {
+            "at": 10.0,
+            "what": "camera move jaari (ek hi continuous move)"
+          }
+        ]
+      }
+    }
+  ],
+  "overlays": [],
+  "captions": {
+    "style": "clean",
+    "tone": "light",
+    "scrim": 1,
+    "maxWords": 7,
+    "words": [
+      {
+        "text": "Is",
+        "start": 0.0,
+        "end": 0.14
+      },
+      {
+        "text": "3D",
+        "start": 0.14,
+        "end": 0.5
+      },
+      {
+        "text": "diagram",
+        "start": 0.5,
+        "end": 0.78
+      },
+      {
+        "text": "mein",
+        "start": 0.78,
+        "end": 1.02
+      },
+      {
+        "text": "roshni",
+        "start": 1.02,
+        "end": 1.46
+      },
+      {
+        "text": "ka",
+        "start": 1.46,
+        "end": 1.56
+      },
+      {
+        "text": "raasta",
+        "start": 1.56,
+        "end": 1.84
+      },
+      {
+        "text": "dekho:",
+        "start": 1.84,
+        "end": 2.18
+      },
+      {
+        "text": "primary",
+        "start": 2.52,
+        "end": 2.86
+      },
+      {
+        "text": "mirror",
+        "start": 2.86,
+        "end": 3.26
+      },
+      {
+        "text": "se",
+        "start": 3.26,
+        "end": 3.52
+      },
+      {
+        "text": "secondary",
+        "start": 3.52,
+        "end": 4.06
+      },
+      {
+        "text": "mirror,",
+        "start": 4.06,
+        "end": 4.76
+      },
+      {
+        "text": "phir",
+        "start": 4.76,
+        "end": 5.02
+      },
+      {
+        "text": "science",
+        "start": 5.02,
+        "end": 5.4
+      },
+      {
+        "text": "instruments",
+        "start": 5.4,
+        "end": 5.78
+      },
+      {
+        "text": "tak.",
+        "start": 5.78,
+        "end": 6.12
+      },
+      {
+        "text": "Camera",
+        "start": 6.6,
+        "end": 7.02
+      },
+      {
+        "text": "roshni",
+        "start": 7.02,
+        "end": 7.68
+      },
+      {
+        "text": "ko",
+        "start": 7.68,
+        "end": 7.78
+      },
+      {
+        "text": "digital",
+        "start": 7.78,
+        "end": 8.08
+      },
+      {
+        "text": "data",
+        "start": 8.08,
+        "end": 8.44
+      },
+      {
+        "text": "mein",
+        "start": 8.44,
+        "end": 8.6
+      },
+      {
+        "text": "badalta",
+        "start": 8.6,
+        "end": 8.9
+      },
+      {
+        "text": "hai,",
+        "start": 8.9,
+        "end": 9.12
+      },
+      {
+        "text": "jise",
+        "start": 9.52,
+        "end": 9.68
+      },
+      {
+        "text": "computer",
+        "start": 9.68,
+        "end": 10.14
+      },
+      {
+        "text": "Earth",
+        "start": 10.14,
+        "end": 10.62
+      },
+      {
+        "text": "par",
+        "start": 10.62,
+        "end": 10.78
+      },
+      {
+        "text": "bhejne",
+        "start": 10.78,
+        "end": 11.12
+      },
+      {
+        "text": "ke",
+        "start": 11.12,
+        "end": 11.22
+      },
+      {
+        "text": "liye",
+        "start": 11.22,
+        "end": 11.34
+      },
+      {
+        "text": "taiyaar",
+        "start": 11.34,
+        "end": 11.68
+      },
+      {
+        "text": "karta",
+        "start": 11.68,
+        "end": 11.92
+      },
+      {
+        "text": "hai.",
+        "start": 11.92,
+        "end": 12.1
+      }
+    ]
+  },
+  "look": {},
+  "audio": {
+    "voice": "videos/hubble-telescope/voice/beat_08.wav",
+    "voiceVolume": 1,
+    "fadeIn": 0.2,
+    "fadeOut": 0.6,
+    "voiceParts": [
+      {
+        "at": 0.0,
+        "start": 0.0,
+        "dur": 12.13
+      }
+    ]
+  }
+}

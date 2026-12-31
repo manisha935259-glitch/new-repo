@@ -16,6 +16,8 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "pipeline"))
+import scene_geom as SG  # noqa: E402  (Batch 3 scene geometry, wahi jo render use karta hai)
 
 TRANS_SEC = 0.5
 # Batch 2 (DESIGN.md §2): naye transitions ki lambai + wobhi special budget mein
@@ -30,6 +32,16 @@ CAP_LINE_CHARS = 42
 CAP_MAX_ROWS = 2
 CAP_MAX_HIGHLIGHTS = 2
 MAX_SHOT = 7.5
+MAX_SCENE = 14.0          # Batch 3: scene 14 s tak, par har 3 s mein kuch move/appear ho
+SCENE_EVENT_GAP = 3.0
+SCENE_LABEL_MAX = 4
+SCENE_LABEL_LEAD = 0.15
+SCENE_LABEL_FONT = 28
+SCENE_LEADER = 2
+BG_SPACE = "#05070D"
+ORBIT_ALTITUDE_KM = 483.0
+EARTH_RADIUS_KM = 6371.0
+ORBIT_INCLINATION = 28.5
 SPECIALS = TRANS_SPECIALS
 ALLOWED = set(TRANS_MAX)
 SPECIAL_GAP = 30.0
@@ -178,8 +190,11 @@ def check(spec):
 
     # ---- 1. shots ----
     longest = max(t1 - t0 for t0, t1, _ in times)
-    if longest > MAX_SHOT:
-        fails.append(f"shot {longest:.2f}s > {MAX_SHOT}s")
+    for k, (t0, t1, _tin) in enumerate(times):
+        shot = spec["shots"][k]
+        cap = MAX_SCENE if str(shot.get("file", "")).startswith("scene:") else MAX_SHOT
+        if t1 - t0 > cap:
+            fails.append(f"shot {shot['id']}: {t1 - t0:.2f}s > {cap}s")
     info.append(f"longest shot {longest:.2f}s")
 
     # ---- 2. transitions ----
@@ -364,7 +379,127 @@ def check(spec):
             warns.append(f"{over_chars} caption row 42 chars se lambi")
         info.append(f"captions: {len(caption_groups(stripped, max_words))} groups")
 
-    # ---- 6. das board ----
+    # ---- 6. Batch 3 scenes ----
+    for shot in spec["shots"]:
+        sc = shot.get("scene")
+        if not str(shot.get("file", "")).startswith("scene:"):
+            if sc:
+                fails.append(f"shot {shot['id']}: scene block hai par file scene: se shuru nahi hoti")
+            continue
+        if not sc:
+            fails.append(f"shot {shot['id']}: scene file par scene JSON block nahi hai")
+            continue
+        tag = f"scene {sc.get('kind')}"
+        dur = float(sc.get("dur") or shot["dur"])
+        if dur > MAX_SCENE + 1e-6:
+            fails.append(f"{tag}: {dur:.2f}s > {MAX_SCENE}s")
+        if sc.get("background", "").upper() != BG_SPACE:
+            fails.append(f"{tag}: background {sc.get('background')} != {BG_SPACE}")
+        if sc.get("toneMapping") != "ACESFilmic":
+            fails.append(f"{tag}: tone mapping ACES nahi")
+        lights = sc.get("lights") or []
+        keys = [l for l in lights if l.get("kind") == "key"]
+        fills = [l for l in lights if l.get("kind") == "fill"]
+        if len(keys) != 1 or len(fills) != 1:
+            fails.append(f"{tag}: ek key + ek fill light chahiye (mile {len(keys)}/{len(fills)})")
+        elif keys[0].get("temp") != "warm-white":
+            fails.append(f"{tag}: key light warm-white nahi")
+        else:
+            ratio = float(fills[0]["intensity"]) / max(float(keys[0]["intensity"]), 1e-6)
+            if abs(ratio - 0.15) > 0.02:
+                fails.append(f"{tag}: fill {ratio * 100:.0f}% of key (15% hona chahiye)")
+        cam = sc.get("camera") or {}
+        if not (cam.get("from") and cam.get("to")):
+            fails.append(f"{tag}: camera move from/to JSON mein nahi")
+        elif cam.get("ease") != "inOut":
+            fails.append(f"{tag}: camera ease EASE.inOut nahi")
+
+        # events: har 3 s mein kuch move/appear
+        events = sorted(float(e["at"]) for e in (sc.get("events") or []))
+        if not events:
+            fails.append(f"{tag}: events list khaali (3 s rule check nahi ho sakta)")
+        else:
+            if events[0] > SCENE_EVENT_GAP:
+                fails.append(f"{tag}: pehla event {events[0]:.1f}s par (3 s se der)")
+            for a, b in zip(events, events[1:]):
+                if b - a > SCENE_EVENT_GAP + 1e-6:
+                    fails.append(f"{tag}: {a:.1f}s se {b:.1f}s tak kuch move/appear nahi")
+            if dur - events[-1] > SCENE_EVENT_GAP:
+                fails.append(f"{tag}: aakhri event {events[-1]:.1f}s, scene {dur:.1f}s tak (3 s se zyada khaali)")
+
+        # labels
+        labels = sc.get("labels") or []
+        if len(labels) > SCENE_LABEL_MAX:
+            fails.append(f"{tag}: {len(labels)} labels (max {SCENE_LABEL_MAX})")
+        boxes = []
+        for lab in labels:
+            lead = round(float(lab.get("spoken", 0)) - float(lab.get("at", 0)), 3)
+            if abs(lead - SCENE_LABEL_LEAD) > 0.011:
+                fails.append(f"{tag} label '{lab['id']}': shabd se {lead:.3f}s pehle (0.15 s hona chahiye)")
+            if float(lab.get("at", 0)) > dur:
+                fails.append(f"{tag} label '{lab['id']}': scene ke baad aata hai")
+            samples = [lab["at"] + 0.2, (lab["at"] + dur) / 2, max(lab["at"], dur - 0.5)]
+            for t in samples:
+                box = SG.label_box(lab, t, sc)
+                if box["x0"] < SG.SAFE_X or box["x1"] > SG.W - SG.SAFE_X or \
+                        box["y0"] < SG.SAFE_Y or box["y1"] > SG.CAPTION_BAND_TOP:
+                    fails.append(f"{tag} label '{lab['id']}' @{t:.1f}s: SAFE/caption band se bahar")
+                bb = SG.object_bbox(sc, t)
+                if bb and SG.box_hits(box["x0"], box["y0"], box["x1"], box["y1"], bb):
+                    fails.append(f"{tag} label '{lab['id']}' @{t:.1f}s: object par chadh raha hai")
+                if box["x0"] <= box["anchor"]["x"] <= box["x1"] and \
+                        box["y0"] <= box["anchor"]["y"] <= box["y1"]:
+                    fails.append(f"{tag} label '{lab['id']}' @{t:.1f}s: box apne anchor par (object ke upar)")
+            boxes.append((lab["id"], SG.label_box(lab, lab["at"] + 0.2, sc)))
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                if SG.boxes_overlap(boxes[i][1], boxes[j][1], pad=8):
+                    fails.append(f"{tag}: labels '{boxes[i][0]}' aur '{boxes[j][0]}' takra rahe hain")
+
+        # notes (disclosure)
+        for note in sc.get("notes") or []:
+            w = SG.label_width(note["text"], int(note["size"]))
+            if note["x"] < SG.SAFE_X or note["x"] + w > SG.W - SG.SAFE_X:
+                fails.append(f"{tag} note '{note['id']}': SAFE se bahar")
+            if note["y"] < SG.SAFE_Y or note["y"] + int(note["size"]) > SG.CAPTION_BAND_TOP:
+                fails.append(f"{tag} note '{note['id']}': caption band par")
+            if int(note["size"]) > 20 and note["id"] == "not-to-scale":
+                fails.append(f"{tag} note '{note['id']}': 20 px hona chahiye")
+
+        # scene-specific facts
+        if sc.get("kind") == "lightpath":
+            o = sc.get("optics") or {}
+            if abs(float(o.get("primary", {}).get("dia", 0)) - 2.4) > 1e-6:
+                fails.append(f"{tag}: primary mirror 2.4 m nahi")
+            if abs(float(o.get("secondary", {}).get("dia", 0)) - 0.3) > 1e-6:
+                fails.append(f"{tag}: secondary mirror 0.3 m nahi")
+            if float(o.get("instruments", {}).get("z", 0)) >= float(o.get("primary", {}).get("z", 0)):
+                fails.append(f"{tag}: instruments primary ke peeche nahi hain")
+            steps = (sc.get("rays") or {}).get("steps") or []
+            if len(steps) != 4:
+                fails.append(f"{tag}: rays ke {len(steps)} step (4 chahiye: andar, primary, secondary, hole)")
+            for step in steps:
+                times_ok = [float(step["at"]), float(step["at"]) + float(step["draw"])]
+                if times_ok[1] > dur:
+                    fails.append(f"{tag}: ray step scene ke baahar")
+            if float((sc.get("rays") or {}).get("width", 0)) != 3:
+                fails.append(f"{tag}: rays 3 px nahi")
+            info.append(f"scene lightpath: {len(labels)} labels, holes "
+                        f"{o.get('primary', {}).get('hole')} m, 4 ray steps")
+        if sc.get("kind") == "orbit":
+            orb = sc.get("orbit") or {}
+            if abs(float(orb.get("inclination_deg", 0)) - ORBIT_INCLINATION) > 1e-6:
+                fails.append(f"{tag}: inclination {orb.get('inclination_deg')} != 28.5")
+            earth = float((sc.get("earth") or {}).get("radius", 0))
+            alt = float(orb.get("altitude", 0))
+            if earth > 0:
+                want = (EARTH_RADIUS_KM + alt) / EARTH_RADIUS_KM
+                if abs(float(orb.get("radius_ratio", 0)) - want) > 0.001:
+                    fails.append(f"{tag}: orbit radius {orb.get('radius_ratio')} != true scale {want:.4f}")
+            if sc.get("marker") is None:
+                fails.append(f"{tag}: marker JSON mein nahi")
+
+    # ---- 7. das board ----
     return fails, warns, info
 
 
