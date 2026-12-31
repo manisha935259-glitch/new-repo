@@ -9,7 +9,8 @@ export type MotionType = 'static' | 'pushin' | 'pullout' | 'pan' | 'tilt3d' | 'h
 export type Motion = {
   type: MotionType;
   dir?: 'left' | 'right' | 'up' | 'down'; // pan ke liye
-  amount?: number; // zoom/hilne ki matra
+  amount?: number; // zoom/hilne ki matra (max 0.08 - DESIGN.md)
+  ease?: 'linear' | 'smooth'; // camera linear chalta hai (DESIGN.md)
 };
 
 // Is shot ke AANE ka transition (pichle shot se). dur seconds mein.

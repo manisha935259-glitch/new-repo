@@ -13,11 +13,18 @@ export type Emphasis = 'name' | 'key' | 'num';
 // Ek shabd: text + kab shuru + kab khatam (seconds mein). Voice timing se aayega.
 export type Word = {text: string; start: number; end: number; emphasis?: Emphasis};
 
+// DESIGN.md Batch 1: max 2 lines, 42 chars per line, max 2 highlight per sentence.
+export const CAP_LINE_CHARS = 42;
+export const CAP_MAX_ROWS = 2;
+export const CAP_MAX_HIGHLIGHTS = 2;
+
 type CaptionProps = {
   words: Word[];
   maxWords?: number;
   tone?: Tone;
   scrim?: number;
+  // quiet = screen par koi doosra accent element hai: caption ka accent band
+  quiet?: boolean;
 };
 
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
@@ -81,7 +88,23 @@ export const markWords = (words: Word[], marked: string): Word[] => {
 };
 
 // Emphasis ka look: sab caption styles mein same
-const emph = (e: Emphasis | undefined, pal: (typeof TONES)[Tone]): React.CSSProperties => {
+const emph = (
+  e: Emphasis | undefined,
+  pal: (typeof TONES)[Tone],
+  quiet: boolean = false,
+): React.CSSProperties => {
+  if (quiet) {
+    if (e === 'name') {
+      return {fontFamily: FONTS.title, fontWeight: 400, color: pal.primary, letterSpacing: 1.2};
+    }
+    if (e === 'key') {
+      return {fontWeight: 700, color: pal.primary};
+    }
+    if (e === 'num') {
+      return {fontFamily: FONTS.numbers, fontWeight: 600, color: pal.primary};
+    }
+    return {};
+  }
   if (e === 'name') {
     return {fontFamily: FONTS.title, fontWeight: 400, color: pal.accent, letterSpacing: 1.2};
   }
@@ -103,13 +126,13 @@ const emph = (e: Emphasis | undefined, pal: (typeof TONES)[Tone]): React.CSSProp
   return {};
 };
 
-const Words: React.FC<{line: Word[]; tone: Tone}> = ({line, tone}) => {
+const Words: React.FC<{line: Word[]; tone: Tone; quiet?: boolean}> = ({line, tone, quiet}) => {
   const pal = TONES[tone];
   return (
     <>
       {line.map((w, i) => (
         <React.Fragment key={i}>
-          <span style={emph(w.emphasis, pal)}>{w.text}</span>
+          <span style={emph(w.emphasis, pal, quiet)}>{w.text}</span>
           {i < line.length - 1 ? ' ' : ''}
         </React.Fragment>
       ))}
@@ -117,20 +140,98 @@ const Words: React.FC<{line: Word[]; tone: Tone}> = ({line, tone}) => {
   );
 };
 
-const groupLines = (words: Word[], maxWords: number, maxChars: number): Word[][] => {
+// Ek sentence mein max 2 highlight (DESIGN.md): baaki highlight hata do.
+export const limitHighlights = (words: Word[], perSentence = CAP_MAX_HIGHLIGHTS): Word[] => {
+  const out: Word[] = [];
+  let used = 0;
+  for (const w of words) {
+    const marked = Boolean(w.emphasis);
+    const item = marked && used >= perSentence ? {...w, emphasis: undefined} : {...w};
+    if (item.emphasis) used += 1;
+    out.push(item);
+    if (/[.!?]$/.test(w.text)) used = 0;
+  }
+  return out;
+};
+
+// Ek line ki chaudai (words ke beech ek space).
+const rowChars = (r: Word[]) => r.reduce((n, w) => n + w.text.length + 1, 0) - 1;
+
+const greedyRows = (line: Word[], maxChars: number): Word[][] => {
+  const rows: Word[][] = [];
+  let cur: Word[] = [];
+  let chars = 0;
+  for (const w of line) {
+    const add = (cur.length ? 1 : 0) + w.text.length;
+    if (cur.length && chars + add > maxChars) {
+      rows.push(cur);
+      cur = [w];
+      chars = w.text.length;
+    } else {
+      cur.push(w);
+      chars += add;
+    }
+  }
+  if (cur.length) rows.push(cur);
+  return rows;
+};
+
+// Group ko <=42 chars ki rows mein todo. Widow ("par." akela doosri line par) aur
+// 3+ rows dono par rows ko barabar baantte hain - shabd kabhi girte nahi.
+export const splitRows = (line: Word[], maxChars = CAP_LINE_CHARS): Word[][] => {
+  const rows = greedyRows(line, maxChars);
+  const two = rows.length === 2;
+  const widow = two && rowChars(rows[1]) < 0.4 * (rowChars(rows[0]) + rowChars(rows[1]));
+  if (rows.length <= CAP_MAX_ROWS && !widow) return rows;
+
+  let bestCut = 1;
+  let bestCost = Infinity;
+  for (let cut = 1; cut < line.length; cut++) {
+    const a = rowChars(line.slice(0, cut));
+    const b = rowChars(line.slice(cut));
+    const over = Math.max(0, a - maxChars) + Math.max(0, b - maxChars);
+    const cost = over * 1000 + Math.abs(a - b);
+    if (cost < bestCost) {
+      bestCost = cost;
+      bestCut = cut;
+    }
+  }
+  return [line.slice(0, bestCut), line.slice(bestCut)];
+};
+
+// Ek caption group (max 2 rows) ko line-by-line render karo.
+const Rows: React.FC<{line: Word[]; tone: Tone; quiet?: boolean; style?: React.CSSProperties}> = ({
+  line,
+  tone,
+  quiet,
+  style,
+}) => {
+  const rows = splitRows(line);
+  return (
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, ...style}}>
+      {rows.map((row, i) => (
+        <div key={i} style={{textAlign: 'center'}}>
+          <Words line={row} tone={tone} quiet={quiet} />
+        </div>
+      ))}
+    </div>
+  );
+};
+
+// Caption ka group = ek poora vaakya (max 2 rows). Isse "par." jaisa aadha-adhoora
+// shabd apni alag line par nahi aata; wrapping Rows/splitRows karta hai.
+export const CAP_GROUP_CHARS = 80; // 2 rows x 42 chars (thoda margin)
+export const CAP_GROUP_WORDS = 12;
+
+const groupLines = (words: Word[], maxWords: number): Word[][] => {
   const lines: Word[][] = [];
   let cur: Word[] = [];
   let chars = 0;
+  const capWords = Math.max(CAP_GROUP_WORDS, maxWords);
   for (const w of words) {
-    const add = w.text.length + 1;
-    if (cur.length > 0 && (cur.length >= maxWords || chars + add > maxChars)) {
-      lines.push(cur);
-      cur = [];
-      chars = 0;
-    }
     cur.push(w);
-    chars += add;
-    if (/[.!?।]$/.test(w.text)) {
+    chars += w.text.length + 1;
+    if (/[.!?।]$/.test(w.text) || chars >= CAP_GROUP_CHARS || cur.length >= capWords) {
       lines.push(cur);
       cur = [];
       chars = 0;
@@ -144,7 +245,7 @@ const groupLines = (words: Word[], maxWords: number, maxChars: number): Word[][]
 const useCaption = (words: Word[], maxWords: number) => {
   const frame = useCurrentFrame();
   const t = frame / VIDEO.fps;
-  const lines = React.useMemo(() => groupLines(words, maxWords, 34), [words, maxWords]);
+  const lines = React.useMemo(() => groupLines(words, maxWords), [words, maxWords]);
 
   let idx = -1;
   lines.forEach((l, i) => {
@@ -188,6 +289,7 @@ export const CaptionClean: React.FC<CaptionProps> = ({
   maxWords = 6,
   tone = 'light',
   scrim = 0.5,
+  quiet = false,
 }) => {
   const {line, fade} = useCaption(words, maxWords);
   const pal = TONES[tone];
@@ -205,7 +307,8 @@ export const CaptionClean: React.FC<CaptionProps> = ({
               opacity: fade,
             }}
           >
-            <div style={{width: 56 * fade, height: 2, background: pal.accent}} />
+            {/* quiet: doosra accent element screen par hai, isliye caption ka accent band */}
+            {quiet ? null : <div style={{width: 56 * fade, height: 2, background: pal.accent}} />}
             <div
               style={{
                 fontFamily: FONTS.body,
@@ -220,7 +323,7 @@ export const CaptionClean: React.FC<CaptionProps> = ({
                 transform: `translateY(${lerp(fade, 8, 0)}px)`,
               }}
             >
-              <Words line={line} tone={tone} />
+              <Rows line={line} tone={tone} quiet={quiet} />
             </div>
           </div>
         </Wrap>

@@ -25,6 +25,10 @@ from lib import text as T  # noqa: E402
 FADE = 0.5          # beat badalne par dissolve
 MAX_SHOT = 7.5      # isse lamba beat ho to do ya zyada shot
 CARD_PAUSE = 2.5    # chapter card ke liye chuppi
+TRANS_SEC = 0.5     # DESIGN.md Batch 1: transition ki lambai
+SPECIAL_GAP = 30.0  # ek special transition 30 sec mein ek se zyada nahi
+SPECIALS = ("push", "zoomThrough", "softWipe")
+CAM_AMOUNT = 0.08   # camera 1.00 se 1.08, DESIGN.md
 LEAD = 0.15         # overlay apne shabd se itna pehle (0 se 0.2 ke beech)
 ONSCREEN = 4.0      # overlay kitni der dikhe
 MIN_ONSCREEN = 3.0  # kam se kam itni der
@@ -146,6 +150,20 @@ def sync_window(words, index, out_start, end):
     return round(t_from, 2), round(t_to, 2)
 
 
+def short_label(text, limit=48):
+    """Kicker ek short label hai (DESIGN.md): list ho to pehla item, lamba ho to
+    shabd ki boundary par kaat do - 1 line, SAFE ke andar."""
+    if "|" in text:
+        text = text.split("|")[0]
+    text = text.strip(" -—|")
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    if " " in cut:
+        cut = cut[:cut.rfind(" ")]
+    return cut.strip(" ,.;:-—")
+
+
 def number_in_show(show):
     data = show.get("data")
     d = data if isinstance(data, dict) else {}
@@ -175,6 +193,49 @@ def find_number(beat_i, number, words_by_beat, chapters, count):
         if idx is not None:
             return j, idx
     return None
+
+
+def plan_transitions(boundaries, total):
+    """DESIGN.md Batch 1 ka transition budget.
+
+    cut ~70%, dissolve ~20%, bacha hua "flex" budget: dipBlack chapter shuru par,
+    phir special (push/zoomThrough/softWipe) - 30 sec mein ek, cycle mein.
+    """
+    n = len(boundaries)
+    if not n:
+        return []
+    cut_n = round(0.70 * n)
+    diss_n = round(0.20 * n)
+    flex = max(0, n - cut_n - diss_n)
+    dips = [i for i, b in enumerate(boundaries) if b["chapter"]]
+    if len(dips) > flex:  # chapter zyada, cut se adjust
+        cut_n = max(0, cut_n - (len(dips) - flex))
+        flex = len(dips)
+    types = ["cut"] * n
+    for i in dips:
+        types[i] = "dipBlack"
+
+    # specials flex ke bache hisse se, ek 30 sec window mein ek
+    free = flex - len(dips)
+    slots = []
+    last_at = -1e9
+    for i, b in enumerate(boundaries):
+        if i in dips or i < 2:  # shuru mein special nahi (pehle 2 boundary)
+            continue
+        if b["at"] - last_at >= SPECIAL_GAP:
+            slots.append(i)
+            last_at = b["at"]
+    specials = slots[:max(0, free)]
+    for k, i in enumerate(specials):
+        types[i] = SPECIALS[k % len(SPECIALS)]
+
+    # dissolve ko bache hue positions par barabar baanto (Bresenham)
+    rest = [i for i in range(n) if types[i] == "cut"]
+    if rest and diss_n > 0:
+        for k, i in enumerate(rest):
+            if ((k + 1) * diss_n) // len(rest) > (k * diss_n) // len(rest):
+                types[i] = "dissolve"
+    return [{"type": t, "dur": 0.0 if t == "cut" else TRANS_SEC} for t in types]
 
 
 def pick(pools, i, chapters, used, need, last):
@@ -305,14 +366,24 @@ def main(video_id, limit=0):
             NOTES.append(f"Beat {beats[j]['id']}: shuru ke khali beats is shot mein aaye")
             i = j + 1
 
+    # Chapter card se theek pehle ek cut hona chahiye, taaki dipBlack card par pade
+    card_marks = sorted(round(speech_start[c["i"]] - CARD_PAUSE, 3)
+                        for c in cards if c["i"] < count)
+
     cuts = []
     for k, run in enumerate(runs):
-        span = run["stop"] - run["s"]
         fade = FADE if k + 1 < len(runs) else 0.0
         usable_span = max(0.5, MAX_SHOT - fade)   # shot + fade kabhi 7.5 se bada nahi
-        n = max(1, math.ceil(span / usable_span))
-        for j in range(n):
-            cuts.append((run["i"], run["s"] + span * j / n, j == 0))
+        marks = [t for t in card_marks if run["s"] + 0.4 < t < run["stop"] - 0.4]
+        edges = [run["s"]] + marks
+        for e, e0 in enumerate(edges):
+            e1 = edges[e + 1] if e + 1 < len(edges) else run["stop"]
+            seg = e1 - e0
+            if seg <= 0.05:
+                continue
+            n = max(1, math.ceil(seg / usable_span))
+            for j in range(n):
+                cuts.append((run["i"], e0 + seg * j / n, j == 0 and e == 0))
 
     timing = load_word_times(base)
     words_by_beat = []
@@ -393,7 +464,7 @@ def main(video_id, limit=0):
                                           "source": "whisper" if w["aligned"] else "interp"}})
         elif kind == "text":
             text = show.get("data") or show.get("title") or ""
-            text = T.clean(str(text))
+            text = short_label(T.clean(str(text)))
             if text:
                 idx = anchor_index(words_by_beat[i], text)
                 if idx is None:
@@ -412,11 +483,23 @@ def main(video_id, limit=0):
             NOTES.append(f"Beat {beat['id']}: overlay nahi laga, data = "
                          f"{json.dumps(show.get('data'))[:120]}")
 
+    # Boundary = har shot ke aane ka transition (pehla shot chhod kar)
+    boundaries = []
+    for k in range(1, len(cuts)):
+        prev_beat, beat_i = cuts[k - 1][0], cuts[k][0]
+        boundaries.append({"at": cuts[k][1],
+                           "chapter": any(abs(cuts[k][1] - c) <= 0.2 for c in card_marks)})
+    plan = plan_transitions(boundaries, end)
+
     shots, used, last = [], {}, None
-    motions = [{"type": "pushin"}, {"type": "pan", "dir": "left"}, {"type": "pullout"}, {"type": "pan", "dir": "right"}]
+    motors = [{"type": "pushin"}, {"type": "pullout"}, {"type": "pan"}, {"type": "pushin"},
+              {"type": "pullout"}, {"type": "pan"}]
     for k, (i, at, new_beat) in enumerate(cuts):
         nxt = cuts[k + 1] if k + 1 < len(cuts) else None
-        dur = (nxt[1] - at + (FADE if nxt[2] else 0)) if nxt else end - at
+        # agle shot ki transition pichle shot ki tail par overlap karti hai, isliye
+        # uska waqt is shot mein jodna padta hai (warna video chhoti reh jaati hai)
+        tin = plan[k]["dur"] if nxt else 0.0
+        dur = (nxt[1] - at + tin) if nxt else end - at
         item = pick(pools, i, chapters, used, dur, last)
         shot = {"id": f"s{k + 1}", "dur": round(dur, 3),
                 "file": item["file"] if item else f"placeholder:{k % 4 + 1}"}
@@ -424,10 +507,34 @@ def main(video_id, limit=0):
             last = item["file"]
             used[last] = used.get(last, 0) + 1
             shot["credit"] = item.get("credit", "")
-            shot["motion"] = {"type": "static"} if item["kind"] == "video" else motions[k % 4]
-        if new_beat and k:
-            shot["transition"] = {"type": "dissolve", "dur": FADE}
+            if item["kind"] == "video":
+                shot["motion"] = {"type": "static"}
+            else:
+                m = motors[k % len(motors)]
+                motion = {"type": m["type"], "amount": CAM_AMOUNT, "ease": "linear"}
+                if m["type"] == "pan":
+                    motion["dir"] = "left" if (k // 3) % 2 == 0 else "right"
+                shot["motion"] = motion
+        if k:
+            t = plan[k - 1]
+            shot["transition"] = {"type": t["type"], "dur": round(t["dur"], 3)}
         shots.append(shot)
+
+    # Frame rounding ka farq: video ka total bilkul `end` par hona chahiye, warna
+    # aakhri voice part video se bahar nikal jaata hai (check_sync FAIL).
+    FPS = 30
+    total_fr, cursor = 0, 0
+    for k, shot in enumerate(shots):
+        ln = round(shot["dur"] * FPS)
+        tr = shot.get("transition") or {}
+        tin = 0 if (k == 0 or tr.get("type", "cut") == "cut") else min(round(tr.get("dur", TRANS_SEC) * FPS), ln - 1)
+        cursor = (0 if k == 0 else cursor - tin) + ln
+        total_fr = cursor
+    deficit = round(end * FPS) - total_fr
+    if deficit:
+        last = shots[-1]
+        last["dur"] = round((round(last["dur"] * FPS) + deficit) / FPS, 3)
+        NOTES.append(f"Total {deficit:+d} frame se adjust hua (aakhri shot {last['dur']}s)")
 
     audio = {"voice": f"videos/{video_id}/voice/voice_full.wav", "voiceVolume": 1,
              "fadeIn": 0.3, "fadeOut": 1.5,

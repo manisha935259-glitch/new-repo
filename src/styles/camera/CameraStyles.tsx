@@ -10,10 +10,19 @@ const W = VIDEO.width;
 const H = VIDEO.height;
 const FPS = VIDEO.fps;
 
+// DESIGN.md: camera linear aur slow chalta hai, 1.08 se zyada zoom nahi.
+export const CAM_MAX = 1.08;
+
+const linear = (t: number) => t;
+
 const useP = (startSec: number, durSec: number, easing = EASE.smooth) => {
   const frame = useCurrentFrame();
   return progress(frame, startSec, durSec, easing);
 };
+
+const camEase = (ease?: 'linear' | 'smooth') => (ease === 'linear' ? linear : EASE.smooth);
+
+const camZoom = (z: number) => Math.min(z, CAM_MAX);
 
 const Clip: React.FC<{children: React.ReactNode}> = ({children}) => (
   <AbsoluteFill style={{overflow: 'hidden'}}>{children}</AbsoluteFill>
@@ -21,13 +30,22 @@ const Clip: React.FC<{children: React.ReactNode}> = ({children}) => (
 
 // 1. PushIn: dheere zoom in (from > to karo to pull-out). ox/oy = zoom ka kendra (%)
 export const PushIn: React.FC<
-  Timing & {children: React.ReactNode; from?: number; to?: number; ox?: number; oy?: number}
-> = ({children, from = 1, to = 1.16, ox = 50, oy = 50, startSec = 0, durSec = 5}) => {
-  const p = useP(startSec, durSec);
+  Timing & {
+    children: React.ReactNode;
+    from?: number;
+    to?: number;
+    ox?: number;
+    oy?: number;
+    ease?: 'linear' | 'smooth';
+  }
+> = ({children, from = 1, to = 1.16, ox = 50, oy = 50, startSec = 0, durSec = 5, ease}) => {
+  const p = useP(startSec, durSec, camEase(ease));
+  const a = camZoom(from);
+  const b = camZoom(to);
   return (
     <Clip>
       <AbsoluteFill
-        style={{transform: `scale(${lerp(p, from, to)})`, transformOrigin: `${ox}% ${oy}%`}}
+        style={{transform: `scale(${lerp(p, a, b)})`, transformOrigin: `${ox}% ${oy}%`}}
       >
         {children}
       </AbsoluteFill>
@@ -37,9 +55,15 @@ export const PushIn: React.FC<
 
 // 2. Pan: oversize photo par side mein dheere khisakna. dir = content kis taraf jaata dikhe
 export const Pan: React.FC<
-  Timing & {children: React.ReactNode; dir?: 'left' | 'right' | 'up' | 'down'; zoom?: number}
-> = ({children, dir = 'left', zoom = 1.2, startSec = 0, durSec = 5}) => {
-  const p = useP(startSec, durSec);
+  Timing & {
+    children: React.ReactNode;
+    dir?: 'left' | 'right' | 'up' | 'down';
+    zoom?: number;
+    ease?: 'linear' | 'smooth';
+  }
+> = ({children, dir = 'left', zoom = 1.2, startSec = 0, durSec = 5, ease}) => {
+  const p = useP(startSec, durSec, camEase(ease));
+  zoom = camZoom(zoom);
   const mx = ((zoom - 1) * W) / 2;
   const my = ((zoom - 1) * H) / 2;
   const x = dir === 'left' ? lerp(p, mx, -mx) : dir === 'right' ? lerp(p, -mx, mx) : 0;

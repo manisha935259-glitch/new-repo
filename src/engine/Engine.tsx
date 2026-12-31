@@ -19,6 +19,7 @@ import {
   CaptionGlass,
   CaptionReveal,
   CaptionSerif,
+  limitHighlights,
 } from '../styles/captions/CaptionStyles';
 import {
   BigNumber,
@@ -36,6 +37,29 @@ import {ProgressRing, RouteDraw, TimelineBar, VList} from '../styles/sequences/S
 import type {Shot, VideoSpec} from './types';
 
 const DEFAULT_T = 0.8;
+
+// DESIGN.md Batch 1: camera 1.08 se zyada nahi, transition 0.5 s, ye types hi allowed.
+export const CAM_MAX_SCALE = 0.08;
+export const TRANS_SEC = 0.5;
+const ALLOWED_TRANSITIONS = ['cut', 'dissolve', 'dipBlack', 'push', 'zoomThrough', 'softWipe'];
+
+// Ye overlays screen par apna accent element laate hain -> caption quiet ho jaata hai
+const ACCENT_OVERLAYS = new Set([
+  'lowerthird',
+  'sidecallout',
+  'bignumber',
+  'datestamp',
+  'chaptercard',
+  'quote',
+  'leaderlabel',
+  'statcompare',
+  'timelinetag',
+  'kicker',
+  'progressring',
+  'timelinebar',
+  'vlist',
+  'route',
+]);
 
 // ---------- Timeline ----------
 type Slot = {shot: Shot; start: number; len: number; tin: number}; // frames
@@ -110,6 +134,22 @@ export const validateSpec = (spec: VideoSpec): string[] => {
     if (!resolveOverlay(spec, o.type)) errs.push(`overlay ${i}: style "${o.type}" nahi mila`);
     if (o.type === 'bignumber' && !(o.props as {label?: string})?.label) {
       errs.push(`overlay ${i}: bignumber ka label nahi hai`);
+    }
+  });
+  slots.forEach((s, i) => {
+    const t = s.shot.transition;
+    if (!t) return;
+    if (!ALLOWED_TRANSITIONS.includes(t.type)) {
+      errs.push(`shot ${s.shot.id}: transition "${t.type}" allowed nahi (DESIGN.md)`);
+    }
+    if (t.type !== 'cut' && (t.dur ?? TRANS_SEC) > TRANS_SEC + 1e-6) {
+      errs.push(`shot ${s.shot.id}: transition ${t.dur}s, max ${TRANS_SEC}s`);
+    }
+    const m = s.shot.motion;
+    if (m && m.type !== 'static' && m.type !== 'handheld' && m.type !== 'tilt3d') {
+      if ((m.amount ?? CAM_MAX_SCALE) > CAM_MAX_SCALE + 1e-6) {
+        errs.push(`shot ${s.shot.id}: camera ${m.amount}, max ${CAM_MAX_SCALE}`);
+      }
     }
   });
   const parts = spec.audio?.voiceParts ?? [];
@@ -212,19 +252,19 @@ const withMotion = (shot: Shot, node: React.ReactNode): React.ReactNode => {
       return node;
     case 'pushin':
       return (
-        <PushIn from={1} to={1 + (m.amount ?? 0.1)} durSec={d}>
+        <PushIn from={1} to={1 + Math.min(m.amount ?? CAM_MAX_SCALE, CAM_MAX_SCALE)} durSec={d} ease={m.ease ?? 'linear'}>
           {node}
         </PushIn>
       );
     case 'pullout':
       return (
-        <PushIn from={1 + (m.amount ?? 0.1)} to={1} durSec={d}>
+        <PushIn from={1 + Math.min(m.amount ?? CAM_MAX_SCALE, CAM_MAX_SCALE)} to={1} durSec={d} ease={m.ease ?? 'linear'}>
           {node}
         </PushIn>
       );
     case 'pan':
       return (
-        <Pan dir={m.dir ?? 'left'} zoom={1 + (m.amount ?? 0.15)} durSec={d}>
+        <Pan dir={m.dir ?? 'left'} zoom={1 + Math.min(m.amount ?? CAM_MAX_SCALE, CAM_MAX_SCALE)} durSec={d} ease={m.ease ?? 'linear'}>
           {node}
         </Pan>
       );
@@ -292,6 +332,21 @@ const CaptionGate: React.FC<{
   return off ? null : <>{children}</>;
 };
 
+// Ek screen = ek accent: overlay ka accent chal raha ho to caption quiet
+const CaptionLayer: React.FC<{
+  Cap: React.ComponentType<any>;
+  words: ReturnType<typeof limitHighlights>;
+  tone?: never | string;
+  scrim?: number;
+  maxWords?: number;
+  accentWindows: [number, number][];
+}> = ({Cap, words, tone, scrim, maxWords, accentWindows}) => {
+  const frame = useCurrentFrame();
+  const margin = Math.round(0.3 * VIDEO.fps);
+  const quiet = accentWindows.some(([a, b]) => frame >= a - margin && frame < b + margin);
+  return <Cap words={words} tone={tone} scrim={scrim} maxWords={maxWords} quiet={quiet} />;
+};
+
 // ---------- Video ----------
 export const VideoComposition: React.FC<{spec: VideoSpec}> = ({spec}) => {
   const errors = validateSpec(spec);
@@ -305,6 +360,9 @@ export const VideoComposition: React.FC<{spec: VideoSpec}> = ({spec}) => {
   const Cap = spec.captions ? CAPTIONS[spec.captions.style] : null;
   const voice = spec.audio?.voice;
   const parts = spec.audio?.voiceParts ?? [];
+  const accentWindows = (spec.overlays ?? [])
+    .filter((o) => ACCENT_OVERLAYS.has(o.type))
+    .map((o) => [sec(o.t_from), sec(o.t_to)] as [number, number]);
   const chapterWindows = (spec.overlays ?? [])
     .filter((o) => o.type === 'chaptercard')
     .map((o) => [sec(o.t_from), sec(o.t_to)] as [number, number]);
@@ -366,11 +424,13 @@ export const VideoComposition: React.FC<{spec: VideoSpec}> = ({spec}) => {
         })}
         {Cap && spec.captions ? (
           <CaptionGate hidden={chapterWindows}>
-            <Cap
-              words={spec.captions.words}
+            <CaptionLayer
+              Cap={Cap}
+              words={limitHighlights(spec.captions.words)}
               tone={spec.captions.tone}
               scrim={spec.captions.scrim}
               maxWords={spec.captions.maxWords}
+              accentWindows={accentWindows}
             />
           </CaptionGate>
         ) : null}

@@ -199,6 +199,26 @@ def check(data):
     if mood_count / n > 0.3:
         warn(f"{mood_count} beats mood hain (30% se kam rakho)")
 
+    # DESIGN.md rule: har chapter ka pehla beat chapter title (roadmap sawal) bolta hai.
+    roadmap = data.get("roadmap") or []
+    seen = set()
+    for b in beats:
+        ch = str(b.get("chapter"))
+        if not CHAPTER_OK.match(ch) or ch in seen or not re.fullmatch(r"c(\d+)", ch):
+            continue
+        seen.add(ch)
+        num = int(re.fullmatch(r"c(\d+)", ch).group(1))
+        if num > len(roadmap):
+            continue
+        title_words = [w for w in re.findall(r"[a-z0-9]+", str(roadmap[num - 1]).lower())]
+        beat_words = set(re.findall(r"[a-z0-9]+", str(b.get("text", "")).lower()))
+        if not title_words:
+            continue
+        hit = sum(1 for w in title_words if w in beat_words) / len(title_words)
+        if hit < 0.8:
+            warn(f"chapter {ch}: pehla beat chapter title nahi bolta "
+                 f"({hit:.0%} shabd mile) - SCRIPT_RULES.md section 3")
+
     # kul lambai
     est = round(total_words / WPS)
     if est > target * 1.5:
