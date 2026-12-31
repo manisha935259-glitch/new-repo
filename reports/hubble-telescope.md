@@ -129,7 +129,7 @@ Source URL har file ke liye `src/videos/hubble-telescope/media_index.json` mein 
 
 - 31 files UNCHECKED (relevance PASS nahi hui)
 
-Voice timing entries: 15 (estimated: 15)
+Word timing: 447/490 shabd whisper se (`word_times.json`, model small); voice_timing.json ke andaze ab sirf fallback hain.
 
 
 # Screen text vs awaaz — `hubble-telescope`
