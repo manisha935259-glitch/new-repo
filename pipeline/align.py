@@ -47,6 +47,24 @@ def beat_paths(video_id, beats):
 
 
 # ---------- whisper ----------
+def read_audio(path, rate=16000):
+    """Wav khud padho (av/ffmpeg par depend nahi) aur 16 kHz float32 banao."""
+    import numpy as np
+
+    with wave.open(str(path), "rb") as w:
+        channels, width, sr, frames = w.getnchannels(), w.getsampwidth(), w.getframerate(), w.getnframes()
+        raw = w.readframes(frames)
+    if width != 2:
+        raise ValueError(f"{path}: 16-bit wav chahiye (mila {8 * width}-bit)")
+    data = np.frombuffer(raw, dtype="<i2").astype("float32") / 32768.0
+    if channels > 1:
+        data = data.reshape(-1, channels).mean(axis=1)
+    if sr != rate and len(data) > 1:
+        n = int(round(len(data) * rate / sr))
+        data = np.interp(np.linspace(0, len(data) - 1, n), np.arange(len(data)), data)
+    return data.astype("float32")
+
+
 def load_model():
     from faster_whisper import WhisperModel
 
@@ -55,7 +73,7 @@ def load_model():
 
 def transcribe(model, wav_path, prompt, language=None):
     segments, info = model.transcribe(
-        str(wav_path),
+        read_audio(wav_path),
         language=language,
         beam_size=5,
         word_timestamps=True,
