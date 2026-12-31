@@ -102,9 +102,9 @@ jobs:
       - name: Checks -> Voice -> Media -> Director -> Preview
         if: steps.ids.outputs.ids != ''
         run: |
-          set -e
+          set -eo pipefail
           mkdir -p reports
-          exec > >(tee -a reports/ci.log) 2>&1
+          {
           python -c "import faster_whisper, sys; print('faster-whisper', faster_whisper.__version__, sys.version.split()[0])" || true
           SCALE=0.5
           [ "$RESOLUTION" = "final1080" ] && SCALE=1
@@ -178,6 +178,7 @@ jobs:
             python pipeline/report.py "$ID" "Preview: out/video-$ID.mp4 (scale $SCALE)"
             python pipeline/check_sync.py "$ID" --append "reports/$ID.md" || true
           done
+          } 2>&1 | tee reports/ci.log
 
       - name: Preview file
         if: always()
