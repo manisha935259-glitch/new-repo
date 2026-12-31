@@ -150,6 +150,20 @@ def sync_window(words, index, out_start, end):
     return round(t_from, 2), round(t_to, 2)
 
 
+def short_label(text, limit=48):
+    """Kicker ek short label hai (DESIGN.md): list ho to pehla item, lamba ho to
+    shabd ki boundary par kaat do - 1 line, SAFE ke andar."""
+    if "|" in text:
+        text = text.split("|")[0]
+    text = text.strip(" -—|")
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    if " " in cut:
+        cut = cut[:cut.rfind(" ")]
+    return cut.strip(" ,.;:-—")
+
+
 def number_in_show(show):
     data = show.get("data")
     d = data if isinstance(data, dict) else {}
@@ -450,7 +464,7 @@ def main(video_id, limit=0):
                                           "source": "whisper" if w["aligned"] else "interp"}})
         elif kind == "text":
             text = show.get("data") or show.get("title") or ""
-            text = T.clean(str(text))
+            text = short_label(T.clean(str(text)))
             if text:
                 idx = anchor_index(words_by_beat[i], text)
                 if idx is None:
