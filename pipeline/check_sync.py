@@ -157,7 +157,48 @@ def check(video_id):
     return rows, fails, end
 
 
-def audio_check(path, cards, words):
+
+def expected_profile(video_id, step=0.02):
+    """Voice file + parts se: har waqt par expected level (render se compare karne ke liye)."""
+    import array
+    import wave
+
+    spec = load(ROOT / "src/videos" / video_id / "spec.json", {})
+    voice = (spec.get("audio") or {}).get("voice")
+    parts = ((spec.get("audio") or {}).get("voiceParts") or [])
+    end = spec_end(spec.get("shots") or [])
+    if not voice or not parts:
+        return None
+    path = ROOT / "public" / voice
+    with wave.open(str(path), "rb") as w:
+        rate, ch, width, n = w.getframerate(), w.getnchannels(), w.getsampwidth(), w.getnframes()
+        raw = w.readframes(n)
+    if width != 2:
+        return None
+    pcm = array.array("h")
+    pcm.frombytes(raw)
+    if ch > 1:
+        pcm = array.array("h", pcm[::ch])
+
+    def level(a, b):
+        i, j = max(0, int(a * rate)), min(len(pcm), int(b * rate))
+        total, count = 0.0, 0
+        for k in range(i, j, 8):
+            total += float(pcm[k]) ** 2
+            count += 1
+        return (total / count) ** 0.5 if count else 0.0
+
+    rows, t = [], 0.0
+    while t + step < end:
+        part = next((p for p in parts
+                     if float(p["at"]) <= t < float(p["at"]) + float(p["dur"])), None)
+        rows.append(f"{t:.2f} {level(float(part['start']) + t - float(part['at']), float(part['start']) + t - float(part['at']) + step) if part else 0.0:.0f}")
+        t += step
+    out = ROOT / "reports" / f"expected-{video_id}.txt"
+    out.write_text("\n".join(rows) + "\n", "utf-8")
+    return out
+
+def audio_check(path, cards, words, video_id="video"):
     """Render hui file ki awaaz naapo: chuppi ke andar bolna nahi chahiye."""
     cmd = ["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "16000",
            "-f", "s16le", "-"]
@@ -180,6 +221,18 @@ def audio_check(path, cards, words):
         count = len(range(i, j, 8)) or 1
         return (total / count) ** 0.5
 
+    # poora level profile (debug ke liye): har 0.02 sec
+    step = 0.02
+    profile = []
+    total_t = len(pcm) / rate
+    t = 0.0
+    while t + step < total_t:
+        profile.append(f"{t:.2f} {level(t, t + step):.0f}")
+        t += step
+    reports = ROOT / "reports"
+    reports.mkdir(exist_ok=True)
+    (reports / f"audio-{video_id}.txt").write_text("\n".join(profile) + "\n", "utf-8")
+
     speech = [level(float(w["start"]), float(w["end"])) for w in words
               if float(w["end"]) - float(w["start"]) > 0.25][:400]
     speech = sorted(speech)
@@ -187,11 +240,13 @@ def audio_check(path, cards, words):
     rows, fails = [], []
     for c in cards:
         a, b = float(c["t_from"]), float(c["t_to"])
-        loud = max((level(t, t + 0.1) for t in
-                    [a + 0.05 + k * 0.1 for k in range(int((b - a) / 0.1))]), default=0.0)
+        strip = [level(t, t + 0.1) for t in
+                 [a + k * 0.1 for k in range(int((b - a) / 0.1))]]
+        loud = max(strip) if strip else 0.0
         limit = max(120.0, 0.12 * base_level)
         rows.append({"card": c.get("props", {}).get("number"), "a": a, "b": b,
-                     "level": loud, "limit": limit, "base": base_level})
+                     "level": loud, "limit": limit, "base": base_level,
+                     "strip": " ".join(f"{v:.0f}" for v in strip)})
         if loud > limit:
             fails.append(f"card {c.get('props', {}).get('number')}: chuppi ke andar awaaz "
                          f"(level {loud:.0f} > {limit:.0f}, bolne ka level {base_level:.0f})")
@@ -215,10 +270,11 @@ def markdown(video_id, rows, fails, end, audio_rows):
                    f"{r['source']} | {r['verdict']} |")
     if audio_rows:
         out += ["", "## Chapter card ki chuppi (render ki awaaz se naapa)", "",
-                "| card | chuppi (s) | awaaz level | limit | bolne ka level |", "| --- | --- | --- | --- | --- |"]
+                "| card | chuppi (s) | awaaz level | limit | bolne ka level | 0.1s profile |",
+                "| --- | --- | --- | --- | --- | --- |"]
         for a in audio_rows:
             out.append(f"| {a['card']} | {a['a']:.2f}-{a['b']:.2f} | {a['level']:.0f} | "
-                       f"{a['limit']:.0f} | {a['base']:.0f} |")
+                       f"{a['limit']:.0f} | {a['base']:.0f} | {a.get('strip', '')} |")
     return "\n".join(out) + "\n"
 
 
@@ -243,7 +299,8 @@ def main(video_id):
         spec = load(base / "spec.json", {})
         cards = [o for o in (spec.get("overlays") or []) if o.get("type") == "chaptercard"]
         words = (spec.get("captions") or {}).get("words") or []
-        a_fails, audio_rows = audio_check(audio, cards, words)
+        expected_profile(video_id)
+        a_fails, audio_rows = audio_check(audio, cards, words, video_id)
         fails += a_fails
     md = markdown(video_id, rows, fails, end, audio_rows)
     reports = ROOT / "reports"
