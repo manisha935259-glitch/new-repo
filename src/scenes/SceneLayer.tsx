@@ -67,16 +67,21 @@ export const SceneLayer: React.FC<{scene: Scene; dur: number}> = ({scene, dur}) 
   const {fps} = useVideoConfig();
   const t = frame / fps;
   const exterior = scene.kind === 'lightpath' ? scene.exterior : undefined;
-  // Cross-fade: exterior (NASA model) upar ki canvas par, cutaway neeche — opacity 1 -> 0
+  // Cross-fade: exterior (NASA model) upar ki canvas par, cutaway neeche.
+  // model 1 -> 0, uske thoda baad cutaway 0 -> 1 (beech mein 0.2 s ka overlap).
   let fade = 1;
+  let cutIn = 1;
   if (exterior) {
-    const a = exterior.fade_from;
-    const b = exterior.fade_to;
-    fade = t <= a ? 1 : t >= b ? 0 : 1 - (t - a) / (b - a);
+    fade = t <= exterior.fade_from ? 1
+      : t >= exterior.fade_to ? 0
+        : 1 - (t - exterior.fade_from) / (exterior.fade_to - exterior.fade_from);
+    const a = exterior.cut_in_from ?? 0;
+    const b = exterior.cut_in_to ?? exterior.fade_to;
+    cutIn = t <= a ? 0 : t >= b ? 1 : (t - a) / (b - a);
   }
   return (
     <AbsoluteFill style={{background: scene.background}}>
-      <Canvas scene={scene} dur={dur} />
+      <Canvas scene={scene} dur={dur} fade={cutIn} />
       {exterior && t < exterior.fade_to && (
         <Canvas scene={{...scene, kind: 'model', model: scene.model} as Scene} dur={dur} fade={fade} />
       )}

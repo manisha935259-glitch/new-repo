@@ -13,7 +13,7 @@
         "kind": "lightpath",
         "background": "#05070D",
         "toneMapping": "ACESFilmic",
-        "exposure": 1.0,
+        "exposure": 1.12,
         "env_intensity": 1.0,
         "label_size": 40,
         "leader_max": 190,
@@ -53,45 +53,47 @@
         "camera": {
           "from": {
             "pos": [
-              19.6,
-              4.3,
-              4.3
+              48.75,
+              9.5,
+              5.75
             ],
             "target": [
               0.3,
-              0.5,
+              0.6,
               -0.1
             ],
-            "fov": 30
+            "fov": 12
           },
           "to": {
             "pos": [
-              21.2,
-              3.2,
-              2.9
+              51.7,
+              8.1,
+              4.6
             ],
             "target": [
               0.1,
-              0.55,
+              0.6,
               -0.3
             ],
-            "fov": 30
+            "fov": 12
           },
           "ease": "inOut"
         },
         "units": "m",
-        "view_deg": 12.6,
+        "view_deg": 10.3,
         "exterior": {
           "from": 0.0,
           "fade_from": 1.05,
-          "fade_to": 1.85
+          "fade_to": 1.55,
+          "cut_in_from": 1.35,
+          "cut_in_to": 1.85
         },
         "model": {
           "url": "/models/hubble/model.glb",
-          "fit_size": 11.0,
+          "fit_size": 12.0,
           "position": [
             0,
-            4.4,
+            5,
             0
           ],
           "rotation_deg": 0,
@@ -232,7 +234,18 @@
             "spoken": 5.4
           }
         ],
-        "notes": [],
+        "notes": [
+          {
+            "id": "schematic-parts",
+            "text": "TUBE & BAFFLES: SCHEMATIC",
+            "size": 20,
+            "x": 120,
+            "y": 978,
+            "align": "left",
+            "at": 0.8,
+            "until": 12.3
+          }
+        ],
         "subject": [
           {
             "id": "exterior",
@@ -270,6 +283,10 @@
           {
             "at": 0.15,
             "what": "NASA model bahar se (exterior opening)"
+          },
+          {
+            "at": 0.8,
+            "what": "note schematic-parts"
           },
           {
             "at": 1.05,

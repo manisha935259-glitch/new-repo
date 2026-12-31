@@ -88,20 +88,32 @@ const Shell: React.FC<{spec: Spec}> = ({spec}) => {
           />
         </mesh>
       ))}
-      {/* baffle rings (matte black, andar) */}
+      {/* baffle rings: andar ki taraf nikle hue washers (matte black) */}
       {Array.from({length: tube.baffles}).map((_, i) => {
         const z = -len / 2 + (len / (tube.baffles + 1)) * (i + 1);
         return (
-          <mesh key={`b${i}`} position={[0, 0, z]}>
-            <cylinderGeometry args={[rIn * 0.9, rIn * 0.9, 0.05, 64, 1, true, Math.PI, Math.PI]} />
-            <meshStandardMaterial
-              color="#1B2430"
-              metalness={0.25}
-              roughness={0.72}
-              side={THREE.DoubleSide}
-              envMapIntensity={0.7}
-            />
-          </mesh>
+          <group key={`b${i}`} position={[0, 0, z]}>
+            <mesh>
+              <ringGeometry args={[rIn * 0.72, rIn * 0.92, 64, 1, Math.PI, Math.PI]} />
+              <meshStandardMaterial
+                color="#1B2430"
+                metalness={0.3}
+                roughness={0.7}
+                side={THREE.DoubleSide}
+                envMapIntensity={0.8}
+              />
+            </mesh>
+            <mesh>
+              <cylinderGeometry args={[rIn * 0.92, rIn * 0.92, 0.05, 64, 1, true, Math.PI, Math.PI]} />
+              <meshStandardMaterial
+                color="#232D3A"
+                metalness={0.3}
+                roughness={0.65}
+                side={THREE.DoubleSide}
+                envMapIntensity={0.8}
+              />
+            </mesh>
+          </group>
         );
       })}
     </group>

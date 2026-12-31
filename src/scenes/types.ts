@@ -96,7 +96,13 @@ export type LightPathScene = SceneBase & {
   kind: 'lightpath';
   units: 'm';
   view_deg: number; // camera optical axis se kitne degree hat kar hai (max 15)
-  exterior: {from: number; fade_from: number; fade_to: number};
+  exterior: {
+    from: number;
+    fade_from: number;
+    fade_to: number;
+    cut_in_from: number;
+    cut_in_to: number;
+  };
   model: ModelSpec;
   optics: Optics;
   rays: {
