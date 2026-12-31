@@ -72,7 +72,10 @@ Mask, slide ya sequence **sirf tab** jab narration us cheez ko samjha raha ho.
 Decorative use = fail. Har use ka ek `need` (narration ki line) hona chahiye.
 
 ### 1.7 Captions (`src/styles/captions/CaptionStyles.tsx`)
-- Max **2 lines**, **42 characters** per line (engine groups text isi limit par).
+- Ek caption = **ek poora vaakya** (`. ! ?` par group band; bahut lamba vaakya 80 char / 12 shabd par
+  tootta hai). Aadha vaakya ya akela shabd ("par.") apni line par nahi aata.
+- Max **2 lines**, **42 characters** per line (`splitRows` wrap karta hai; 2 rows mein na samaye to
+  rows barabar baanti jaati hain, shabd girte nahi).
 - Highlight sirf teen cheezon par: **naam, number, key term**. Ek sentence mein **max 2 highlight**.
   (`limitHighlights()` engine mein lagta hai.)
 - Caption ka accent element tab band (`quiet`): jab screen par koi doosra accent element ho

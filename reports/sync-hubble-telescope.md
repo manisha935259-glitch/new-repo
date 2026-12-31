@@ -1,10 +1,6 @@
 # Screen text vs awaaz — `hubble-telescope`
 
-Video 180.50 s · overlays 8 · **FAIL**
-
-## Fail
-
-- voice part 107.69-180.53 video (180.50s) ke bahar
+Video 180.53 s · overlays 8 · **PASS**
 
 | # | overlay | screen text | appear (s) | spoken (s) | diff (s) | on screen (s) | source | verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

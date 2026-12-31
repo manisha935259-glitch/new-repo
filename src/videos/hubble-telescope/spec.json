@@ -91,11 +91,13 @@
   },
   {
    "id": "s7",
-   "dur": 3.0,
-   "file": "videos/hubble-telescope/media/b4_1.mp4",
-   "credit": "Video: NASA/GSFC",
+   "dur": 5.353,
+   "file": "videos/hubble-telescope/media/b5_2.jpg",
+   "credit": "Image: NASA/JSC",
    "motion": {
-    "type": "static"
+    "type": "pushin",
+    "amount": 0.08,
+    "ease": "linear"
    },
    "transition": {
     "type": "dipBlack",
@@ -104,11 +106,13 @@
   },
   {
    "id": "s8",
-   "dur": 6.03,
-   "file": "videos/hubble-telescope/media/b4_2.mp4",
-   "credit": "Video: NASA/GSFC",
+   "dur": 4.853,
+   "file": "videos/hubble-telescope/media/b5_3.jpg",
+   "credit": "Image: NASA/JSC",
    "motion": {
-    "type": "static"
+    "type": "pullout",
+    "amount": 0.08,
+    "ease": "linear"
    },
    "transition": {
     "type": "dissolve",
@@ -117,9 +121,9 @@
   },
   {
    "id": "s9",
-   "dur": 6.03,
-   "file": "videos/hubble-telescope/media/b5_2.jpg",
-   "credit": "Image: NASA/JSC",
+   "dur": 4.853,
+   "file": "videos/hubble-telescope/media/b5_1.jpg",
+   "credit": "Image: NASA/Bill Anders / Wikimedia Commons (Public domain)",
    "motion": {
     "type": "pan",
     "amount": 0.08,
@@ -134,7 +138,7 @@
   {
    "id": "s10",
    "dur": 5.41,
-   "file": "videos/hubble-telescope/media/b5_3.jpg",
+   "file": "videos/hubble-telescope/media/b6_1.jpg",
    "credit": "Image: NASA/JSC",
    "motion": {
     "type": "pushin",
@@ -149,8 +153,8 @@
   {
    "id": "s11",
    "dur": 5.41,
-   "file": "videos/hubble-telescope/media/b5_1.jpg",
-   "credit": "Image: NASA/Bill Anders / Wikimedia Commons (Public domain)",
+   "file": "videos/hubble-telescope/media/b7_1.jpg",
+   "credit": "Image: Brainandforce / Wikimedia Commons (CC BY 4.0)",
    "motion": {
     "type": "pullout",
     "amount": 0.08,
@@ -164,8 +168,8 @@
   {
    "id": "s12",
    "dur": 5.735,
-   "file": "videos/hubble-telescope/media/b6_1.jpg",
-   "credit": "Image: NASA/JSC",
+   "file": "videos/hubble-telescope/media/b7_2.jpg",
+   "credit": "Image: ESO/J. Emerson/VISTA. Acknowledgment: Cambridge As / Wikimedia Commons (CC BY 4.0)",
    "motion": {
     "type": "pan",
     "amount": 0.08,
@@ -180,8 +184,8 @@
   {
    "id": "s13",
    "dur": 5.735,
-   "file": "videos/hubble-telescope/media/b7_1.jpg",
-   "credit": "Image: Brainandforce / Wikimedia Commons (CC BY 4.0)",
+   "file": "videos/hubble-telescope/media/b8_1.jpg",
+   "credit": "Image: NASA/JPL/California Institute of Technology",
    "motion": {
     "type": "pushin",
     "amount": 0.08,
@@ -195,8 +199,8 @@
   {
    "id": "s14",
    "dur": 2.5,
-   "file": "videos/hubble-telescope/media/b7_2.jpg",
-   "credit": "Image: ESO/J. Emerson/VISTA. Acknowledgment: Cambridge As / Wikimedia Commons (CC BY 4.0)",
+   "file": "videos/hubble-telescope/media/b8_2.jpg",
+   "credit": "Image: NASA/Space Telescope Science Institute",
    "motion": {
     "type": "pullout",
     "amount": 0.08,
@@ -210,8 +214,8 @@
   {
    "id": "s15",
    "dur": 5.855,
-   "file": "videos/hubble-telescope/media/b8_1.jpg",
-   "credit": "Image: NASA/JPL/California Institute of Technology",
+   "file": "videos/hubble-telescope/media/b9_1.jpg",
+   "credit": "Image: NASA/JSC",
    "motion": {
     "type": "pan",
     "amount": 0.08,
@@ -226,8 +230,8 @@
   {
    "id": "s16",
    "dur": 5.855,
-   "file": "videos/hubble-telescope/media/b8_2.jpg",
-   "credit": "Image: NASA/Space Telescope Science Institute",
+   "file": "videos/hubble-telescope/media/b9_2.jpg",
+   "credit": "Image: NASA/JSC",
    "motion": {
     "type": "pushin",
     "amount": 0.08,
@@ -241,8 +245,8 @@
   {
    "id": "s17",
    "dur": 6.715,
-   "file": "videos/hubble-telescope/media/b9_1.jpg",
-   "credit": "Image: NASA/JSC",
+   "file": "videos/hubble-telescope/media/b10_2.jpg",
+   "credit": "Image: NASA/GSFC",
    "motion": {
     "type": "pullout",
     "amount": 0.08,
@@ -256,8 +260,8 @@
   {
    "id": "s18",
    "dur": 6.215,
-   "file": "videos/hubble-telescope/media/b9_2.jpg",
-   "credit": "Image: NASA/JSC",
+   "file": "videos/hubble-telescope/media/b10_1.jpg",
+   "credit": "Image: NASA/GSFC",
    "motion": {
     "type": "pan",
     "amount": 0.08,
@@ -272,7 +276,7 @@
   {
    "id": "s19",
    "dur": 6.39,
-   "file": "videos/hubble-telescope/media/b10_2.jpg",
+   "file": "videos/hubble-telescope/media/b11_1.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
     "type": "pushin",
@@ -287,7 +291,7 @@
   {
    "id": "s20",
    "dur": 6.89,
-   "file": "videos/hubble-telescope/media/b10_1.jpg",
+   "file": "videos/hubble-telescope/media/b11_2.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
     "type": "pullout",
@@ -302,8 +306,8 @@
   {
    "id": "s21",
    "dur": 6.915,
-   "file": "videos/hubble-telescope/media/b11_1.jpg",
-   "credit": "Image: NASA/GSFC",
+   "file": "videos/hubble-telescope/media/b12_1.jpg",
+   "credit": "Image: NASA/JSC",
    "motion": {
     "type": "pan",
     "amount": 0.08,
@@ -318,8 +322,8 @@
   {
    "id": "s22",
    "dur": 6.915,
-   "file": "videos/hubble-telescope/media/b11_2.jpg",
-   "credit": "Image: NASA/GSFC",
+   "file": "videos/hubble-telescope/media/b12_2.jpg",
+   "credit": "Image: NASA/JSC",
    "motion": {
     "type": "pushin",
     "amount": 0.08,
@@ -333,7 +337,7 @@
   {
    "id": "s23",
    "dur": 6.31,
-   "file": "videos/hubble-telescope/media/b12_1.jpg",
+   "file": "videos/hubble-telescope/media/b12_3.jpg",
    "credit": "Image: NASA/JSC",
    "motion": {
     "type": "pullout",
@@ -348,8 +352,8 @@
   {
    "id": "s24",
    "dur": 5.81,
-   "file": "videos/hubble-telescope/media/b12_2.jpg",
-   "credit": "Image: NASA/JSC",
+   "file": "videos/hubble-telescope/media/b13_1.jpg",
+   "credit": "Image: NASA/JPL/California Institute of Technology",
    "motion": {
     "type": "pan",
     "amount": 0.08,
@@ -364,8 +368,8 @@
   {
    "id": "s25",
    "dur": 4.927,
-   "file": "videos/hubble-telescope/media/b12_3.jpg",
-   "credit": "Image: NASA/JSC",
+   "file": "videos/hubble-telescope/media/b13_2.jpg",
+   "credit": "Image: NASA/ESA/Pontificia Universidad Cat&oacute;lica de Chile",
    "motion": {
     "type": "pushin",
     "amount": 0.08,
@@ -379,8 +383,8 @@
   {
    "id": "s26",
    "dur": 4.927,
-   "file": "videos/hubble-telescope/media/b13_1.jpg",
-   "credit": "Image: NASA/JPL/California Institute of Technology",
+   "file": "videos/hubble-telescope/media/b14_1.jpg",
+   "credit": "Image: NASA/GSFC",
    "motion": {
     "type": "pullout",
     "amount": 0.08,
@@ -394,8 +398,8 @@
   {
    "id": "s27",
    "dur": 4.927,
-   "file": "videos/hubble-telescope/media/b13_2.jpg",
-   "credit": "Image: NASA/ESA/Pontificia Universidad Cat&oacute;lica de Chile",
+   "file": "videos/hubble-telescope/media/b14_2.jpg",
+   "credit": "Image: NASA/GSFC",
    "motion": {
     "type": "pan",
     "amount": 0.08,
@@ -410,7 +414,7 @@
   {
    "id": "s28",
    "dur": 6.665,
-   "file": "videos/hubble-telescope/media/b14_1.jpg",
+   "file": "videos/hubble-telescope/media/b15_1.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
     "type": "pushin",
@@ -425,8 +429,8 @@
   {
    "id": "s29",
    "dur": 6.165,
-   "file": "videos/hubble-telescope/media/b14_2.jpg",
-   "credit": "Image: NASA/GSFC",
+   "file": "videos/hubble-telescope/media/b15_2.jpg",
+   "credit": "Image: NASA",
    "motion": {
     "type": "pullout",
     "amount": 0.08,
@@ -440,7 +444,7 @@
   {
    "id": "s30",
    "dur": 5.63,
-   "file": "videos/hubble-telescope/media/b15_1.jpg",
+   "file": "videos/hubble-telescope/media/b14_1.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
     "type": "pan",
@@ -456,8 +460,8 @@
   {
    "id": "s31",
    "dur": 5.63,
-   "file": "videos/hubble-telescope/media/b15_2.jpg",
-   "credit": "Image: NASA",
+   "file": "videos/hubble-telescope/media/b14_2.jpg",
+   "credit": "Image: NASA/GSFC",
    "motion": {
     "type": "pushin",
     "amount": 0.08,

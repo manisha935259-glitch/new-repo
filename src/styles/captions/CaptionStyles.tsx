@@ -205,20 +205,20 @@ const Rows: React.FC<{line: Word[]; tone: Tone; quiet?: boolean; style?: React.C
   );
 };
 
-const groupLines = (words: Word[], maxWords: number, maxChars: number): Word[][] => {
+// Caption ka group = ek poora vaakya (max 2 rows). Isse "par." jaisa aadha-adhoora
+// shabd apni alag line par nahi aata; wrapping Rows/splitRows karta hai.
+export const CAP_GROUP_CHARS = 80; // 2 rows x 42 chars (thoda margin)
+export const CAP_GROUP_WORDS = 12;
+
+const groupLines = (words: Word[], maxWords: number): Word[][] => {
   const lines: Word[][] = [];
   let cur: Word[] = [];
   let chars = 0;
+  const capWords = Math.max(CAP_GROUP_WORDS, maxWords);
   for (const w of words) {
-    const add = w.text.length + 1;
-    if (cur.length > 0 && (cur.length >= maxWords || chars + add > maxChars)) {
-      lines.push(cur);
-      cur = [];
-      chars = 0;
-    }
     cur.push(w);
-    chars += add;
-    if (/[.!?।]$/.test(w.text)) {
+    chars += w.text.length + 1;
+    if (/[.!?।]$/.test(w.text) || chars >= CAP_GROUP_CHARS || cur.length >= capWords) {
       lines.push(cur);
       cur = [];
       chars = 0;
@@ -232,10 +232,7 @@ const groupLines = (words: Word[], maxWords: number, maxChars: number): Word[][]
 const useCaption = (words: Word[], maxWords: number) => {
   const frame = useCurrentFrame();
   const t = frame / VIDEO.fps;
-  const lines = React.useMemo(
-    () => groupLines(words, maxWords, CAP_LINE_CHARS),
-    [words, maxWords],
-  );
+  const lines = React.useMemo(() => groupLines(words, maxWords), [words, maxWords]);
 
   let idx = -1;
   lines.forEach((l, i) => {

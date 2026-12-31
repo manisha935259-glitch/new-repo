@@ -132,14 +132,20 @@ def strip_highlights(words):
     return out, dropped
 
 
+CAP_GROUP_CHARS = 80
+CAP_GROUP_WORDS = 12
+
+
 def caption_groups(words, max_words):
-    """CaptionStyles.groupWords: max_words par group, sentence par reset."""
-    groups, cur = [], []
+    """CaptionStyles.groupLines: group = ek vaakya (max 2 rows), 80 char / 12 shabd cap."""
+    groups, cur, chars = [], [], 0
+    cap_words = max(CAP_GROUP_WORDS, max_words)
     for w in words:
         cur.append(w)
-        if len(cur) >= max_words or w["text"][-1:] in ".!?":
+        chars += len(w["text"]) + 1
+        if w["text"][-1:] in ".!?" or chars >= CAP_GROUP_CHARS or len(cur) >= cap_words:
             groups.append(cur)
-            cur = []
+            cur, chars = [], 0
     if cur:
         groups.append(cur)
     return groups

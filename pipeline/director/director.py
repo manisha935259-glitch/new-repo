@@ -506,6 +506,22 @@ def main(video_id, limit=0):
             shot["transition"] = {"type": t["type"], "dur": round(t["dur"], 3)}
         shots.append(shot)
 
+    # Frame rounding ka farq: video ka total bilkul `end` par hona chahiye, warna
+    # aakhri voice part video se bahar nikal jaata hai (check_sync FAIL).
+    FPS = 30
+    total_fr, cursor = 0, 0
+    for k, shot in enumerate(shots):
+        ln = round(shot["dur"] * FPS)
+        tr = shot.get("transition") or {}
+        tin = 0 if (k == 0 or tr.get("type", "cut") == "cut") else min(round(tr.get("dur", TRANS_SEC) * FPS), ln - 1)
+        cursor = (0 if k == 0 else cursor - tin) + ln
+        total_fr = cursor
+    deficit = round(end * FPS) - total_fr
+    if deficit:
+        last = shots[-1]
+        last["dur"] = round((round(last["dur"] * FPS) + deficit) / FPS, 3)
+        NOTES.append(f"Total {deficit:+d} frame se adjust hua (aakhri shot {last['dur']}s)")
+
     audio = {"voice": f"videos/{video_id}/voice/voice_full.wav", "voiceVolume": 1,
              "fadeIn": 0.3, "fadeOut": 1.5,
              "voiceParts": voice_parts(cards, speech_start, src_starts, total, count)}
