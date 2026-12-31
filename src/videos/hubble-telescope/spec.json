@@ -10,7 +10,8 @@
     "type": "pushin",
     "amount": 0.08,
     "ease": "linear"
-   }
+   },
+   "crop": 0.2
   },
   {
    "id": "s2",
@@ -29,7 +30,7 @@
   },
   {
    "id": "s3",
-   "dur": 5.25,
+   "dur": 4.75,
    "file": "videos/hubble-telescope/media/b2_1.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
@@ -45,7 +46,7 @@
   },
   {
    "id": "s4",
-   "dur": 4.75,
+   "dur": 5.25,
    "file": "videos/hubble-telescope/media/b2_3.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
@@ -54,8 +55,8 @@
     "ease": "linear"
    },
    "transition": {
-    "type": "push",
-    "dur": 0.5
+    "type": "cut",
+    "dur": 0.0
    }
   },
   {
@@ -69,8 +70,8 @@
     "ease": "linear"
    },
    "transition": {
-    "type": "cut",
-    "dur": 0.0
+    "type": "lumaFade",
+    "dur": 0.5
    }
   },
   {
@@ -236,7 +237,8 @@
    "transition": {
     "type": "cut",
     "dur": 0.0
-   }
+   },
+   "crop": 0.2
   },
   {
    "id": "s17",
@@ -251,7 +253,8 @@
    "transition": {
     "type": "cut",
     "dur": 0.0
-   }
+   },
+   "crop": 0.2
   },
   {
    "id": "s18",
@@ -623,6 +626,35 @@
     "beat": 14,
     "word": "13",
     "spoken": 162.13,
+    "source": "whisper"
+   }
+  },
+  {
+   "t_from": 0.0,
+   "t_to": 3.6,
+   "type": "datelocation",
+   "props": {
+    "date": "24 April 1990"
+   },
+   "sync": {
+    "beat": 1,
+    "word": "24",
+    "spoken": 0.0,
+    "source": "whisper"
+   }
+  },
+  {
+   "t_from": 76.86,
+   "t_to": 80.46,
+   "type": "termcard",
+   "props": {
+    "term": "Secondary mirror",
+    "meaning": "yaani doosre aaine; roshni takrati hai"
+   },
+   "sync": {
+    "beat": 7,
+    "word": "secondary",
+    "spoken": 77.01,
     "source": "whisper"
    }
   }

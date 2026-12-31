@@ -14,7 +14,10 @@ export type TransitionType =
   | 'zoomThrough'
   | 'blurDissolve'
   | 'softWipe'
-  | 'lightLeak';
+  | 'lightLeak'
+  | 'matchDissolve'
+  | 'focusPull'
+  | 'lumaFade';
 
 // dir = content kis taraf jaata hai (a us taraf nikalta hai, b opposite se aata hai)
 export type Dir = 'left' | 'right' | 'up' | 'down';
@@ -187,6 +190,46 @@ export const Transition: React.FC<Props> = ({type, a, b, p, dir = 'left'}) => {
           />
         </>
       );
+
+    // ---------- Batch 2 (DESIGN.md §2) ----------
+    // 4. matchDissolve 0.8 s: crossfade, aane wala shot 1.02 se 1.00 par aata hai.
+    case 'matchDissolve': {
+      const m = EASE.inOut(clamp01(p));
+      return (
+        <>
+          <Layer>{a}</Layer>
+          <Layer style={{opacity: m, transform: `scale(${lerp(m, 1.02, 1)})`}}>{b}</Layer>
+        </>
+      );
+    }
+
+    // 5. focusPull 0.6 s: jaane wala 0 -> 12 px blur, beech mein swap, aane wala 12 -> 0.
+    case 'focusPull': {
+      const t = clamp01(p);
+      const out = lerp(clamp01(t * 2), 0, 12);
+      const inc = lerp(clamp01(t * 2 - 1), 12, 0);
+      return (
+        <>
+          <Layer style={{filter: `blur(${out.toFixed(2)}px)`, opacity: t < 0.5 ? 1 : 0}}>{a}</Layer>
+          <Layer style={{filter: `blur(${inc.toFixed(2)}px)`, opacity: t < 0.5 ? 0 : 1}}>{b}</Layer>
+        </>
+      );
+    }
+
+    // 6. lumaFade 0.7 s: shadow pehle, highlight baad mein.
+    // (Per-pixel luma curve SVG gamma filter se hoti hai — woh DESIGN.md mein nahi likha,
+    //  isliye yahan veil curve: kaala 0.55 par pura, 0.82 tak khulta hai.)
+    case 'lumaFade': {
+      const t = clamp01(p);
+      const veil = t < 0.55 ? EASE.inOut(t / 0.55) : 1 - EASE.inOut((t - 0.55) / 0.27);
+      return (
+        <>
+          <Layer style={{opacity: t < 0.55 ? 1 : 0}}>{a}</Layer>
+          <Layer style={{opacity: t < 0.55 ? 0 : 1}}>{b}</Layer>
+          <AbsoluteFill style={{background: '#000', opacity: Math.max(0, Math.min(1, veil))}} />
+        </>
+      );
+    }
   }
 };
 
@@ -264,6 +307,9 @@ const DEMOS: Demo[] = [
   {id: 'blurDissolve', durSec: 1.3},
   {id: 'softWipe', durSec: 1.3},
   {id: 'lightLeak', durSec: 1.4},
+  {id: 'matchDissolve', durSec: 0.8},
+  {id: 'focusPull', durSec: 0.6},
+  {id: 'lumaFade', durSec: 0.7},
 ];
 
 const DEMO_SEC = 3.6;

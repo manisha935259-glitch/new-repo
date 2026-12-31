@@ -195,12 +195,32 @@ def find_number(beat_i, number, words_by_beat, chapters, count):
     return None
 
 
-def plan_transitions(boundaries, total):
-    """DESIGN.md Batch 1 ka transition budget.
+DARK_MAX = 50.0  # is se neeche mean brightness = "dark space shot"
+
+
+def mean_luma(path, cache):
+    """Photo ki mean brightness (0-255). Video ko dark nahi maante (naapna mehnga hai)."""
+    key = str(path)
+    if key in cache:
+        return cache[key]
+    try:
+        with Image.open(ROOT / "public" / path) as im:
+            v = sum(im.convert("L").resize((64, 36)).getdata()) / (64 * 36)
+    except Exception:
+        v = 255.0
+    cache[key] = v
+    return v
+
+
+def plan_transitions(boundaries, total, dark_pair=None):
+    """DESIGN.md Batch 1 + 2 ka transition budget.
 
     cut ~70%, dissolve ~20%, bacha hua "flex" budget: dipBlack chapter shuru par,
     phir special (push/zoomThrough/softWipe) - 30 sec mein ek, cycle mein.
+    Batch 2: lumaFade sirf tab jab DONO shots dark hon (PIL se naapa), har type
+    60 sec mein ek, aur wahi flex budget. Budget na ho to cut.
     """
+    dark_pair = dark_pair or [False] * len(boundaries)
     n = len(boundaries)
     if not n:
         return []
@@ -215,12 +235,28 @@ def plan_transitions(boundaries, total):
     for i in dips:
         types[i] = "dipBlack"
 
-    # specials flex ke bache hisse se, ek 30 sec window mein ek
+    # Batch 2 specials: eligible boundaries (dono shots dark), 60 s gap, har type ek baar
+    b2_slots, last_b2 = [], -1e9
+    for i, b in enumerate(boundaries):
+        if i in dips or not dark_pair[i] or i < 2:
+            continue
+        if b["at"] - last_b2 >= 60.0:
+            b2_slots.append(i)
+            last_b2 = b["at"]
     free = flex - len(dips)
+    free_b2 = min(len(b2_slots), max(0, free))
+    if free_b2 == 0 and b2_slots and diss_n > round(0.10 * n):
+        # flex khatam: ek dissolve ko cut karke lumaFade ko jagah do (10% se neeche nahi)
+        free_b2, diss_n = 1, diss_n - 1
+    for i in b2_slots[:free_b2]:
+        types[i] = "lumaFade"
+
+    # specials flex ke bache hisse se, ek 30 sec window mein ek
+    free = free - free_b2
     slots = []
     last_at = -1e9
     for i, b in enumerate(boundaries):
-        if i in dips or i < 2:  # shuru mein special nahi (pehle 2 boundary)
+        if i in dips or i < 2 or types[i] != "cut":  # lumaFade wali jagah nahi chhedte
             continue
         if b["at"] - last_at >= SPECIAL_GAP:
             slots.append(i)
@@ -483,23 +519,91 @@ def main(video_id, limit=0):
             NOTES.append(f"Beat {beat['id']}: overlay nahi laga, data = "
                          f"{json.dumps(show.get('data'))[:120]}")
 
-    # Boundary = har shot ke aane ka transition (pehla shot chhod kar)
-    boundaries = []
-    for k in range(1, len(cuts)):
-        prev_beat, beat_i = cuts[k - 1][0], cuts[k][0]
-        boundaries.append({"at": cuts[k][1],
-                           "chapter": any(abs(cuts[k][1] - c) <= 0.2 for c in card_marks)})
-    plan = plan_transitions(boundaries, end)
+    # 3) Batch 2 cards (DESIGN.md §2): sirf jab narration khud wajah de.
+    def add_card(kind, props, beat_i, cands, dur, why):
+        idx = next((c for c in cands if c is not None and words_by_beat[beat_i][c].get("aligned")), None)
+        if idx is None:
+            NOTES.append(f"Batch2 {kind} (beat {beats[beat_i]['id']}): whisper-aligned shabd nahi, skip")
+            return None
+        w = words_by_beat[beat_i][idx]
+        spoken = speech_start[beat_i] + w["start"]
+        t_from = max(0.0, round(spoken - 0.15, 2))
+        t_to = round(t_from + dur, 3)
+        for o in overlays:
+            if o["type"] in ("chaptercard", "bignumber") and t_to > float(o["t_from"]) and t_from < float(o["t_to"]):
+                NOTES.append(f"Batch2 {kind} (beat {beats[beat_i]['id']}): {o['type']} ke saath "
+                             f"takraata ({t_from:.2f}-{t_to:.2f}), skip")
+                return None
+        ov = {"t_from": t_from, "t_to": t_to, "type": kind, "props": props,
+              "sync": {"beat": beats[beat_i]["id"], "word": w["text"], "spoken": round(spoken, 3),
+                       "source": "whisper" if w.get("aligned") else "interp"}}
+        overlays.append(ov)
+        NOTES.append(f"Batch2 {kind} (beat {beats[beat_i]['id']}): {t_from:.2f}s — {why}")
+        return ov
 
+    def find_words(beat_i, tokens):
+        keys = [T.norm_word(t) for t in tokens if t]
+        return [idx for idx, w in enumerate(words_by_beat[beat_i]) if T.norm_word(w["text"]) in keys]
+
+    # 3a. DateLocation — sirf jab date bola gaya ho (place sirf tab jab woh bhi bola jaye)
+    DATE_RE = re.compile(
+        r"\b(\d{1,2}\s+)?(January|February|March|April|May|June|July|August|September|"
+        r"October|November|December)\s+(\d{4})\b", re.I)
+    seen_dates = set()
+    for i, beat in enumerate(beats[:count]):
+        m = DATE_RE.search(beat["text"])
+        if not m:
+            continue
+        date = " ".join(" ".join(x for x in m.groups() if x).split())
+        if date.lower() in seen_dates:
+            continue
+        toks = date.split()
+        cands = find_words(i, toks)
+        if not cands:
+            continue
+        seen_dates.add(date.lower())
+        add_card("datelocation", {"date": date}, i, cands, 3.6, f"date boli gayi: {date}")
+
+    # 3b. TermCard — per video design_overlays.json se (term narration ka, meaning narration ke shabd)
+    design_file = base / "design_overlays.json"
+    if design_file.exists():
+        try:
+            design = json.loads(design_file.read_text("utf-8"))
+        except ValueError:
+            design = {}
+        beat_ids = {b["id"]: k for k, b in enumerate(beats[:count])}
+        for tc in design.get("termcards", []):
+            bi = beat_ids.get(tc.get("beat"))
+            if bi is None:
+                continue
+            cands = find_words(bi, str(tc.get("term", "")).split())
+            if not cands:
+                NOTES.append(f"Batch2 termcard (beat {tc.get('beat')}): term ka shabd beat mein nahi mila, skip")
+                continue
+            add_card("termcard", {"term": tc.get("term", ""), "meaning": tc.get("meaning", "")},
+                     bi, cands, float(tc.get("dur", 3.6)), f"narration term samjha raha hai: {tc.get('term')}")
+
+    # 3c. SourceTag — factual number + record source, par bignumber ke saath kabhi nahi
+    SOURCES = {"nasa": "NASA", "esa": "ESA", "isro": "ISRO"}
+    for i, beat in enumerate(beats[:count]):
+        txt = beat["text"].lower()
+        src = next((v for k, v in SOURCES.items() if f"{k} ke mutabik" in txt or f"{k} ne" in txt), None)
+        if not src:
+            continue
+        nums = [k for k, w in enumerate(words_by_beat[i]) if re.search(r"\d", w["text"])]
+        if not nums:
+            continue
+        add_card("sourcetag", {"text": f"SOURCE: {src}"}, i, nums, 3.6,
+                 f"factual number + record source ({src})")
+
+    # 1) Shots (media + camera). Transition ka waqt baad mein lagta hai, kyunki
+    #    lumaFade ke liye dono shots ki brightness pehle naapni padti hai.
     shots, used, last = [], {}, None
     motors = [{"type": "pushin"}, {"type": "pullout"}, {"type": "pan"}, {"type": "pushin"},
               {"type": "pullout"}, {"type": "pan"}]
     for k, (i, at, new_beat) in enumerate(cuts):
         nxt = cuts[k + 1] if k + 1 < len(cuts) else None
-        # agle shot ki transition pichle shot ki tail par overlap karti hai, isliye
-        # uska waqt is shot mein jodna padta hai (warna video chhoti reh jaati hai)
-        tin = plan[k]["dur"] if nxt else 0.0
-        dur = (nxt[1] - at + tin) if nxt else end - at
+        dur = (nxt[1] - at) if nxt else end - at
         item = pick(pools, i, chapters, used, dur, last)
         shot = {"id": f"s{k + 1}", "dur": round(dur, 3),
                 "file": item["file"] if item else f"placeholder:{k % 4 + 1}"}
@@ -515,10 +619,52 @@ def main(video_id, limit=0):
                 if m["type"] == "pan":
                     motion["dir"] = "left" if (k // 3) % 2 == 0 else "right"
                 shot["motion"] = motion
+        shots.append(shot)
+
+    # 2) Boundary + transition plan (dipBlack chapter par, lumaFade dark-dark par)
+    luma_cache = {}
+    dark = [mean_luma(sh["file"], luma_cache) < DARK_MAX
+            for sh in shots if not sh["file"].startswith("placeholder:")]
+    if len(dark) < len(shots):
+        dark = [False] * len(shots)
+    boundaries = []
+    for k in range(1, len(cuts)):
+        boundaries.append({"at": cuts[k][1],
+                           "chapter": any(abs(cuts[k][1] - c) <= 0.2 for c in card_marks)})
+    dark_pair = [dark[k - 1] and dark[k] for k in range(1, len(shots))]
+    plan = plan_transitions(boundaries, end, dark_pair)
+
+    # 3) Transition + exact duration (agle shot ki transition pichle shot ki tail par
+    #    overlap karti hai, isliye uska waqt is shot mein jodna padta hai)
+    for k, shot in enumerate(shots):
+        nxt = cuts[k + 1] if k + 1 < len(cuts) else None
+        tin_next = plan[k]["dur"] if nxt else 0.0
+        shot["dur"] = round((nxt[1] - cuts[k][1] + tin_next), 3) if nxt else round(end - cuts[k][1], 3)
         if k:
             t = plan[k - 1]
             shot["transition"] = {"type": t["type"], "dur": round(t["dur"], 3)}
-        shots.append(shot)
+    # Batch2 crop shift: jis shot par card aata hai, uska framing thoda upar
+    # khiskaata hai (subject card ki jagah se hatega). Sirf objectPosition —
+    # koi stretch nahi, koi zoom nahi. 16:9 photo par iska asar nahi hota,
+    # kyunki cover pehle se poori frame bharti hai.
+    # SourceTag top-left ke khaali kone mein hota hai — uske liye framing nahi hilta.
+    CARD_TYPES = ("datelocation", "termcard")
+    for k, shot in enumerate(shots):
+        s0 = cuts[k][1]
+        s1 = cuts[k + 1][1] if k + 1 < len(cuts) else end
+        for o in overlays:
+            if o["type"] not in CARD_TYPES:
+                continue
+            if float(o["t_to"]) > s0 + 0.25 and float(o["t_from"]) < s1 - 0.25:
+                if "crop" not in shot:
+                    shot["crop"] = 0.2
+                    NOTES.append(f"Batch2 crop shift: shot {shot['id']} upar khiska "
+                                 f"(card {o['type']} {o['t_from']:.1f}-{o['t_to']:.1f}s)")
+
+    NOTES.append("transition mix: " + ", ".join(
+        f"{t} {sum(1 for p_ in plan if p_['type'] == t)}" for t in
+        ("cut", "dissolve", "dipBlack", "push", "zoomThrough", "softWipe", "matchDissolve",
+         "focusPull", "lumaFade")) + f" | dark pairs {sum(dark_pair)}")
 
     # Frame rounding ka farq: video ka total bilkul `end` par hona chahiye, warna
     # aakhri voice part video se bahar nikal jaata hai (check_sync FAIL).

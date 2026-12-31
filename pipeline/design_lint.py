@@ -18,13 +18,20 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 TRANS_SEC = 0.5
+# Batch 2 (DESIGN.md §2): naye transitions ki lambai + wobhi special budget mein
+TRANS_MAX = {
+    "cut": 0.0, "dissolve": 0.5, "dipBlack": 0.5, "push": 0.5, "zoomThrough": 0.5,
+    "softWipe": 0.5, "matchDissolve": 0.8, "focusPull": 0.6, "lumaFade": 0.7,
+}
+TRANS_SPECIALS = {"push", "zoomThrough", "softWipe", "matchDissolve", "focusPull", "lumaFade"}
+CARD_CLASS = {"sourcetag", "termcard", "datelocation"}
 CAM_MAX = 1.08
 CAP_LINE_CHARS = 42
 CAP_MAX_ROWS = 2
 CAP_MAX_HIGHLIGHTS = 2
 MAX_SHOT = 7.5
-SPECIALS = {"push", "zoomThrough", "softWipe"}
-ALLOWED = {"cut", "dissolve", "dipBlack"} | SPECIALS
+SPECIALS = TRANS_SPECIALS
+ALLOWED = set(TRANS_MAX)
 SPECIAL_GAP = 30.0
 
 # Accent element wale overlays (Engine.tsx ACCENT_OVERLAYS ke barabar)
@@ -32,6 +39,8 @@ ACCENT_OVERLAYS = {
     "lowerthird", "sidecallout", "bignumber", "datestamp", "chaptercard", "quote",
     "leaderlabel", "statcompare", "timelinetag", "kicker", "progressring",
     "timelinebar", "vlist", "route",
+    # Batch 2: TermCard ke paas 2 px accent rule hai, SourceTag/DateLocation ke paas nahi
+    "termcard",
 }
 
 # Har overlay ka screen band (1080p px): type -> (y0, y1)
@@ -50,6 +59,10 @@ REGION = {
     "timelinebar": (900, 1010),
     "vlist": (300, 780),
     "route": (300, 780),
+    # Batch 2 cards
+    "sourcetag": (60, 260),
+    "termcard": (380, 700),
+    "datelocation": (690, 800),
 }
 CAPTION_BAND = (800, 1010)  # SAFE.y 80 + 2 line caption + accent band
 
@@ -179,10 +192,11 @@ def check(spec):
         kinds.append((k, kind, times[k][0] + times[k][2] / 2))
         if kind not in ALLOWED:
             fails.append(f"shot {shot['id']}: transition '{kind}' allowed nahi")
-        if kind != "cut" and dur > TRANS_SEC + 1e-6:
-            fails.append(f"shot {shot['id']}: transition {dur:.2f}s > {TRANS_SEC}s")
-        if kind in ("dipBlack", "push", "zoomThrough", "softWipe") and kind != "dipBlack":
-            special_list.append((k, kind, times[k][0]))
+        cap = TRANS_MAX.get(kind)
+        if kind != "cut" and cap is not None and dur > cap + 1e-6:
+            fails.append(f"shot {shot['id']}: transition {dur:.2f}s > {cap}s")
+        if kind in TRANS_SPECIALS:
+            special_list.append((k, kind, times[k][0] + times[k][2] / 2))
         if kind == "dipBlack":
             at = times[k][0]
             if not any(abs(at - c) <= 1.0 for c in cards):
@@ -202,9 +216,12 @@ def check(spec):
         if not 0.10 <= diss_share <= 0.30:
             warns.append(f"dissolve {diss_share * 100:.0f}% (target ~20%)")
 
-        # specials: 30 s gap, same type do baar nahi, lagataar nahi
+        # Batch 1 specials (push/zoomThrough/softWipe): 30 s gap, same type lagataar nahi
+        # Batch 2 specials (matchDissolve/focusPull/lumaFade): HAR TYPE 60 s mein ek
+        old_specials = [x for x in special_list if x[1] in ("push", "zoomThrough", "softWipe")]
+        b2_specials = [x for x in special_list if x[1] not in ("push", "zoomThrough", "softWipe")]
         prev = None
-        for k, kind, at in special_list:
+        for k, kind, at in old_specials:
             if prev is not None:
                 pk, pkind, pat = prev
                 if at - pat < SPECIAL_GAP - 1e-6:
@@ -214,6 +231,11 @@ def check(spec):
                 if kind == pkind:
                     fails.append(f"shot {spec['shots'][k]['id']}: {kind} do baar lagataar")
             prev = (k, kind, at)
+        last_of = {}
+        for k, kind, at in b2_specials:
+            if kind in last_of and at - last_of[kind] < 60.0 - 1e-6:
+                fails.append(f"shot {spec['shots'][k]['id']}: {kind} {at - last_of[kind]:.1f}s gap < 60s")
+            last_of[kind] = at
 
     # ---- 3. camera ----
     for k, shot in enumerate(spec["shots"]):
@@ -245,6 +267,19 @@ def check(spec):
                 fails.append(
                     f"text overlap: {a['type']} + {b['type']} same band @{float(b['t_from']):.2f}s"
                 )
+    # Batch 2: ek waqt par sirf ek card, aur bignumber / chapter card ke saath kabhi nahi
+    cards_b2 = [o for o in ov if o["type"] in CARD_CLASS]
+    for i, a in enumerate(cards_b2):
+        for b in cards_b2[i + 1:]:
+            if overlaps(float(a["t_from"]), float(a["t_to"]), float(b["t_from"]), float(b["t_to"])):
+                fails.append(f"do card ek saath: {a['type']} + {b['type']} @{float(b['t_from']):.2f}s")
+    for a in cards_b2:
+        for b in ov:
+            if b["type"] not in ("bignumber", "chaptercard"):
+                continue
+            if overlaps(float(a["t_from"]), float(a["t_to"]), float(b["t_from"]), float(b["t_to"])):
+                fails.append(f"{a['type']} {b['type']} ke saath @{float(b['t_from']):.2f}s (mana hai)")
+
     for o in ov:
         r = REGION.get(o["type"])
         if not r:
