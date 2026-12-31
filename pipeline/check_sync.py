@@ -158,46 +158,6 @@ def check(video_id):
 
 
 
-def expected_profile(video_id, step=0.02):
-    """Voice file + parts se: har waqt par expected level (render se compare karne ke liye)."""
-    import array
-    import wave
-
-    spec = load(ROOT / "src/videos" / video_id / "spec.json", {})
-    voice = (spec.get("audio") or {}).get("voice")
-    parts = ((spec.get("audio") or {}).get("voiceParts") or [])
-    end = spec_end(spec.get("shots") or [])
-    if not voice or not parts:
-        return None
-    path = ROOT / "public" / voice
-    with wave.open(str(path), "rb") as w:
-        rate, ch, width, n = w.getframerate(), w.getnchannels(), w.getsampwidth(), w.getnframes()
-        raw = w.readframes(n)
-    if width != 2:
-        return None
-    pcm = array.array("h")
-    pcm.frombytes(raw)
-    if ch > 1:
-        pcm = array.array("h", pcm[::ch])
-
-    def level(a, b):
-        i, j = max(0, int(a * rate)), min(len(pcm), int(b * rate))
-        total, count = 0.0, 0
-        for k in range(i, j, 8):
-            total += float(pcm[k]) ** 2
-            count += 1
-        return (total / count) ** 0.5 if count else 0.0
-
-    rows, t = [], 0.0
-    while t + step < end:
-        part = next((p for p in parts
-                     if float(p["at"]) <= t < float(p["at"]) + float(p["dur"])), None)
-        rows.append(f"{t:.2f} {level(float(part['start']) + t - float(part['at']), float(part['start']) + t - float(part['at']) + step) if part else 0.0:.0f}")
-        t += step
-    out = ROOT / "reports" / f"expected-{video_id}.txt"
-    out.write_text("\n".join(rows) + "\n", "utf-8")
-    return out
-
 def audio_check(path, cards, words, video_id="video"):
     """Render hui file ki awaaz naapo: chuppi ke andar bolna nahi chahiye."""
     cmd = ["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "16000",
@@ -220,18 +180,6 @@ def audio_check(path, cards, words, video_id="video"):
             total += float(pcm[k]) ** 2
         count = len(range(i, j, 8)) or 1
         return (total / count) ** 0.5
-
-    # poora level profile (debug ke liye): har 0.02 sec
-    step = 0.02
-    profile = []
-    total_t = len(pcm) / rate
-    t = 0.0
-    while t + step < total_t:
-        profile.append(f"{t:.2f} {level(t, t + step):.0f}")
-        t += step
-    reports = ROOT / "reports"
-    reports.mkdir(exist_ok=True)
-    (reports / f"audio-{video_id}.txt").write_text("\n".join(profile) + "\n", "utf-8")
 
     speech = [level(float(w["start"]), float(w["end"])) for w in words
               if float(w["end"]) - float(w["start"]) > 0.25][:400]
@@ -299,7 +247,6 @@ def main(video_id):
         spec = load(base / "spec.json", {})
         cards = [o for o in (spec.get("overlays") or []) if o.get("type") == "chaptercard"]
         words = (spec.get("captions") or {}).get("words") or []
-        expected_profile(video_id)
         a_fails, audio_rows = audio_check(audio, cards, words, video_id)
         fails += a_fails
     md = markdown(video_id, rows, fails, end, audio_rows)

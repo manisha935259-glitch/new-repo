@@ -148,8 +148,9 @@ def build(video_id, run_note=""):
     if gate.get("unchecked"):
         problems.append(f"{gate['unchecked']} files UNCHECKED (relevance PASS nahi hui)")
     lines += [f"- {p}" for p in problems] if problems else ["- Koi nahi."]
-    lines += ["", f"Voice timing entries: {len(timing)} (estimated: "
-              f"{sum(1 for t in timing if t.get('estimated'))})", ""]
+    lines += ["", f"Word timing: {word_times.get('matched', '?')}/{word_times.get('total', '?')} "
+              f"shabd whisper se (`word_times.json`, model {word_times.get('model', '—')}); "
+              f"voice_timing.json ke andaze ab sirf fallback hain.", ""]
 
     out = ROOT / "reports" / f"{video_id}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
