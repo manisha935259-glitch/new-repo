@@ -52,9 +52,9 @@ const CutTube: React.FC<{spec: Spec}> = ({spec}) => {
   return (
     <mesh geometry={geo}>
       <meshStandardMaterial
-        color={COLORS.soft}
-        metalness={0.25}
-        roughness={0.62}
+        color={COLORS.muted}
+        metalness={0.35}
+        roughness={0.55}
         side={THREE.DoubleSide}
       />
     </mesh>
@@ -81,46 +81,22 @@ const PrimaryMirror: React.FC<{spec: Spec}> = ({spec}) => {
     <mesh geometry={geo} position={[0, 0, primary.z]}>
       <meshPhysicalMaterial
         color={COLORS.white}
-        metalness={0.55}
-        roughness={0.28}
+        metalness={0.4}
+        roughness={0.3}
         side={THREE.DoubleSide}
       />
     </mesh>
   );
 };
 
-const SecondaryMirror: React.FC<{spec: Spec}> = ({spec}) => {
-  const {secondary, tube} = spec.optics;
-  const struts = useMemo(() => {
-    return [0, 1, 2, 3].map((i) => {
-      const a = (i * Math.PI) / 2 + Math.PI / 4;
-      const r = tube.dia / 2 - 0.05;
-      const from = new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, secondary.z - 1.1);
-      const to = new THREE.Vector3(Math.cos(a) * 0.16, Math.sin(a) * 0.16, secondary.z);
-      const mid = from.clone().add(to).multiplyScalar(0.5);
-      const len = from.distanceTo(to);
-      const q = new THREE.Quaternion().setFromUnitVectors(
-        new THREE.Vector3(0, 0, 1),
-        to.clone().sub(from).normalize(),
-      );
-      return {mid: mid.toArray() as Vec3, q, len};
-    });
-  }, [secondary, tube]);
-  return (
-    <group>
-      <mesh position={[0, 0, secondary.z]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[secondary.dia / 2, secondary.dia / 2, 0.06, 48]} />
-        <meshPhysicalMaterial color={COLORS.white} metalness={0.55} roughness={0.28} />
-      </mesh>
-      {struts.map((s, i) => (
-        <mesh key={i} position={s.mid} quaternion={s.q}>
-          <cylinderGeometry args={[0.018, 0.018, s.len, 10]} />
-          <meshStandardMaterial color={COLORS.muted} metalness={0.3} roughness={0.6} />
-        </mesh>
-      ))}
-    </group>
-  );
-};
+// Secondary mirror: 0.3 m convex disc, primary ke 4.9 m aage (schematic distance).
+// Support struts jaan-boojh kar nahi dikhaye — cutaway diagram saaf rehta hai.
+const SecondaryMirror: React.FC<{spec: Spec}> = ({spec}) => (
+  <mesh position={[0, 0, spec.optics.secondary.z]} rotation={[Math.PI / 2, 0, 0]}>
+    <cylinderGeometry args={[spec.optics.secondary.dia / 2, spec.optics.secondary.dia / 2, 0.06, 48]} />
+    <meshPhysicalMaterial color={COLORS.white} metalness={0.4} roughness={0.3} />
+  </mesh>
+);
 
 const Instruments: React.FC<{spec: Spec}> = ({spec}) => {
   const {instruments} = spec.optics;
@@ -165,8 +141,8 @@ const Rays: React.FC<{spec: Spec; t: number}> = ({spec, t}) => {
           key={l.key}
           points={l.points}
           width={rays.width}
-          color={l.accent ? COLORS.accent : COLORS.soft}
-          opacity={l.accent ? 1 : 0.5}
+          color={l.accent ? COLORS.accent : COLORS.white}
+          opacity={l.accent ? 1 : 0.8}
         />
       ))}
     </group>
