@@ -3,16 +3,15 @@
  "shots": [
   {
    "id": "s1",
-   "dur": 3.2,
-   "file": "videos/hubble-telescope/media/b1_1.jpg",
-   "credit": "Image: NASA/GSFC",
+   "dur": 4.2,
+   "file": "videos/hubble-telescope/media/b5_3.jpg",
+   "credit": "Image: NASA/JSC",
    "motion": {
     "type": "pan",
     "dir": "left",
     "amount": 0.08,
     "ease": "linear"
-   },
-   "crop": 0.2
+   }
   },
   {
    "id": "s2",
@@ -31,7 +30,7 @@
   },
   {
    "id": "s3",
-   "dur": 2.8,
+   "dur": 1.3,
    "file": "videos/hubble-telescope/media/b6_1.jpg",
    "credit": "Image: NASA/JSC",
    "motion": {
@@ -46,7 +45,7 @@
   },
   {
    "id": "s4",
-   "dur": 2.5,
+   "dur": 3.0,
    "file": "videos/hubble-telescope/media/b15_2.jpg",
    "credit": "Image: NASA",
    "motion": {
@@ -123,9 +122,9 @@
   },
   {
    "id": "s9",
-   "dur": 2.5,
-   "file": "videos/hubble-telescope/media/b11_2.jpg",
-   "credit": "Image: NASA/GSFC",
+   "dur": 4.0,
+   "file": "videos/hubble-telescope/media/b9_2.jpg",
+   "credit": "Image: NASA/JSC",
    "motion": {
     "type": "pullout",
     "amount": 0.08,
@@ -138,16 +137,15 @@
   },
   {
    "id": "s10",
-   "dur": 3.3,
-   "file": "videos/hubble-telescope/media/b15_2.jpg",
-   "credit": "Image: NASA",
+   "dur": 2.3,
+   "file": "videos/hubble-telescope/media/b11_2.jpg",
+   "credit": "Image: NASA/GSFC",
    "motion": {
     "type": "pan",
     "dir": "right",
     "amount": 0.08,
     "ease": "linear"
    },
-   "crop": 0.2,
    "transition": {
     "type": "cut",
     "dur": 0.0
@@ -155,7 +153,7 @@
   },
   {
    "id": "s11",
-   "dur": 2.5,
+   "dur": 2.0,
    "file": "videos/hubble-telescope/media/b1_1.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
@@ -175,7 +173,8 @@
    "t_to": 3.6,
    "type": "datelocation",
    "props": {
-    "date": "24 April 1990"
+    "date": "24 April 1990",
+    "side": "left"
    },
    "sync": {
     "word": "24",
@@ -215,7 +214,8 @@
    "type": "termcard",
    "props": {
     "term": "Secondary mirror",
-    "meaning": "yaani doosre aaine; roshni takrati hai"
+    "meaning": "yaani doosre aaine; roshni takrati hai",
+    "side": "right"
    },
    "sync": {
     "word": "mirror",
@@ -551,21 +551,6 @@
     "text": "dekho:",
     "start": 26.32,
     "end": 26.66
-   },
-   {
-    "text": "primary",
-    "start": 27.0,
-    "end": 27.34
-   },
-   {
-    "text": "mirror",
-    "start": 27.34,
-    "end": 27.74
-   },
-   {
-    "text": "se",
-    "start": 27.74,
-    "end": 28.0
    }
   ]
  },
@@ -593,7 +578,7 @@
    {
     "at": 18.5,
     "start": 74.0,
-    "dur": 10.0
+    "dur": 8.5
    }
   ]
  }

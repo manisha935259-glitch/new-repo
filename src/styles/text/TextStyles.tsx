@@ -783,26 +783,33 @@ export const SourceTag: React.FC<{text: string; durSec?: number}> = ({text, durS
 
 // 2. TermCard: narration jo shabd samjha raha ho, left side, vertically centered.
 // 2 px x 120 px accent rule text se 24 px baayein (rule ka right edge = SAFE.x).
-export const TermCard: React.FC<{term: string; meaning: string; durSec?: number}> = ({
-  term,
-  meaning,
-  durSec = 4,
-}) => {
+export const TermCard: React.FC<{
+  term: string;
+  meaning: string;
+  durSec?: number;
+  side?: Side;
+}> = ({term, meaning, durSec = 4, side = 'left'}) => {
   const {opacity, rise} = useCard(durSec);
+  const right = side === 'right';
+  // Mirror: wahi offsets, bas SAFE.x doosri taraf se napa jaata hai.
+  const anchor = right ? {right: SAFE.x - 2} : {left: SAFE.x - 2};
+  const textAnchor = right ? {right: SAFE.x + 24} : {left: SAFE.x + 24};
   return (
     <AbsoluteFill>
-      <div style={{position: 'absolute', left: SAFE.x - 2, top: '50%', opacity, transform: `translateY(-50%) ${rise}`}}>
+      <div style={{position: 'absolute', ...anchor, top: '50%', opacity, transform: `translateY(-50%) ${rise}`}}>
         <div style={{width: 2, height: 120, background: COLORS.accent}} />
       </div>
       <div
         style={{
           position: 'absolute',
-          left: SAFE.x + 24,
+          ...textAnchor,
           top: '50%',
           opacity,
           transform: `translateY(-50%) ${rise}`,
           display: 'flex',
           flexDirection: 'column',
+          alignItems: right ? 'flex-end' : 'flex-start',
+          textAlign: right ? 'right' : 'left',
         }}
       >
         <div
@@ -841,16 +848,27 @@ export const TermCard: React.FC<{term: string; meaning: string; durSec?: number}
 // 3. DateLocation: date ki baseline bottom se 300 px upar, left x = SAFE.x.
 const DATE_FS = 72;
 const DATE_BASELINE_RATIO = 0.8; // 72 px line box ke top se baseline tak
-export const DateLocation: React.FC<{date: string; place?: string; durSec?: number}> = ({
-  date,
-  place,
-  durSec = 4,
-}) => {
+export const DateLocation: React.FC<{
+  date: string;
+  place?: string;
+  durSec?: number;
+  side?: Side;
+}> = ({date, place, durSec = 4, side = 'left'}) => {
   const {opacity, rise} = useCard(durSec);
+  const right = side === 'right';
   const top = VIDEO.height - 300 - Math.round(DATE_FS * DATE_BASELINE_RATIO);
   return (
     <AbsoluteFill>
-      <div style={{position: 'absolute', left: SAFE.x, top, opacity, transform: rise}}>
+      <div
+        style={{
+          position: 'absolute',
+          ...(right ? {right: SAFE.x} : {left: SAFE.x}),
+          top,
+          opacity,
+          transform: rise,
+          textAlign: right ? 'right' : 'left',
+        }}
+      >
         <div
           style={{
             fontFamily: FONTS.numbers,
