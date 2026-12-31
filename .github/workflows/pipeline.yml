@@ -212,6 +212,8 @@ jobs:
           git push
 
   # DESIGN.md Batch 1 ka proof: demo render + stills. Ye job hard gate hai (design fail = red CI).
+
+  # DESIGN.md ka proof: demo reel (voice ke saath) + stills. Hard gate hai.
   design:
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -252,10 +254,10 @@ jobs:
 
       - name: "Render demo (half res 960x540)"
         run: |
-          npx remotion render src/index.ts video-design-demo reports/design/batch1-demo.mp4 \
+          npx remotion render src/index.ts video-design-demo reports/design/batch2-demo.mp4 \
             --scale=0.5 --concurrency=2
 
-      - name: Proof stills (batch 2 items, full res)
+      - name: "Proof stills (batch 2 items)"
         run: |
           set -e
           rm -f reports/design/still-*.png
@@ -277,101 +279,11 @@ jobs:
           npx remotion still src/index.ts video-hubble-telescope reports/design/b2-hubble-termcard.png --frame=2320
           ls -la reports/design
 
-      - name: Preview file
+      - name: Publish proof
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pipeline-previews-${{ github.run_number }}
-          path: out/*
-          if-no-files-found: warn
-
-      - name: Reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: pipeline-reports-${{ github.run_number }}
-          path: |
-            reports
-            src/videos/*/media_gate.json
-          if-no-files-found: warn
-
-      - name: Commit
-        if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A src/videos public/videos reports STATUS.md
-          git diff --cached --quiet && echo "kuch naya nahi" && exit 0
-          git commit -m "pipeline: media/voice/spec/report update"
-          git pull --rebase
-          git push
-
-  # DESIGN.md Batch 1 ka proof: demo render + stills. Ye job hard gate hai (design fail = red CI).
-  design:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Install
-        run: |
-          mkdir -p reports/design
-          npm install
-
-      - name: Type check
-        run: npx tsc --noEmit
-
-      - name: "Demo spec (voice ki asli timing se)"
-        run: python pipeline/design_demo.py
-
-      - name: "Design lint (hard gate: demo)"
-        run: python pipeline/design_lint.py --spec src/videos/design-demo/spec.json | tee reports/design/design-demo-lint.txt
-
-      - name: "Sync check (hard gate: demo + hubble)"
-        run: |
-          python pipeline/check_sync.py design-demo | tee reports/design/design-demo-sync.txt
-          python pipeline/check_sync.py hubble-telescope | tee reports/design/hubble-telescope-sync.txt
-
-      - name: "Design lint (report: hubble)"
-        run: python pipeline/design_lint.py hubble-telescope | tee reports/design/hubble-telescope-lint.txt || true
-
-      - name: "Render demo (half res 960x540)"
-        run: |
-          npx remotion render src/index.ts video-design-demo reports/design/batch1-demo.mp4 \
-            --scale=0.5 --concurrency=2
-
-      - name: Proof stills (full res)
-        run: |
-          set -e
-          while IFS=":" read -r F NAME; do
-            [ -z "$F" ] && continue
-            npx remotion still src/index.ts video-design-demo "reports/design/still-$NAME.png" --frame="$F"
-          done <<'FRAMES'
-          42:bright-hubble
-          156:bright-kicker-quiet-caption
-          252:dark-earth-limb
-          312:dark-necklace
-          501:bright-highlight
-          570:dark-moon-earth
-          624:chapter-card-dip
-          FRAMES
-          ls -la reports/design
-
-      - name: Preview file
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: design-batch1-${{ github.run_number }}
+          name: design-batch2-${{ github.run_number }}
           path: reports/design
           if-no-files-found: warn
 
@@ -382,6 +294,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A reports/design
           git diff --cached --quiet && echo "kuch naya nahi" && exit 0
-          git commit -m "design: batch 1 proof (demo + stills)"
+          git commit -m "design: batch 2 proof (demo + stills)"
           git pull --rebase
           git push
