@@ -25,6 +25,8 @@ export type Shot = {
   grade?: LookName;
   credit?: string; // "Image: NASA/JPL"
   startFrom?: number; // video clip kahan se shuru (seconds)
+  // crop: 0 = image ka upar ka hissa dikhao, 0.5 = center (default)
+  crop?: number;
 };
 
 // type = text/sequence style ki ID (lowerthird, bignumber, ...) ya 'custom:<id>'

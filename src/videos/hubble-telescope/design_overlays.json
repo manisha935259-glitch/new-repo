@@ -1,0 +1,11 @@
+{
+ "_note": "DESIGN.md Batch 2 ke cards. Term narration ka hai, meaning ke shabd beat 7 ki narration ke hi hain. Anchor whisper-aligned word par hi lagta hai (isse pehle wala 'primary/ mirror,' aligned nahi tha).",
+ "termcards": [
+  {
+   "beat": 7,
+   "term": "Secondary mirror",
+   "meaning": "yaani doosre aaine; roshni takrati hai",
+   "dur": 3.6
+  }
+ ]
+}

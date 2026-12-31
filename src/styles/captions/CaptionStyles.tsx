@@ -4,7 +4,7 @@ import {FONTS, SAFE, VIDEO, sec} from '../../design/tokens';
 import {lerp} from '../../design/anim';
 import {TONES} from '../../design/tone';
 import type {Tone} from '../../design/tone';
-import {Scrim} from '../../design/Scrim';
+import {CaptionGradient} from '../../design/CaptionGradient';
 import type {PreviewItem} from '../../design/types';
 
 // name = naam, key = zaroori shabd, num = number/tareekh
@@ -295,7 +295,7 @@ export const CaptionClean: React.FC<CaptionProps> = ({
   const pal = TONES[tone];
   return (
     <AbsoluteFill>
-      <Scrim at="bottom" tone={tone} strength={scrim} />
+      {line ? <CaptionGradient strength={scrim} /> : null}
       {line ? (
         <Wrap bottom={SAFE.y + 30}>
           <div
@@ -343,7 +343,7 @@ export const CaptionReveal: React.FC<CaptionProps> = ({
   const pal = TONES[tone];
   return (
     <AbsoluteFill>
-      <Scrim at="bottom" tone={tone} strength={scrim} />
+      {line ? <CaptionGradient strength={scrim} /> : null}
       {line ? (
         <Wrap bottom={SAFE.y + 30}>
           <div
@@ -395,7 +395,7 @@ export const CaptionSerif: React.FC<CaptionProps> = ({
   const pal = TONES[tone];
   return (
     <AbsoluteFill>
-      <Scrim at="bottom" tone={tone} strength={scrim} />
+      {line ? <CaptionGradient strength={scrim} /> : null}
       {line ? (
         <Wrap bottom={SAFE.y + 30}>
           <div
@@ -481,7 +481,7 @@ export const CaptionFocus: React.FC<CaptionProps> = ({
   const pal = TONES[tone];
   return (
     <AbsoluteFill>
-      <Scrim at="bottom" tone={tone} strength={scrim} />
+      {line ? <CaptionGradient strength={scrim} /> : null}
       {line ? (
         <Wrap bottom={SAFE.y + 30}>
           <div

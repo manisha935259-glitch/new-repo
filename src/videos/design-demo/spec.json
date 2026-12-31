@@ -3,7 +3,7 @@
  "shots": [
   {
    "id": "s1",
-   "dur": 2.2,
+   "dur": 3.2,
    "file": "videos/hubble-telescope/media/b1_1.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
@@ -11,11 +11,12 @@
     "dir": "left",
     "amount": 0.08,
     "ease": "linear"
-   }
+   },
+   "crop": 0.35
   },
   {
    "id": "s2",
-   "dur": 2.0,
+   "dur": 3.1,
    "file": "videos/hubble-telescope/media/b9_1.jpg",
    "credit": "Image: NASA/JSC",
    "motion": {
@@ -24,15 +25,15 @@
     "ease": "linear"
    },
    "transition": {
-    "type": "cut",
-    "dur": 0.0
+    "type": "focusPull",
+    "dur": 0.6
    }
   },
   {
    "id": "s3",
-   "dur": 2.2,
-   "file": "videos/hubble-telescope/media/b2_1.jpg",
-   "credit": "Image: NASA/GSFC",
+   "dur": 2.8,
+   "file": "videos/hubble-telescope/media/b6_1.jpg",
+   "credit": "Image: NASA/JSC",
    "motion": {
     "type": "pullout",
     "amount": 0.08,
@@ -45,125 +46,7 @@
   },
   {
    "id": "s4",
-   "dur": 2.2,
-   "file": "videos/hubble-telescope/media/b13_1.jpg",
-   "credit": "Image: NASA/JPL/California Institute of Technology",
-   "motion": {
-    "type": "pan",
-    "dir": "right",
-    "amount": 0.08,
-    "ease": "linear"
-   },
-   "transition": {
-    "type": "cut",
-    "dur": 0.0
-   }
-  },
-  {
-   "id": "s5",
-   "dur": 2.0,
-   "file": "videos/hubble-telescope/media/b5_2.jpg",
-   "credit": "Image: NASA/JSC",
-   "motion": {
-    "type": "pushin",
-    "amount": 0.08,
-    "ease": "linear"
-   },
-   "transition": {
-    "type": "cut",
-    "dur": 0.0
-   }
-  },
-  {
-   "id": "s6",
-   "dur": 2.2,
-   "file": "videos/hubble-telescope/media/b10_1.jpg",
-   "credit": "Image: NASA/GSFC",
-   "motion": {
-    "type": "pullout",
-    "amount": 0.08,
-    "ease": "linear"
-   },
-   "transition": {
-    "type": "push",
-    "dur": 0.5
-   }
-  },
-  {
-   "id": "s7",
-   "dur": 2.2,
-   "file": "videos/hubble-telescope/media/b4_1.mp4",
-   "credit": "Video: NASA/GSFC",
-   "motion": {
-    "type": "static"
-   },
-   "transition": {
-    "type": "cut",
-    "dur": 0.0
-   }
-  },
-  {
-   "id": "s8",
-   "dur": 2.2,
-   "file": "videos/hubble-telescope/media/b6_1.jpg",
-   "credit": "Image: NASA/JSC",
-   "motion": {
-    "type": "pan",
-    "dir": "left",
-    "amount": 0.08,
-    "ease": "linear"
-   },
-   "transition": {
-    "type": "cut",
-    "dur": 0.0
-   }
-  },
-  {
-   "id": "s9",
-   "dur": 2.0,
-   "file": "videos/hubble-telescope/media/b12_1.jpg",
-   "credit": "Image: NASA/JSC",
-   "motion": {
-    "type": "pushin",
-    "amount": 0.08,
-    "ease": "linear"
-   },
-   "transition": {
-    "type": "dissolve",
-    "dur": 0.5
-   }
-  },
-  {
-   "id": "s10",
-   "dur": 2.4,
-   "file": "videos/hubble-telescope/media/b5_3.jpg",
-   "credit": "Image: NASA/JSC",
-   "motion": {
-    "type": "pullout",
-    "amount": 0.08,
-    "ease": "linear"
-   },
-   "transition": {
-    "type": "cut",
-    "dur": 0.0
-   }
-  },
-  {
-   "id": "s11",
-   "dur": 2.2,
-   "file": "videos/hubble-telescope/media/b4_2.mp4",
-   "credit": "Video: NASA/GSFC",
-   "motion": {
-    "type": "static"
-   },
-   "transition": {
-    "type": "dipBlack",
-    "dur": 0.5
-   }
-  },
-  {
-   "id": "s12",
-   "dur": 2.2,
+   "dur": 2.5,
    "file": "videos/hubble-telescope/media/b15_2.jpg",
    "credit": "Image: NASA",
    "motion": {
@@ -178,9 +61,70 @@
    }
   },
   {
-   "id": "s13",
-   "dur": 2.0,
-   "file": "videos/hubble-telescope/media/b1_1.jpg",
+   "id": "s5",
+   "dur": 2.5,
+   "file": "videos/hubble-telescope/media/b5_2.jpg",
+   "credit": "Image: NASA/JSC",
+   "motion": {
+    "type": "pushin",
+    "amount": 0.08,
+    "ease": "linear"
+   },
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   }
+  },
+  {
+   "id": "s6",
+   "dur": 2.5,
+   "file": "videos/hubble-telescope/media/b15_2.jpg",
+   "credit": "Image: NASA",
+   "motion": {
+    "type": "pullout",
+    "amount": 0.08,
+    "ease": "linear"
+   },
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   }
+  },
+  {
+   "id": "s7",
+   "dur": 3.7,
+   "file": "videos/hubble-telescope/media/b13_1.jpg",
+   "credit": "Image: NASA/JPL/California Institute of Technology",
+   "motion": {
+    "type": "pan",
+    "dir": "left",
+    "amount": 0.08,
+    "ease": "linear"
+   },
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   }
+  },
+  {
+   "id": "s8",
+   "dur": 2.5,
+   "file": "videos/hubble-telescope/media/b10_2.jpg",
+   "credit": "Image: NASA/GSFC",
+   "motion": {
+    "type": "pushin",
+    "amount": 0.08,
+    "ease": "linear"
+   },
+   "transition": {
+    "type": "lumaFade",
+    "dur": 0.7
+   }
+  },
+  {
+   "id": "s9",
+   "dur": 2.5,
+   "file": "videos/hubble-telescope/media/b11_2.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
     "type": "pullout",
@@ -191,315 +135,436 @@
     "type": "cut",
     "dur": 0.0
    }
+  },
+  {
+   "id": "s10",
+   "dur": 3.3,
+   "file": "videos/hubble-telescope/media/b15_2.jpg",
+   "credit": "Image: NASA",
+   "motion": {
+    "type": "pan",
+    "dir": "right",
+    "amount": 0.08,
+    "ease": "linear"
+   },
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   }
+  },
+  {
+   "id": "s11",
+   "dur": 2.5,
+   "file": "videos/hubble-telescope/media/b1_1.jpg",
+   "credit": "Image: NASA/GSFC",
+   "motion": {
+    "type": "pushin",
+    "amount": 0.08,
+    "ease": "linear"
+   },
+   "transition": {
+    "type": "matchDissolve",
+    "dur": 0.8
+   }
   }
  ],
  "overlays": [
   {
-   "t_from": 3.0,
-   "t_to": 7.0,
-   "type": "kicker",
+   "t_from": 0.0,
+   "t_to": 3.6,
+   "type": "datelocation",
    "props": {
-    "text": "DESIGN DEMO"
+    "date": "24 April 1990"
+   },
+   "sync": {
+    "word": "24",
+    "spoken": 0.0,
+    "source": "whisper"
    }
   },
   {
-   "t_from": 19.6,
-   "t_to": 22.1,
+   "t_from": 8.0,
+   "t_to": 10.5,
    "type": "chaptercard",
    "props": {
-    "number": 2,
-    "title": "Naya hissa shuru"
+    "number": 1,
+    "title": "Hubble ko space mein kyun bheja gaya?"
+   },
+   "sync": {
+    "pause": true,
+    "beat": 1
+   }
+  },
+  {
+   "t_from": 11.65,
+   "t_to": 15.25,
+   "type": "sourcetag",
+   "props": {
+    "text": "SOURCE: NASA"
+   },
+   "sync": {
+    "word": "NASA",
+    "spoken": 11.8,
+    "source": "whisper"
+   }
+  },
+  {
+   "t_from": 21.36,
+   "t_to": 24.96,
+   "type": "termcard",
+   "props": {
+    "term": "Secondary mirror",
+    "meaning": "yaani doosre aaine; roshni takrati hai"
+   },
+   "sync": {
+    "word": "mirror",
+    "spoken": 21.51,
+    "source": "whisper"
    }
   }
  ],
  "captions": {
   "style": "clean",
   "tone": "light",
-  "scrim": 0.5,
+  "scrim": 1,
   "maxWords": 7,
   "words": [
    {
-    "text": "Ye",
-    "start": 0.4,
-    "end": 0.74
-   },
-   {
-    "text": "demo",
-    "start": 0.74,
-    "end": 1.08
-   },
-   {
-    "text": "Hubble",
-    "start": 1.08,
-    "end": 1.42
-   },
-   {
-    "text": "ki",
-    "start": 1.42,
-    "end": 1.76
-   },
-   {
-    "text": "asli",
-    "start": 1.76,
-    "end": 2.1
-   },
-   {
-    "text": "footage",
-    "start": 2.1,
-    "end": 2.44
-   },
-   {
-    "text": "par",
-    "start": 2.44,
-    "end": 2.78
-   },
-   {
-    "text": "hai.",
-    "start": 2.78,
-    "end": 3.18
-   },
-   {
-    "text": "Graphics",
-    "start": 3.0,
-    "end": 3.34
-   },
-   {
-    "text": "shaant,",
-    "start": 3.34,
-    "end": 3.74
-   },
-   {
-    "text": "sirf",
-    "start": 3.74,
-    "end": 4.08
-   },
-   {
-    "text": "zaroori",
-    "start": 4.08,
-    "end": 4.42
-   },
-   {
-    "text": "baat",
-    "start": 4.42,
-    "end": 4.76
-   },
-   {
-    "text": "screen",
-    "start": 4.76,
-    "end": 5.1
-   },
-   {
-    "text": "par.",
-    "start": 5.1,
-    "end": 5.5
-   },
-   {
-    "text": "Camera",
-    "start": 5.6,
-    "end": 5.94
-   },
-   {
-    "text": "dhima",
-    "start": 5.94,
-    "end": 6.28
-   },
-   {
-    "text": "chalta",
-    "start": 6.28,
-    "end": 6.62
-   },
-   {
-    "text": "hai,",
-    "start": 6.62,
-    "end": 7.02
-   },
-   {
-    "text": "1.08",
-    "start": 7.02,
-    "end": 7.36,
+    "text": "24",
+    "start": 0.0,
+    "end": 0.26,
     "emphasis": "num"
+   },
+   {
+    "text": "April",
+    "start": 0.26,
+    "end": 0.66
+   },
+   {
+    "text": "1990.",
+    "start": 0.66,
+    "end": 1.28,
+    "emphasis": "num"
+   },
+   {
+    "text": "Space",
+    "start": 1.92,
+    "end": 2.28
+   },
+   {
+    "text": "Shuttle",
+    "start": 2.28,
+    "end": 2.7
+   },
+   {
+    "text": "Discovery",
+    "start": 2.7,
+    "end": 3.12
    },
    {
     "text": "se",
-    "start": 7.36,
-    "end": 7.7
-   },
-   {
-    "text": "zyada",
-    "start": 7.7,
-    "end": 8.04
-   },
-   {
-    "text": "nahi.",
-    "start": 8.04,
-    "end": 8.44
-   },
-   {
-    "text": "Zyada",
-    "start": 8.3,
-    "end": 8.64
-   },
-   {
-    "text": "cut,",
-    "start": 8.64,
-    "end": 9.04
-   },
-   {
-    "text": "thoda",
-    "start": 9.04,
-    "end": 9.38
-   },
-   {
-    "text": "dissolve,",
-    "start": 9.38,
-    "end": 9.78
-   },
-   {
-    "text": "beech",
-    "start": 9.78,
-    "end": 10.12
-   },
-   {
-    "text": "mein",
-    "start": 10.12,
-    "end": 10.46
+    "start": 3.12,
+    "end": 3.38
    },
    {
     "text": "ek",
-    "start": 10.46,
-    "end": 10.8
+    "start": 3.38,
+    "end": 3.54
    },
    {
-    "text": "push.",
-    "start": 10.8,
-    "end": 11.2
+    "text": "telescope",
+    "start": 3.54,
+    "end": 3.92
    },
    {
-    "text": "Caption",
-    "start": 12.2,
-    "end": 12.54
+    "text": "space",
+    "start": 3.92,
+    "end": 4.28
    },
    {
-    "text": "do",
-    "start": 12.54,
-    "end": 12.88
+    "text": "mein",
+    "start": 4.28,
+    "end": 4.44
    },
    {
-    "text": "line,",
-    "start": 12.88,
-    "end": 13.28
+    "text": "bheja",
+    "start": 4.44,
+    "end": 4.68
+   },
+   {
+    "text": "gaya.",
+    "start": 4.68,
+    "end": 4.9
+   },
+   {
+    "text": "Uska",
+    "start": 5.54,
+    "end": 5.92
+   },
+   {
+    "text": "naam",
+    "start": 5.92,
+    "end": 6.2
+   },
+   {
+    "text": "tha",
+    "start": 6.2,
+    "end": 6.36
+   },
+   {
+    "text": "Hubble",
+    "start": 6.36,
+    "end": 6.62,
+    "emphasis": "name"
+   },
+   {
+    "text": "Space",
+    "start": 6.62,
+    "end": 7.0,
+    "emphasis": "name"
+   },
+   {
+    "text": "Telescope.",
+    "start": 7.0,
+    "end": 7.62,
+    "emphasis": "name"
+   },
+   {
+    "text": "view",
+    "start": 10.88,
+    "end": 11.04
+   },
+   {
+    "text": "milta",
+    "start": 11.04,
+    "end": 11.34
+   },
+   {
+    "text": "hai.",
+    "start": 11.34,
+    "end": 11.48
+   },
+   {
+    "text": "NASA",
+    "start": 11.8,
+    "end": 12.18
+   },
+   {
+    "text": "ke",
+    "start": 12.18,
+    "end": 12.36
+   },
+   {
+    "text": "mutabik",
+    "start": 12.36,
+    "end": 12.8
+   },
+   {
+    "text": "Hubble",
+    "start": 12.8,
+    "end": 13.08
+   },
+   {
+    "text": "lagbhag",
+    "start": 13.08,
+    "end": 14.04
    },
    {
     "text": "har",
-    "start": 13.28,
-    "end": 13.62
+    "start": 14.04,
+    "end": 14.28
    },
    {
-    "text": "line",
-    "start": 13.62,
-    "end": 13.96
-   },
-   {
-    "text": "chalis",
-    "start": 13.96,
-    "end": 14.3
-   },
-   {
-    "text": "tak.",
-    "start": 14.3,
-    "end": 14.7
-   },
-   {
-    "text": "Accent",
-    "start": 14.85,
-    "end": 15.19
-   },
-   {
-    "text": "sirf",
-    "start": 15.19,
-    "end": 15.53
-   },
-   {
-    "text": "ek:",
-    "start": 15.53,
-    "end": 15.93
-   },
-   {
-    "text": "13",
-    "start": 15.93,
-    "end": 16.27,
+    "text": "95",
+    "start": 14.28,
+    "end": 14.58,
     "emphasis": "num"
    },
    {
-    "text": "billion",
-    "start": 16.27,
-    "end": 16.61,
-    "emphasis": "key"
+    "text": "minute",
+    "start": 14.58,
+    "end": 15.12
    },
    {
-    "text": "saal.",
-    "start": 16.61,
-    "end": 17.01
+    "text": "mein",
+    "start": 15.12,
+    "end": 15.3
    },
    {
-    "text": "Naya",
-    "start": 17.15,
-    "end": 17.49
+    "text": "Earth",
+    "start": 15.3,
+    "end": 15.64
    },
    {
-    "text": "hissa",
-    "start": 17.49,
-    "end": 17.83
+    "text": "ka",
+    "start": 15.64,
+    "end": 15.84
    },
    {
-    "text": "shuru",
-    "start": 17.83,
-    "end": 18.17
+    "text": "ek",
+    "start": 15.84,
+    "end": 16.18
    },
    {
-    "text": "hota",
-    "start": 18.17,
-    "end": 18.51
+    "text": "chakkar",
+    "start": 16.18,
+    "end": 16.58
    },
    {
-    "text": "hai.",
-    "start": 18.51,
-    "end": 18.91
-   },
-   {
-    "text": "Chapter",
-    "start": 22.3,
-    "end": 22.64
-   },
-   {
-    "text": "badalne",
-    "start": 22.64,
-    "end": 22.98
-   },
-   {
-    "text": "par",
-    "start": 22.98,
-    "end": 23.32
-   },
-   {
-    "text": "screen",
-    "start": 23.32,
-    "end": 23.66
-   },
-   {
-    "text": "dip",
-    "start": 23.66,
-    "end": 24.0
+    "text": "poora",
+    "start": 16.58,
+    "end": 16.84
    },
    {
     "text": "karta",
-    "start": 24.0,
-    "end": 24.34
+    "start": 16.84,
+    "end": 17.12
    },
    {
     "text": "hai.",
-    "start": 24.34,
-    "end": 24.74
+    "start": 17.12,
+    "end": 17.24
+   },
+   {
+    "text": "Ye",
+    "start": 17.68,
+    "end": 17.92
+   },
+   {
+    "text": "wali",
+    "start": 18.81,
+    "end": 19.07
+   },
+   {
+    "text": "roshni",
+    "start": 19.07,
+    "end": 19.43
+   },
+   {
+    "text": "jama",
+    "start": 19.43,
+    "end": 19.65
+   },
+   {
+    "text": "karta",
+    "start": 19.65,
+    "end": 19.97
+   },
+   {
+    "text": "hai.",
+    "start": 19.97,
+    "end": 20.09
+   },
+   {
+    "text": "Phir",
+    "start": 20.45,
+    "end": 20.67
+   },
+   {
+    "text": "roshni",
+    "start": 20.67,
+    "end": 21.11
+   },
+   {
+    "text": "chhote",
+    "start": 21.11,
+    "end": 21.51
+   },
+   {
+    "text": "secondary",
+    "start": 21.51,
+    "end": 21.93
+   },
+   {
+    "text": "mirror,",
+    "start": 21.93,
+    "end": 22.51
+   },
+   {
+    "text": "yaani",
+    "start": 22.51,
+    "end": 22.79
+   },
+   {
+    "text": "doosre",
+    "start": 22.79,
+    "end": 23.21
+   },
+   {
+    "text": "aaine,",
+    "start": 23.21,
+    "end": 23.43
+   },
+   {
+    "text": "se",
+    "start": 23.53,
+    "end": 23.59
+   },
+   {
+    "text": "takrati",
+    "start": 23.59,
+    "end": 24.03
+   },
+   {
+    "text": "hai.",
+    "start": 24.03,
+    "end": 24.15
+   },
+   {
+    "text": "Is",
+    "start": 24.48,
+    "end": 24.62
+   },
+   {
+    "text": "3D",
+    "start": 24.62,
+    "end": 24.98,
+    "emphasis": "num"
+   },
+   {
+    "text": "diagram",
+    "start": 24.98,
+    "end": 25.26
+   },
+   {
+    "text": "mein",
+    "start": 25.26,
+    "end": 25.5
+   },
+   {
+    "text": "roshni",
+    "start": 25.5,
+    "end": 25.94
+   },
+   {
+    "text": "ka",
+    "start": 25.94,
+    "end": 26.04
+   },
+   {
+    "text": "raasta",
+    "start": 26.04,
+    "end": 26.32
+   },
+   {
+    "text": "dekho:",
+    "start": 26.32,
+    "end": 26.66
+   },
+   {
+    "text": "primary",
+    "start": 27.0,
+    "end": 27.34
+   },
+   {
+    "text": "mirror",
+    "start": 27.34,
+    "end": 27.74
+   },
+   {
+    "text": "se",
+    "start": 27.74,
+    "end": 28.0
    }
   ]
  },
@@ -507,5 +572,28 @@
   "grade": "cold",
   "strength": 0.35,
   "grain": 0.08
+ },
+ "audio": {
+  "voice": "videos/hubble-telescope/voice/voice_full.wav",
+  "voiceVolume": 1,
+  "fadeIn": 0.2,
+  "fadeOut": 0.6,
+  "voiceParts": [
+   {
+    "at": 0.0,
+    "start": 0.0,
+    "dur": 8.0
+   },
+   {
+    "at": 10.5,
+    "start": 54.0,
+    "dur": 8.0
+   },
+   {
+    "at": 18.5,
+    "start": 74.0,
+    "dur": 10.0
+   }
+  ]
  }
 }

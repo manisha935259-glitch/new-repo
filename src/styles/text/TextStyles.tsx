@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
-import {COLORS, EASE, FONTS, SAFE, VIDEO, sec} from '../../design/tokens';
+import {COLORS, EASE, FONTS, SAFE, TIMING, VIDEO, sec} from '../../design/tokens';
 import {formatNumber, inOut, lerp, progress} from '../../design/anim';
 import {TONES} from '../../design/tone';
 import type {Tone} from '../../design/tone';
@@ -743,9 +743,156 @@ const make =
   (el: React.ReactElement, bright?: boolean): React.FC =>
   () => <Backdrop bright={bright}>{el}</Backdrop>;
 
+// ---------- Batch 2 cards (DESIGN.md §2) ----------
+// Enter: opacity 0 -> 1 + 24 px rise, 0.6 s, EASE.out. Exit: fade 0.3 s.
+const RISE = 24;
+
+const useCard = (durSec: number) => {
+  const frame = useCurrentFrame();
+  const enter = progress(frame, 0, TIMING.base, EASE.out);
+  return {
+    opacity: inOut(frame, durSec, TIMING.base, TIMING.fast),
+    rise: `translateY(${lerp(enter, RISE, 0)}px)`,
+  };
+};
+
+// 1. SourceTag: jo number screen par hai uska record source, top-left.
+export const SourceTag: React.FC<{text: string; durSec?: number}> = ({text, durSec = 3.5}) => {
+  const {opacity, rise} = useCard(durSec);
+  return (
+    <AbsoluteFill>
+      <div
+        style={{
+          position: 'absolute',
+          left: SAFE.x,
+          top: SAFE.y,
+          opacity,
+          transform: rise,
+          fontFamily: FONTS.mono,
+          fontSize: 24,
+          textTransform: 'uppercase',
+          color: COLORS.soft,
+          textShadow: shadowOf('light'),
+        }}
+      >
+        {text}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// 2. TermCard: narration jo shabd samjha raha ho, left side, vertically centered.
+// 2 px x 120 px accent rule text se 24 px baayein (rule ka right edge = SAFE.x).
+export const TermCard: React.FC<{term: string; meaning: string; durSec?: number}> = ({
+  term,
+  meaning,
+  durSec = 4,
+}) => {
+  const {opacity, rise} = useCard(durSec);
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', left: SAFE.x - 2, top: '50%', opacity, transform: `translateY(-50%) ${rise}`}}>
+        <div style={{width: 2, height: 120, background: COLORS.accent}} />
+      </div>
+      <div
+        style={{
+          position: 'absolute',
+          left: SAFE.x + 24,
+          top: '50%',
+          opacity,
+          transform: `translateY(-50%) ${rise}`,
+          display: 'flex',
+          flexDirection: 'column',
+        }}
+      >
+        <div
+          style={{
+            fontFamily: FONTS.title,
+            fontSize: 64,
+            lineHeight: 1.1,
+            color: COLORS.white,
+            textShadow: shadowOf('light'),
+          }}
+        >
+          {term}
+        </div>
+        <div
+          style={{
+            marginTop: 16,
+            maxWidth: 560,
+            fontFamily: FONTS.body,
+            fontSize: 30,
+            lineHeight: 1.35,
+            color: COLORS.soft,
+            textShadow: shadowOf('light'),
+            display: '-webkit-box',
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: 'vertical',
+            overflow: 'hidden',
+          }}
+        >
+          {meaning}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// 3. DateLocation: date ki baseline bottom se 300 px upar, left x = SAFE.x.
+const DATE_FS = 72;
+const DATE_BASELINE_RATIO = 0.8; // 72 px line box ke top se baseline tak
+export const DateLocation: React.FC<{date: string; place?: string; durSec?: number}> = ({
+  date,
+  place,
+  durSec = 4,
+}) => {
+  const {opacity, rise} = useCard(durSec);
+  const top = VIDEO.height - 300 - Math.round(DATE_FS * DATE_BASELINE_RATIO);
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', left: SAFE.x, top, opacity, transform: rise}}>
+        <div
+          style={{
+            fontFamily: FONTS.numbers,
+            fontSize: DATE_FS,
+            lineHeight: `${DATE_FS}px`,
+            color: COLORS.white,
+            textShadow: shadowOf('light'),
+          }}
+        >
+          {date}
+        </div>
+        {place ? (
+          <div
+            style={{
+              marginTop: 8,
+              fontFamily: FONTS.body,
+              fontSize: 28,
+              lineHeight: 1.2,
+              color: COLORS.soft,
+              textShadow: shadowOf('light'),
+            }}
+          >
+            {place}
+          </div>
+        ) : null}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 type Demo = {id: string; el: React.ReactElement};
 
 const DEMOS: Demo[] = [
+  {id: 'sourcetag', el: <SourceTag text="SOURCE: NASA" durSec={5} />},
+  {
+    id: 'termcard',
+    el: <TermCard term="Primary mirror" meaning="Bada aaina, jo aane wali roshni jama karta hai" durSec={5} />,
+  },
+  {
+    id: 'datelocation',
+    el: <DateLocation date="24 April 1990" place="Low Earth orbit" durSec={5} />,
+  },
   {id: 'lowerthird', el: <LowerThird text="Voyager 1" sub="Interstellar space" durSec={5} />},
   {
     id: 'sidecallout',

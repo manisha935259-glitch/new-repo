@@ -59,6 +59,13 @@ def screen_text(o):
         return f"{p.get('prefix', '')}{value}{(' ' + unit) if unit else ''} — {label}"
     if kind == "chaptercard":
         return f"CHAPTER {p.get('number')}: {p.get('title', '')}"
+    if kind == "datelocation":
+        place = p.get("place")
+        return f"{p.get('date', '')}{(' — ' + place) if place else ''}"
+    if kind == "termcard":
+        return f"{p.get('term', '')} — {p.get('meaning', '')}"
+    if kind == "sourcetag":
+        return str(p.get("text", ""))
     if kind == "statcompare":
         a, b = p.get("a") or {}, p.get("b") or {}
         return f"{a.get('value')} {a.get('label', '')} / {b.get('value')} {b.get('label', '')}"

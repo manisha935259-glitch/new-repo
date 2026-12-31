@@ -32,6 +32,9 @@ import {
   SideCallout,
   StatCompare,
   TimelineTag,
+  SourceTag,
+  TermCard,
+  DateLocation,
 } from '../styles/text/TextStyles';
 import {ProgressRing, RouteDraw, TimelineBar, VList} from '../styles/sequences/SequenceStyles';
 import type {Shot, VideoSpec} from './types';
@@ -41,7 +44,19 @@ const DEFAULT_T = 0.8;
 // DESIGN.md Batch 1: camera 1.08 se zyada nahi, transition 0.5 s, ye types hi allowed.
 export const CAM_MAX_SCALE = 0.08;
 export const TRANS_SEC = 0.5;
-const ALLOWED_TRANSITIONS = ['cut', 'dissolve', 'dipBlack', 'push', 'zoomThrough', 'softWipe'];
+const TRANS_MAX: Record<string, number> = {
+  cut: 0,
+  dissolve: 0.5,
+  dipBlack: 0.5,
+  push: 0.5,
+  zoomThrough: 0.5,
+  softWipe: 0.5,
+  // Batch 2 (DESIGN.md §2)
+  matchDissolve: 0.8,
+  focusPull: 0.6,
+  lumaFade: 0.7,
+};
+const ALLOWED_TRANSITIONS = Object.keys(TRANS_MAX);
 
 // Ye overlays screen par apna accent element laate hain -> caption quiet ho jaata hai
 const ACCENT_OVERLAYS = new Set([
@@ -96,6 +111,9 @@ const OVERLAYS: Record<string, Entry> = {
   timelinetag: {c: TimelineTag, dur: true},
   kicker: {c: Kicker, dur: true},
   progressring: {c: ProgressRing, dur: true},
+  sourcetag: {c: SourceTag, dur: true},
+  termcard: {c: TermCard, dur: true},
+  datelocation: {c: DateLocation, dur: true},
   timelinebar: {c: TimelineBar, dur: false},
   vlist: {c: VList, dur: false},
   route: {c: RouteDraw, dur: false},
@@ -142,8 +160,9 @@ export const validateSpec = (spec: VideoSpec): string[] => {
     if (!ALLOWED_TRANSITIONS.includes(t.type)) {
       errs.push(`shot ${s.shot.id}: transition "${t.type}" allowed nahi (DESIGN.md)`);
     }
-    if (t.type !== 'cut' && (t.dur ?? TRANS_SEC) > TRANS_SEC + 1e-6) {
-      errs.push(`shot ${s.shot.id}: transition ${t.dur}s, max ${TRANS_SEC}s`);
+    const cap = TRANS_MAX[t.type];
+    if (cap !== undefined && t.type !== 'cut' && (t.dur ?? cap) > cap + 1e-6) {
+      errs.push(`shot ${s.shot.id}: transition ${t.dur}s, max ${cap}s`);
     }
     const m = s.shot.motion;
     if (m && m.type !== 'static' && m.type !== 'handheld' && m.type !== 'tilt3d') {
@@ -231,17 +250,21 @@ const Media: React.FC<{shot: Shot}> = ({shot}) => {
   if (f.startsWith('placeholder:')) {
     return <Placeholder n={Number(f.slice(12)) || 0} label={shot.id} />;
   }
+  // DESIGM.md Batch 2: caption/card subject ko na dhake — image ka crop upar shift.
+  const crop: React.CSSProperties =
+    shot.crop === undefined ? {} : {objectPosition: `50% ${Math.round(shot.crop * 100)}%`};
+  const style = {...cover, ...crop};
   if (/\.(mp4|mov|webm|m4v)$/i.test(f)) {
     return (
       <OffthreadVideo
         src={staticFile(f)}
         muted
         startFrom={sec(shot.startFrom ?? 0)}
-        style={cover}
+        style={style}
       />
     );
   }
-  return <Img src={staticFile(f)} style={cover} />;
+  return <Img src={staticFile(f)} style={style} />;
 };
 
 const withMotion = (shot: Shot, node: React.ReactNode): React.ReactNode => {
