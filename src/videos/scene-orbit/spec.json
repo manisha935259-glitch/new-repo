@@ -13,7 +13,7 @@
         "kind": "orbit",
         "background": "#05070D",
         "toneMapping": "ACESFilmic",
-        "exposure": 1.1,
+        "exposure": 1.15,
         "lights": [
           {
             "kind": "key",
@@ -79,7 +79,7 @@
           "inclination_deg": 28.5,
           "width": 3,
           "source": "NASA: altitude ~483 km (300 miles), inclination 28.5°, period ~95 min — https://science.nasa.gov/mission/hubble/overview/about-hubble/",
-          "opacity": 0.6
+          "opacity": 0.8
         },
         "marker": {
           "size": 0.1,
