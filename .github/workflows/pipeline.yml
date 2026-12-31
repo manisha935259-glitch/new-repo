@@ -57,6 +57,8 @@ jobs:
       VISION_MAX: "6"
       VISION_WAIT: "7"
       VISION_RETRY_DAYS: "3"
+      # word timing ke liye whisper model (small = theek, base = tez)
+      ALIGN_MODEL: ${{ vars.ALIGN_MODEL || 'small' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -74,7 +76,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg tesseract-ocr
-          pip install requests pillow pytesseract
+          pip install requests pillow pytesseract faster-whisper
           npm install
 
       - name: Kaun se video
@@ -129,13 +131,22 @@ jobs:
               fi
             fi
 
-            echo "--- director (saare beats)"
+            echo "--- word timing (faster-whisper: sirf time, wav wahi rehti hai)"
+            python pipeline/align.py "$ID"
+
+            echo "--- director (saare beats, asli word timing ke saath)"
             python pipeline/director/director.py "$ID" 0
+
+            echo "--- sync check (screen text vs awaaz)"
+            python pipeline/check_sync.py "$ID"
 
             echo "--- preview (scale $SCALE)"
             mkdir -p out
             npx remotion render src/index.ts "video-$ID" "out/video-$ID.mp4" \
               --scale="$SCALE" --concurrency=2
+
+            echo "--- sync check (render ki asli awaaz se)"
+            python pipeline/check_sync.py "$ID" --audio "out/video-$ID.mp4"
 
             echo "--- proof stills (report ke liye)"
             mkdir -p "reports/stills"
@@ -148,7 +159,21 @@ jobs:
                 echo "frame $F: fail" >> "reports/stills/$ID-stills.log"
               fi
             done
+            echo "--- proof: har chapter card aur har number ka still"
+            : > "reports/stills/$ID-proof.log"
+            python pipeline/proof_frames.py "$ID" > /tmp/$ID-proof.txt 2>/dev/null || true
+            while IFS="$(printf '\t')" read -r F NAME; do
+              case "$F" in ''|'#'*) continue ;; esac
+              if npx remotion still src/index.ts "video-$ID" \
+                   "reports/stills/$ID-$NAME.png" --frame="$F"; then
+                echo "$NAME (frame $F): ok" >> "reports/stills/$ID-proof.log"
+              else
+                echo "$NAME (frame $F): fail" >> "reports/stills/$ID-proof.log"
+              fi
+            done < /tmp/$ID-proof.txt
+
             python pipeline/report.py "$ID" "Preview: out/video-$ID.mp4 (scale $SCALE)"
+            python pipeline/check_sync.py "$ID" --append "reports/$ID.md" || true
           done
 
       - name: Preview file

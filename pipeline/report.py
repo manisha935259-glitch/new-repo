@@ -63,6 +63,7 @@ def build(video_id, run_note=""):
     spec = load(base / "spec.json", {})
     gate = load(base / "media_gate.json", {})
     timing = load(base / "voice_timing.json", [])
+    word_times = load(base / "word_times.json", {})
     voice_full = ROOT / "public/videos" / video_id / "voice/voice_full.wav"
 
     beats = script.get("beats", [])
@@ -84,6 +85,8 @@ def build(video_id, run_note=""):
     no_label = [o for o in (spec.get("overlays") or [])
                 if o.get("type") == "bignumber" and not (o.get("props") or {}).get("label")]
     no_media = [str(b.get("id")) for b in beats if str(b.get("id")) not in per_beat]
+    cards = [o for o in (spec.get("overlays") or []) if o.get("type") == "chaptercard"]
+    pause_sec = len(cards) * 2.5
 
     lines = [f"# {video_id}", ""]
     lines += ["## Summary", "",
@@ -97,6 +100,10 @@ def build(video_id, run_note=""):
               f"- Rejected files (never used): {len(rejects)}",
               f"- Captions: {len(cap_words)} words, script {len(script_words)} words, "
               f"mismatch {cap_mismatch}",
+              f"- Chapter card pauses: {len(cards)} × 2.5 sec = {pause_sec:.1f} sec chuppi "
+              f"(no speech, no caption)",
+              f"- Word timing: {word_times.get('matched', '?')}/{word_times.get('total', '?')} "
+              f"shabd whisper se aligned (model {word_times.get('model', '—')})",
               ""]
     if run_note:
         lines += [run_note, ""]
@@ -135,8 +142,9 @@ def build(video_id, run_note=""):
         problems.append("Bina label ka big number overlay mila")
     if cap_mismatch:
         problems.append(f"Caption script se {cap_mismatch} shabd alag")
-    if vsec and total and abs(vsec - total) > 0.5:
-        problems.append(f"Spec ({total:.2f}s) aur voice_full ({vsec:.2f}s) mein farak")
+    if vsec and total and abs(vsec + pause_sec - total) > 0.5:
+        problems.append(f"Spec ({total:.2f}s) aur voice_full + card chuppi "
+                        f"({vsec + pause_sec:.2f}s) mein farak")
     if gate.get("unchecked"):
         problems.append(f"{gate['unchecked']} files UNCHECKED (relevance PASS nahi hui)")
     lines += [f"- {p}" for p in problems] if problems else ["- Koi nahi."]

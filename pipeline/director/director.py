@@ -1,4 +1,11 @@
-"""Director v0: script + voice + media -> spec.json (bina Gemini, sirf rules)."""
+"""Director v1: script + voice + media -> spec.json.
+
+Ab teen cheezein asli hain:
+- Chapter card se pehle 2.5 sec ki chuppi (screen par card, koi awaaz/caption nahi).
+- Word timing word_times.json se (faster-whisper), andaza sirf fallback.
+- Overlay apne bole gaye shabd se 0-0.2 sec pehle aata hai, 3 sec se kam nahi.
+Voice wav ko chhua nahi jaata: render ke waqt hi tukdon mein tooti hai.
+"""
 import io
 import json
 import math
@@ -12,8 +19,15 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "pipeline"))
+from lib import text as T  # noqa: E402
+
 FADE = 0.5          # beat badalne par dissolve
 MAX_SHOT = 7.5      # isse lamba beat ho to do ya zyada shot
+CARD_PAUSE = 2.5    # chapter card ke liye chuppi
+LEAD = 0.15         # overlay apne shabd se itna pehle (0 se 0.2 ke beech)
+ONSCREEN = 4.0      # overlay kitni der dikhe
+MIN_ONSCREEN = 3.0  # kam se kam itni der
 BAD_TITLE = re.compile(r"\b(logo|insignia|emblem|mission patch|title card|bumper)\b", re.I)
 NOTES = []
 
@@ -52,113 +66,114 @@ def usable(item, skip, rejected_ids=(), rejected_titles=()):
         return False
 
 
-def clean(text):
-    return re.sub(r"[\[\]*]", "", text).strip()
-
-
-def words_for(text, start, dur):
-    """Word timing andaaza: lambe shabd ko zyada time."""
-    out, mode = [], None
-    for raw in text.split():
-        if "[" in raw:
-            mode = "name"
-        elif raw.lstrip("(\"'").startswith("*") and mode is None:
-            mode = "key"
-        word = clean(raw)
-        if word:
-            emphasis = mode or ("num" if any(c.isdigit() for c in word) else None)
-            weight = len(word) + 2 + (4 if word[-1] in ".?!" else 0)
-            out.append((word, emphasis, weight))
-        if (mode == "name" and "]" in raw) or (mode == "key" and raw.rstrip(".,?!:;\"')").endswith("*")):
-            mode = None
-    total = sum(w for _, _, w in out) or 1
-    result, t = [], start
-    for word, emphasis, weight in out:
-        step = dur * weight / total
-        item = {"text": word, "start": round(t, 3), "end": round(t + step, 3)}
-        if emphasis:
-            item["emphasis"] = emphasis
-        result.append(item)
-        t += step
-    return result
-
-
-def to_number(value):
-    m = re.search(r"-?\d[\d,]*(\.\d+)?", str(value))
-    if not m:
-        return None
-    n = float(m.group().replace(",", ""))
-    return int(n) if n.is_integer() else n
-
-
-def numbers_in(value):
-    """Data string se saare number (kram se)."""
-    out = []
-    for m in re.findall(r"-?\d[\d,]*(?:\.\d+)?", str(value)):
-        n = float(m.replace(",", ""))
-        out.append(int(n) if n.is_integer() else n)
+# ---------- timing ----------
+def load_voice_starts(base, lengths, total):
+    """voice_full.wav mein har beat kahan se shuru hota hai."""
+    path = base / "voice_timing.json"
+    if path.exists():
+        try:
+            data = json.loads(path.read_text("utf-8"))
+            if len(data) == len(lengths) and all("start" in d for d in data):
+                return [float(d["start"]) for d in data]
+        except ValueError:
+            pass
+    gap = max(0.0, (total - sum(lengths)) / max(len(lengths) - 1, 1))
+    out, t = [], 0.0
+    for length in lengths:
+        out.append(t)
+        t += length + gap
     return out
 
 
-def label_for(text, number):
-    """Beat ke apne vaakya se chhota label. Number text mein na ho to khali."""
-    tokens = clean(text).split()
-    idx = None
-    for i, t in enumerate(tokens):
-        core = re.sub(r"[^\d.]", "", t)
-        if not core:
+def load_word_times(base):
+    path = base / "word_times.json"
+    if not path.exists():
+        NOTES.append("word_times.json nahi mila: timing andaza hai (align.py chalao)")
+        return {}
+    try:
+        data = json.loads(path.read_text("utf-8"))
+    except ValueError:
+        NOTES.append("word_times.json kharab hai: timing andaza hai")
+        return {}
+    if data.get("total") and data.get("matched") is not None:
+        NOTES.append(f"word timing: {data['matched']}/{data['total']} shabd whisper se aligned")
+    return {str(b["id"]): b for b in data.get("beats", [])}
+
+
+def beat_words(beat, length, aligned):
+    """Beat ke shabd: whisper ka waqt, script ka text. Na mile to andaza."""
+    toks = T.tokens(beat.get("text", ""))
+    words = []
+    if aligned and len(aligned.get("words") or []) == len(toks):
+        for (word, emph), w in zip(toks, aligned["words"]):
+            words.append({"text": word, "emphasis": emph, "start": float(w["start"]),
+                          "end": float(w["end"]), "aligned": bool(w.get("aligned"))})
+        return words
+    for w in T.estimate_times(toks, length):
+        words.append({"text": w["text"], "emphasis": w.get("emphasis"),
+                      "start": w["start"], "end": w["end"], "aligned": False})
+    return words
+
+
+def spoken_index(words, number):
+    for i, w in enumerate(words):
+        if T.same(T.word_number(w["text"]), number):
+            return i
+    return None
+
+
+def anchor_index(words, screen_text):
+    """Screen text ka pehla aisa shabd jo beat mein bola gaya ho."""
+    for tok in T.tokens(screen_text):
+        key = T.norm_word(tok[0])
+        if len(key) < 3:
             continue
-        try:
-            if abs(float(core) - float(number)) < 1e-9:
-                idx = i
-                break
-        except ValueError:
-            continue
-    if idx is None:
-        return ""
-    window = tokens[max(0, idx - 2):idx + 5]
-    label = " ".join(window).strip(" ,.;:?!()\"'*")
-    words = [w for w in label.split() if w]
-    return " ".join(words[:7])
+        for i, w in enumerate(words):
+            if T.norm_word(w["text"]) == key:
+                return i
+    return None
 
 
-def decimals(*nums):
-    return 0 if all(isinstance(n, int) for n in nums) else 1
+def sync_window(words, index, out_start, end):
+    """Shabd se LEAD pehle se shuru, kam se kam MIN_ONSCREEN der."""
+    word = words[index]
+    t_from = max(out_start, out_start + word["start"] - LEAD)
+    t_to = min(end, t_from + ONSCREEN)
+    if t_to - t_from < MIN_ONSCREEN:
+        t_to = min(end, t_from + MIN_ONSCREEN)
+    if t_to - t_from < MIN_ONSCREEN:
+        t_from = max(out_start, t_to - MIN_ONSCREEN)
+    return round(t_from, 2), round(t_to, 2)
 
 
-def overlay_for(show, beat_text=""):
-    """show.type ke hisaab se style; data samajh na aaye to None.
-
-    Big number ka rule: label script ke apne vaakya se aana chahiye.
-    Label na mile to number overlay nahi banta.
-    """
-    kind, data = show.get("type"), show.get("data")
+def number_in_show(show):
+    data = show.get("data")
     d = data if isinstance(data, dict) else {}
-    if kind == "number":
-        raw = d.get("value") if (d and "value" in d) else data
-        for n in numbers_in(raw):
-            label = d.get("label") or label_for(beat_text, n)
-            if not label:
-                continue
-            return "bignumber", {"value": n, "decimals": decimals(n), "prefix": d.get("prefix", ""),
-                                 "unit": d.get("unit", ""), "label": label}
+    raw = d.get("value") if (d and "value" in d) else data
+    return raw, T.numbers_in(raw)
+
+
+def clause_for(raw, number):
+    """Data ke jis hisse mein number hai wahi label ka source hai."""
+    for clause in re.split(r"[|;]", str(raw)):
+        if any(T.same(x, number) for x in T.numbers_in(clause)):
+            return clause
+    return str(raw)
+
+
+def find_number(beat_i, number, words_by_beat, starts, chapters, count):
+    """Pehle isi beat mein, phir isi chapter ke doosre beat mein bola gaya number."""
+    idx = spoken_index(words_by_beat[beat_i], number)
+    if idx is not None:
+        return beat_i, idx
+    if not re.fullmatch(r"c\d+", chapters[beat_i] or ""):
         return None
-    if kind == "scale":
-        a, b = d.get("a"), d.get("b")
-        if not (isinstance(a, dict) and isinstance(b, dict)):
-            return None
-        na, nb = to_number(a.get("value")), to_number(b.get("value"))
-        if na is None or nb is None:
-            return None
-        return "statcompare", {"a": {"value": na, "label": a.get("label", "")},
-                               "b": {"value": nb, "label": b.get("label", "")},
-                               "decimals": decimals(na, nb), "unit": d.get("unit", "")}
-    if kind == "text":
-        if d.get("date"):
-            return "datestamp", {"text": str(d["date"])}
-        text = d.get("text") or d.get("title") or d.get("label") or (data if isinstance(data, str) else "")
-        if text:
-            return "kicker", {"text": clean(str(text))}
+    for j in range(count):
+        if j == beat_i or chapters[j] != chapters[beat_i]:
+            continue
+        idx = spoken_index(words_by_beat[j], number)
+        if idx is not None:
+            return j, idx
     return None
 
 
@@ -202,6 +217,7 @@ def main(video_id, limit=0):
     lengths = [wav_sec(p) for p in wavs]
     total = wav_sec(full)
     gap = max(0.0, (total - sum(lengths)) / max(len(beats) - 1, 1))
+    src_starts = load_voice_starts(base, lengths, total)
 
     skip_file = base / "skip.txt"
     skip = set(skip_file.read_text("utf-8").split()) if skip_file.exists() else set()
@@ -224,11 +240,19 @@ def main(video_id, limit=0):
 
     count = min(limit, len(beats)) if limit > 0 else len(beats)
     chapters = [b.get("chapter", "") for b in beats]
-    starts, t = [], 0.0
-    for length in lengths:
+
+    # Chapter card ka waqt: card se pehle 2.5 sec chuppi, phir beat.
+    cards, starts, seen_chapters, t = [], [], set(), 0.0
+    for i, length in enumerate(lengths):
+        chapter = chapters[i]
+        m = re.fullmatch(r"c(\d+)", chapter)
+        if m and chapter not in seen_chapters:
+            seen_chapters.add(chapter)
+            cards.append({"i": i, "at": round(t, 3), "num": int(m.group(1))})
+            t += CARD_PAUSE
         starts.append(t)
-        t += length + gap
-    end = total if count == len(beats) else starts[count]
+        t += length + (gap if i + 1 < len(lengths) else 0)
+    end = t
 
     def stop_at(i):
         return starts[i + 1] if i + 1 < count else end
@@ -264,31 +288,102 @@ def main(video_id, limit=0):
         for j in range(n):
             cuts.append((run["i"], run["s"] + span * j / n, j == 0))
 
-    overlays, words, segments, seen_chapters = [], [], [], set()
+    timing = load_word_times(base)
+    words_by_beat = []
+    for i, beat in enumerate(beats[:count]):
+        words_by_beat.append(beat_words(beat, lengths[i], timing.get(str(beat["id"]))))
+
+    overlays, words, segments = [], [], []
+    # 1) Chapter cards apni chuppi ke andar
+    roadmap = script.get("roadmap", [])
+    for card in cards:
+        if card["i"] >= count or card["num"] > len(roadmap):
+            continue
+        overlays.append({"t_from": round(card["at"], 2),
+                         "t_to": round(card["at"] + CARD_PAUSE, 2),
+                         "type": "chaptercard",
+                         "props": {"number": card["num"], "title": roadmap[card["num"] - 1]},
+                         "sync": {"pause": True, "beat": beats[card["i"]]["id"]}})
+
+    # 2) Captions + overlays
     for i, beat in enumerate(beats[:count]):
         s, length = starts[i], lengths[i]
-        words += words_for(beat["text"], s, length)
+        words += [{"text": w["text"], "start": round(s + w["start"], 3),
+                   "end": round(s + w["end"], 3), **({"emphasis": w["emphasis"]} if w["emphasis"] else {})}
+                  for w in words_by_beat[i]]
         segments.append([round(s, 2), round(s + length, 2)])
 
-        chapter, offset = chapters[i], 0.3
-        m = re.fullmatch(r"c(\d+)", chapter)
-        if m and chapter not in seen_chapters:
-            seen_chapters.add(chapter)
-            num = int(m.group(1))
-            roadmap = script.get("roadmap", [])
-            if num <= len(roadmap):
-                overlays.append({"t_from": round(s + 0.2, 2), "t_to": round(s + min(2.8, length), 2),
-                                 "type": "chaptercard", "props": {"number": num, "title": roadmap[num - 1]}})
-                offset = 3.0
         show = beat.get("show") or {}
-        found = overlay_for(show, beat.get("text", ""))
-        if found and length > offset + 1.5:
-            overlays.append({"t_from": round(s + offset, 2), "t_to": round(s + min(offset + 4, length), 2),
-                             "type": found[0], "props": found[1]})
-        elif show.get("type") in ("diagram", "model3d"):
-            NOTES.append(f"Beat {beat['id']}: {show['type']} baad mein ({show.get('scene', '')})")
-        elif show.get("type") in ("number", "scale", "text"):
-            NOTES.append(f"Beat {beat['id']}: overlay nahi laga, data = {json.dumps(show.get('data'))[:120]}")
+        kind = show.get("type")
+        found = None
+        if kind == "number":
+            raw, nums = number_in_show(show)
+            for n in nums:
+                hit = find_number(i, n, words_by_beat, starts, chapters, count)
+                if not hit:
+                    NOTES.append(f"Beat {beats[i]['id']}: number {n} beat/ chapter mein "
+                                 f"kahin bola nahi gaya, overlay nahi bana")
+                    continue
+                j, idx = hit
+                d = show.get("data") if isinstance(show.get("data"), dict) else {}
+                label = ""
+                if j == i:
+                    label = T.label_from_clause(clause_for(raw, n), n)
+                label = label or T.label_from_text(beats[j].get("text", ""), n)
+                if not label:
+                    NOTES.append(f"Beat {beats[i]['id']}: number {n} ka label nahi mila")
+                    continue
+                if T.label_has_number(label, n):
+                    NOTES.append(f"Beat {beats[i]['id']}: label mein number dohra raha tha: {label}")
+                    label = T.label_from_clause(label, n) or label
+                t_from, t_to = sync_window(words_by_beat[j], idx, starts[j], end)
+                w = words_by_beat[j][idx]
+                overlays.append({"t_from": t_from, "t_to": t_to, "type": "bignumber",
+                                 "props": {"value": n, "decimals": T.decimals(n),
+                                           "prefix": (d.get("prefix", "") if j == i else ""),
+                                           "unit": (d.get("unit", "") if j == i else ""),
+                                           "label": label},
+                                 "sync": {"beat": beats[j]["id"], "word": w["text"],
+                                          "spoken": round(starts[j] + w["start"], 3),
+                                          "source": "whisper" if w["aligned"] else "interp"}})
+                if j != i:
+                    NOTES.append(f"Beat {beats[i]['id']}: number {n} beat {beats[j]['id']} mein bola "
+                                 f"gaya, overlay wahin laga")
+                found = "bignumber"
+        elif kind == "scale" or (kind == "text" and isinstance(show.get("data"), dict)
+                                 and show["data"].get("date")):
+            f = overlay_simple(show)
+            if f:
+                idx = anchor_index(words_by_beat[i], str(f[1].get("text", "")))
+                if idx is None:
+                    idx = 0
+                found = f[0]
+                t_from, t_to = sync_window(words_by_beat[i], idx, s, end)
+                w = words_by_beat[i][idx]
+                overlays.append({"t_from": t_from, "t_to": t_to, "type": found, "props": f[1],
+                                 "sync": {"beat": beat["id"], "word": w["text"],
+                                          "spoken": round(s + w["start"], 3),
+                                          "source": "whisper" if w["aligned"] else "interp"}})
+        elif kind == "text":
+            text = show.get("data") or show.get("title") or ""
+            text = T.clean(str(text))
+            if text:
+                idx = anchor_index(words_by_beat[i], text)
+                if idx is None:
+                    idx = 0
+                found = "kicker"
+                t_from, t_to = sync_window(words_by_beat[i], idx, s, end)
+                w = words_by_beat[i][idx]
+                overlays.append({"t_from": t_from, "t_to": t_to, "type": "kicker",
+                                 "props": {"text": text},
+                                 "sync": {"beat": beat["id"], "word": w["text"],
+                                          "spoken": round(s + w["start"], 3),
+                                          "source": "whisper" if w["aligned"] else "interp"}})
+        elif kind in ("diagram", "model3d"):
+            NOTES.append(f"Beat {beat['id']}: {kind} baad mein ({show.get('scene', '')})")
+        if not found and kind in ("number", "scale", "text"):
+            NOTES.append(f"Beat {beat['id']}: overlay nahi laga, data = "
+                         f"{json.dumps(show.get('data'))[:120]}")
 
     shots, used, last = [], {}, None
     motions = [{"type": "pushin"}, {"type": "pan", "dir": "left"}, {"type": "pullout"}, {"type": "pan", "dir": "right"}]
@@ -308,7 +403,8 @@ def main(video_id, limit=0):
         shots.append(shot)
 
     audio = {"voice": f"videos/{video_id}/voice/voice_full.wav", "voiceVolume": 1,
-             "fadeIn": 0.3, "fadeOut": 1.5}
+             "fadeIn": 0.3, "fadeOut": 1.5,
+             "voiceParts": voice_parts(cards, starts, src_starts, total, count)}
     for name in ("music.mp3", "music.wav"):
         if (ROOT / "public/audio" / name).exists():
             audio.update({"music": f"audio/{name}", "musicVolume": 0.25,
@@ -327,11 +423,50 @@ def main(video_id, limit=0):
     repeats = sum(v - 1 for v in used.values())
     empty = sum(s["file"].startswith("placeholder") for s in shots)
     report = [f"Beats {count}/{len(beats)} | {end:.1f} sec | {len(shots)} shots | repeat {repeats} | "
-              f"khali {empty} | overlays {len(overlays)} | music {'haan' if 'music' in audio else 'nahi'}"] + NOTES
+              f"khali {empty} | overlays {len(overlays)} | cards {len(cards)} | "
+              f"voice parts {len(audio['voiceParts'])} | music {'haan' if 'music' in audio else 'nahi'}"] + NOTES
     print("\n".join(report))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write("\n\n".join(report) + "\n")
+
+
+def voice_parts(cards, starts, src_starts, total, count):
+    """voice_full.wav ke tukde: har card ki chuppi par audio rukta hai.
+
+    File ko chheda nahi jaata - render ke waqt `start` se `dur` tak bajti hai.
+    """
+    split_at = {c["i"] for c in cards if c["i"] < count}
+    parts, cur = [], None
+    for i in range(min(count, len(starts))):
+        if cur is None:
+            cur = {"at": round(starts[i], 3), "start": round(src_starts[i], 3)}
+        elif i in split_at:
+            cur["dur"] = round(src_starts[i] - cur["start"], 3)
+            parts.append(cur)
+            cur = {"at": round(starts[i], 3), "start": round(src_starts[i], 3)}
+    cur["dur"] = round(total - cur["start"], 3)
+    parts.append(cur)
+    return parts
+
+
+def overlay_simple(show):
+    """scale / datestamp jaisa overlay (number wale se alag, label ki zaroorat nahi)."""
+    kind, data = show.get("type"), show.get("data")
+    d = data if isinstance(data, dict) else {}
+    if kind == "scale":
+        a, b = d.get("a"), d.get("b")
+        if not (isinstance(a, dict) and isinstance(b, dict)):
+            return None
+        na, nb = T.numeric_core(a.get("value")), T.numeric_core(b.get("value"))
+        if na is None or nb is None:
+            return None
+        return "statcompare", {"a": {"value": na, "label": a.get("label", "")},
+                               "b": {"value": nb, "label": b.get("label", "")},
+                               "decimals": T.decimals(na, nb), "unit": d.get("unit", "")}
+    if kind == "text" and d.get("date"):
+        return "datestamp", {"text": str(d["date"])}
+    return None
 
 
 if __name__ == "__main__":

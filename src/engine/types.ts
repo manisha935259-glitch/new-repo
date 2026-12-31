@@ -56,6 +56,9 @@ export type SfxCue = {at: number; file: string; volume?: number};
 export type AudioSpec = {
   voice?: string;
   voiceVolume?: number; // default 1
+  // Voice file ke tukde: chapter card ki chuppi par audio rukta hai.
+  // File badalti nahi, render ke waqt `start` se `dur` tak bajti hai, `at` par.
+  voiceParts?: {at: number; start: number; dur: number}[];
   music?: string;
   musicVolume?: number; // base volume, default 0.25
   fadeIn?: number; // music fade-in (seconds)
