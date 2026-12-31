@@ -2,6 +2,6 @@ design_lint: src/videos/design-demo/spec.json
   .. video 26.00s, 13 shots
   .. longest shot 2.40s
   .. transitions: cut 67%, dissolve 17%, dipBlack 8%, special 1
-  .. captions: 11 groups
+  .. captions: 8 groups
 
 DESIGN PASS (0 warn)
