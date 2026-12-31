@@ -4,8 +4,8 @@
 
 - Date: 2026-12-31
 - Beats in script.json: 15
-- Shots in spec.json: 32
-- Duration (spec, Engine layout): 180.60 sec
+- Shots in spec.json: 31
+- Duration (spec, Engine layout): 180.57 sec
 - voice_full.wav: 173.03 sec
 - Media files in index: 31 (PASS 0, UNCHECKED 31)
 - Rejected files (never used): 67
@@ -127,7 +127,6 @@ Source URL har file ke liye `src/videos/hubble-telescope/media_index.json` mein 
 
 ## Problems
 
-- Repeat hui media: videos/hubble-telescope/media/b15_1.jpg
 - 31 files UNCHECKED (relevance PASS nahi hui)
 
 Voice timing entries: 15 (estimated: 15)
@@ -135,7 +134,7 @@ Voice timing entries: 15 (estimated: 15)
 
 # Screen text vs awaaz — `hubble-telescope`
 
-Video 180.60 s · overlays 8 · **PASS**
+Video 180.57 s · overlays 8 · **PASS**
 
 | # | overlay | screen text | appear (s) | spoken (s) | diff (s) | on screen (s) | source | verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -147,3 +146,11 @@ Video 180.60 s · overlays 8 · **PASS**
 | 6 | bignumber | 5 — SPACEWALKS | 137.99 | 138.14 | 0.15 | 4.00 | whisper | OK |
 | 7 | bignumber | 1.7 — MILLION OBSERVATIONS | 151.75 | 151.90 | 0.15 | 4.00 | whisper | OK |
 | 8 | bignumber | 13 — BILLION SAAL PURANI ROSHNI | 161.98 | 162.13 | 0.15 | 4.00 | whisper | OK |
+
+## Chapter card ki chuppi (render ki awaaz se naapa)
+
+| card | chuppi (s) | awaaz level | limit | bolne ka level | 0.1s profile |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 29.92-32.42 | 43 | 383 | 3191 | 43 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
+| 2 | 65.77-68.27 | 0 | 383 | 3191 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
+| 3 | 105.19-107.69 | 28 | 383 | 3191 | 28 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |

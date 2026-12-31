@@ -182,7 +182,7 @@
   },
   {
    "id": "s17",
-   "dur": 5.093,
+   "dur": 6.39,
    "file": "videos/hubble-telescope/media/b9_1.jpg",
    "credit": "Image: NASA/JSC",
    "motion": {
@@ -195,7 +195,7 @@
   },
   {
    "id": "s18",
-   "dur": 5.093,
+   "dur": 6.89,
    "file": "videos/hubble-telescope/media/b9_2.jpg",
    "credit": "Image: NASA/JSC",
    "motion": {
@@ -205,21 +205,34 @@
   },
   {
    "id": "s19",
-   "dur": 5.593,
+   "dur": 6.915,
    "file": "videos/hubble-telescope/media/b10_2.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
     "type": "pullout"
+   },
+   "transition": {
+    "type": "dissolve",
+    "dur": 0.5
    }
   },
   {
    "id": "s20",
-   "dur": 5.665,
+   "dur": 7.415,
    "file": "videos/hubble-telescope/media/b10_1.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
     "type": "pan",
     "dir": "right"
+   }
+  },
+  {
+   "id": "s21",
+   "dur": 5.81,
+   "file": "videos/hubble-telescope/media/b11_1.jpg",
+   "credit": "Image: NASA/GSFC",
+   "motion": {
+    "type": "pushin"
    },
    "transition": {
     "type": "dissolve",
@@ -227,35 +240,26 @@
    }
   },
   {
-   "id": "s21",
-   "dur": 6.165,
-   "file": "videos/hubble-telescope/media/b11_1.jpg",
-   "credit": "Image: NASA/GSFC",
-   "motion": {
-    "type": "pushin"
-   }
-  },
-  {
    "id": "s22",
-   "dur": 5.81,
+   "dur": 6.31,
    "file": "videos/hubble-telescope/media/b11_2.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
     "type": "pan",
     "dir": "left"
-   },
-   "transition": {
-    "type": "dissolve",
-    "dur": 0.5
    }
   },
   {
    "id": "s23",
-   "dur": 6.31,
+   "dur": 4.927,
    "file": "videos/hubble-telescope/media/b12_1.jpg",
    "credit": "Image: NASA/JSC",
    "motion": {
     "type": "pullout"
+   },
+   "transition": {
+    "type": "dissolve",
+    "dur": 0.5
    }
   },
   {
@@ -266,15 +270,11 @@
    "motion": {
     "type": "pan",
     "dir": "right"
-   },
-   "transition": {
-    "type": "dissolve",
-    "dur": 0.5
    }
   },
   {
    "id": "s25",
-   "dur": 4.927,
+   "dur": 5.427,
    "file": "videos/hubble-telescope/media/b12_3.jpg",
    "credit": "Image: NASA/JSC",
    "motion": {
@@ -283,21 +283,12 @@
   },
   {
    "id": "s26",
-   "dur": 5.427,
+   "dur": 6.165,
    "file": "videos/hubble-telescope/media/b13_1.jpg",
    "credit": "Image: NASA/JPL/California Institute of Technology",
    "motion": {
     "type": "pan",
     "dir": "left"
-   }
-  },
-  {
-   "id": "s27",
-   "dur": 6.165,
-   "file": "videos/hubble-telescope/media/b13_2.jpg",
-   "credit": "Image: NASA/ESA/Pontificia Universidad Cat&oacute;lica de Chile",
-   "motion": {
-    "type": "pullout"
    },
    "transition": {
     "type": "dissolve",
@@ -305,22 +296,22 @@
    }
   },
   {
-   "id": "s28",
+   "id": "s27",
    "dur": 6.665,
+   "file": "videos/hubble-telescope/media/b13_2.jpg",
+   "credit": "Image: NASA/ESA/Pontificia Universidad Cat&oacute;lica de Chile",
+   "motion": {
+    "type": "pullout"
+   }
+  },
+  {
+   "id": "s28",
+   "dur": 5.63,
    "file": "videos/hubble-telescope/media/b14_1.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
     "type": "pan",
     "dir": "right"
-   }
-  },
-  {
-   "id": "s29",
-   "dur": 5.63,
-   "file": "videos/hubble-telescope/media/b14_2.jpg",
-   "credit": "Image: NASA/GSFC",
-   "motion": {
-    "type": "pushin"
    },
    "transition": {
     "type": "dissolve",
@@ -328,13 +319,26 @@
    }
   },
   {
-   "id": "s30",
+   "id": "s29",
    "dur": 6.13,
+   "file": "videos/hubble-telescope/media/b14_2.jpg",
+   "credit": "Image: NASA/GSFC",
+   "motion": {
+    "type": "pushin"
+   }
+  },
+  {
+   "id": "s30",
+   "dur": 5.76,
    "file": "videos/hubble-telescope/media/b15_1.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
     "type": "pan",
     "dir": "left"
+   },
+   "transition": {
+    "type": "dissolve",
+    "dur": 0.5
    }
   },
   {
@@ -344,20 +348,6 @@
    "credit": "Image: NASA",
    "motion": {
     "type": "pullout"
-   },
-   "transition": {
-    "type": "dissolve",
-    "dur": 0.5
-   }
-  },
-  {
-   "id": "s32",
-   "dur": 5.76,
-   "file": "videos/hubble-telescope/media/b15_1.jpg",
-   "credit": "Image: NASA/GSFC",
-   "motion": {
-    "type": "pan",
-    "dir": "right"
    }
   }
  ],
