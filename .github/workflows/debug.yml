@@ -1,0 +1,59 @@
+name: Debug (temporary)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg tesseract-ocr
+          pip install requests pillow pytesseract faster-whisper
+          npm install
+
+      - name: Probe (continue on error)
+        continue-on-error: true
+        run: |
+          mkdir -p reports
+          {
+          set -x
+          ID=hubble-telescope
+          python -c "import faster_whisper, sys; print('fw', faster_whisper.__version__, sys.version)"
+          python pipeline/script/check_script.py "$ID"
+          echo "check_script exit=$?"
+          python pipeline/media/needs_media.py "$ID"; echo "needs_media exit=$?"
+          python pipeline/align.py "$ID"; echo "align exit=$?"
+          python pipeline/director/director.py "$ID" 0; echo "director exit=$?"
+          python pipeline/check_sync.py "$ID"; echo "check_sync exit=$?"
+          } 2>&1 | tee reports/ci.log
+
+      - name: Commit log
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ls -la reports/ | head -20
+          git add -A reports src/videos
+          git status --short | head -20
+          git diff --cached --quiet || git commit -m "debug: ci.log"
+          git pull --rebase
+          git push
