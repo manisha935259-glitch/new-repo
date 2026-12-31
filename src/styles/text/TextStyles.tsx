@@ -204,26 +204,12 @@ export const BigNumber: React.FC<
           transform: 'translateY(-50%)',
           display: 'flex',
           flexDirection: 'column',
-          gap: 10,
+          gap: 14,
           opacity: life * rise,
           ...edge(side),
           ...align(side),
         }}
       >
-        {label ? (
-          <div
-            style={{
-              fontFamily: FONTS.mono,
-              fontSize: 24,
-              letterSpacing: 6,
-              textTransform: 'uppercase',
-              color: pal.accent,
-              textShadow: shadowOf(tone),
-            }}
-          >
-            {label}
-          </div>
-        ) : null}
         <div
           style={{
             display: 'flex',
@@ -242,6 +228,24 @@ export const BigNumber: React.FC<
           </span>
           {unit ? <span style={{fontSize: 56, color: pal.accent}}>{unit}</span> : null}
         </div>
+        {label ? (
+          // Label number ke NEECHE, chhota, bada (42px @1080p) aur number dohraye bina
+          <div
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: 42,
+              lineHeight: 1.25,
+              letterSpacing: 3,
+              textTransform: 'uppercase',
+              color: pal.accent,
+              textShadow: shadowOf(tone),
+              maxWidth: 900,
+              opacity: rise,
+            }}
+          >
+            {label}
+          </div>
+        ) : null}
       </div>
     </AbsoluteFill>
   );

@@ -108,6 +108,17 @@ export const validateSpec = (spec: VideoSpec): string[] => {
   (spec.overlays ?? []).forEach((o, i) => {
     if (o.t_to <= o.t_from) errs.push(`overlay ${i}: t_to, t_from se bada hona chahiye`);
     if (!resolveOverlay(spec, o.type)) errs.push(`overlay ${i}: style "${o.type}" nahi mila`);
+    if (o.type === 'bignumber' && !(o.props as {label?: string})?.label) {
+      errs.push(`overlay ${i}: bignumber ka label nahi hai`);
+    }
+  });
+  const parts = spec.audio?.voiceParts ?? [];
+  parts.forEach((p, i) => {
+    if (p.dur <= 0) errs.push(`voice part ${i}: dur 0 hai`);
+    const prev = parts[i - 1];
+    if (prev && p.at < prev.at + prev.dur - 0.002) {
+      errs.push(`voice part ${i}: pichle tukde se takra raha hai`);
+    }
   });
   return errs;
 };
@@ -292,6 +303,8 @@ export const VideoComposition: React.FC<{spec: VideoSpec}> = ({spec}) => {
     ? Math.max(0, (VIDEO.height - VIDEO.width / look.letterbox) / 2)
     : 0;
   const Cap = spec.captions ? CAPTIONS[spec.captions.style] : null;
+  const voice = spec.audio?.voice;
+  const parts = spec.audio?.voiceParts ?? [];
   const chapterWindows = (spec.overlays ?? [])
     .filter((o) => o.type === 'chaptercard')
     .map((o) => [sec(o.t_from), sec(o.t_to)] as [number, number]);
@@ -363,7 +376,22 @@ export const VideoComposition: React.FC<{spec: VideoSpec}> = ({spec}) => {
         ) : null}
       </div>
 
-      {spec.audio?.voice ? <Audio src={staticFile(spec.audio.voice)} /> : null}
+      {voice ? (
+        parts.length ? (
+          // Chapter card ki chuppi: ek hi file, render ke waqt tukdon mein
+          parts.map((part, i) => (
+            <Sequence
+              key={`voice-${i}`}
+              from={sec(part.at)}
+              durationInFrames={Math.max(1, sec(part.dur))}
+            >
+              <Audio src={staticFile(voice)} startFrom={sec(part.start)} endAt={sec(part.start + part.dur)} />
+            </Sequence>
+          ))
+        ) : (
+          <Audio src={staticFile(voice)} />
+        )
+      ) : null}
       {spec.audio?.music ? (
         <Audio src={staticFile(spec.audio.music)} volume={spec.audio.musicVolume ?? 0.2} loop />
       ) : null}
