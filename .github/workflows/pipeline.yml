@@ -103,6 +103,9 @@ jobs:
         if: steps.ids.outputs.ids != ''
         run: |
           set -e
+          mkdir -p reports
+          exec > >(tee -a reports/ci.log) 2>&1
+          python -c "import faster_whisper, sys; print('faster-whisper', faster_whisper.__version__, sys.version.split()[0])" || true
           SCALE=0.5
           [ "$RESOLUTION" = "final1080" ] && SCALE=1
           for ID in ${{ steps.ids.outputs.ids }}; do
