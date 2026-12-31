@@ -1,7 +1,13 @@
 design_lint: src/videos/scene-lightpath/spec.json
-  .. video 12.13s, 1 shots
-  .. longest shot 12.13s
+  .. video 12.40s, 1 shots
+  .. longest shot 12.40s
   .. captions: 4 groups
-  .. scene lightpath: 3 labels, holes 0.61 m, 4 ray steps
+  .. subject 'exterior': width 70.1–70.1%, bottom max 722px
+  .. subject 'cutaway': width 68.6–71.3%, bottom max 782px
+  .. scene lightpath: 3 labels, wall 0.12 m, hole 0.61 m, 2 rays x 4 legs
+  .. model: model.glb (NASA)
+  !! scene lightpath label 'instruments': subject ke upar (jaan-boojh kar — dark interior / night side, leader se subject par point karta hai)
+  !! scene lightpath label 'primary': subject ke upar (jaan-boojh kar — dark interior / night side, leader se subject par point karta hai)
+  !! scene lightpath label 'secondary': subject ke upar (jaan-boojh kar — dark interior / night side, leader se subject par point karta hai)
 
-DESIGN PASS (0 warn)
+DESIGN PASS (3 warn)

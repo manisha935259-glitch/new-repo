@@ -1,6 +1,9 @@
 design_lint: src/videos/scene-orbit/spec.json
-  .. video 10.17s, 1 shots
-  .. longest shot 10.17s
+  .. video 10.43s, 1 shots
+  .. longest shot 10.43s
   .. captions: 4 groups
+  .. subject 'earth': width 72.3–74.3%, bottom max 781px
+  .. model: model.glb (NASA)
+  !! scene orbit label 'orbit-period': subject ke upar (jaan-boojh kar — dark interior / night side, leader se subject par point karta hai)
 
-DESIGN PASS (0 warn)
+DESIGN PASS (1 warn)
