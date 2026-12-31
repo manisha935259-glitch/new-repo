@@ -1,0 +1,8 @@
+design_lint: src/videos/hubble-telescope/spec.json
+  .. video 180.53s, 33 shots
+  .. longest shot 6.90s
+  .. transitions: cut 69%, dissolve 19%, dipBlack 9%, special 1
+  .. captions: 88 groups
+  !! 11 highlight strip honge (max 2/sentence)
+
+DESIGN PASS (1 warn)
