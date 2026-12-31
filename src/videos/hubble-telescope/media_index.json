@@ -100,27 +100,6 @@
     "md5": "0e7bdaa117e4d94174a86823784aa283"
   },
   {
-    "beat_id": 3,
-    "file": "videos/hubble-telescope/media/b3_1.mp4",
-    "kind": "video",
-    "title": "nebula, star, constellation, cosmos, space, fantasy, astronomy, galaxy, purple, pink, cloud, celestial, universe, cosmic, night, ethereal, mystical, planet, colorful, deep-space",
-    "credit": "Video: Pixabay/Mikkehouse",
-    "width": 1920,
-    "height": 1080,
-    "source": "pixabay",
-    "source_id": "video-25168",
-    "url": "https://pixabay.com/videos/id-25168/",
-    "license": "Pixabay Content License",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision HTTP 429"
-    },
-    "md5": "027d07e88133ee9da5d006f7f7d73b75",
-    "duration": 35.05
-  },
-  {
     "beat_id": 4,
     "file": "videos/hubble-telescope/media/b4_1.mp4",
     "kind": "video",
@@ -161,48 +140,6 @@
     },
     "md5": "42d76bebdf21a09e082f7f7c44e49302",
     "duration": 14.59
-  },
-  {
-    "beat_id": 5,
-    "file": "videos/hubble-telescope/media/b5_1.mp4",
-    "kind": "video",
-    "title": "Earth, planet, globe, world, space, rotation, celestial-body, atmosphere, cloud-cover, ocean, continent, blue-planet, Earth-from-space, black-background, astronomy, cosmos, universe, spherical, science, planetary-motion",
-    "credit": "Video: Pixabay/CreatorForgeLab",
-    "width": 1920,
-    "height": 1080,
-    "source": "pixabay",
-    "source_id": "video-131857",
-    "url": "https://pixabay.com/videos/id-131857/",
-    "license": "Pixabay Content License",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision budget khatam (8)"
-    },
-    "md5": "a55fb61e1c0934862735786ce3a2b69d",
-    "duration": 20.0
-  },
-  {
-    "beat_id": 5,
-    "file": "videos/hubble-telescope/media/b5_2.mp4",
-    "kind": "video",
-    "title": "aurora, borealis, northern, lights, sky, night, stars, celestial, nature, glow, green, atmospheric, phenomenon, earth, celestial, motion, astronomy, beautiful, scene, cosmic",
-    "credit": "Video: Pixabay/6696758",
-    "width": 1920,
-    "height": 1080,
-    "source": "pixabay",
-    "source_id": "video-90877",
-    "url": "https://pixabay.com/videos/id-90877/",
-    "license": "Pixabay Content License",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision budget khatam (8)"
-    },
-    "md5": "ab52b737b9724d2f8ceb8f565e8e77fb",
-    "duration": 30.04
   },
   {
     "beat_id": 5,
@@ -286,27 +223,6 @@
   },
   {
     "beat_id": 8,
-    "file": "videos/hubble-telescope/media/b8_1.mp4",
-    "kind": "video",
-    "title": "space, universe, galaxy, nebula, infinity, stars, cosmos, celestial, stellar, astronomy, deep-space, star-cluster, interstellar, astrophysics, fantasy, dreamlike, cosmic, mystical, ethereal, universe-exploration",
-    "credit": "Video: Pixabay/baranova_n",
-    "width": 1920,
-    "height": 1080,
-    "source": "pixabay",
-    "source_id": "video-365784",
-    "url": "https://pixabay.com/videos/id-365784/",
-    "license": "Pixabay Content License",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision budget khatam (8)"
-    },
-    "md5": "9a7101dc9d439abcf5574065c7414c2f",
-    "duration": 8.0
-  },
-  {
-    "beat_id": 8,
     "file": "videos/hubble-telescope/media/b8_2.jpg",
     "kind": "photo",
     "title": "Andromeda Galaxy",
@@ -324,48 +240,6 @@
       "vision_note": "vision budget khatam (8)"
     },
     "md5": "0ca7f0d9137c74a3756177cd33481b04"
-  },
-  {
-    "beat_id": 9,
-    "file": "videos/hubble-telescope/media/b9_1.mp4",
-    "kind": "video",
-    "title": "astronomy, space, planets, solar-system, orbit, stars, galaxy, cosmos, universe, celestial, orbits, starry-sky, astrophysics, astronomical, motion, milky-way, space-science, interstellar, planetary, solar",
-    "credit": "Video: Pixabay/993199",
-    "width": 1920,
-    "height": 1080,
-    "source": "pixabay",
-    "source_id": "video-2619",
-    "url": "https://pixabay.com/videos/id-2619/",
-    "license": "Pixabay Content License",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision budget khatam (8)"
-    },
-    "md5": "8c7856a85da00967b87119f14eacb3fc",
-    "duration": 32.09
-  },
-  {
-    "beat_id": 9,
-    "file": "videos/hubble-telescope/media/b9_2.mp4",
-    "kind": "video",
-    "title": "Earth, rotation, planet, space, 3D, universe, solar-system, blue, cosmos, orbit, NASA, galaxy, Earth-view, global, Earth-from-space, planetary, atmosphere, celestial, astronomy, space-exploration",
-    "credit": "Video: Pixabay/RPXStudio",
-    "width": 1920,
-    "height": 1080,
-    "source": "pixabay",
-    "source_id": "video-8947",
-    "url": "https://pixabay.com/videos/id-8947/",
-    "license": "Pixabay Content License",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision budget khatam (8)"
-    },
-    "md5": "463dca58a407749f0da2017442556755",
-    "duration": 15.02
   },
   {
     "beat_id": 10,
@@ -406,48 +280,6 @@
       "vision_note": "vision budget khatam (8)"
     },
     "md5": "5e2536feacb67aae61faf05acde5470a"
-  },
-  {
-    "beat_id": 11,
-    "file": "videos/hubble-telescope/media/b11_1.mp4",
-    "kind": "video",
-    "title": "nebula, universe, space, cosmos, galaxy, astronomy, stars, celestial, cosmic, astrophotography, interstellar, outer-space, stellar, astrophysics, galactic, deep-space, space-exploration, star-cluster, astral, spacescape",
-    "credit": "Video: Pixabay/AiVreaSaStii",
-    "width": 1920,
-    "height": 1080,
-    "source": "pixabay",
-    "source_id": "video-137084",
-    "url": "https://pixabay.com/videos/id-137084/",
-    "license": "Pixabay Content License",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision budget khatam (8)"
-    },
-    "md5": "f4692231fb7fd6f59a528fcd3a243247",
-    "duration": 30.04
-  },
-  {
-    "beat_id": 11,
-    "file": "videos/hubble-telescope/media/b11_2.mp4",
-    "kind": "video",
-    "title": "nebula, space, galaxy, cosmos, stars, hydrogen, constellation, universe, astronomy, astrophysics, celestial, purple, blue, star-cluster, outer-space, stellar, night-sky, cosmic, astro-photo, deep-space",
-    "credit": "Video: Pixabay/Mikkehouse",
-    "width": 1920,
-    "height": 1080,
-    "source": "pixabay",
-    "source_id": "video-25047",
-    "url": "https://pixabay.com/videos/id-25047/",
-    "license": "Pixabay Content License",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision budget khatam (8)"
-    },
-    "md5": "6621c8434a22e715c6296dcf572484f0",
-    "duration": 30.04
   },
   {
     "beat_id": 12,
@@ -511,27 +343,6 @@
   },
   {
     "beat_id": 13,
-    "file": "videos/hubble-telescope/media/b13_1.mp4",
-    "kind": "video",
-    "title": "space, universe, galaxy, nebula, infinity, stars, cosmos, celestial, stellar, astronomy, deep-space, star-cluster, interstellar, astrophysics, fantasy, dreamlike, cosmic, mystical, ethereal, universe-exploration",
-    "credit": "Video: Pixabay/baranova_n",
-    "width": 1920,
-    "height": 1080,
-    "source": "pixabay",
-    "source_id": "video-365784",
-    "url": "https://pixabay.com/videos/id-365784/",
-    "license": "Pixabay Content License",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision budget khatam (8)"
-    },
-    "md5": "9a7101dc9d439abcf5574065c7414c2f",
-    "duration": 8.0
-  },
-  {
-    "beat_id": 13,
     "file": "videos/hubble-telescope/media/b13_2.jpg",
     "kind": "photo",
     "title": "Andromeda Galaxy",
@@ -549,48 +360,6 @@
       "vision_note": "vision budget khatam (8)"
     },
     "md5": "0ca7f0d9137c74a3756177cd33481b04"
-  },
-  {
-    "beat_id": 14,
-    "file": "videos/hubble-telescope/media/b14_1.mp4",
-    "kind": "video",
-    "title": "milkyway, sky, starry, night, stars, evening, space, nighttime, reflection, mountains, landscape, nature, photography, dark, galaxy, astronomy, silhouette, outdoors, calm, serene",
-    "credit": "Video: Pixabay/5239640",
-    "width": 1620,
-    "height": 1080,
-    "source": "pixabay",
-    "source_id": "video-10339",
-    "url": "https://pixabay.com/videos/id-10339/",
-    "license": "Pixabay Content License",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision budget khatam (8)"
-    },
-    "md5": "7d951939a7fa223307847a249d102b9b",
-    "duration": 13.88
-  },
-  {
-    "beat_id": 14,
-    "file": "videos/hubble-telescope/media/b14_2.mp4",
-    "kind": "video",
-    "title": "stars, night, sky, glowing, loop, sparkle, background, blue, dark, twinkling, universe, cosmic, shimmer, midnight, space, celestial, galaxy, luminous, serene, infinite",
-    "credit": "Video: Pixabay/TIMETORELAXSCREENSAVER",
-    "width": 1920,
-    "height": 1080,
-    "source": "pixabay",
-    "source_id": "video-183279",
-    "url": "https://pixabay.com/videos/id-183279/",
-    "license": "Pixabay Content License",
-    "gate": "UNCHECKED",
-    "gates": {
-      "ocr": "PASS",
-      "vision": "UNCHECKED",
-      "vision_note": "vision budget khatam (8)"
-    },
-    "md5": "6071d4309d06ea1ee69791a8ed7f2beb",
-    "duration": 10.04
   },
   {
     "beat_id": 15,

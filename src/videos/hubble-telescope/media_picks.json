@@ -74,5 +74,129 @@
         "https://images-assets.nasa.gov/image/sts061-99-002/sts061-99-002~orig.jpg"
       ]
     }
+  ],
+  "3": [
+    {
+      "source": "nasa",
+      "source_id": "GSFC_20171208_Archive_e002166",
+      "kind": "photo",
+      "title": "Hubble Sees Stars and a Stripe in Celestial Fireworks",
+      "credit": "Image: NASA/GSFC",
+      "urls": [
+        "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002166/GSFC_20171208_Archive_e002166~orig.jpg"
+      ]
+    }
+  ],
+  "5": [
+    {
+      "source": "nasa",
+      "source_id": "s66-38275",
+      "kind": "photo",
+      "title": "Earth's limb at sunrise as seen from the Gemini 9-A spacecraft",
+      "credit": "Image: NASA/JSC",
+      "urls": [
+        "https://images-assets.nasa.gov/image/s66-38275/s66-38275~orig.jpg"
+      ]
+    },
+    {
+      "source": "nasa",
+      "source_id": "iss045e013851",
+      "kind": "photo",
+      "title": "Earth Observation from the International Space Station",
+      "credit": "Image: NASA/JSC",
+      "urls": [
+        "https://images-assets.nasa.gov/image/iss045e013851/iss045e013851~orig.jpg"
+      ]
+    }
+  ],
+  "8": [
+    {
+      "source": "nasa",
+      "source_id": "PIA04209",
+      "kind": "photo",
+      "title": "Galaxy NGC 3079",
+      "credit": "Image: NASA/Space Telescope Science Institute",
+      "urls": [
+        "https://images-assets.nasa.gov/image/PIA04209/PIA04209~orig.jpg"
+      ]
+    }
+  ],
+  "9": [
+    {
+      "source": "nasa",
+      "source_id": "s31-76-016",
+      "kind": "photo",
+      "title": "STS-31 Hubble Space Telescope (HST) solar array (SA) deploy aboard OV-103",
+      "credit": "Image: NASA/JSC",
+      "urls": [
+        "https://images-assets.nasa.gov/image/s31-76-016/s31-76-016~orig.jpg"
+      ]
+    },
+    {
+      "source": "nasa",
+      "source_id": "sts061-102-010",
+      "kind": "photo",
+      "title": "Astronauts Hoffman and Musgrave replace Solar Array Drive Electronics",
+      "credit": "Image: NASA/JSC",
+      "urls": [
+        "https://images-assets.nasa.gov/image/sts061-102-010/sts061-102-010~orig.jpg"
+      ]
+    }
+  ],
+  "11": [
+    {
+      "source": "nasa",
+      "source_id": "GSFC_20171208_Archive_e002039",
+      "kind": "photo",
+      "title": "Hubble Captures Bubbles And Baby Stars",
+      "credit": "Image: NASA/GSFC",
+      "urls": [
+        "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002039/GSFC_20171208_Archive_e002039~orig.jpg"
+      ]
+    },
+    {
+      "source": "nasa",
+      "source_id": "GSFC_20171208_Archive_e000695",
+      "kind": "photo",
+      "title": "Hubble View: Wolf-Rayet Stars, Intense and Short-Lived",
+      "credit": "Image: NASA/GSFC",
+      "urls": [
+        "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000695/GSFC_20171208_Archive_e000695~orig.jpg"
+      ]
+    }
+  ],
+  "13": [
+    {
+      "source": "nasa",
+      "source_id": "PIA20054",
+      "kind": "photo",
+      "title": "Faint Compact Galaxy in the Early Universe",
+      "credit": "Image: NASA/ESA/Pontificia Universidad Cat&oacute;lica de Chile",
+      "urls": [
+        "https://images-assets.nasa.gov/image/PIA20054/PIA20054~orig.jpg"
+      ]
+    }
+  ],
+  "14": [
+    {
+      "source": "nasa",
+      "source_id": "GSFC_20171208_Archive_e000033",
+      "kind": "photo",
+      "title": "Hubble Captures Massive Dead Disk Galaxy that Challenges Theories of Galaxy Evolution",
+      "credit": "Image: NASA/GSFC",
+      "urls": [
+        "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000033/GSFC_20171208_Archive_e000033~orig.png"
+      ]
+    },
+    {
+      "source": "nasa",
+      "source_id": "GSFC_20171208_Archive_e001901",
+      "kind": "photo",
+      "title": "NASA Telescopes Help Discover Surprisingly Young Galaxy",
+      "credit": "Image: NASA/GSFC",
+      "urls": [
+        "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001901/GSFC_20171208_Archive_e001901~orig.jpg"
+      ]
+    }
   ]
 }
