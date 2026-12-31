@@ -2,13 +2,13 @@
 
 ## Summary
 
-- Date: 2026-12-30
+- Date: 2026-12-31
 - Beats in script.json: 15
 - Shots in spec.json: 31
 - Duration (spec, Engine layout): 173.03 sec
 - voice_full.wav: 173.03 sec
 - Media files in index: 31 (PASS 0, UNCHECKED 31)
-- Rejected files (never used): 65
+- Rejected files (never used): 67
 - Captions: 490 words, script 490 words, mismatch 0
 
 Preview: out/video-hubble-telescope.mp4 (scale 0.5)
@@ -22,30 +22,30 @@ Preview: out/video-hubble-telescope.mp4 (scale 0.5)
 | 2 | b2_1.jpg | UNCHECKED | photo | Hubble Peers into the Storm | nasa | Image: NASA/GSFC | Public Domain (NASA) |
 | 2 | b2_2.jpg | UNCHECKED | photo | History of Hubble Space Telescope (HST) | nasa | Image: NASA/MSFC | Public Domain (NASA) |
 | 2 | b2_3.jpg | UNCHECKED | photo | NASA’s Hubble Sees a Cosmic Caterpillar | nasa | Image: NASA/GSFC | Public Domain (NASA) |
-| 3 | b3_1.mp4 | UNCHECKED | video | nebula, star, constellation, cosmos, space, fantasy, astronomy, galaxy | pixabay | Video: Pixabay/Mikkehouse | Pixabay Content License |
+| 3 | b3_1.jpg | UNCHECKED | photo | Hubble Sees Stars and a Stripe in Celestial Fireworks | nasa | Image: NASA/GSFC | Public Domain (NASA) |
 | 4 | b4_1.mp4 | UNCHECKED | video | HST SM4 Hubble Deploy Released from Arm | nasa | Video: NASA/GSFC | Public Domain (NASA) |
 | 4 | b4_2.mp4 | UNCHECKED | video | HST SM4 Hubble Deploy On Robotic Arm | nasa | Video: NASA/GSFC | Public Domain (NASA) |
-| 5 | b5_1.mp4 | UNCHECKED | video | Earth, planet, globe, world, space, rotation, celestial-body, atmosphe | pixabay | Video: Pixabay/CreatorForgeLab | Pixabay Content License |
-| 5 | b5_2.mp4 | UNCHECKED | video | aurora, borealis, northern, lights, sky, night, stars, celestial, natu | pixabay | Video: Pixabay/6696758 | Pixabay Content License |
-| 5 | b5_3.jpg | UNCHECKED | photo | NASA-Apollo8-Dec24-Earthrise.jpg | wikimedia | Image: NASA/Bill Anders / Wikimedia Comm | Public domain |
+| 5 | b5_1.jpg | UNCHECKED | photo | NASA-Apollo8-Dec24-Earthrise.jpg | wikimedia | Image: NASA/Bill Anders / Wikimedia Comm | Public domain |
+| 5 | b5_2.jpg | UNCHECKED | photo | Earth's limb at sunrise as seen from the Gemini 9-A spacecraft | nasa | Image: NASA/JSC | Public Domain (NASA) |
+| 5 | b5_3.jpg | UNCHECKED | photo | Galileo view of Moon orbiting the Earth taken from 3.9 million miles | nasa | Image: NASA/JSC | Public Domain (NASA) |
 | 6 | b6_1.jpg | UNCHECKED | photo | Earth Observation | nasa | Image: NASA/JSC | Public Domain (NASA) |
 | 7 | b7_1.jpg | UNCHECKED | photo | Orion Nebula multiband 2x2 mosaic - IHH.jpg | wikimedia | Image: Brainandforce / Wikimedia Commons | CC BY 4.0 |
 | 7 | b7_2.jpg | UNCHECKED | photo | The hidden fires of the Flame Nebula.jpg | wikimedia | Image: ESO/J. Emerson/VISTA. Acknowledgm | CC BY 4.0 |
-| 8 | b8_1.mp4 | UNCHECKED | video | space, universe, galaxy, nebula, infinity, stars, cosmos, celestial, s | pixabay | Video: Pixabay/baranova_n | Pixabay Content License |
-| 8 | b8_2.jpg | UNCHECKED | photo | Andromeda Galaxy | nasa | Image: NASA/JPL/California Institute of  | Public Domain (NASA) |
-| 9 | b9_1.mp4 | UNCHECKED | video | astronomy, space, planets, solar-system, orbit, stars, galaxy, cosmos, | pixabay | Video: Pixabay/993199 | Pixabay Content License |
-| 9 | b9_2.mp4 | UNCHECKED | video | Earth, rotation, planet, space, 3D, universe, solar-system, blue, cosm | pixabay | Video: Pixabay/RPXStudio | Pixabay Content License |
+| 8 | b8_1.jpg | UNCHECKED | photo | Andromeda Galaxy | nasa | Image: NASA/JPL/California Institute of  | Public Domain (NASA) |
+| 8 | b8_2.jpg | UNCHECKED | photo | Galaxy NGC 3079 | nasa | Image: NASA/Space Telescope Science Inst | Public Domain (NASA) |
+| 9 | b9_1.jpg | UNCHECKED | photo | STS-31 Hubble Space Telescope (HST) solar array (SA) deploy aboard OV- | nasa | Image: NASA/JSC | Public Domain (NASA) |
+| 9 | b9_2.jpg | UNCHECKED | photo | Astronauts Hoffman and Musgrave replace Solar Array Drive Electronics | nasa | Image: NASA/JSC | Public Domain (NASA) |
 | 10 | b10_1.jpg | UNCHECKED | photo | Hubble's Necklace | nasa | Image: NASA/GSFC | Public Domain (NASA) |
 | 10 | b10_2.jpg | UNCHECKED | photo | Hubble Spies a UFO | nasa | Image: NASA/GSFC | Public Domain (NASA) |
-| 11 | b11_1.mp4 | UNCHECKED | video | nebula, universe, space, cosmos, galaxy, astronomy, stars, celestial,  | pixabay | Video: Pixabay/AiVreaSaStii | Pixabay Content License |
-| 11 | b11_2.mp4 | UNCHECKED | video | nebula, space, galaxy, cosmos, stars, hydrogen, constellation, univers | pixabay | Video: Pixabay/Mikkehouse | Pixabay Content License |
+| 11 | b11_1.jpg | UNCHECKED | photo | Hubble Captures Bubbles And Baby Stars | nasa | Image: NASA/GSFC | Public Domain (NASA) |
+| 11 | b11_2.jpg | UNCHECKED | photo | Hubble View: Wolf-Rayet Stars, Intense and Short-Lived | nasa | Image: NASA/GSFC | Public Domain (NASA) |
 | 12 | b12_1.jpg | UNCHECKED | photo | Astronauts Hoffman and Musgrave during EVA to repair Hubble Space Tele | nasa | Image: NASA/JSC | Public Domain (NASA) |
 | 12 | b12_2.jpg | UNCHECKED | photo | New set of solar arrays deployed on Hubble Space Telescope | nasa | Image: NASA/JSC | Public Domain (NASA) |
 | 12 | b12_3.jpg | UNCHECKED | photo | New set of solar arrays deployed on Hubble Space Telescope | nasa | Image: NASA/JSC | Public Domain (NASA) |
-| 13 | b13_1.mp4 | UNCHECKED | video | space, universe, galaxy, nebula, infinity, stars, cosmos, celestial, s | pixabay | Video: Pixabay/baranova_n | Pixabay Content License |
-| 13 | b13_2.jpg | UNCHECKED | photo | Andromeda Galaxy | nasa | Image: NASA/JPL/California Institute of  | Public Domain (NASA) |
-| 14 | b14_1.mp4 | UNCHECKED | video | milkyway, sky, starry, night, stars, evening, space, nighttime, reflec | pixabay | Video: Pixabay/5239640 | Pixabay Content License |
-| 14 | b14_2.mp4 | UNCHECKED | video | stars, night, sky, glowing, loop, sparkle, background, blue, dark, twi | pixabay | Video: Pixabay/TIMETORELAXSCREENSAVER | Pixabay Content License |
+| 13 | b13_1.jpg | UNCHECKED | photo | Andromeda Galaxy | nasa | Image: NASA/JPL/California Institute of  | Public Domain (NASA) |
+| 13 | b13_2.jpg | UNCHECKED | photo | Faint Compact Galaxy in the Early Universe | nasa | Image: NASA/ESA/Pontificia Universidad C | Public Domain (NASA) |
+| 14 | b14_1.jpg | UNCHECKED | photo | Hubble Captures Massive Dead Disk Galaxy that Challenges Theories of G | nasa | Image: NASA/GSFC | Public Domain (NASA) |
+| 14 | b14_2.jpg | UNCHECKED | photo | NASA Telescopes Help Discover Surprisingly Young Galaxy | nasa | Image: NASA/GSFC | Public Domain (NASA) |
 | 15 | b15_1.jpg | UNCHECKED | photo | Hubble snap a beautiful supernova explosion some 160,000 light-years f | nasa | Image: NASA/GSFC | Public Domain (NASA) |
 | 15 | b15_2.jpg | UNCHECKED | photo | Hubble Against Earth Horizon 1997 | nasa | Image: NASA | Public Domain (NASA) |
 
@@ -120,6 +120,8 @@ Source URL har file ke liye `src/videos/hubble-telescope/media_index.json` mein 
 | STS061-098-0K | Astronaut Kathryn Thornton during servicing of HST | title mein subject nahi |
 | sts061-105-026 | Astronaut Jeffrey Hoffman on RMS during third of five HST EV | title mein subject nahi |
 | GSFC_20171208_Archive_e001955 | Hubble reveals heart of Lagoon Nebula | vision: subject match nahi - The image is a modern sharp Hubble image  |
+| wiki-1499793 | Hubble ultra deep field.jpg | subject match nahi (chahiye: earth) |
+| wiki-15008297 | UGC 1810 and UGC 1813 in Arp 273 (captured by the Hubble Spa | subject match nahi (chahiye: earth) |
 
 ## Problems
 
@@ -127,91 +129,87 @@ Source URL har file ke liye `src/videos/hubble-telescope/media_index.json` mein 
 
 Voice timing entries: 15 (estimated: 15)
 
-## Shot-by-shot audit (aankhon se, asli frame dekh kar)
+## Final media round (media freeze) - shot audit
 
-Har shot ka asli frame dekha gaya (video shots ke liye 1 s par frame, photo ke liye poori file) aur us waqt bole gaye shabdon se milaya gaya. Time spec ke Engine layout ke hisaab se hai (dissolve overlap ke saath, total 173.03 s - yahi audio ki length hai).
+Is round ke baad media frozen hai. Har frame aankhon se dekha gaya: pehle candidate sheet par, phir delivered file par, phir rendered still par. Time Engine layout ke hisaab se (total 173.03 s).
 
-| Shot | Time (s) | File | Frame mein kya dikhta hai | Verdict | Kyun |
-|---|---|---|---|---|---|
-| s1 | 0.0-6.0 | b1_1.jpg | Hubble orbit mein, solar arrays khule, neeche Earth ka kinara | PASS | '24 April 1990 ... Discovery se ek telescope space mein bheja gaya' - asli Hubble photo. |
-| s2 | 6.0-12.4 | b1_2.jpg | Deep field: sainkdon door ki galaxies kaale background par | PASS (naya) | 'Mission ka maksad tha door ki galaxies ki asli tasveerein' - asli Hubble deep field. |
-| s3 | 11.9-16.7 | b2_1.jpg | Star-forming region, neeli/bhoori dhool aur taare (Hubble) | PASS (kamzor) | 'Pehli tasveerein aane ke baad ... dikkat' - asli Hubble image, par flaw dikhta nahi. |
-| s4 | 16.7-21.9 | b2_3.jpg | Cosmic Caterpillar: chhota neela globule taaron ke beech (Hubble) | PASS (kamzor) | 'Repair mission ki zaroorat padne wali thi' - asli Hubble image, repair ka visual nahi. |
-| s5 | 21.4-25.7 | b3_1.mp4 | Purple nebula flythrough (Pixabay stock) | PASS | 'Mirror roshni ko kaise tasveer banata hai?' - mood shot. |
-| s6 | 25.7-30.4 | b2_2.jpg | Astronaut shuttle ki robotic arm par Hubble ke paas | PASS (naya) | 'Aur pehli galti ko astronauts ne kaise sudhaara?' - astronauts Hubble par. |
-| s7 | 29.9-35.9 | b4_1.mp4 | Shuttle orbit mein badlon ke upar (NASA footage) | PASS | '24 April 1990 ko Discovery se launch kiya gaya'. |
-| s8 | 35.9-42.5 | b4_2.mp4 | Hubble robotic arm se release, Earth neeche | PASS | 'Earth ke ird-gird orbit ... lagataar chakkar'. |
-| s9 | 42.0-47.4 | b5_1.mp4 | Earth space se ghoomta hua (Pixabay stock) | PASS | 'Atmosphere sitaaron ki roshni ko hilata hai' - mood. |
-| s10 | 47.4-53.3 | b5_2.mp4 | Aurora curtains orbit se (Pixabay stock) | PASS | 'Hubble iske upar kaam karta hai ... saaf view' - mood. |
-| s11 | 52.8-58.0 | b6_1.jpg | ISS se Earth ka kinara/registan (NASA) | PASS | '95 minute mein Earth ka ek chakkar'. |
-| s12 | 58.0-63.7 | b5_3.jpg | Apollo 8 'Earthrise': Earth chaand ke horizon ke upar | FAIL | 'Ye ultraviolet ... roshni bhi record kar sakta hai' - ye 1968 ki Apollo photo hai, Hubble ka UV visual nahi. |
-| s13 | 63.2-69.1 | b7_1.jpg | Orion Nebula (Hubble) | PASS (kamzor) | 'Ab telescope ke andar dekho ... 2.4 meter primary mirror' - asli Hubble image, mirror nahi dikhta. |
-| s14 | 69.1-75.5 | b7_2.jpg | Flame Nebula (Hubble) | PASS (kamzor) | 'Secondary mirror ... 3D diagram' - asli Hubble image, diagram nahi. |
-| s15 | 75.0-81.2 | b8_1.mp4 | Nebula flythrough (Pixabay stock) | PASS | 'Camera roshni ko digital data mein badalta hai' - mood. |
-| s16 | 81.2-87.9 | b8_2.jpg | Andromeda galaxy (NASA/JPL PIA04921) | PASS (kamzor) | 'Alag instruments alag roshni record karte hain' - asli space image, Hubble ki nahi. |
-| s17 | 87.4-93.8 | b9_1.mp4 | Star field / space (Pixabay stock) | PASS | 'Near-infrared + visible light' - mood. |
-| s18 | 93.8-100.7 | b9_2.mp4 | Earth globe rotation (Pixabay stock) | PASS (kamzor) | 'Door ki galaxies ki tasveerein mumkin hui ... Launch ke baad' - generic. |
-| s19 | 100.2-105.8 | b10_2.jpg | Edge-on galaxy (Hubble 'Spies a UFO') | PASS (kamzor) | 'Primary mirror mein optical flaw tha' - image sharp hai, blur nahi dikhta. |
-| s20 | 105.8-112.0 | b10_1.jpg | 'Hubble's Necklace' planetary nebula | PASS (kamzor) | 'Shuruati images dhundhli aayi ... engineering failure' - dhundhlapan nahi dikhta. |
-| s21 | 111.5-117.3 | b11_1.mp4 | Nebula (Pixabay stock) | PASS | 'Engineers ne corrective optics jode' - mood. |
-| s22 | 117.3-123.6 | b11_2.mp4 | Nebula (Pixabay stock) | PASS | 'Naya camera Wide Field and Planetary Camera Two tha' - mood. |
-| s23 | 123.1-128.0 | b12_1.jpg | Hoffman aur Musgrave EVA par, Hubble ke paas (STS-61) | PASS (naya) | 'December 1993 ... pehli servicing mission, astronauts ka orbit mein jaakar' - asli spacewalk. |
-| s24 | 128.0-133.0 | b12_2.jpg | Hubble naye solar arrays ke saath payload bay ke upar (STS-61) | PASS (naya) | 'Astronauts ne paanch spacewalks ... spacecraft ke bahar' - asli in-orbit servicing. |
-| s25 | 133.0-138.4 | b12_3.jpg | Hubble ka silhouette, naye arrays, Earth ka kinara (STS-61) | PASS (naya) | 'Naya camera aur corrective system install kiya' - asli servicing hardware. |
-| s26 | 137.9-144.1 | b13_1.mp4 | Nebula (Pixabay stock) | PASS | 'Chaar servicing missions mein upgrades' - mood. |
-| s27 | 144.1-150.7 | b13_2.jpg | Andromeda galaxy (PIA04921) | PASS (kamzor) | '1.7 million observations ... 13 billion saal purani roshni' - asli space image. |
-| s28 | 150.2-155.9 | b14_2.mp4 | Raat ka star field (Pixabay stock) | PASS | 'Unhe us daur mein dekh rahe hain' - mood. |
-| s29 | 155.9-162.0 | b14_1.mp4 | Pahad + jheel, raat ka aasman (Pixabay stock) | PASS (kamzor) | 'Shuruat mein ek galat mirror' - zameen ka mood shot. |
-| s30 | 161.5-167.3 | b15_1.jpg | Supernova remnant / star field (Hubble) | PASS (kamzor) | 'Galat mirror ne mission ko rokne ki dhamki di thi' - asli Hubble image, mirror nahi. |
-| s31 | 167.3-173.0 | b15_2.jpg | Hubble Earth horizon ke saamne (1997) | PASS | 'Kahani engineering ke sabak par khatam hoti hai' - closing shot. |
+| Shot | Time (s) | File | Frame mein kya dikhta hai | Verdict |
+|---|---|---|---|---|
+| s1 | 0.0-6.0 | b1_1.jpg | Hubble orbit mein, solar arrays khule, neeche Earth ka kinara | PASS |
+| s2 | 6.0-12.4 | b1_2.jpg | Deep field: sainkdon door ki galaxies | PASS |
+| s3 | 11.9-16.7 | b2_1.jpg | Star-forming region (Hubble Peers into the Storm) | PASS |
+| s4 | 16.7-21.9 | b2_3.jpg | Cosmic Caterpillar - chhota neela globule | PASS (kamzor) |
+| s5 | 21.4-25.7 | b3_1.jpg | Stars and a Stripe in Celestial Fireworks - asli Hubble star field | PASS (naya) |
+| s6 | 25.7-30.4 | b2_2.jpg | Astronaut robotic arm par Hubble ke paas | PASS |
+| s7 | 29.9-35.9 | b4_1.mp4 | Shuttle orbit mein badlon ke upar (NASA) | PASS |
+| s8 | 35.9-42.5 | b4_2.mp4 | Hubble robotic arm se release, Earth neeche | PASS |
+| s9 | 42.0-47.4 | b5_2.jpg | Earth ka limb sunrise par - patli neeli atmosphere ki line | PASS (naya) |
+| s10 | 47.4-53.3 | b5_3.jpg | Earth aur Moon deep space se (Galileo, 1992) | PASS (naya) |
+| s11 | 52.8-58.0 | b6_1.jpg | ISS se Earth ka kinara (NASA) | PASS |
+| s12 | 58.0-63.7 | b5_1.jpg | Apollo 8 'Earthrise' - Earth chaand ke horizon ke upar | FAIL (purana file rakha) |
+| s13 | 63.2-69.1 | b7_1.jpg | Orion Nebula (Hubble) | PASS (kamzor) |
+| s14 | 69.1-75.5 | b7_2.jpg | Flame Nebula (Hubble) | PASS (kamzor) |
+| s15 | 75.0-81.2 | b8_1.jpg | Andromeda galaxy (NASA/GALEX PIA04921) | PASS (kamzor) |
+| s16 | 81.2-87.9 | b8_2.jpg | Galaxy NGC 3079 - edge-on, laal filaments | PASS (naya) |
+| s17 | 87.4-93.8 | b9_1.jpg | STS-31: Hubble payload bay se solar array deploy | PASS (naya) |
+| s18 | 93.8-100.7 | b9_2.jpg | Astronauts Hubble par electronics badalte hue, Earth neeche | PASS (naya) |
+| s19 | 100.2-105.8 | b10_2.jpg | Edge-on galaxy (Hubble Spies a UFO) | PASS (kamzor) |
+| s20 | 105.8-112.0 | b10_1.jpg | 'Hubble's Necklace' planetary nebula | PASS (kamzor) |
+| s21 | 111.5-117.3 | b11_1.jpg | Hubble Captures Bubbles And Baby Stars - gulabi nebula | PASS (naya, kamzor) |
+| s22 | 117.3-123.6 | b11_2.jpg | Hubble View: Wolf-Rayet Stars - nebula | PASS (naya, kamzor) |
+| s23 | 123.1-128.0 | b12_1.jpg | Hoffman aur Musgrave EVA par, Hubble ke paas (STS-61) | PASS |
+| s24 | 128.0-133.0 | b12_2.jpg | Hubble naye solar arrays ke saath (STS-61) | PASS |
+| s25 | 133.0-138.4 | b12_3.jpg | Hubble silhouette, naye arrays, Earth ka kinara | PASS |
+| s26 | 137.9-144.1 | b13_1.jpg | Andromeda galaxy, '1.7 million observations' overlay | PASS |
+| s27 | 144.1-150.7 | b13_2.jpg | Faint Compact Galaxy in the Early Universe - lensed arcs | PASS (naya) |
+| s28 | 150.2-155.9 | b14_1.jpg | Massive dead disk galaxy - galaxy cluster | PASS (naya) |
+| s29 | 155.9-162.0 | b14_2.jpg | Surprisingly young galaxy - cluster | PASS (naya) |
+| s30 | 161.5-167.3 | b15_1.jpg | Supernova remnant / star field (Hubble) | PASS (kamzor) |
+| s31 | 167.3-173.0 | b15_2.jpg | Hubble Earth horizon ke saamne (1997) | PASS |
 
-**Hisab:** **PASS 30** (in mein 7 naye - s2, s3, s4, s6, s23, s24, s25 - aur 9 kamzor - s13, s14, s16, s18, s19, s20, s27, s29, s30) aur **FAIL 1 (s12)**. Kul 31 shots.
+**Index:** 31 files, saare NASA ya Wikimedia-ESA; **Pixabay stock 0** (pehle 11 the).
 
-## Is task mein badle gaye shots
+## Is round mein badle gaye files (11 Pixabay -> asli media)
 
-| Shot | Pehle kya tha | Ab kya hai (file / NASA id) | Proof still |
+| Shot | Pehle (Pixabay) | Ab (file / NASA id) | Credit |
 |---|---|---|---|
-| s2 | Mars composite (S91-32389) - "Hubble ka maksad" par Mars | `b1_2.jpg` - Hubble deep field, GSFC_20171208_Archive_e001651 | `reports/stills/hubble-telescope-frame-276.png` |
-| s3 | 'True Blue Planet' (Neptune-type portrait) | `b2_1.jpg` - Hubble Peers into the Storm, GSFC_20171208_Archive_e000226 | `reports/stills/hubble-telescope-frame-444.png` |
-| s4 | 'Runaway Galaxy' (galaxy with tidal tail) | `b2_3.jpg` - Cosmic Caterpillar, GSFC_20171208_Archive_e001397 | `reports/stills/hubble-telescope-frame-594.png` |
-| s6 | wahi galaxy set | `b2_2.jpg` - astronaut + robotic arm Hubble par, NASA 9400368 | `reports/stills/hubble-telescope-frame-872.png` |
-| s23 | KSC workers clean room mein (zameen par) | `b12_1.jpg` - Hoffman aur Musgrave EVA, sts061-74-046 | `reports/stills/hubble-telescope-frame-3768.png` |
-| s24 | KSC workers solid state recorder ke saath | `b12_2.jpg` - naye solar arrays Hubble par, sts061-99-009 | `reports/stills/hubble-telescope-frame-3915.png` |
-| s25 | KSC workers cable stow karte hue | `b12_3.jpg` - naye arrays, Earth ka kinara, sts061-99-002 | `reports/stills/hubble-telescope-frame-4071.png` |
+| s5 | b3_1.mp4 (nebula fantasy loop) | b3_1.jpg - Hubble Sees Stars and a Stripe in Celestial Fireworks, `GSFC_20171208_Archive_e002166` | Image: NASA/GSFC |
+| s9 | b5_1.mp4 (Earth rotation) | b5_2.jpg - Earth's limb at sunrise from Gemini 9-A, `s66-38275` | Image: NASA/JSC |
+| s10 | b5_2.mp4 (aurora loop) | b5_3.jpg - Galileo view of Moon orbiting Earth, `S92-52043` | Image: NASA/JSC |
+| s15 | b8_1.mp4 (space loop) | b8_1.jpg - Andromeda galaxy, `PIA04921` | Image: NASA/JPL/Caltech |
+| s16 | (Andromeda pehle s16 par thi) | b8_2.jpg - Galaxy NGC 3079, `PIA04209` | Image: NASA/STScI |
+| s17 | b9_1.mp4 (nebula loop) | b9_1.jpg - STS-31 Hubble solar array deploy, `s31-76-016` | Image: NASA/JSC |
+| s18 | b9_2.mp4 (Earth 3D loop) | b9_2.jpg - Astronauts replace Solar Array Drive Electronics, `sts061-102-010` | Image: NASA/JSC |
+| s21 | b11_1.mp4 (nebula loop) | b11_1.jpg - Hubble Captures Bubbles And Baby Stars, `GSFC_20171208_Archive_e002039` | Image: NASA/GSFC |
+| s22 | b11_2.mp4 (nebula loop) | b11_2.jpg - Hubble View: Wolf-Rayet Stars, `GSFC_20171208_Archive_e000695` | Image: NASA/GSFC |
+| s26 | b13_1.mp4 (nebula loop) | b13_1.jpg - Andromeda galaxy, `PIA04921` | Image: NASA/JPL/Caltech |
+| s27 | (Andromeda pehle s27 par thi) | b13_2.jpg - Faint Compact Galaxy in the Early Universe, `PIA20054` | Image: NASA/ESA/Pontificia Universidad Catolica de Chile |
+| s28 | b14_2.mp4 (star loop) | b14_1.jpg - Massive dead disk galaxy, `GSFC_20171208_Archive_e000033` | Image: NASA/GSFC |
+| s29 | b14_1.mp4 (milky way loop) | b14_2.jpg - Surprisingly young galaxy, `GSFC_20171208_Archive_e001901` | Image: NASA/GSFC |
 
-Sab replacements asli NASA photo hain (Public Domain), 1600 px se bade, koi text/caption/illustration nahi. Har file use karne se pehle aankhon se dekhi gayi - pehle review sheets par (`reports/shortlist/`), phir delivered file par aur aakhir mein rendered still par.
+Note: s16 aur s27 pehle Andromeda (PIA04921) par the; wahi file ab s15 aur s26 par hai (width sort), aur unke slot par naye Hubble galaxy images aa gaye.
 
-## Jo ab bhi theek nahi
+## Rakhi gayi file (aur kyun)
 
-**s12 (Apollo 8 Earthrise) - FAIL, badla nahi ja saka.** Words Hubble ki ultraviolet capacity ke baare mein hain. Is beat (5) ka subject rule `earth from space` hai, isliye Hubble ka mirror/UV visual subject check mein hi reject hota hai, aur do search rounds ("Hubble primary mirror", "Hubble 2.4 meter mirror", "Hubble ultraviolet ...") se 0 candidate aaye. Padosi PASS shot (s11, 5.2 s) ko 5.8 s badhaane se 11 s ho jaate - 7.5 s cap toot jaata, isliye rule ke mutabik report kiya gaya hai.
+**s12 - `b5_1.jpg`, Apollo 8 Earthrise (master file `wiki-306267`) - FAIL, waise hi rakhi gayi.**
+Aapne is shot ke liye "earth from space" rule ka one-time exception diya tha (Hubble ultraviolet observation, jaise Jupiter aurora). Wo exception gate mein **code change** mangta hai: `preflight.meta_reject()` har candidate par beat ke keywords (`earth from space`) ka subject check lagata hai, aur "space" subject stop-word hai - yaani sirf "earth" bachta hai. Jupiter aurora ki title/credit mein "earth" nahi hota, isliye wo pick gate se reject hota aur **hamesha ke liye reject list mein** chala jaata (aur aapne is round mein code change mana kiya hai). Is round ke candidate pool (run 52892222200) mein Hubble ka koi UV observation bhi nahi aaya - sirf Earth/Skylab/Gemini/Apollo photos aur ek 700x700 Jupiter image (1600 px se chhoti).
+Isliye rule ke mutabik purani file rakhi gayi hai. Agar aap chahein to agli baar ek line ka data-level exception (picks mein `"subject_ok": true`) ya 2-line code change se ye theek ho sakta hai - bina uske gate use reject kar dega.
 
-Kamzor (asli, par generic) shots: s3, s4, s13, s14, s19, s20, s27, s29, s30 - inke words mirror flaw / dhundhli first images / corrective optics ke baare mein hain, lekin official sources mein aisa licensed asli visual nahi mila. Wikimedia par maujood M100 "before and after mirror repair" comparison twice try kiya gaya, download fail hua aur gate ne use permanently reject kar diya.
+## Real, par words ka literal visual nahi mila (list)
 
-## Findings (purane, is task mein chhue nahi)
+- **s15, s16** (words: primary/secondary mirror se roshni ka raasta, camera data banata hai) - asli Hubble/NASA galaxies lagaye; andar ka optical path dikhane wala asli asset nahi mila.
+- **s17, s18** (words: alag instruments alag roshni record karte hain) - asli NASA photos: Hubble hardware orbit mein + astronauts electronics badalte hue.
+- **s21, s22** (words: corrective optics, WFPC2 camera) - asli Hubble stars/nebula lagaye; corrective optics/WFPC2 ka asli photo is pool mein nahi aaya (sirf ek 1280x560 image thi, jo 1600 px se chhoti hai).
+- **s5** roadmap beat hai, isliye asli Hubble star field kaafi hai (aapka rule).
 
-- Script ke hisaab se saare 15 beats `mood=false` (proof) hain, lekin beats 3, 5, 8, 9, 11, 13, 14 par stock (Pixabay) files hain. Proof rule (sirf NASA/ESA) se ye mel nahi khata - ye pehle ke merged run se hain; badalna ho to naya media round chahiye.
-- Beat 8 aur beat 13 dono ek hi file (PIA04921 Andromeda) use karte hain.
-- s12 wale beat ka subject rule `earth from space` hai jabki script 2.4 m primary mirror describe karta hai - script/gate mismatch.
-
-## Pipeline fixes (step 3: vision throttle + cache + cron resume, voice quota safe)
-
-- `VISION_MAX` ab 6 (pipeline) / 8 (media) aur `VISION_WAIT` 7 s - ek run mein bas thodi vision calls (pehle 45 thi, wahi quota kha gayi thi).
-- `vision_cache.json` mein PASS/FAIL hamesha ke liye, aur UNCHECKED 3 din ke liye cache hoti hai (`VISION_RETRY_DAYS`), isliye har cron run nayi files par jaata hai - resume khud chalta hai. Is task ke run: 8 calls, 1 asli verdict (Lagoon Nebula beat 2 ke liye reject - vision ne bhi wahi kaha jo aankhon se dikha), baaki UNCHECKED (429).
-- `pipeline.yml` mein voice ab media se pehle; voice adhoori ho to loop media tak pahunchta hi nahi (`continue`) - vision voice ka quota nahi kha sakti.
-- Media ab beat ke shots se zyada files nahi banata (pehle 2-shot beat par teesri filler file aa kar shot 1 par pahunch jaati thi).
-- `media_gate.json` mein `picks` section (kaun pick laga, kaun fail hua).
-- Naya: `pipeline/media/shortlist.py` (per-beat review sheets + asli pixel size), `media_picks.json` preflight mein sabse pehle, media.yml mein `review_beats` / `review_queries` inputs, pipeline.yml mein `stills_frames` input.
-
-## Runs
+## Runs (is round)
 
 | Kaam | Run ID |
 |---|---|
-| Review sheets (beat 1,2,12) | 52739604113, 52740565383, 52744234297 |
-| Review sheets (M100 / mirror flaw) | 52741066183, 52744795744, 52753156059, 52753499669 |
-| Media gate + picks | 52745196898 |
-| Director + half-res preview | 52750180179 |
-| Director + preview + stills | 52751621867 |
-| Director + preview + sahi frames ke stills | 52754158173 |
-| Pehle ke (stage 1-4, merged) | 52726629383, 52729495400, 52729994567, 52735035037 |
+| Review sheets (beat 3,5,8,9,11,13,14) | 52892222200 |
+| Media gate + 11 replacements | 52893068388 |
+| Director + half-res preview + 21 stills (type check pass) | 52894994783 |
 
-Preview: `out/video-hubble-telescope.mp4` (scale 0.5, yaani 960x540). Spec: 31 shots, sabse lamba shot 6.89 s (7.5 s cap ke andar), 15 beats.
+Preview: `out/video-hubble-telescope.mp4` (scale 0.5). Spec: 31 shots, sabse lamba shot 6.89 s (7.5 s cap ke andar), 15 beats, 173.03 s.
+
+_(Is round mein koi code/style/script/voice change nahi hua - sirf `media_picks.json`, `media_index.json` aur media files.)_
