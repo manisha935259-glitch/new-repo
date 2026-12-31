@@ -1,0 +1,32 @@
+[
+ {
+  "label": "b9-01",
+  "source": "nasa",
+  "source_id": "s31-76-016",
+  "kind": "photo",
+  "title": "STS-31 Hubble Space Telescope (HST) solar array (SA) deploy aboard OV-103",
+  "credit": "Image: NASA/JSC",
+  "page_url": "https://images.nasa.gov/details/s31-76-016",
+  "license": "Public Domain (NASA)",
+  "urls": [],
+  "class": "mood",
+  "width": 4170,
+  "height": 4128,
+  "full_url": "https://images-assets.nasa.gov/image/s31-76-016/s31-76-016~orig.jpg"
+ },
+ {
+  "label": "b9-02",
+  "source": "nasa",
+  "source_id": "sts061-102-010",
+  "kind": "photo",
+  "title": "Astronauts Hoffman and Musgrave replace Solar Array Drive Electronics",
+  "credit": "Image: NASA/JSC",
+  "page_url": "https://images.nasa.gov/details/sts061-102-010",
+  "license": "Public Domain (NASA)",
+  "urls": [],
+  "class": "mood",
+  "width": 2993,
+  "height": 3000,
+  "full_url": "https://images-assets.nasa.gov/image/sts061-102-010/sts061-102-010~orig.jpg"
+ }
+]
