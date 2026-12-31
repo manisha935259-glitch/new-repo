@@ -1,0 +1,6 @@
+design_lint: src/videos/scene-orbit/spec.json
+  .. video 10.17s, 1 shots
+  .. longest shot 10.17s
+  .. captions: 4 groups
+
+DESIGN PASS (0 warn)

@@ -1,0 +1,7 @@
+design_lint: src/videos/scene-lightpath/spec.json
+  .. video 12.13s, 1 shots
+  .. longest shot 12.13s
+  .. captions: 4 groups
+  .. scene lightpath: 3 labels, holes 0.61 m, 4 ray steps
+
+DESIGN PASS (0 warn)
