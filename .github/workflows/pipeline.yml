@@ -303,5 +303,11 @@ jobs:
           git add -A reports/design
           git diff --cached --quiet && echo "kuch naya nahi" && exit 0
           git commit -m "design: batch 2.1 proof (card side + lumaFade + stills)"
-          git pull --rebase
-          git push
+          # Pipeline job bhi saath hi push karta hai — 3 baar try
+          for i in 1 2 3; do
+            if git pull --rebase --autostash && git push; then exit 0; fi
+            echo "push try $i fail hua, phir se"
+            sleep 5
+          done
+          echo "::error::proof push 3 baar fail"
+          exit 1
