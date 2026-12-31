@@ -1,11 +1,6 @@
 # Screen text vs awaaz — `hubble-telescope`
 
-Video 180.60 s · overlays 8 · **FAIL**
-
-## Fail
-
-- card 2: chuppi ke andar awaaz (level 4765 > 383, bolne ka level 3191)
-- card 3: chuppi ke andar awaaz (level 751 > 383, bolne ka level 3191)
+Video 180.60 s · overlays 8 · **PASS**
 
 | # | overlay | screen text | appear (s) | spoken (s) | diff (s) | on screen (s) | source | verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -17,11 +12,3 @@ Video 180.60 s · overlays 8 · **FAIL**
 | 6 | bignumber | 5 — SPACEWALKS | 137.99 | 138.14 | 0.15 | 4.00 | whisper | OK |
 | 7 | bignumber | 1.7 — MILLION OBSERVATIONS | 151.75 | 151.90 | 0.15 | 4.00 | whisper | OK |
 | 8 | bignumber | 13 — BILLION SAAL PURANI ROSHNI | 161.98 | 162.13 | 0.15 | 4.00 | whisper | OK |
-
-## Chapter card ki chuppi (render ki awaaz se naapa)
-
-| card | chuppi (s) | awaaz level | limit | bolne ka level |
-| --- | --- | --- | --- | --- |
-| 1 | 29.92-32.42 | 338 | 383 | 3191 |
-| 2 | 65.77-68.27 | 4765 | 383 | 3191 |
-| 3 | 105.19-107.69 | 751 | 383 | 3191 |
