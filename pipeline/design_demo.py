@@ -10,9 +10,12 @@ Chalana:  python3 pipeline/design_demo.py
 Likhta hai: src/videos/design-demo/spec.json
 """
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "pipeline"))
+import design_frame as FRAME  # noqa: E402
 SRC = ROOT / "src/videos/hubble-telescope"
 OUT = ROOT / "src/videos/design-demo"
 
@@ -23,26 +26,24 @@ TOTAL = 28.5
 SEGMENTS = [
     (0.00, 8.00, 0.00),    # beat 1: "24 April 1990 ..." -> DateLocation
     (54.00, 8.00, 10.50),  # beat 6: "NASA ke mutabik ... 95 minute" -> SourceTag
-    (74.00, 10.00, 18.50), # beat 7: "... secondary mirror ..." -> TermCard
+    (74.00, 8.50, 18.50),  # beat 7: "... secondary mirror ..." -> TermCard
 ]
 
-# Shots: (file, start_sec, transition_type, motion)
+# Shots: (file, start_sec, transition_type, motion, crop)
+# Batch 2.1: card ke neeche woh shot chunte hain jahan card main object ko na chhue —
+# date ka shot b5_3 (khaali aakaash), termcard ka shot b9_2 (right side saaf).
 SHOTS = [
-    # (file, start, transition, motion, crop)
-    # matchDissolve: b15_2 -> b1_1 = dono Hubble (same object)
-    # focusPull: b1_1 (wide telescope) -> b9_1 (array ka detail)
-    # lumaFade: b13_1 -> b10_2 = dono dark space shots
-    ("b1_1.jpg", 0.0, None, {"type": "pan", "dir": "left", "amount": 0.08, "ease": "linear"}, 0.2),
-    ("b9_1.jpg", 2.6, "focusPull", {"type": "pushin", "amount": 0.08, "ease": "linear"}, None),
-    ("b6_1.jpg", 5.2, "dissolve", {"type": "pullout", "amount": 0.08, "ease": "linear"}, None),
-    ("b15_2.jpg", 8.0, "cut", {"type": "pan", "dir": "right", "amount": 0.08, "ease": "linear"}, None),
+    ("b5_3.jpg", 0.0, None, {"type": "pan", "dir": "left", "amount": 0.08, "ease": "linear"}, None),
+    ("b9_1.jpg", 3.6, "focusPull", {"type": "pushin", "amount": 0.08, "ease": "linear"}, None),
+    ("b6_1.jpg", 6.2, "dissolve", {"type": "pullout", "amount": 0.08, "ease": "linear"}, None),
+    ("b15_2.jpg", 7.5, "cut", {"type": "pan", "dir": "right", "amount": 0.08, "ease": "linear"}, None),
     ("b5_2.jpg", 10.5, "cut", {"type": "pushin", "amount": 0.08, "ease": "linear"}, None),
     ("b15_2.jpg", 13.0, "cut", {"type": "pullout", "amount": 0.08, "ease": "linear"}, None),
     ("b13_1.jpg", 15.5, "cut", {"type": "pan", "dir": "left", "amount": 0.08, "ease": "linear"}, None),
     ("b10_2.jpg", 18.5, "lumaFade", {"type": "pushin", "amount": 0.08, "ease": "linear"}, None),
-    ("b11_2.jpg", 21.0, "cut", {"type": "pullout", "amount": 0.08, "ease": "linear"}, None),
-    ("b15_2.jpg", 23.5, "cut", {"type": "pan", "dir": "right", "amount": 0.08, "ease": "linear"}, 0.2),
-    ("b1_1.jpg", 26.0, "matchDissolve", {"type": "pushin", "amount": 0.08, "ease": "linear"}, None),
+    ("b9_2.jpg", 21.0, "cut", {"type": "pullout", "amount": 0.08, "ease": "linear"}, None),
+    ("b11_2.jpg", 25.0, "cut", {"type": "pan", "dir": "right", "amount": 0.08, "ease": "linear"}, None),
+    ("b1_1.jpg", 26.5, "matchDissolve", {"type": "pushin", "amount": 0.08, "ease": "linear"}, None),
 ]
 
 TRANS_DUR = {"cut": 0.0, "dissolve": 0.5, "dipBlack": 0.5, "matchDissolve": 0.8,
@@ -109,6 +110,22 @@ def main():
                          "props": props,
                          "sync": {"word": word, "spoken": round(spoken, 3),
                                   "source": "whisper"}})
+    # Batch 2.1: TermCard / DateLocation main object ko na chhue.
+    # Pehle left, phir right (mirror); dono par object ho to card hi nahi.
+    for o in list(overlays):
+        if o["type"] not in ("datelocation", "termcard"):
+            continue
+        starts = [(f, t) for f, t, *_ in SHOTS] + [("", TOTAL)]
+        pick_shots = [(f, 0.5, 0.0) for (f, t), (_, t1) in zip(starts, starts[1:])
+                      if o["t_to"] > t + 0.25 and o["t_from"] < t1 - 0.25]
+        side, ok = FRAME.pick_side("hubble-telescope", pick_shots, o["type"])
+        if not ok:
+            print(f"  !! {o['type']} {o['t_from']:.2f}s: object dono taraf — card hata diya")
+            overlays.remove(o)
+            continue
+        o["props"]["side"] = side
+        print(f"  .. {o['type']} {o['t_from']:.2f}-{o['t_to']:.2f}s: side {side}")
+
     overlays.sort(key=lambda o: float(o["t_from"]))
 
     spec = {

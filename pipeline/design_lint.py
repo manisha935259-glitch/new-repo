@@ -39,8 +39,10 @@ ACCENT_OVERLAYS = {
     "lowerthird", "sidecallout", "bignumber", "datestamp", "chaptercard", "quote",
     "leaderlabel", "statcompare", "timelinetag", "kicker", "progressring",
     "timelinebar", "vlist", "route",
-    # Batch 2: TermCard ke paas 2 px accent rule hai, SourceTag/DateLocation ke paas nahi
+    # Batch 2: TermCard ke paas 2 px accent rule hai
     "termcard",
+    # Batch 2.1: TermCard/DateLocation screen par ho to caption ka accent hatta hai
+    "datelocation",
 }
 
 # Har overlay ka screen band (1080p px): type -> (y0, y1)
@@ -236,6 +238,43 @@ def check(spec):
             if kind in last_of and at - last_of[kind] < 60.0 - 1e-6:
                 fails.append(f"shot {spec['shots'][k]['id']}: {kind} {at - last_of[kind]:.1f}s gap < 60s")
             last_of[kind] = at
+
+    # ---- 2b. Batch 2.1: card ka side + lumaFade ka kaala waqt ----
+    try:
+        import design_frame as FRAME
+    except ImportError:
+        FRAME = None
+    for o in spec.get("overlays", []):
+        if o.get("type") not in CARD_CLASS:
+            continue
+        if o["type"] == "sourcetag":
+            continue
+        side = (o.get("props") or {}).get("side")
+        if side not in ("left", "right"):
+            fails.append(f"{o['type']} @{float(o['t_from']):.2f}s: side set nahi hai")
+            continue
+        if FRAME is None:
+            continue
+        spans = []
+        for k, (t0, t1, _) in enumerate(times):
+            if float(o["t_to"]) > t0 + 0.25 and float(o["t_from"]) < t1 - 0.25:
+                f = spec["shots"][k]["file"]
+                vid = f.split("/")[1] if f.startswith("videos/") else spec.get("id", "")
+                spans.append((vid, f.split("/")[-1], float(spec["shots"][k].get("crop", 0.5)),
+                              max(0.0, float(o["t_from"]) - t0)))
+        for vid, fname, crop, at in spans:
+            if not FRAME.side_clean(vid, fname, o["type"], side, crop, at):
+                fails.append(f"{o['type']} @{float(o['t_from']):.2f}s: {side} side par "
+                             f"{fname} ka main object card ko chhoota hai")
+                break
+        else:
+            info.append(f"{o['type']} @{float(o['t_from']):.2f}s side {side} — object saaf")
+    if FRAME is not None and any((sh.get("transition") or {}).get("type") == "lumaFade"
+                                 for sh in spec["shots"]):
+        black = FRAME.luma_black_seconds(0.7)
+        info.append(f"lumaFade pura kaala {black:.3f}s (limit 0.10s)")
+        if black > 0.1 + 1e-9:
+            fails.append(f"lumaFade ka pura kaala {black:.3f}s > 0.10s")
 
     # ---- 3. camera ----
     for k, shot in enumerate(spec["shots"]):

@@ -21,6 +21,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "pipeline"))
 from lib import text as T  # noqa: E402
+import design_frame as FRAME  # noqa: E402
 
 FADE = 0.5          # beat badalne par dissolve
 MAX_SHOT = 7.5      # isse lamba beat ho to do ya zyada shot
@@ -643,12 +644,11 @@ def main(video_id, limit=0):
         if k:
             t = plan[k - 1]
             shot["transition"] = {"type": t["type"], "dur": round(t["dur"], 3)}
-    # Batch2 crop shift: jis shot par card aata hai, uska framing thoda upar
-    # khiskaata hai (subject card ki jagah se hatega). Sirf objectPosition —
-    # koi stretch nahi, koi zoom nahi. 16:9 photo par iska asar nahi hota,
-    # kyunki cover pehle se poori frame bharti hai.
-    # SourceTag top-left ke khaali kone mein hota hai — uske liye framing nahi hilta.
+    # Batch 2.1: TermCard/DateLocation kabhi main object ko na chhue.
+    # Pahle left side try, phir right (wahi offsets, mirror). Dono taraf object ho to
+    # card us shot par dikhta hi nahi (aur us shot ka crop shift wapas hata diya jaata hai).
     CARD_TYPES = ("datelocation", "termcard")
+    card_shots, crop_by_card = {}, {}
     for k, shot in enumerate(shots):
         s0 = cuts[k][1]
         s1 = cuts[k + 1][1] if k + 1 < len(cuts) else end
@@ -656,10 +656,41 @@ def main(video_id, limit=0):
             if o["type"] not in CARD_TYPES:
                 continue
             if float(o["t_to"]) > s0 + 0.25 and float(o["t_from"]) < s1 - 0.25:
-                if "crop" not in shot:
-                    shot["crop"] = 0.2
-                    NOTES.append(f"Batch2 crop shift: shot {shot['id']} upar khiska "
-                                 f"(card {o['type']} {o['t_from']:.1f}-{o['t_to']:.1f}s)")
+                card_shots.setdefault(id(o), []).append((k, s0, s1))
+                if shot.pop("crop", None) is not None:
+                    crop_by_card.setdefault(id(o), []).append(shot["id"])
+
+    for o in list(overlays):  # copy: andar card hataya jaata hai
+        if o["type"] not in CARD_TYPES or id(o) not in card_shots:
+            continue
+        spans = card_shots[id(o)]
+        pick_shots = [(shots[k]["file"].split("/")[-1], 0.5, max(0.0, float(o["t_from"]) - s0))
+                      for k, s0, s1 in spans]
+        side, ok = FRAME.pick_side(video_id, pick_shots, o["type"])
+        if not ok:
+            NOTES.append(f"Batch2.1 {o['type']} ({o['t_from']:.2f}s): us shot par object hai "
+                         f"({', '.join(c[0] for c in pick_shots)}) aur right side mein bhi — "
+                         f"card nahi dikhega")
+            overlays.remove(o)
+            continue
+        o.setdefault("props", {})["side"] = side
+        # Jo shot us side par saaf nahi, wahan card khatam (min 3 s se kam ho to card hata do)
+        cut_at = None
+        for (k, s0, s1), (fname, crop, at) in zip(spans, pick_shots):
+            if not FRAME.side_clean(video_id, fname, o["type"], side, crop, at):
+                cut_at = s0
+                break
+        if cut_at is not None and float(o["t_to"]) > cut_at:
+            new_to = round(cut_at, 3)
+            if new_to - float(o["t_from"]) >= 3.0:
+                NOTES.append(f"Batch2.1 {o['type']}: {o['t_to']:.2f}s -> {new_to:.2f}s "
+                             f"(aage ka shot saaf nahi)")
+                o["t_to"] = new_to
+            else:
+                NOTES.append(f"Batch2.1 {o['type']} ({o['t_from']:.2f}s): 3 s se kam bachta, skip")
+                overlays.remove(o)
+                continue
+        NOTES.append(f"Batch2.1 {o['type']} ({o['t_from']:.2f}s): side {side}, object ko nahi chhoota")
 
     NOTES.append("transition mix: " + ", ".join(
         f"{t} {sum(1 for p_ in plan if p_['type'] == t)}" for t in

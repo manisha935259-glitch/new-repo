@@ -32,6 +32,11 @@ type Props = {
 
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 
+// lumaFade: pura kaala 0.46 -> 0.54 (progress), yaani 0.056 s (0.7 s transition mein).
+// pipeline/design_frame.py ka `luma_black_seconds()` isi ke barabar hai.
+export const LUMA_DOWN_END = 0.46;
+export const LUMA_UP_END = 0.54;
+
 const vec = (dir: Dir) =>
   dir === 'left'
     ? {x: -1, y: 0}
@@ -218,14 +223,19 @@ export const Transition: React.FC<Props> = ({type, a, b, p, dir = 'left'}) => {
 
     // 6. lumaFade 0.7 s: shadow pehle, highlight baad mein.
     // (Per-pixel luma curve SVG gamma filter se hoti hai — woh DESIGN.md mein nahi likha,
-    //  isliye yahan veil curve: kaala 0.55 par pura, 0.82 tak khulta hai.)
+    //  isliye yahan veil curve.)
+    // Batch 2.1: pura kaala sirf LUMA_HOLD tak — 0.08 x 0.7 s = 0.056 s (limit 0.1 s).
     case 'lumaFade': {
       const t = clamp01(p);
-      const veil = t < 0.55 ? EASE.inOut(t / 0.55) : 1 - EASE.inOut((t - 0.55) / 0.27);
+      const at = LUMA_DOWN_END; // yahan tak pura kaala
+      const from = LUMA_UP_END; // yahan se khulna shuru
+      const veil =
+        t < at ? EASE.inOut(t / at) : t < from ? 1 : Math.max(0, 1 - EASE.inOut((t - from) / (1 - from)));
+      const swap = (at + from) / 2;
       return (
         <>
-          <Layer style={{opacity: t < 0.55 ? 1 : 0}}>{a}</Layer>
-          <Layer style={{opacity: t < 0.55 ? 0 : 1}}>{b}</Layer>
+          <Layer style={{opacity: t < swap ? 1 : 0}}>{a}</Layer>
+          <Layer style={{opacity: t < swap ? 0 : 1}}>{b}</Layer>
           <AbsoluteFill style={{background: '#000', opacity: Math.max(0, Math.min(1, veil))}} />
         </>
       );

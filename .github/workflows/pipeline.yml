@@ -254,37 +254,35 @@ jobs:
 
       - name: "Render demo (half res 960x540)"
         run: |
-          npx remotion render src/index.ts video-design-demo reports/design/batch2-demo.mp4 \
+          npx remotion render src/index.ts video-design-demo reports/design/batch2-1-demo.mp4 \
             --scale=0.5 --concurrency=2
 
-      - name: "Proof stills (batch 2 items)"
+      - name: "Proof stills (batch 2.1: card side + kaala lumaFade)"
         run: |
           set -e
           rm -f reports/design/still-*.png
           while IFS=":" read -r F NAME; do
             [ -z "$F" ] && continue
-            npx remotion still src/index.ts video-design-demo "reports/design/b2-$NAME.png" --frame="$F"
+            npx remotion still src/index.ts video-design-demo "reports/design/b21-$NAME.png" --frame="$F"
           done <<'FRAMES'
-          36:datelocation-bright
+          36:datelocation-b5_3-left
           276:chapter-card
           375:sourcetag-dark
           420:sourcetag-bright
-          87:focuspull-bright
-          556:lumafade-dark-1
-          570:lumafade-dark-2
-          666:termcard-dark
-          726:termcard-bright
-          792:matchdissolve-bright
+          117:focuspull
+          556:lumafade-dark
+          666:termcard-b9_2-right
           FRAMES
-          npx remotion still src/index.ts video-hubble-telescope reports/design/b2-hubble-datelocation.png --frame=30
-          npx remotion still src/index.ts video-hubble-telescope reports/design/b2-hubble-termcard.png --frame=2320
+          # asli video: b9_2 par card right side, aur b1_1 par date card nahi (object)
+          npx remotion still src/index.ts video-hubble-telescope reports/design/b21-hubble-b9_2-termcard.png --frame=2320
+          npx remotion still src/index.ts video-hubble-telescope reports/design/b21-hubble-b1_1-no-datecard.png --frame=30
           ls -la reports/design
 
       - name: Publish proof
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: design-batch2-${{ github.run_number }}
+          name: design-batch2-1-${{ github.run_number }}
           path: reports/design
           if-no-files-found: warn
 
@@ -295,6 +293,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A reports/design
           git diff --cached --quiet && echo "kuch naya nahi" && exit 0
-          git commit -m "design: batch 2 proof (demo + stills)"
+          git commit -m "design: batch 2.1 proof (card side + lumaFade + stills)"
           git pull --rebase
           git push

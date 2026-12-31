@@ -74,6 +74,10 @@ const ACCENT_OVERLAYS = new Set([
   'timelinebar',
   'vlist',
   'route',
+  // Batch 2.1: TermCard/DateLocation screen par ho to caption ka accent hatta hai
+  // (caption dikhta rehta hai, sirf accent band/highlight nahi).
+  'termcard',
+  'datelocation',
 ]);
 
 // ---------- Timeline ----------
