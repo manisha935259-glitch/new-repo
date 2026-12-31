@@ -1,7 +1,8 @@
 design_lint: src/videos/design-demo/spec.json
-  .. video 26.00s, 13 shots
-  .. longest shot 2.40s
-  .. transitions: cut 67%, dissolve 17%, dipBlack 8%, special 1
-  .. captions: 8 groups
+  .. video 28.50s, 11 shots
+  .. longest shot 3.70s
+  .. transitions: cut 60%, dissolve 10%, dipBlack 0%, special 3
+  .. captions: 9 groups
+  !! 1 highlight strip honge (max 2/sentence)
 
-DESIGN PASS (0 warn)
+DESIGN PASS (1 warn)
