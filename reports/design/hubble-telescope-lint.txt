@@ -2,6 +2,8 @@ design_lint: src/videos/hubble-telescope/spec.json
   .. video 180.53s, 33 shots
   .. longest shot 6.90s
   .. transitions: cut 69%, dissolve 19%, dipBlack 9%, special 1
+  .. termcard @76.86s side right — object saaf
+  .. lumaFade pura kaala 0.056s (limit 0.10s)
   .. captions: 60 groups
   !! 11 highlight strip honge (max 2/sentence)
   !! 1 caption group 2 rows mein nahi samayi (text 84 char se lamba)
