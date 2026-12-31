@@ -7,7 +7,7 @@
     "kind": "orbit",
     "background": "#05070D",
     "toneMapping": "ACESFilmic",
-    "exposure": 1.0,
+    "exposure": 1.1,
     "lights": [
       {
         "kind": "key",
@@ -17,7 +17,7 @@
           0.6
         ],
         "temp": "warm-white",
-        "intensity": 3.1
+        "intensity": 3.6
       },
       {
         "kind": "fill",
@@ -27,7 +27,7 @@
           -0.7
         ],
         "temp": "warm-white",
-        "intensity": 0.47
+        "intensity": 0.54
       }
     ],
     "camera": {
@@ -72,7 +72,8 @@
       "radius_ratio": 1.0758,
       "inclination_deg": 28.5,
       "width": 3,
-      "source": "NASA: altitude ~483 km (300 miles), inclination 28.5°, period ~95 min — https://science.nasa.gov/mission/hubble/overview/about-hubble/"
+      "source": "NASA: altitude ~483 km (300 miles), inclination 28.5°, period ~95 min — https://science.nasa.gov/mission/hubble/overview/about-hubble/",
+      "opacity": 0.6
     },
     "marker": {
       "size": 0.1,

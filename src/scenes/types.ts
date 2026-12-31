@@ -73,7 +73,14 @@ export type LightPathScene = SceneBase & {
 export type OrbitScene = SceneBase & {
   kind: 'orbit';
   earth: {radius: number; texture: string; rim: number; rotation_deg: number; rotation_per_sec: number};
-  orbit: {altitude: number; radius_ratio: number; inclination_deg: number; width: number; source: string};
+  orbit: {
+    altitude: number;
+    radius_ratio: number;
+    inclination_deg: number;
+    width: number;
+    opacity: number;
+    source: string;
+  };
   marker: {size: number; deg_per_sec: number; start_deg: number};
   disclosure: {text: string; size: number};
 };

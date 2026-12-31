@@ -64,7 +64,7 @@
       "primary": {
         "dia": 2.4,
         "hole": 0.61,
-        "sag": 0.14,
+        "sag": 0.09,
         "z": -1.6,
         "source": "NASA/GSFC HST optics: primary 2.4 m, 24 in hole — https://asd.gsfc.nasa.gov/archive/hubble/technology/optics.html"
       },

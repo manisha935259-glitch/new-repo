@@ -285,30 +285,34 @@ jobs:
           END=$(date +%s)
           echo "render time: lightpath $((MID-START)) s, orbit $((END-MID)) s" | tee reports/design/scene-render-time.txt
 
-      - name: "Scene stills (6 per scene, full res)"
+      - name: "Scene stills (8 per scene, full res)"
         run: |
           set -e
           while IFS=":" read -r F NAME; do
             [ -z "$F" ] && continue
             npx remotion still src/index.ts video-scene-lightpath "reports/design/b3-lightpath-$NAME.png" --frame="$F"
           done <<'FRAMES'
-          30:01-start
-          90:02-primary
-          115:03-secondary
-          165:04-instruments
-          240:05-mid
-          350:06-end
+          12:01-start
+          60:02-entering
+          90:03-primary
+          118:04-secondary
+          160:05-hole
+          190:06-instruments
+          270:07-mid
+          356:08-end
           FRAMES
           while IFS=":" read -r F NAME; do
             [ -z "$F" ] && continue
             npx remotion still src/index.ts video-scene-orbit "reports/design/b3-orbit-$NAME.png" --frame="$F"
           done <<'FRAMES'
-          20:01-start
-          70:02-label
-          110:03-ring
-          170:04-mid
-          230:05-late
-          300:06-end
+          15:01-start
+          55:02-before-label
+          75:03-label
+          120:04-ring
+          165:05-mid
+          215:06-term
+          260:07-late
+          302:08-end
           FRAMES
 
       - name: "Render demo (half res 960x540)"

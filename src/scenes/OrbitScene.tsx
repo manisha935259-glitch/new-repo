@@ -62,7 +62,7 @@ export const OrbitBody: React.FC<{spec: Spec}> = ({spec}) => {
   return (
     <group>
       <Earth spec={spec} t={t} />
-      <FatLine points={ring} width={spec.orbit.width} color={COLORS.soft} opacity={0.45} />
+      <FatLine points={ring} width={spec.orbit.width} color={COLORS.soft} opacity={spec.orbit.opacity} />
       {/* Hubble marker — asli scale par ye sub-pixel hota, isliye bada kiya gaya
           (screen par "NOT TO SCALE" likha jaata hai). Yahan model nahi hai. */}
       <group position={m}>
@@ -70,8 +70,8 @@ export const OrbitBody: React.FC<{spec: Spec}> = ({spec}) => {
           <sphereGeometry args={[spec.marker.size, 24, 16]} />
           <meshBasicMaterial color={COLORS.accent} />
         </mesh>
-        <mesh position={[0, spec.marker.size * 2.2, 0]}>
-          <boxGeometry args={[spec.marker.size * 0.16, spec.marker.size * 4.4, spec.marker.size * 0.16]} />
+        <mesh position={[0, spec.marker.size * 2.6, 0]}>
+          <boxGeometry args={[spec.marker.size * 0.2, spec.marker.size * 5.2, spec.marker.size * 0.2]} />
           <meshBasicMaterial color={COLORS.accent} />
         </mesh>
       </group>
