@@ -647,7 +647,8 @@ def main(video_id, limit=0):
     # khiskaata hai (subject card ki jagah se hatega). Sirf objectPosition —
     # koi stretch nahi, koi zoom nahi. 16:9 photo par iska asar nahi hota,
     # kyunki cover pehle se poori frame bharti hai.
-    CARD_TYPES = ("datelocation", "termcard", "sourcetag")
+    # SourceTag top-left ke khaali kone mein hota hai — uske liye framing nahi hilta.
+    CARD_TYPES = ("datelocation", "termcard")
     for k, shot in enumerate(shots):
         s0 = cuts[k][1]
         s1 = cuts[k + 1][1] if k + 1 < len(cuts) else end

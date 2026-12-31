@@ -14,11 +14,3 @@ Video 180.53 s · overlays 10 · **PASS**
 | 8 | bignumber | 13 — BILLION SAAL PURANI ROSHNI | 161.98 | 162.13 | 0.15 | 4.00 | whisper | OK |
 | 9 | datelocation | 24 April 1990 | 0.00 | 0.00 | 0.00 | 3.60 | whisper | OK |
 | 10 | termcard | Secondary mirror — yaani doosre aaine; roshni takrati hai | 76.86 | 77.01 | 0.15 | 3.60 | whisper | OK |
-
-## Chapter card ki chuppi (render ki awaaz se naapa)
-
-| card | chuppi (s) | awaaz level | limit | bolne ka level | 0.1s profile |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 29.92-32.42 | 43 | 383 | 3191 | 43 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
-| 2 | 65.77-68.27 | 0 | 383 | 3191 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
-| 3 | 105.19-107.69 | 28 | 383 | 3191 | 28 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |

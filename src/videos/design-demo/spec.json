@@ -70,7 +70,6 @@
     "amount": 0.08,
     "ease": "linear"
    },
-   "crop": 0.2,
    "transition": {
     "type": "cut",
     "dur": 0.0
@@ -86,7 +85,6 @@
     "amount": 0.08,
     "ease": "linear"
    },
-   "crop": 0.2,
    "transition": {
     "type": "cut",
     "dur": 0.0
@@ -133,7 +131,6 @@
     "amount": 0.08,
     "ease": "linear"
    },
-   "crop": 0.2,
    "transition": {
     "type": "cut",
     "dur": 0.0
