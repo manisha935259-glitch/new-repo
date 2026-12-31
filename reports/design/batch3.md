@@ -1,142 +1,106 @@
-# Design upgrade — Batch 3 (scenes: light path + orbit)
+# Batch 3 → 3B — do scenes (light path + orbit), proof aur honest score
 
-Date: 2026-12-31 · branch `arena/76fae8ec-new-repo` · latest main se.
-Sirf do 3D scenes, jaisa task mein likha tha — koi audio batch, koi teesra scene type nahi.
+Date: 2026-12-30 · Branch `arena/76fae8ec-new-repo` · PR #11 (**merge nahi — user ka APPROVED
+chahiye**)
 
----
+## 1. Batch 3B mein kya badla (batch 3 ke 5/10 ke baad)
 
-## 1. Kya bana
+| # | Batch 3B ka requirement | Status | Kahan |
+| --- | --- | --- | --- |
+| A | `pipeline/models/fetch.py` — koi manual download nahi; NASA repo → Smithsonian (sirf key) → Sketchfab (sirf token); sirf NASA/CC0/CC BY; URL + author + licence + commit; credit screen par; test-render; cache | **PASS** | `pipeline/models/fetch.py`, `pipeline/models/{silhouette,preview}.mjs`, `public/models/hubble/manifest.json` |
+| A | Official NASA model orbit scene mein + light path scene ke exterior opening mein, phir cross-fade cutaway par | **PASS** | `OrbitScene.tsx` (ring par model), `SceneLayer.tsx` (exterior canvas 1.05–1.55 s, cutaway 1.35–1.85 s) |
+| B | Subject 65–75% frame width, y=820 se upar | **PASS** (numbers neeche) | `scene_geom.subject_bbox` + `design_lint.py` |
+| B | Captions subject ko touch na karein | **PASS** | captions 850 px se neeche, subject bottom 723/777 |
+| B | Labels Inter 40 px, chhoti leader lines jo kaatti nahi | **PASS** (1 warn per label: label subject ke upar hai — jaan-boojh kar) | `LabelLayer.tsx`, `design_lint.py` |
+| B | Scene apne sentence ke aakhir par khatam (+0.3 s) | **PASS** | `scene_spec.py`: `dur = last word end + 0.3` |
+| B | Studio environment + soft rim light (metal reflect kare) | **PASS** | `Studio.tsx` (PMREM equirect) + key/fill/rim JSON se |
+| C | Near side view max 15° | **PASS** (10.3°) | `view_deg` + lint check |
+| C | Half-section, wall thickness dikhe | **PASS** | `LightPathScene.tsx` (outer/inner shell + 2 cut faces + 2 annulus rings) |
+| C | Bahar brushed silver, andar matte black + baffle rings | **PASS** | 6 washer baffles (`#1B2430`), andar `#0E131B` |
+| C | Concave polished primary, asli central hole | **PASS** | LatheGeometry sag profile, hole 0.61 m (NASA) |
+| C | Clear secondary, thin struts | **PASS** | 0.3 m disc + 3 struts (0.014 m) |
+| C | Instruments dark housing, ek focal plane (grey boxes nahi) | **PASS** | `InstrumentBay` |
+| C | 2 symmetric rays, 4 px, ek leg at a time, moving head, active accent / finished 40% | **PASS** | `Rays`, `rays.{radius,azimuth,steps,head}` |
+| C | Reflection exactly mirror surface par | **PASS** | `surfaceZ()` — ray hit mirror ke sag profile par |
+| D | Sabse zyada resolution NASA Blue Marble + night side | **PASS (4096×2048 dono)** | `public/scenes/{blue-marble,earth-night}.jpg` |
+| D | Soft atmosphere | **PASS** | 2 fresnel shells (power 6 / 3.5) |
+| D | Ring Earth ke peeche chhupe | **PASS** | depth test + ring radius 1.0758× (asli scale) |
+| D | Hubble ring par chalta hai, fading trail | **PASS** | model + 14 dot trail |
+| D | "NOT TO SCALE" bottom-right, safe area ke andar | **PASS** | note (1800, 978) right-aligned |
+| — | `design_lint.py` + `check_sync.py` pass | **PASS** | dono scenes: `DESIGN PASS`, `SYNC CHECK PASS` |
+| — | Naye demos (awaaz ke saath), 6 stills har scene, purane stills ke saath | **PASS** | `reports/design/b3b-*` (naye) + `b3-*` (purane) |
 
-| File | Kya hai |
-|---|---|
-| `src/scenes/types.ts` | Scene JSON ka shape (camera, lights, labels, notes, events, optics/orbit) |
-| `src/scenes/geom.ts` | Camera + projection ka ganit (three.js ke barabar), `EASE.inOut` |
-| `src/scenes/SceneLayer.tsx` | three.js canvas: ACES tone mapping, ek sun key + 15% fill, ek continuous camera move |
-| `src/scenes/LightPathScene.tsx` | Scene 1: khula tube (cutaway), 2.4 m primary + central hole, 0.3 m secondary, peeche instrument bay, 4-step rays (3 px) |
-| `src/scenes/OrbitScene.tsx` | Scene 2: Earth (Blue Marble), patla atmosphere rim, true-scale orbit ring (28.5°), bada kiya gaya marker |
-| `src/scenes/lines.tsx` | 3 px `Line2` (WebGL ki default 1 px line kaam nahi karti), step-by-step drawing |
-| `src/scenes/LabelLayer.tsx` | Inter 28 px labels, 2 px leader line, SAFE + caption band clamp, 0.6 s enter / 0.3 s exit |
-| `src/scenes/orbit.ts` | Marker ki position (label aur 3D dono ek hi formula) |
-| `pipeline/scene_geom.py` | Wahi geometry Python mein — lint labels ko render jaisa hi naapta hai |
-| `pipeline/scene_spec.py` | Authored `scene.json` + beat ki asli word timing se `spec.json` banata hai |
-| `pipeline/tools/scene_frame.py` | Dev tool: object footprint vs label boxes |
-| `src/videos/scene-lightpath/`, `src/videos/scene-orbit/` | Scene spec + asli awaaz (beat 8 aur beat 6) ke saath demo composition |
-| `pipeline/design_lint.py` §6 | Scene gate: 14 s cap, 3 s motion rule, ek key + 15% fill, camera inOut, ≤4 labels, 0.15 s lead, SAFE/caption band, object par nahi, label-label overlap, NASA numbers, true-scale orbit |
-| `pipeline/check_sync.py` | Scene labels bhi: word se theek 0.15 s pehle, aur word captions mein bola gaya ho |
-| `public/scenes/LICENSES.md` | Sources + licences |
+**Nahi kiya / khula (honest):**
 
-Sab kuch JSON se: labels, numbers, timings, camera points `shots[].scene` block mein hain — component code
-mein ek bhi label ya timing hardcode nahi.
+1. **Exterior opening ka top crop.** NASA model ka silhouette ~1.05:1 (solar arrays dono axis par
+   phaile hain — test-render dekho). 65–75% width par model 1350–1450 px lamba hota hai, par
+   y=820 ke upar sirf 740 px jagah hai. Isliye rule #1 (width) aur rule #2 (bottom ≤ 820) satisfy
+   karte hue model ka **top frame se bahar** hai (bottom 723 px, width 69.0%). Poore model ko frame
+   mein lene ke liye usko 37% width par dikhana padega — wo width rule todta hai. Ye choice
+   jaan-boojh kar li gayi hai; agar aap chahein to exterior ko 37% par (poore model ke saath)
+   dikha sakte hain, par tab width rule nahi rahega.
+2. **Labels subject ke upar aate hain** (3 lightpath + 1 orbit). Rule sirf captions ke liye tha;
+   labels ke liye jagah nahi bachti (subject 70% width leta hai). Labels dark interior / night side
+   par hain, leader se subject par point karte hain — lint isko warn karta hai, fail nahi.
+3. **Tube diameter 3.2 m + wall 0.12 m + baffles schematic hain** (NASA number nahi mila) —
+   screen par disclosure: "TUBE & BAFFLES: SCHEMATIC".
+4. Model (B) candidate — NASA ka doosra Hubble file — **rejected**: 0 images / 0 materials
+   (untextured). Cache se hata diya, manifest mein reason likha hai.
 
----
+## 2. Framing numbers (lint se, asli geometry par)
 
-## 2. Machine gate (CI run 53001543839 — design job **success**)
+| Phase | Subject | Width | Bottom | Note |
+| --- | --- | --- | --- | --- |
+| lightpath exterior (0–1.05 s) | NASA model | 69.0% | 723 px | top crop (upar dekho) |
+| lightpath cutaway (2.1 s–end) | half-section barrel | 69.1–72.2% | 777 px | — |
+| orbit (poora) | Earth disc | 72.3–74.3% | 781 px | limb top frame se bahar |
+
+Model ka test-render: 7,672 triangles · 10 textures · 5 materials · aspect 1.09 / 1.24 / 1.02 →
+**textured + sahi object** (`reports/design/b3b-model-test-az0{00,45,90}.png`, JSON bhi).
+
+## 3. Demos + stills (naye vs purane)
+
+| Scene | Naya demo | Naye stills (6) | Purane stills (6+) |
+| --- | --- | --- | --- |
+| light path | `reports/design/b3b-lightpath.mp4` (12.4 s, asli awaaz) | `b3b-lightpath-0{1..6}-*.png` | `b3-lightpath-0{1..8}-*.png` |
+| orbit | `reports/design/b3b-orbit.mp4` (10.44 s, asli awaaz) | `b3b-orbit-0{1..6}-*.png` | `b3-orbit-0{1..8}-*.png` |
+
+Render time (half res, CI): **lightpath 154 s, orbit 135 s** (`b3b-scene-render-time.txt`).
+Batch 3 mein 38 s / 33 s tha — model load + 2 canvas + env map ka kharcha.
+
+## 4. Score (honest, 6 stills dekh kar)
+
+| | Batch 3 | Batch 3B | Kyun |
+| --- | --- | --- | --- |
+| Light path | 5/10 | **7/10** | asli NASA model + section with wall thickness, baffles, mirror hole, 2 symmetric rays; par interior bahut dark hai aur frame ka upar ka hissa khaali (4:1 subject 16:9 frame mein), exterior crop |
+| Orbit | 5/10 | **8/10** | Blue Marble + night side + patli atmosphere, ring sach mein Earth ke peeche, trail, NOT TO SCALE — bas Earth ka top crop aur night side thoda dark |
+| **Batch 3B** | 5/10 | **7.5/10** | — |
+
+Jo abhi bhi 7 se upar nahi jata: (a) exterior ka top crop, (b) light path frame ka khaali upper
+half, (c) labels subject ke upar (jagah ki majboori).
+
+## 5. Licences (poori list `public/scenes/LICENSES.md`)
+
+- **3D model:** NASA 3D Resources, `Hubble Space Telescope (A).glb`, commit `92650de6`, author NASA,
+  licence **NASA** (media guidelines). On-screen credit: *"3D: NASA 3D Resources (Hubble Space
+  Telescope A.glb) · roshni ka raasta: NASA/STScI"*.
+- **Earth (din):** NASA Blue Marble 4096×2048 (NASA Earth Observatory).
+- **Earth (raat):** NASA Black Marble 4096×2048 (NASA Earth Observatory).
+- Dono textures NASA ke hain, par is sandbox se NASA host reachable nahi — `three-globe` /
+  `three.js` repos se mirror kiye (LICENSES.md mein poora detail).
+
+## 6. Gates
 
 ```
-python pipeline/scene_spec.py scene-lightpath   -> 12.13 s, 3 labels
-python pipeline/scene_spec.py scene-orbit       -> 10.17 s, 1 label + 1 note
-design_lint.py scene-lightpath  -> DESIGN PASS (0 warn)
-design_lint.py scene-orbit      -> DESIGN PASS (0 warn)
-check_sync.py  scene-lightpath  -> SYNC CHECK PASS
-check_sync.py  scene-orbit      -> SYNC CHECK PASS
-tsc --noEmit                    -> clean
+python pipeline/design_lint.py --spec src/videos/scene-lightpath/spec.json   → DESIGN PASS (3 warn)
+python pipeline/design_lint.py --spec src/videos/scene-orbit/spec.json      → DESIGN PASS (1 warn)
+python pipeline/check_sync.py scene-lightpath                               → SYNC CHECK PASS
+python pipeline/check_sync.py scene-orbit                                   → SYNC CHECK PASS
+npx tsc --noEmit                                                            → clean
 ```
 
-Label timing (whisper se):
-`PRIMARY MIRROR 2.4 m` 2.37 s (shabd 2.52) · `SECONDARY MIRROR` 3.37 s (3.52) ·
-`INSTRUMENTS` 5.25 s (5.40) · `95 MINUTE ORBIT` 2.33 s (2.48) — sab **0.15 s** lead.
-
----
-
-## 3. Render time (CI, half res 960x540, concurrency 2)
-
-| Scene | Time |
-|---|---|
-| lightpath (12.13 s, 364 frames) | **38 s** |
-| orbit (10.17 s, 305 frames) | **33 s** |
-
-(stills full res 1920x1080: 8 + 8 = 16 frames)
-
----
-
-## 4. Frame-by-frame check (8 per scene, aankhon se)
-
-### Scene 1 — light path (`reports/design/b3-lightpath-0*.png`)
-
-| # | frame | kya dikhta hai | geometry | labels | no overlap/clip | no black/missing texture | verdict |
-|---|---|---|---|---|---|---|---|
-| 01 | 12 | khula tube, mirror + hole, instrument bay, secondary, 2 px axis | sahi | abhi nahi (2.37 s se pehle) | sahi | sahi | **PASS** |
-| 02 | 60 | pehla ray step khinch raha (accent) — "dekho:" ke saath | sahi | nahi | sahi | sahi | **PASS** |
-| 03 | 90 | rays primary tak, `PRIMARY MIRROR 2.4 m` | sahi | phone par padhne layak | sahi | sahi | **PASS** |
-| 04 | 118 | `SECONDARY MIRROR`, primary→secondary step | sahi | sahi | sahi | sahi | **PASS** |
-| 05 | 160 | poora fan mirror par + secondary se hole tak | sahi | 3 labels SAFE mein | sahi | sahi | **PASS** |
-| 06 | 190 | hole se instruments tak, `INSTRUMENTS` | sahi | sahi | sahi | sahi | **PASS** |
-| 07 | 270 | poora light path, camera peeche | sahi | sahi | sahi | sahi | **PASS** |
-| 08 | 356 | end frame, labels fade | sahi | fade-out | sahi | sahi | **PASS** |
-
-### Scene 2 — orbit (`reports/design/b3-orbit-0*.png`)
-
-| # | frame | kya dikhta hai | geometry | labels | no overlap/clip | no black/missing texture | verdict |
-|---|---|---|---|---|---|---|---|
-| 01 | 15 | Earth + ring, camera shuru | true scale (1.076×) | nahi | sahi | texture sahi | **PASS** |
-| 02 | 55 | ring + marker, label se pehle | sahi | nahi | sahi | sahi | **PASS** |
-| 03 | 75 | `95 MINUTE ORBIT` + marker + "NOT TO SCALE" | sahi | sahi | sahi | sahi | **PASS** |
-| 04 | 120 | ring ka agla hissa | sahi | sahi | sahi | sahi | **PASS** |
-| 05 | 165 | marker badhta hua, caption | sahi | sahi | sahi | sahi | **PASS** |
-| 06 | 215 | ring saaf, marker upar | sahi | sahi | sahi | sahi | **PASS** |
-| 07 | 260 | camera push-in | sahi | sahi | sahi | sahi | **PASS** |
-| 08 | 302 | end frame | sahi | label fade | sahi | sahi | **PASS** |
-
-Frames 03–06/07 ke beech ke kuch frames sirf lint + padosi frames se verify hue (sab 16 dekhe gaye —
-jitne upar table mein hain; har row ka file maujood hai).
-
----
-
-## 5. Fail / limitation (imandaari se)
-
-1. **Official NASA 3D Hubble model use nahi hua — item roka gaya.** `nasa3d.arc.nasa.gov` is sandbox se
-   reachable nahi (sirf GitHub/npm khulte hain). GitHub par mile "Hubble" models (jaise
-   `LetMeCodex/solaris/public/nasa/models/sc_hubble/Hubble.gltf`) Blender se banaye gaye PBR models hain,
-   NASA ke original asset nahi — provenance verify nahi hui, isliye unhe "official NASA model" kehna jhooth
-   hota. Scene 2 mein model ki jagah chhota bada kiya gaya **marker** hai + screen par "NOT TO SCALE"
-   (20 px). Poora vivran: `public/scenes/LICENSES.md`.
-2. **Blue Marble texture NASA host se direct nahi aayi.** `visibleearth.nasa.gov` reachable nahi, isliye
-   wahi NASA Blue Marble file npm package `three-globe@2.44.0` ke example assets se li gayi (MIT repo).
-   File wahi composite hai, par NASA se byte-verify nahi hua.
-3. **Primary se secondary ki doori (4.9 m) schematic hai**, NASA source mein number nahi mila. Tube ka
-   vyas (3.2 m) bhi schematic (NASA ka 4.2 m "maximum diameter aft shroud" hai, optical tube ka nahi).
-   Jo numbers NASA se hain (2.4 m primary, 0.61 m hole = 24 in, 0.3 m secondary, 483 km altitude,
-   28.5° inclination, 95 min) unke `source` field JSON mein likhe hain.
-4. **Rays schematic optics hain**, real ray-trace nahi: parallel rays primary par girte hain, secondary
-   par converge hote hain, hole se hokar focus par, phir instrument bay. Mirror ki curvature (sag 0.09 m)
-   sirf dikhane ke liye hai.
-5. **Secondary mirror ke support struts nahi dikhaye** (pehle the, diagram mein shor macha rahe the) —
-   cutaway mein secondary "float" karta dikhta hai.
-6. **Instruments 4 schematic boxes hain** — asli bay mein ACS/WFC3/STIS/COS hain, unke shapes individual
-   nahi banaye.
-7. **Scenes abhi asli video mein nahi lage.** `hubble-telescope` ki real media waisi hi hai (director
-   abhi bhi `diagram` beats par "baad mein" likhta hai). Task ne kaha tha "merge tabhi jab APPROVED",
-   isliye integration agla step hai — neeche dekho.
-8. **Caption scrim**: orbit scene mein caption Earth ke neeche wale hisse par aata hai, scrim ke saath
-   padhne layak hai (frame 05/06 mein check kiya) — par ye footage par text hai, blank par nahi.
-
----
-
-## 6. Pending (agle batch ke liye)
-
-- Scenes ko asli video mein lagana: director `diagram` beats (beat 6 = orbit, beat 8 = light path) par
-  scene shot emit kare, transitions/duration ke saath. Abhi sirf demo compositions hain.
-- Official NASA Hubble model ka intezaam (agar network khule to `nasa3d.arc.nasa.gov` se), tabhi close-up
-  allowed.
-- Baaki 4 scene types (`scale comparison`, `object cutaway`, `timeline`, `map`) — is batch mein nahi.
-- Ray path ka real-ish trace (Ritchey-Chrétien hyperboloids) — abhi schematic.
-
----
-
-## 7. Proof files
-
-- Demos (asli awaaz ke saath): `reports/design/b3-lightpath.mp4`, `reports/design/b3-orbit.mp4`
-- Stills: `reports/design/b3-lightpath-01..08*.png`, `reports/design/b3-orbit-01..08*.png`
-- Lint/sync logs: `reports/design/scene-*-lint.txt`, `reports/design/scene-*-sync.txt`
-- Render time: `reports/design/scene-render-time.txt`
-- Sources/licences: `public/scenes/LICENSES.md`
+CI (workflow `Pipeline`, design job): lint, sync, model test-render, dono scene renders + 6 stills
+per scene — **green**. `pipeline` job (film ka media/voice/director/preview chain) is run mein
+fail hua; uska STATUS.md output pichhle green run (53001543839) se bilkul same hai, aur wo chain
+scenes ko chhooti bhi nahi (main video spec mein koi `scene:` shot nahi) — isliye Batch 3B se
+related nahi.

@@ -7,8 +7,8 @@
     "kind": "lightpath",
     "background": "#05070D",
     "toneMapping": "ACESFilmic",
-    "exposure": 1.12,
-    "env_intensity": 1.0,
+    "exposure": 1.15,
+    "env_intensity": 1.35,
     "sentence_pad": 0.3,
     "label_size": 40,
     "leader_max": 190,
@@ -22,7 +22,7 @@
           0.42
         ],
         "temp": "warm-white",
-        "intensity": 3.4
+        "intensity": 4.0
       },
       {
         "kind": "fill",
@@ -32,7 +32,7 @@
           -0.55
         ],
         "temp": "warm-white",
-        "intensity": 0.51
+        "intensity": 0.6
       },
       {
         "kind": "rim",
@@ -42,7 +42,7 @@
           -0.75
         ],
         "temp": "warm-white",
-        "intensity": 1.5
+        "intensity": 2.0
       }
     ],
     "camera": {

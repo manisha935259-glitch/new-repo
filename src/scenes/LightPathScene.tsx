@@ -58,7 +58,7 @@ const Shell: React.FC<{spec: Spec}> = ({spec}) => {
     <group>
       {/* bahar: brushed silver */}
       <mesh geometry={geo.outer}>
-        <meshStandardMaterial color={COLORS.soft} metalness={0.92} roughness={0.32} envMapIntensity={1.1} />
+        <meshStandardMaterial color={COLORS.soft} metalness={0.92} roughness={0.28} envMapIntensity={1.7} />
       </mesh>
       {/* andar: matte black */}
       <mesh geometry={geo.inner}>
@@ -73,7 +73,7 @@ const Shell: React.FC<{spec: Spec}> = ({spec}) => {
       {/* cut faces — wall thickness */}
       {[1, -1].map((s) => (
         <mesh key={s} geometry={geo.face} position={[0, s * (rIn + tube.wall / 2), 0]}>
-          <meshStandardMaterial color={COLORS.soft} metalness={0.85} roughness={0.4} />
+          <meshStandardMaterial color={COLORS.soft} metalness={0.9} roughness={0.24} envMapIntensity={1.7} />
         </mesh>
       ))}
       {/* dono sire par annulus — wall thickness end par bhi */}
@@ -82,8 +82,9 @@ const Shell: React.FC<{spec: Spec}> = ({spec}) => {
           <ringGeometry args={[rIn, rOut, 96, 1, Math.PI, Math.PI]} />
           <meshStandardMaterial
             color={COLORS.soft}
-            metalness={0.85}
-            roughness={0.38}
+            metalness={0.9}
+            roughness={0.26}
+            envMapIntensity={1.7}
             side={THREE.DoubleSide}
           />
         </mesh>
