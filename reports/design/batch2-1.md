@@ -1,7 +1,7 @@
 # Design upgrade — Batch 2.1 (approved fixes)
 
-Date: 2026-12-31 · branch `arena/76fae8ec-new-repo` · main se (`3a8f75d`, PR #9 merged).
-Sirf 4 fixes jo user ne bole — kuch aur nahi chhua. Batch 3 shuru nahi hui.
+Date: 2026-12-31 · branch `arena/76fae8ec-new-repo` · latest main (`3a8f75d`, PR #9 merged) se.
+Sirf woh 4 fixes jo user ne bole — kuch aur nahi. Batch 3 shuru nahi hui.
 
 ---
 
@@ -9,35 +9,29 @@ Sirf 4 fixes jo user ne bole — kuch aur nahi chhua. Batch 3 shuru nahi hui.
 
 | Fix | Kahan | Kaise |
 |---|---|---|
-| 1. TermCard / DateLocation main object ko na chhue (pehle right side mirror, phir card hi nahi) | `src/styles/text/TextStyles.tsx` (`side`), `pipeline/design_frame.py` (naya), `pipeline/director/director.py`, `pipeline/design_demo.py`, `pipeline/design_lint.py` | band ka edge-energy naapa jaata hai; left saaf nahi to right (wahi offsets, mirror); dono par object ho to card drop. Purana "crop shift" hata diya (uski jagah side rule aaya) |
-| 2. Card ke waqt caption rahe, accent hata | `src/engine/Engine.tsx` | `termcard` + `datelocation` `ACCENT_OVERLAYS` mein — caption `quiet` ho jaata hai (accent band, accent rang, highlight strip nahi; text poora rehta hai) |
-| 3. lumaFade ka pura kaala ≤ 0.1 s | `src/styles/transitions/TransitionStyles.tsx` | plateau 0.46 → 0.54 progress = **0.056 s** (0.7 s transition mein); lint isse ginta hai |
-| 4. matchDissolve / focusPull ke detector nahi | — | kuch nahi badla; director unhe aaj bhi allocate nahi karta (`matchDissolve 0, focusPull 0`) |
+| 1. `TermCard` / `DateLocation` main object ko na chhue — pehle **right side (mirror)**, dono taraf object ho to **card hi nahi** | `src/styles/text/TextStyles.tsx` (`side` prop), naya `pipeline/design_frame.py`, `pipeline/director/director.py`, `pipeline/design_demo.py`, `pipeline/design_lint.py` | card ke asli text rows ka edge-energy naapa jaata hai; left saaf nahi → right (wahi offsets, mirror); dono par object → card drop. Batch 2 ka "crop shift" hata diya (uski jagah side rule) |
+| 2. Card ke waqt caption rahe, accent hata | `src/engine/Engine.tsx` | `termcard` + `datelocation` `ACCENT_OVERLAYS` mein — caption `quiet` (accent band, accent rang, highlight strip nahi; text poora) |
+| 3. `lumaFade` ka pura kaala ≤ 0.1 s | `src/styles/transitions/TransitionStyles.tsx` | plateau 0.46 → 0.54 progress = **0.056 s**; `design_lint` isse number se check karta hai |
+| 4. `matchDissolve` / `focusPull` ke detector nahi | — | kuch nahi badla; director dono allocate nahi karta (`matchDissolve 0, focusPull 0`) |
 
-Demo reel ka layout bhi isi liye badla: date card ab `b5_3` (khaali aakaash) par, term card `b9_2` par **right side** — taaki dono items asli footage par object ko na chhuein.
+CI plumbing (design ka hissa nahi): dono jobs ek hi branch par commit karte hain, isliye push race par
+Commit step 3 baar try karta hai (`pipeline.yml`).
 
 ---
 
-## 2. Machine results (CI, `design` job — PASS)
+## 2. Machine results (CI run 52948792022 — dono jobs **success**)
 
 ```
-design-demo   DESIGN PASS (1 warn)   28.50 s, 11 shots, cut 60% | dissolve 10% | special 3
-              datelocation @0.00s side left — object saaf
-              termcard     @21.36s side right — object saaf
-              lumaFade pura kaala 0.056s (limit 0.10s)
-hubble        DESIGN PASS (3 warn)   cut 69% | dissolve 19% | dipBlack 9% | special 1
-              termcard @76.86s side right — object saaf
-              lumaFade pura kaala 0.056s
-              !! 11 highlight strip, 1 group 84 char, 1 row 42 char (Batch 1 se legacy)
-sync          SYNC CHECK PASS (demo) + SYNC CHECK PASS (hubble)
-```
+design job   Type check, Demo spec, Design lint (demo), Sync check (demo + hubble),
+             Design lint (hubble), Render demo, Stills, Publish  ->  sab success
+pipeline job Checks -> Voice -> Media -> Director -> Preview, Commit -> success
 
-Director ke notes (hubble):
-
-```
-Batch2.1 datelocation (0.00s): us shot par object hai (b1_1.jpg) aur right side mein bhi — card nahi dikhega
-Batch2.1 termcard: 80.46s -> 79.98s (aage ka shot saaf nahi)
-Batch2.1 termcard (76.86s): side right, object ko nahi chhoota
+design-demo  DESIGN PASS (1 warn)   28.50 s · cut 60% | dissolve 10% | special 3
+             datelocation @0.00s side left — object saaf
+             termcard     @21.36s side right — object saaf
+             lumaFade pura kaala 0.056s (limit 0.10s)
+hubble       DESIGN PASS (3 warn)   180.53 s (11 highlight strip, 1 group 84 char, 1 row 42 char — legacy)
+sync         SYNC CHECK PASS (demo) + SYNC CHECK PASS (hubble)
 ```
 
 ---
@@ -46,39 +40,41 @@ Batch2.1 termcard (76.86s): side right, object ko nahi chhoota
 
 | # | Fix | Proof | Verdict |
 |---|---|---|---|
-| 1a | DateLocation `b1_1.jpg` par object | `b21-hubble-b1_1-no-datecard.png` — card **hai hi nahi**, sirf caption | **PASS** (card drop hua) |
-| 1b | TermCard `b9_2.jpg` par object | `b21-hubble-b9_2-termcard.png`, `b21-termcard-b9_2-right.png` — card **right side**, black sky par, telescope ko nahi chhoota | **PASS** |
-| 1c | TermCard ka aage ka shot (`b10_2.jpg`) | card 80.46 s → 79.98 s clip hua (3.12 s, min 3 s se upar) | **PASS** |
-| 2 | Card ke waqt caption accent | dono stills mein caption poora hai, accent dash/rang **nahi** (date card ke saath "24 April 1990." safed, termcard ke saath "secondary" bold-safed) | **PASS** |
-| 3 | lumaFade kaala ≤ 0.1 s | 0.056 s (num) — `b21-lumafade-dark.png` | **PASS** |
-| 4 | matchDissolve/focusPull unused | director notes: `matchDissolve 0, focusPull 0` (demo mein hi hain) | **PASS** (jaisa maanga) |
+| 1a | `b1_1.jpg` par DateLocation object ko chhoota tha | `b21-hubble-b1_1-no-datecard.png` — asli video, card **hai hi nahi** | **PASS** |
+| 1b | `b9_2.jpg` par TermCard object ko chhoota tha | `b21-termcard-b9_2-right.png` — asli `b9_2` footage, card **right side** (mirror), telescope ko nahi chhoota | **PASS** (demo mein) |
+| 1c | Aage ka shot saaf na ho to clip | termcard 80.46 s → 79.98 s (3.12 s, min 3 s se upar) — director note | **PASS** |
+| 2 | Card ke waqt caption accent | `b21-datelocation-b5_3-left.png` (caption safed, koi accent dash nahi), `b21-termcard-b9_2-right.png` | **PASS** |
+| 3 | `lumaFade` kaala ≤ 0.1 s | 0.056 s (lint number) · `b21-lumafade-dark.png` | **PASS** |
+| 4 | matchDissolve / focusPull unused | director output: `matchDissolve 0, focusPull 0` | **PASS** |
 
 ---
 
 ## 4. Fail / limitation (imandaari se)
 
-1. **Framing check pixel-based hai, semantic nahi.** "Main object" ko edge-energy se pehchanta hai
-   (threshold 2.0, card ke asli text rows par napa). Isse subject sahi pakda gaya (b9_2 left busy,
-   b1_1 dono taraf busy), par ye asli vision/detector nahi hai. Threshold `pipeline/design_frame.py`
-   mein ek jagah rakha hai.
-2. **TermCard ka meaning line `b9_2` par Earth limb (bright band) ko chhoota hai** — object nahi,
-   par contrast kam. `b21-termcard-b9_2-right.png` mein saaf dikhta hai. Rule sirf "main object"
-   ke baare mein tha, isliye luminance ki nayi shart nahi daali.
-3. **`b10_2` par card nahi chalta** (dono side busy) — isliye termcard 3.12 s ka hua (3.6 s ki jagah).
-   Rule ke hisaab se sahi, par screen par thoda kam waqt.
-4. **Video/brightness wale shots par framing naap mehnga hai** — har card ke liye 1-2 frame padhna
-   padta hai (director + lint dono mein). Video shot ho to ffmpeg se frame nikaalta hai; ffmpeg na ho
-   to lint warn deta hai (fail nahi).
-5. **Batch 2 ke purane fails wahi hain** (caption bright footage par kamzor, card ke neeche caption
-   wahi baat dohraata hai, chapter title safe area ke kinare) — is batch mein unhe chhua nahi gaya.
+1. **Asli video (`hubble-telescope`) mein ab koi card nahi hai.** CI ka media schedule (ffmpeg se
+   video probe hota hai, jo sandbox mein nahi tha) cards ko `b8_2` / `b9_1` / `b1_1` par le jaata hai —
+   aur un shots mein `b1_1` ki tarah dono side busy hai, isliye naya rule card drop kar deta hai.
+   Screen par: `b21-hubble-77s-no-termcard.png` (narration ke waqt card nahi). Ye rule ke hisaab se
+   sahi hai, par asli video mein TermCard/DateLocation ab dikhte hi nahi — agar aap chahte hain ki
+   card rahe, to director ko card ke waqt "saaf" shot chunne dena padega (naya kaam, is batch mein
+   nahi maanga gaya).
+2. **Framing check semantic nahi hai**: edge-energy threshold (2.0) se "object" pakda jaata hai.
+   Subject sahi pakda gaya (b9_2 left busy/right saaf, b1_1 dono busy), par ye vision/detector nahi.
+3. **TermCard ka meaning line `b9_2` par Earth limb (bright band) ko chhoota hai** — object nahi, par
+   contrast kam (`b21-termcard-b9_2-right.png`).
+4. **`b10_2` par card nahi chalta** (dono side busy) → termcard 3.6 s → 3.12 s.
+5. Batch 2 ke purane fails wahi hain (caption bright footage par kamzor, card ke neeche caption wahi
+   baat dohraata hai, chapter title safe area ke kinare) — is batch mein unhe chhua nahi gaya.
 
 ---
 
 ## 5. Files
 
 - Demo (awaaz ke saath): `reports/design/batch2-1-demo.mp4`
-- Stills: `reports/design/b21-*.png` (7 demo + 2 asli video: `b9_2` card right, `b1_1` card nahi)
+- Stills: `reports/design/b21-*.png` — demo: datelocation (`b5_3`, left), termcard (`b9_2`, right),
+  sourcetag (dark + bright), focuspull, lumafade, chapter card; asli video: `b1_1` (card nahi),
+  77 s (termcard nahi)
 - Lint/sync logs: `reports/design/*-lint.txt`, `reports/design/*-sync.txt`
 
 Script / voice / media files nahi chhue (`git diff origin/main -- …` khali). Koi naya style/effect,
-emoji, icon, glow, neon, spring, bounce nahi; caption font/colour nahi badla.
+emoji, icon, glow, neon, spring, bounce nahi; caption font/colour wahi.

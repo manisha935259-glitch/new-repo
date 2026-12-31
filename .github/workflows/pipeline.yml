@@ -283,7 +283,9 @@ jobs:
           666:termcard-b9_2-right
           FRAMES
           # asli video: b9_2 par card right side, aur b1_1 par date card nahi (object)
-          npx remotion still src/index.ts video-hubble-telescope reports/design/b21-hubble-b9_2-termcard.png --frame=2320
+          # asli video: narration ke waqt koi card nahi (object dono taraf) — proof
+          npx remotion still src/index.ts video-hubble-telescope reports/design/b21-hubble-77s-no-termcard.png --frame=2320
+          # asli video: b1_1 par DateLocation nahi (left bhi object, right bhi)
           npx remotion still src/index.ts video-hubble-telescope reports/design/b21-hubble-b1_1-no-datecard.png --frame=30
           ls -la reports/design
 
