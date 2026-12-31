@@ -4,8 +4,8 @@
 
 - Date: 2026-12-31
 - Beats in script.json: 15
-- Shots in spec.json: 31
-- Duration (spec, Engine layout): 180.57 sec
+- Shots in spec.json: 33
+- Duration (spec, Engine layout): 180.53 sec
 - voice_full.wav: 173.03 sec
 - Media files in index: 31 (PASS 0, UNCHECKED 31)
 - Rejected files (never used): 67
@@ -127,6 +127,7 @@ Source URL har file ke liye `src/videos/hubble-telescope/media_index.json` mein 
 
 ## Problems
 
+- Repeat hui media: videos/hubble-telescope/media/b15_1.jpg, videos/hubble-telescope/media/b15_2.jpg
 - 31 files UNCHECKED (relevance PASS nahi hui)
 
 Word timing: 447/490 shabd whisper se (`word_times.json`, model small); voice_timing.json ke andaze ab sirf fallback hain.
@@ -134,7 +135,7 @@ Word timing: 447/490 shabd whisper se (`word_times.json`, model small); voice_ti
 
 # Screen text vs awaaz — `hubble-telescope`
 
-Video 180.57 s · overlays 8 · **PASS**
+Video 180.53 s · overlays 8 · **PASS**
 
 | # | overlay | screen text | appear (s) | spoken (s) | diff (s) | on screen (s) | source | verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
