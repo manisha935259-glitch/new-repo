@@ -1,62 +1,91 @@
-// Batch 3 — scene JSON ka shape. Koi number, label, timing ya camera point
-// component code mein nahi hai: sab kuch spec ke `shots[].scene` block se aata hai.
+// Batch 3 scene JSON ka shape. Koi number, label, timing ya camera point component
+// code mein nahi — sab kuch spec ke `shots[].scene` block se aata hai.
 
 export type Vec3 = [number, number, number];
 
 export type CamPose = {pos: Vec3; target: Vec3; fov: number};
 
-// Ek scene mein sirf ek continuous camera move (DESIGN.md §3: slow camera, koi cut nahi).
+// Ek scene mein sirf ek continuous camera move (slow, EASE.inOut, koi cut nahi).
 export type CameraMove = {from: CamPose; to: CamPose; ease: 'inOut'};
 
-export type Light = {dir: Vec3; temp: 'warm-white'; intensity: number; kind: 'key' | 'fill'};
+export type Light = {dir: Vec3; temp: 'warm-white'; intensity: number; kind: 'key' | 'fill' | 'rim'};
 
 export type SceneLabel = {
   id: string;
   text: string;
-  anchor: Vec3 | 'marker'; // 3D point (ya chalti hui marker) jise leader line chhoota hai
-  dx: number; // label box ka offset projected anchor se (px)
+  anchor: Vec3 | 'marker';
+  dx: number;
   dy: number;
-  side: 'left' | 'right'; // leader line label ke kis kinare se aata hai
-  at: number; // screen par aane ka waqt (seconds) — word se 0.15 s pehle
+  side: 'left' | 'right';
+  at: number;
   until: number;
-  word: string; // jis shabd par ye label aata hai
-  spoken: number; // us shabd ka waqt (whisper se)
+  word: string;
+  spoken: number;
   source: 'nasa' | 'schematic';
 };
 
-// Aisa text jo narration se nahi aata (disclosure) — word sync ke bahar.
-// x/y SAFE ke andar, px mein (JSON se).
+// Narration se na aane wala text (disclosure) — word sync ke bahar.
 export type SceneNote = {
   id: string;
   text: string;
   size: number;
   x: number;
   y: number;
+  align?: 'left' | 'right';
   at: number;
   until: number;
 };
 
-export type SceneEvent = {at: number; what: string}; // "moves/appears every 3 s" ledger
+export type SceneEvent = {at: number; what: string};
+
+// Subject framing rule (Batch 3B): 65–75% frame width, bottom y=820 se upar
+export type SubjectRule = {
+  id: string;
+  from: number;
+  to: number;
+  what: string;
+  points: 'model' | 'shell' | 'earth' | 'marker';
+  width_frac: [number, number];
+  bottom_max: number;
+};
+
+export type ModelSpec = {
+  url: string;
+  fit_size: number;
+  position: Vec3;
+  rotation_deg: number;
+  spin_deg_per_sec?: number;
+  tilt_deg: Vec3;
+  licence: string;
+  author: string;
+  source: string;
+  credit: string;
+};
 
 export type SceneBase = {
-  kind: 'lightpath' | 'orbit';
-  dur: number; // scene ki lambai (seconds) — camera progress isi par
-  background: string; // COLORS.space
+  kind: 'lightpath' | 'orbit' | 'model';
+  dur: number; // scene ki lambai (seconds) — sentence end + 0.3 s
+  sentence_end: number; // narration ka apna sentence kab khatam hota hai
+  background: string;
   toneMapping: 'ACESFilmic';
   exposure: number;
+  env_intensity: number;
   lights: Light[];
   camera: CameraMove;
   labels: SceneLabel[];
+  label_size: number; // Inter px (Batch 3B: 40)
+  leader_max: number; // leader line ki max length (px)
   notes: SceneNote[];
   events: SceneEvent[];
+  subject: SubjectRule[];
   credits: string;
+  camera_ticks?: number;
 };
 
 export type Optics = {
-  // NASA: https://science.nasa.gov/mission/hubble/overview/about-hubble/
   primary: {dia: number; hole: number; sag: number; z: number; source: string};
   secondary: {dia: number; z: number; source: string};
-  tube: {len: number; dia: number; cut: number; source: string};
+  tube: {len: number; dia: number; wall: number; cut: number; baffles: number; source: string};
   instruments: {z: number; count: number; size: [number, number, number]; source: string};
   axes: {axisColor: 'line'; radius: number};
 };
@@ -66,13 +95,30 @@ export type RayStep = {at: number; draw: number; label: string};
 export type LightPathScene = SceneBase & {
   kind: 'lightpath';
   units: 'm';
+  view_deg: number; // camera optical axis se kitne degree hat kar hai (max 15)
+  exterior: {from: number; fade_from: number; fade_to: number};
+  model: ModelSpec;
   optics: Optics;
-  rays: {radius: number[]; azimuth_deg: number[]; steps: RayStep[]; width: number};
+  rays: {
+    radius: number[];
+    azimuth_deg: number[];
+    steps: RayStep[];
+    width: number;
+    head: number;
+  };
 };
 
 export type OrbitScene = SceneBase & {
   kind: 'orbit';
-  earth: {radius: number; texture: string; rim: number; rotation_deg: number; rotation_per_sec: number};
+  earth: {
+    radius: number;
+    day_texture: string;
+    night_texture: string;
+    rim: number;
+    rotation_deg: number;
+    rotation_per_sec: number;
+    source: string;
+  };
   orbit: {
     altitude: number;
     radius_ratio: number;
@@ -81,8 +127,14 @@ export type OrbitScene = SceneBase & {
     opacity: number;
     source: string;
   };
-  marker: {size: number; deg_per_sec: number; start_deg: number};
+  model: ModelSpec & {position_on?: 'marker'};
+  marker: {size: number; deg_per_sec: number; start_deg: number; trail_deg: number; trail_steps: number};
   disclosure: {text: string; size: number};
 };
 
-export type Scene = LightPathScene | OrbitScene;
+export type ModelScene = SceneBase & {
+  kind: 'model';
+  model: ModelSpec;
+};
+
+export type Scene = LightPathScene | OrbitScene | ModelScene;

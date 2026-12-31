@@ -1,13 +1,18 @@
 {
   "video_id": "hubble-telescope",
   "beat": 6,
-  "why": "Narration: 'NASA ke mutabik Hubble lagbhag har 95 minute mein Earth ka ek chakkar poora karta hai.' — orbit, altitude aur inclination isi mein.",
-  "credit": "Earth: NASA Blue Marble · orbit: NASA facts",
+  "why": "Narration: 'NASA ke mutabik Hubble lagbhag har 95 minute mein Earth ka ek chakkar poora karta hai.' — orbit, altitude aur inclination isi mein. Scene beat ke poore vaakya par khatam (+0.3 s).",
+  "credit": "Earth: NASA Blue Marble + Black Marble · 3D: NASA 3D Resources · orbit numbers: NASA",
   "scene": {
     "kind": "orbit",
     "background": "#05070D",
     "toneMapping": "ACESFilmic",
-    "exposure": 1.15,
+    "exposure": 1.05,
+    "env_intensity": 0.35,
+    "sentence_pad": 0.3,
+    "label_size": 40,
+    "leader_max": 190,
+    "credits": "Earth: NASA Blue Marble + Black Marble · Hubble 3D: NASA 3D Resources · orbit: NASA facts",
     "lights": [
       {
         "kind": "key",
@@ -28,31 +33,41 @@
         ],
         "temp": "warm-white",
         "intensity": 0.54
+      },
+      {
+        "kind": "rim",
+        "dir": [
+          0.5,
+          0.7,
+          -0.5
+        ],
+        "temp": "warm-white",
+        "intensity": 0.9
       }
     ],
     "camera": {
       "from": {
         "pos": [
-          2.4,
-          5.2,
-          35.4
+          0.6,
+          1.2,
+          19.9
         ],
         "target": [
           0,
-          0,
+          -4.4,
           0
         ],
         "fov": 30
       },
       "to": {
         "pos": [
-          1.2,
-          6.8,
-          30.6
+          1.6,
+          1.7,
+          19.3
         ],
         "target": [
           0,
-          0.3,
+          -4.32,
           0
         ],
         "fov": 30
@@ -61,33 +76,60 @@
     },
     "earth": {
       "radius": 6.371,
-      "texture": "scenes/blue-marble.jpg",
+      "day_texture": "scenes/blue-marble.jpg",
+      "night_texture": "scenes/earth-night.jpg",
       "rim": 0.012,
       "rotation_deg": 286,
       "rotation_per_sec": 0.55,
-      "source": "NASA Blue Marble (Reto Stöckli, NASA Earth Observatory) — visibleearth.nasa.gov; yahan three-globe ke example assets se liya gaya (MIT repo), kyunki NASA host is sandbox se reachable nahi"
+      "source": "NASA Blue Marble (Reto Stöckli, NASA Earth Observatory, 4096×2048) + NASA Black Marble raat ki roshni (4096×2048) — dono NASA ke asli assets, teen-globe/three.js ke example folders se mirror kiye gaye (NASA host is sandbox se reachable nahi)"
     },
     "orbit": {
       "altitude": 483,
       "radius_ratio": 1.0758,
       "inclination_deg": 28.5,
       "width": 3,
-      "source": "NASA: altitude ~483 km (300 miles), inclination 28.5°, period ~95 min — https://science.nasa.gov/mission/hubble/overview/about-hubble/",
-      "opacity": 0.8
+      "opacity": 0.8,
+      "source": "NASA: altitude ~483 km (300 miles), inclination 28.5°, period ~95 min — https://science.nasa.gov/mission/hubble/overview/about-hubble/"
+    },
+    "model": {
+      "url": "/models/hubble/model.glb",
+      "fit_size": 0.55,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation_deg": 0,
+      "tilt_deg": [
+        0,
+        0,
+        0
+      ],
+      "position_on": "marker",
+      "licence": "NASA",
+      "author": "NASA",
+      "source": "https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Hubble%20Space%20Telescope%20%28A%29/Hubble%20Space%20Telescope%20%28A%29.glb",
+      "credit": "NASA 3D Resources · Hubble Space Telescope (A).glb"
     },
     "marker": {
-      "size": 0.1,
-      "deg_per_sec": 4.0,
-      "start_deg": 18,
+      "size": 0.06,
+      "deg_per_sec": 1.1,
+      "start_deg": 270,
+      "trail_deg": 9.0,
+      "trail_steps": 14,
       "source": "marker bada kiya gaya hai (asli 13.2 m is scale par sub-pixel) — screen par 'NOT TO SCALE'"
+    },
+    "disclosure": {
+      "text": "NOT TO SCALE",
+      "size": 20
     },
     "labels": [
       {
         "id": "orbit-period",
         "text": "95 MINUTE ORBIT",
         "anchor": "marker",
-        "dx": 430,
-        "dy": -300,
+        "dx": 36,
+        "dy": -80,
         "side": "right",
         "word": "95",
         "lead": 0.15,
@@ -99,15 +141,26 @@
         "id": "not-to-scale",
         "text": "NOT TO SCALE",
         "size": 20,
-        "x": 1520,
-        "y": 620,
-        "at": 0.8
+        "x": 1800,
+        "y": 978,
+        "align": "right",
+        "at": 0.6
       }
     ],
-    "disclosure": {
-      "text": "NOT TO SCALE",
-      "size": 20
-    },
+    "subject": [
+      {
+        "id": "earth",
+        "from": 0.0,
+        "to": 99,
+        "what": "Earth (Blue Marble)",
+        "points": "earth",
+        "width_frac": [
+          0.65,
+          0.75
+        ],
+        "bottom_max": 820
+      }
+    ],
     "camera_ticks": 2.5
   }
 }

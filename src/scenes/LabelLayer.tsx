@@ -8,7 +8,7 @@ import {poseAt, project} from './geom';
 import {markerPos} from './orbit';
 import type {Scene, SceneLabel, SceneNote} from './types';
 
-export const LABEL_SIZE = 28;
+export const LABEL_SIZE = 40; // Batch 3B: Inter 40 px
 export const LEADER_SIZE = 2;
 export const CAPTION_BAND_TOP = 740; // captions iske neeche hote hain
 const MARGIN = 24;
@@ -27,8 +27,9 @@ export const labelBox = (label: SceneLabel, at: number, scene: Scene) => {
   const pose = poseAt(scene.camera, Math.min(1, Math.max(0, at / Math.max(scene.dur, 1e-6))));
   const a = anchorAt(label, at, scene);
   const p = project([a[0], a[1], a[2]], pose, VIDEO.width, VIDEO.height);
-  const w = labelWidth(label.text);
-  const h = LABEL_SIZE + 12;
+  const size = scene.label_size || LABEL_SIZE;
+  const w = labelWidth(label.text, size);
+  const h = size + 12;
   let x0 = p.x + label.dx;
   if (label.side === 'left') x0 -= w;
   let y0 = p.y + label.dy;
@@ -44,6 +45,7 @@ const Label: React.FC<{label: SceneLabel; scene: Scene; dur: number}> = ({label,
   const t = frame / fps;
   if (t < label.at || t > label.until) return null;
   const box = labelBox(label, t, scene);
+  const size = scene.label_size || LABEL_SIZE;
   const enter = Math.min(1, (t - label.at) / TIMING.base); // 0.6 s
   const exit = Math.min(1, Math.max(0, (label.until - t) / TIMING.fast)); // 0.3 s
   const e = EASE.out(enter);
@@ -88,10 +90,10 @@ const Label: React.FC<{label: SceneLabel; scene: Scene; dur: number}> = ({label,
           top: box.y0 + rise,
           width: box.w,
           fontFamily: FONTS.body,
-          fontSize: LABEL_SIZE,
+          fontSize: size,
           fontWeight: 500,
           letterSpacing: 0.6,
-          lineHeight: `${LABEL_SIZE + 12}px`,
+          lineHeight: `${size + 12}px`,
           color: COLORS.white,
           whiteSpace: 'nowrap',
           textAlign: label.side === 'right' ? 'left' : 'right',
@@ -109,11 +111,13 @@ const Note: React.FC<{note: SceneNote}> = ({note}) => {
   const t = frame / fps;
   if (t < note.at || t > note.until) return null;
   const enter = Math.min(1, (t - note.at) / TIMING.base);
+  // align right: note.x RIGHT edge hai (scene_geom.label_width se hi width)
+  const left = note.align === 'right' ? note.x - labelWidth(note.text, note.size) : note.x;
   return (
     <div
       style={{
         position: 'absolute',
-        left: note.x,
+        left,
         top: note.y,
         fontFamily: FONTS.mono,
         fontSize: note.size,

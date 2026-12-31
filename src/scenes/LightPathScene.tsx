@@ -1,5 +1,6 @@
-// SCENE 1 — Hubble ka clean engineering cutaway + light path.
+// SCENE 1 — Hubble ka half-section cutaway + light path (Batch 3B).
 // Har number spec ke `scene.optics` se aata hai (NASA ya "schematic" mark ke saath).
+// Section: bahar brushed silver, andar matte black + baffle rings, wall thickness dikhti hai.
 import React, {useMemo} from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import * as THREE from 'three';
@@ -7,187 +8,250 @@ import {COLORS} from '../design/tokens';
 import {FatLine, partialPoints} from './lines';
 import type {LightPathScene as Spec, Vec3} from './types';
 
-// Ek ray ka poora raasta:
-//  1. aage se andar -> primary mirror
-//  2. primary -> secondary (converge)
-//  3. secondary -> wapas primary ke beech ke hole se -> focus
-//  4. focus -> instruments
+// Mirror ki asli surface: sag profile (LatheGeometry jaisa hi) — ray exactly surface par tikta hai
+export const surfaceZ = (primary: Spec['optics']['primary'], radius: number) => {
+  const rOut = primary.dia / 2;
+  return primary.z + primary.sag * Math.pow(radius / rOut, 2);
+};
+
+// Ek ray ka raasta 4 legs mein: andar -> primary -> secondary -> hole -> focal plane
 export const rayPath = (spec: Spec, radius: number, angle: number): Vec3[][] => {
   const {primary, secondary, instruments} = spec.optics;
   const front = spec.optics.tube.len / 2;
   const x = Math.cos(angle) * radius;
   const y = Math.sin(angle) * radius;
-  const hit: Vec3 = [x, y, primary.z];
-  const sec: Vec3 = [Math.cos(angle) * 0.06, Math.sin(angle) * 0.06, secondary.z];
-  const focus: Vec3 = [0, 0, (primary.z + instruments.z) / 2 + 0.2];
-  const bay: Vec3 = [x * 0.35, y * 0.35, instruments.z + instruments.size[2] / 2];
+  const hitR = Math.hypot(x, y);
+  const hit: Vec3 = [x, y, surfaceZ(primary, hitR)];
+  const secR = 0.05; // secondary par axis ke paas
+  const sec: Vec3 = [Math.cos(angle) * secR, Math.sin(angle) * secR, secondary.z - 0.032];
+  const hole: Vec3 = [Math.cos(angle) * secR, Math.sin(angle) * secR, primary.z];
+  const focus: Vec3 = [0, 0, instruments.z + instruments.size[2] / 2 - 0.15];
   return [
     [
-      [x, y, front + 1.2],
+      [x, y, front + 0.9],
       hit,
     ],
     [hit, sec],
-    [sec, focus],
-    [focus, bay],
+    [sec, hole],
+    [hole, focus],
   ];
 };
 
-const CutTube: React.FC<{spec: Spec}> = ({spec}) => {
+// ---------- shell (half-section, wall thickness dikhti hai) ----------
+const Shell: React.FC<{spec: Spec}> = ({spec}) => {
   const {tube} = spec.optics;
+  const rOut = tube.dia / 2;
+  const rIn = rOut - tube.wall;
+  const len = tube.len;
   const geo = useMemo(() => {
-    // Khula tube: near side kata hua, taaki andar ka light path dikhe
-    const g = new THREE.CylinderGeometry(
-      tube.dia / 2,
-      tube.dia / 2,
-      tube.len,
-      64,
-      1,
-      true,
-      Math.PI * 0.5 + (tube.cut * Math.PI) / 2,
-      Math.PI * 2 - tube.cut * Math.PI,
-    );
-    g.rotateX(Math.PI / 2);
-    return g;
-  }, [tube]);
+    const half = (r: number) => {
+      const g = new THREE.CylinderGeometry(r, r, len, 96, 1, true, Math.PI, Math.PI);
+      g.rotateX(Math.PI / 2);
+      return g;
+    };
+    const face = new THREE.PlaneGeometry(len, tube.wall);
+    face.rotateY(Math.PI / 2); // lambai Z par, thickness Y par
+    return {outer: half(rOut), inner: half(rIn), face};
+  }, [rOut, rIn, len, tube.wall]);
+
   return (
-    <mesh geometry={geo}>
-      <meshStandardMaterial
-        color={COLORS.muted}
-        metalness={0.35}
-        roughness={0.55}
-        side={THREE.DoubleSide}
-      />
-    </mesh>
+    <group>
+      {/* bahar: brushed silver */}
+      <mesh geometry={geo.outer}>
+        <meshStandardMaterial color={COLORS.soft} metalness={0.92} roughness={0.32} envMapIntensity={1.1} />
+      </mesh>
+      {/* andar: matte black */}
+      <mesh geometry={geo.inner}>
+        <meshStandardMaterial
+          color={COLORS.space}
+          metalness={0.05}
+          roughness={0.96}
+          side={THREE.DoubleSide}
+          envMapIntensity={0.15}
+        />
+      </mesh>
+      {/* cut faces — wall thickness */}
+      {[1, -1].map((s) => (
+        <mesh key={s} geometry={geo.face} position={[0, s * (rIn + tube.wall / 2), 0]}>
+          <meshStandardMaterial color={COLORS.soft} metalness={0.85} roughness={0.4} />
+        </mesh>
+      ))}
+      {/* dono sire par annulus — wall thickness end par bhi */}
+      {[1, -1].map((s) => (
+        <mesh key={`ring${s}`} position={[0, 0, (s * len) / 2]}>
+          <ringGeometry args={[rIn, rOut, 96, 1, Math.PI, Math.PI]} />
+          <meshStandardMaterial
+            color={COLORS.soft}
+            metalness={0.85}
+            roughness={0.38}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+      ))}
+      {/* baffle rings (matte black, andar) */}
+      {Array.from({length: tube.baffles}).map((_, i) => {
+        const z = -len / 2 + (len / (tube.baffles + 1)) * (i + 1);
+        return (
+          <mesh key={`b${i}`} position={[0, 0, z]}>
+            <cylinderGeometry args={[rIn * 0.99, rIn * 0.99, 0.04, 64, 1, true, Math.PI, Math.PI]} />
+            <meshStandardMaterial
+              color={COLORS.space}
+              metalness={0.1}
+              roughness={0.95}
+              side={THREE.DoubleSide}
+              envMapIntensity={0.12}
+            />
+          </mesh>
+        );
+      })}
+    </group>
   );
 };
 
-const PrimaryMirror: React.FC<{spec: Spec}> = ({spec}) => {
+// ---------- primary: concave polished, asli central hole ----------
+const Primary: React.FC<{spec: Spec}> = ({spec}) => {
   const {primary} = spec.optics;
   const geo = useMemo(() => {
     const rOut = primary.dia / 2;
     const rIn = primary.hole / 2;
     const pts: THREE.Vector2[] = [];
-    const N = 40;
+    const N = 48;
     for (let i = 0; i <= N; i += 1) {
       const r = rIn + ((rOut - rIn) * i) / N;
-      const sag = primary.sag * Math.pow(r / rOut, 2);
-      pts.push(new THREE.Vector2(r, sag));
+      pts.push(new THREE.Vector2(r, primary.sag * Math.pow(r / rOut, 2)));
     }
-    const g = new THREE.LatheGeometry(pts, 72);
-    g.rotateX(Math.PI / 2); // axis Z par
+    const g = new THREE.LatheGeometry(pts, 128);
+    g.rotateX(Math.PI / 2);
     return g;
   }, [primary]);
   return (
-    <mesh geometry={geo} position={[0, 0, primary.z]}>
-      <meshPhysicalMaterial
-        color={COLORS.white}
-        metalness={0.4}
-        roughness={0.3}
-        side={THREE.DoubleSide}
-      />
-    </mesh>
+    <group position={[0, 0, primary.z]}>
+      <mesh geometry={geo}>
+        <meshStandardMaterial
+          color={COLORS.white}
+          metalness={1}
+          roughness={0.06}
+          side={THREE.DoubleSide}
+          envMapIntensity={1.5}
+        />
+      </mesh>
+      {/* hole ka kinara */}
+      <mesh position={[0, 0, 0.004]}>
+        <ringGeometry args={[primary.hole / 2, primary.hole / 2 + 0.012, 96]} />
+        <meshStandardMaterial color={COLORS.white} metalness={0.9} roughness={0.3} side={THREE.DoubleSide} />
+      </mesh>
+    </group>
   );
 };
 
-// Secondary mirror: 0.3 m convex disc, primary ke 4.9 m aage (schematic distance).
-// Support struts jaan-boojh kar nahi dikhaye — cutaway diagram saaf rehta hai.
-const SecondaryMirror: React.FC<{spec: Spec}> = ({spec}) => (
-  <mesh position={[0, 0, spec.optics.secondary.z]} rotation={[Math.PI / 2, 0, 0]}>
-    <cylinderGeometry args={[spec.optics.secondary.dia / 2, spec.optics.secondary.dia / 2, 0.06, 48]} />
-    <meshPhysicalMaterial color={COLORS.white} metalness={0.4} roughness={0.3} />
-  </mesh>
-);
-
-const Instruments: React.FC<{spec: Spec}> = ({spec}) => {
-  const {instruments} = spec.optics;
-  const [sx, sy, sz] = instruments.size;
-  const all: Vec3[] = [
-    [-(sx / 2 + 0.06), -(sy / 2 + 0.06), 0],
-    [sx / 2 + 0.06, -(sy / 2 + 0.06), 0],
-    [-(sx / 2 + 0.06), sy / 2 + 0.06, 0],
-    [sx / 2 + 0.06, sy / 2 + 0.06, 0],
-  ];
+// ---------- secondary: clear disc, thin struts ----------
+const Secondary: React.FC<{spec: Spec}> = ({spec}) => {
+  const {secondary, tube} = spec.optics;
+  const struts = useMemo(() => {
+    return [0, 1, 2].map((i) => {
+      const a = (i * Math.PI * 2) / 3 + Math.PI / 2;
+      const rOut = tube.dia / 2 - tube.wall;
+      const from = new THREE.Vector3(Math.cos(a) * rOut, Math.sin(a) * rOut, secondary.z - 1.6);
+      const to = new THREE.Vector3(Math.cos(a) * 0.14, Math.sin(a) * 0.14, secondary.z);
+      const mid = from.clone().add(to).multiplyScalar(0.5);
+      const len = from.distanceTo(to);
+      const q = new THREE.Quaternion().setFromUnitVectors(
+        new THREE.Vector3(0, 0, 1),
+        to.clone().sub(from).normalize(),
+      );
+      return {mid: mid.toArray() as Vec3, q, len};
+    });
+  }, [secondary, tube]);
   return (
-    <group position={[0, 0, instruments.z]}>
-      {all.slice(0, instruments.count).map((b, i) => (
-        <mesh key={i} position={b}>
-          <boxGeometry args={[sx, sy, sz]} />
-          <meshStandardMaterial color={COLORS.soft} metalness={0.35} roughness={0.6} />
+    <group>
+      <mesh position={[0, 0, secondary.z]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[secondary.dia / 2, secondary.dia / 2, 0.06, 64]} />
+        <meshStandardMaterial color={COLORS.white} metalness={1} roughness={0.08} envMapIntensity={1.4} />
+      </mesh>
+      {struts.map((s, i) => (
+        <mesh key={i} position={s.mid} quaternion={s.q}>
+          <cylinderGeometry args={[0.014, 0.014, s.len, 8]} />
+          <meshStandardMaterial color={COLORS.soft} metalness={0.7} roughness={0.4} />
         </mesh>
       ))}
     </group>
   );
 };
 
-// Rays: 4 step, narration ke saath ek-ek karke khinchti hain. Jo step abhi khinch
-// raha hai wahi screen ka ek accent element hai; purane steps white (ek accent rule).
+// ---------- instruments: ek dark housing + ek focal plane (grey boxes nahi) ----------
+const InstrumentBay: React.FC<{spec: Spec}> = ({spec}) => {
+  const {instruments} = spec.optics;
+  const [sx, sy, sz] = instruments.size;
+  const planeZ = sz / 2 - 0.15;
+  return (
+    <group position={[0, 0, instruments.z]}>
+      <mesh>
+        <boxGeometry args={[sx, sy, sz]} />
+        <meshStandardMaterial color={COLORS.space} metalness={0.2} roughness={0.9} />
+      </mesh>
+      {/* ek focal plane */}
+      <mesh position={[0, 0, planeZ]}>
+        <circleGeometry args={[0.22, 64]} />
+        <meshStandardMaterial color={COLORS.white} metalness={0.6} roughness={0.25} side={THREE.DoubleSide} />
+      </mesh>
+      <mesh position={[0, 0, planeZ]}>
+        <ringGeometry args={[0.22, 0.26, 64]} />
+        <meshStandardMaterial color={COLORS.soft} metalness={0.7} roughness={0.35} side={THREE.DoubleSide} />
+      </mesh>
+    </group>
+  );
+};
+
+// ---------- rays: 2 symmetric, 4 px, leg by leg + moving head ----------
 const Rays: React.FC<{spec: Spec; t: number}> = ({spec, t}) => {
   const {rays} = spec;
-  // Har ray ka apna azimuth (JSON se) — primary ke face par fan banta hai
   const paths = rays.radius.map((r, i) =>
-    rayPath(spec, r, ((rays.azimuth_deg[i % rays.azimuth_deg.length] ?? -45) * Math.PI) / 180),
+    rayPath(spec, r, ((rays.azimuth_deg[i % rays.azimuth_deg.length] ?? 22) * Math.PI) / 180),
   );
-  const drawn: {points: Vec3[]; accent: boolean; key: string}[] = [];
+  const legs: {points: Vec3[]; accent: boolean; head?: Vec3; key: string}[] = [];
   rays.steps.forEach((step, si) => {
     if (t < step.at) return;
     const p = Math.min(1, (t - step.at) / step.draw);
     const accent = p < 1;
     paths.forEach((segs, ri) => {
-      drawn.push({points: partialPoints(segs[si], p), accent, key: `${si}-${ri}`});
+      if (!segs[si]) return;
+      const pts = partialPoints(segs[si], p);
+      if (pts.length > 1) {
+        legs.push({points: pts, accent, head: accent ? pts[pts.length - 1] : undefined, key: `${si}-${ri}`});
+      }
     });
   });
   return (
     <group>
-      {drawn.map((l) => (
-        <FatLine
-          key={l.key}
-          points={l.points}
-          width={rays.width}
-          color={l.accent ? COLORS.accent : COLORS.white}
-          opacity={l.accent ? 1 : 0.8}
-        />
+      {legs.map((l) => (
+        <group key={l.key}>
+          <FatLine
+            points={l.points}
+            width={rays.width}
+            color={l.accent ? COLORS.accent : COLORS.white}
+            opacity={l.accent ? 1 : 0.4}
+          />
+          {l.head && (
+            <mesh position={l.head}>
+              <sphereGeometry args={[rays.head, 16, 12]} />
+              <meshBasicMaterial color={COLORS.accent} />
+            </mesh>
+          )}
+        </group>
       ))}
     </group>
   );
 };
-
-// Cutaway ka kinara: 2 px lines (technical drawing), isse shell padhna aasan hota hai
-const CutEdges: React.FC<{spec: Spec}> = ({spec}) => {
-  const {tube} = spec.optics;
-  const r = tube.dia / 2;
-  const l = tube.len / 2;
-  const a = r * Math.SQRT1_2;
-  return (
-    <group>
-      <FatLine points={[[a, a, -l], [a, a, l]]} width={2} color={COLORS.line} opacity={0.7} />
-      <FatLine points={[[a, -a, -l], [a, -a, l]]} width={2} color={COLORS.line} opacity={0.7} />
-    </group>
-  );
-};
-
-const Axis: React.FC<{spec: Spec}> = ({spec}) => (
-  <FatLine
-    points={[
-      [0, 0, spec.optics.tube.len / 2],
-      [0, 0, spec.optics.instruments.z],
-    ]}
-    width={2}
-    color={COLORS.line}
-    opacity={0.45}
-  />
-);
 
 export const LightPathBody: React.FC<{spec: Spec}> = ({spec}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
     <group>
-      <CutTube spec={spec} />
-      <CutEdges spec={spec} />
-      <PrimaryMirror spec={spec} />
-      <SecondaryMirror spec={spec} />
-      <Instruments spec={spec} />
-      <Axis spec={spec} />
+      <Shell spec={spec} />
+      <Primary spec={spec} />
+      <Secondary spec={spec} />
+      <InstrumentBay spec={spec} />
       <Rays spec={spec} t={frame / fps} />
     </group>
   );

@@ -1,80 +1,169 @@
-// SCENE 2 — Earth + true-scale orbit ring (28.5° inclination) + enlarged Hubble marker.
-// Earth texture: NASA Blue Marble (public/SCENES.md mein source + licence).
+// SCENE 2 — orbit: Blue Marble (din + raat), patli atmosphere, ring jo Earth ke peeche
+// chhupta hai, aur NASA model ring par chalta hua (peeche fading trail).
 import React, {useMemo} from 'react';
-import {useCurrentFrame, useVideoConfig} from 'remotion';
+import {useCurrentFrame, useVideoConfig, staticFile} from 'remotion';
 import {useLoader} from '@react-three/fiber';
 import * as THREE from 'three';
-import {staticFile} from 'remotion';
 import {COLORS} from '../design/tokens';
 import {FatLine} from './lines';
-import {markerPos, ringPoints} from './orbit';
-import type {OrbitScene as Spec} from './types';
+import {useNasaModel} from './nasaModel';
+import type {OrbitScene as Spec, Vec3} from './types';
 
-const Earth: React.FC<{spec: Spec; t: number}> = ({spec, t}) => {
-  const texture = useLoader(THREE.TextureLoader, staticFile(spec.earth.texture));
-  const deg = spec.earth.rotation_deg + spec.earth.rotation_per_sec * t;
+const DEG = Math.PI / 180;
+
+export const onRing = (deg: number, radius: number, incDeg: number): Vec3 => {
+  const a = deg * DEG;
+  const i = incDeg * DEG;
+  const x = Math.cos(a) * radius;
+  const ys = Math.sin(a) * radius;
+  // orbit plane equator se 28.5 deg jhuka hai (scene_geom.marker_pos jaisa hi ganit)
+  return [x, ys * Math.sin(i), -ys * Math.cos(i)];
+};
+
+const ringPoints = (radius: number, incDeg: number, steps = 240): Vec3[] =>
+  Array.from({length: steps + 1}).map((_, k) => onRing((360 * k) / steps, radius, incDeg));
+
+// Raat ki taraf: din ke texture ke upar additive city lights, sirf suraj se door hisse par
+const nightMaterial = (map: THREE.Texture, sun: THREE.Vector3) =>
+  new THREE.ShaderMaterial({
+    uniforms: {uNight: {value: map}, uSun: {value: sun}},
+    vertexShader: `
+      varying vec2 vUv;
+      varying vec3 vN;
+      void main() {
+        vUv = uv;
+        vN = normalize(mat3(modelMatrix) * normal);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: `
+      uniform sampler2D uNight;
+      uniform vec3 uSun;
+      varying vec2 vUv;
+      varying vec3 vN;
+      void main() {
+        float lit = dot(normalize(vN), normalize(uSun));
+        float night = smoothstep(0.10, -0.22, lit);
+        vec3 c = texture2D(uNight, vUv).rgb;
+        gl_FragColor = vec4(c * night, 1.0);
+      }`,
+    blending: THREE.AdditiveBlending,
+    transparent: true,
+    depthWrite: false,
+  });
+
+const atmosphereMaterial = (power: number, strength: number) =>
+  new THREE.ShaderMaterial({
+    uniforms: {uPower: {value: power}, uStrength: {value: strength}},
+    vertexShader: `
+      varying vec3 vN;
+      varying vec3 vV;
+      void main() {
+        vec4 world = modelMatrix * vec4(position, 1.0);
+        vN = normalize(mat3(modelMatrix) * normal);
+        vV = normalize(cameraPosition - world.xyz);
+        gl_Position = projectionMatrix * viewMatrix * world;
+      }`,
+    fragmentShader: `
+      uniform float uPower;
+      uniform float uStrength;
+      varying vec3 vN;
+      varying vec3 vV;
+      void main() {
+        float rim = pow(clamp(1.0 - dot(vN, vV), 0.0, 1.0), uPower);
+        gl_FragColor = vec4(vec3(0.85, 0.92, 1.0) * rim * uStrength, rim);
+      }`,
+    blending: THREE.AdditiveBlending,
+    transparent: true,
+    depthWrite: false,
+    side: THREE.FrontSide,
+  });
+
+const Earth: React.FC<{spec: Spec}> = ({spec}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame / fps;
+  const {earth, lights} = spec;
+  const day = useLoader(THREE.TextureLoader, staticFile(earth.day_texture));
+  const night = useLoader(THREE.TextureLoader, staticFile(earth.night_texture));
+  const sun = useMemo(() => {
+    const key = lights.find((l) => l.kind === 'key') ?? lights[0];
+    return new THREE.Vector3(...key.dir).normalize();
+  }, [lights]);
+  useMemo(() => {
+    day.colorSpace = THREE.SRGBColorSpace;
+    night.colorSpace = THREE.SRGBColorSpace;
+    day.anisotropy = 8;
+  }, [day, night]);
+  const nightMat = useMemo(() => nightMaterial(night, sun), [night, sun]);
+  const atmIn = useMemo(() => atmosphereMaterial(2.4, 0.55), []);
+  const atmOut = useMemo(() => atmosphereMaterial(3.4, 0.28), []);
+  const spin = (earth.rotation_deg + earth.rotation_per_sec * t) * DEG;
+
   return (
-    <group rotation={[0, 0, 0]}>
-      <mesh rotation={[0, (deg * Math.PI) / 180, 0]}>
-        <sphereGeometry args={[spec.earth.radius, 128, 64]} />
-        <meshStandardMaterial map={texture} metalness={0} roughness={1} />
+    <group>
+      <mesh rotation={[0, spin, 0]}>
+        <sphereGeometry args={[earth.radius, 160, 96]} />
+        <meshStandardMaterial map={day} roughness={0.95} metalness={0} />
       </mesh>
-      <mesh scale={1 + spec.earth.rim}>
-        <sphereGeometry args={[spec.earth.radius, 96, 48]} />
-        <shaderMaterial
-          transparent
-          blending={THREE.AdditiveBlending}
-          depthWrite={false}
-          side={THREE.BackSide}
-          uniforms={{uColor: {value: new THREE.Color(COLORS.soft)}}}
-          vertexShader={`
-            varying vec3 vN;
-            varying vec3 vP;
-            void main() {
-              vN = normalize(normalMatrix * normal);
-              vec4 mv = modelViewMatrix * vec4(position, 1.0);
-              vP = mv.xyz;
-              gl_Position = projectionMatrix * mv;
-            }
-          `}
-          fragmentShader={`
-            uniform vec3 uColor;
-            varying vec3 vN;
-            varying vec3 vP;
-            void main() {
-              float rim = 1.0 - abs(dot(normalize(vN), normalize(-vP)));
-              float a = pow(clamp(rim, 0.0, 1.0), 3.5) * 0.62;
-              gl_FragColor = vec4(uColor, a);
-            }
-          `}
-        />
+      <mesh rotation={[0, spin, 0]} scale={1.0015}>
+        <sphereGeometry args={[earth.radius, 160, 96]} />
+        <primitive object={nightMat} attach="material" />
+      </mesh>
+      <mesh scale={1.012}>
+        <sphereGeometry args={[earth.radius, 96, 64]} />
+        <primitive object={atmIn} attach="material" />
+      </mesh>
+      <mesh scale={1.03}>
+        <sphereGeometry args={[earth.radius, 96, 64]} />
+        <primitive object={atmOut} attach="material" />
       </mesh>
     </group>
   );
 };
 
-export const OrbitBody: React.FC<{spec: Spec}> = ({spec}) => {
+// Ring ke peeche Earth: depthTest on (default) — ring Earth ke andar se nahi dikhta
+const Ring: React.FC<{spec: Spec}> = ({spec}) => {
+  const radius = spec.earth.radius * spec.orbit.radius_ratio;
+  const pts = useMemo(() => ringPoints(radius, spec.orbit.inclination_deg), [radius, spec.orbit.inclination_deg]);
+  return <FatLine points={pts} width={spec.orbit.width} color={COLORS.white} opacity={spec.orbit.opacity} />;
+};
+
+const Hubble: React.FC<{spec: Spec}> = ({spec}) => {
+  const {object: model} = useNasaModel(spec.model.url, spec.model.fit_size);
+  const {marker} = spec;
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
-  const ring = useMemo(() => ringPoints(spec), [spec]);
-  const m = markerPos(spec, t);
+  const radius = spec.earth.radius * spec.orbit.radius_ratio;
+  const inc = spec.orbit.inclination_deg;
+  const deg = marker.start_deg + marker.deg_per_sec * t;
+  const pos = onRing(deg, radius, inc);
+  const trail = Array.from({length: marker.trail_steps}).map((_, i) => {
+    const k = (i + 1) / marker.trail_steps;
+    const p = onRing(deg - marker.trail_deg * k, radius, inc);
+    return {p, k};
+  });
   return (
     <group>
-      <Earth spec={spec} t={t} />
-      <FatLine points={ring} width={spec.orbit.width} color={COLORS.soft} opacity={spec.orbit.opacity} />
-      {/* Hubble marker — asli scale par ye sub-pixel hota, isliye bada kiya gaya
-          (screen par "NOT TO SCALE" likha jaata hai). Yahan model nahi hai. */}
-      <group position={m}>
-        <mesh>
-          <sphereGeometry args={[spec.marker.size, 24, 16]} />
-          <meshBasicMaterial color={COLORS.accent} />
+      {trail.map((s, i) => (
+        <mesh key={i} position={s.p}>
+          <sphereGeometry args={[marker.size * (0.32 + 0.45 * (1 - s.k)), 10, 8]} />
+          <meshBasicMaterial color={COLORS.white} transparent opacity={0.5 * (1 - s.k) + 0.05} />
         </mesh>
-        <mesh position={[0, spec.marker.size * 2.6, 0]}>
-          <boxGeometry args={[spec.marker.size * 0.2, spec.marker.size * 5.2, spec.marker.size * 0.2]} />
-          <meshBasicMaterial color={COLORS.accent} />
-        </mesh>
+      ))}
+      <group position={pos} rotation={spec.model.tilt_deg.map((d) => d * DEG) as [number, number, number]}>
+        <group rotation={[0, (spec.model.rotation_deg * Math.PI) / 180, 0]}>
+          <primitive object={model} />
+        </group>
       </group>
     </group>
   );
 };
+
+export const OrbitBody: React.FC<{spec: Spec}> = ({spec}) => (
+  <group>
+    <Earth spec={spec} />
+    <Ring spec={spec} />
+    <Hubble spec={spec} />
+  </group>
+);

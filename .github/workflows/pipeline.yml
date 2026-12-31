@@ -275,44 +275,47 @@ jobs:
           python pipeline/check_sync.py scene-lightpath | tee reports/design/scene-lightpath-sync.txt
           python pipeline/check_sync.py scene-orbit | tee reports/design/scene-orbit-sync.txt
 
+      - name: "Model test-render (NASA model: reject low-poly / untextured / galat object)"
+        run: |
+          set -e
+          node pipeline/models/silhouette.mjs public/models/hubble/model.glb --manifest public/models/hubble/manifest.json
+          node pipeline/models/preview.mjs public/models/hubble/model.glb --views 0,45,90 --size 480 \
+            --out reports/design/b3b-model-test | tee reports/design/b3b-model-test.json
+
       - name: "Render scenes (half res, asli awaaz ke saath)"
         run: |
           set -e
           START=$(date +%s)
-          npx remotion render src/index.ts video-scene-lightpath reports/design/b3-lightpath.mp4 --scale=0.5 --concurrency=2
+          npx remotion render src/index.ts video-scene-lightpath reports/design/b3b-lightpath.mp4 --scale=0.5 --concurrency=2
           MID=$(date +%s)
-          npx remotion render src/index.ts video-scene-orbit reports/design/b3-orbit.mp4 --scale=0.5 --concurrency=2
+          npx remotion render src/index.ts video-scene-orbit reports/design/b3b-orbit.mp4 --scale=0.5 --concurrency=2
           END=$(date +%s)
-          echo "render time: lightpath $((MID-START)) s, orbit $((END-MID)) s" | tee reports/design/scene-render-time.txt
+          echo "render time: lightpath $((MID-START)) s, orbit $((END-MID)) s" | tee reports/design/b3b-scene-render-time.txt
 
-      - name: "Scene stills (8 per scene, full res)"
+      - name: "Scene stills (6 per scene, full res — purane b3-* stills ke saath)"
         run: |
           set -e
           while IFS=":" read -r F NAME; do
             [ -z "$F" ] && continue
-            npx remotion still src/index.ts video-scene-lightpath "reports/design/b3-lightpath-$NAME.png" --frame="$F"
+            npx remotion still src/index.ts video-scene-lightpath "reports/design/b3b-lightpath-$NAME.png" --frame="$F"
           done <<'FRAMES'
-          12:01-start
-          60:02-entering
-          90:03-primary
-          118:04-secondary
-          160:05-hole
-          190:06-instruments
-          270:07-mid
-          356:08-end
+          18:01-exterior-model
+          50:02-crossfade
+          100:03-primary
+          150:04-secondary
+          210:05-hole
+          360:06-end
           FRAMES
           while IFS=":" read -r F NAME; do
             [ -z "$F" ] && continue
-            npx remotion still src/index.ts video-scene-orbit "reports/design/b3-orbit-$NAME.png" --frame="$F"
+            npx remotion still src/index.ts video-scene-orbit "reports/design/b3b-orbit-$NAME.png" --frame="$F"
           done <<'FRAMES'
           15:01-start
-          55:02-before-label
-          75:03-label
-          120:04-ring
-          165:05-mid
-          215:06-term
-          260:07-late
-          302:08-end
+          70:02-label
+          120:03-ring
+          180:04-mid
+          240:05-late
+          305:06-end
           FRAMES
 
       - name: "Render demo (half res 960x540)"

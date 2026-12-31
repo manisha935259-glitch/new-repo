@@ -36,7 +36,7 @@ MAX_SCENE = 14.0          # Batch 3: scene 14 s tak, par har 3 s mein kuch move/
 SCENE_EVENT_GAP = 3.0
 SCENE_LABEL_MAX = 4
 SCENE_LABEL_LEAD = 0.15
-SCENE_LABEL_FONT = 28
+SCENE_LABEL_FONT = 40   # Batch 3B: Inter 40 px
 SCENE_LEADER = 2
 BG_SPACE = "#05070D"
 ORBIT_ALTITUDE_KM = 483.0
@@ -379,7 +379,7 @@ def check(spec):
             warns.append(f"{over_chars} caption row 42 chars se lambi")
         info.append(f"captions: {len(caption_groups(stripped, max_words))} groups")
 
-    # ---- 6. Batch 3 scenes ----
+    # ---- 6. Batch 3 lines / Batch 3B scenes ----
     for shot in spec["shots"]:
         sc = shot.get("scene")
         if not str(shot.get("file", "")).startswith("scene:"):
@@ -397,9 +397,21 @@ def check(spec):
             fails.append(f"{tag}: background {sc.get('background')} != {BG_SPACE}")
         if sc.get("toneMapping") != "ACESFilmic":
             fails.append(f"{tag}: tone mapping ACES nahi")
+
+        # Batch 3B: scene apne vaakya ke aakhir par khatam (+0.3 s)
+        se = sc.get("sentence_end")
+        if se is None:
+            fails.append(f"{tag}: sentence_end JSON mein nahi (scene kahan khatam ho, pata nahi)")
+        elif abs(float(se) + 0.3 - dur) > 0.011:
+            fails.append(f"{tag}: dur {dur:.2f}s, sentence_end {float(se):.2f}s — +0.3 s hona chahiye")
+
+        # studio environment + soft rim light (metal ko reflect karna hi padta hai)
+        if float(sc.get("env_intensity") or 0) <= 0:
+            fails.append(f"{tag}: env_intensity 0 (studio environment nahi, metal kaala rahega)")
         lights = sc.get("lights") or []
         keys = [l for l in lights if l.get("kind") == "key"]
         fills = [l for l in lights if l.get("kind") == "fill"]
+        rims = [l for l in lights if l.get("kind") == "rim"]
         if len(keys) != 1 or len(fills) != 1:
             fails.append(f"{tag}: ek key + ek fill light chahiye (mile {len(keys)}/{len(fills)})")
         elif keys[0].get("temp") != "warm-white":
@@ -408,6 +420,9 @@ def check(spec):
             ratio = float(fills[0]["intensity"]) / max(float(keys[0]["intensity"]), 1e-6)
             if abs(ratio - 0.15) > 0.02:
                 fails.append(f"{tag}: fill {ratio * 100:.0f}% of key (15% hona chahiye)")
+        if len(rims) != 1:
+            fails.append(f"{tag}: ek soft rim light chahiye (mile {len(rims)})")
+
         cam = sc.get("camera") or {}
         if not (cam.get("from") and cam.get("to")):
             fails.append(f"{tag}: camera move from/to JSON mein nahi")
@@ -427,30 +442,69 @@ def check(spec):
             if dur - events[-1] > SCENE_EVENT_GAP:
                 fails.append(f"{tag}: aakhri event {events[-1]:.1f}s, scene {dur:.1f}s tak (3 s se zyada khaali)")
 
-        # labels
+        # Batch 3B: subject 65–75% frame width, bottom y=820 se upar
+        phases = sc.get("subject") or []
+        if not phases:
+            fails.append(f"{tag}: subject framing rule JSON mein nahi (Batch 3B)")
+        samples = SG.subject_samples(sc)
+        for ph in phases:
+            got = [(t, bb) for (p2, t, bb) in samples if p2 is ph and bb]
+            if not got:
+                fails.append(f"{tag}: subject '{ph.get('id')}' ka koi sample nahi (phase dur ke andar?)")
+                continue
+            lo, hi = ph.get("width_frac") or list(SG.SUBJECT_WIDTH)
+            bottom_max = float(ph.get("bottom_max", SG.SUBJECT_BOTTOM))
+            ws = [(t, bb["width_frac"]) for t, bb in got]
+            worst_lo = min(ws, key=lambda x: x[1])
+            worst_hi = max(ws, key=lambda x: x[1])
+            worst_b = max(((t, bb["y1"]) for t, bb in got), key=lambda x: x[1])
+            for t, wf in ws:
+                if wf < float(lo) - 1e-6 or wf > float(hi) + 1e-6:
+                    fails.append(f"{tag} subject '{ph.get('id')}' @{t:.1f}s: width {wf * 100:.1f}% "
+                                 f"({float(lo) * 100:.0f}–{float(hi) * 100:.0f}% chahiye)")
+            if worst_b[1] > bottom_max + 0.5:
+                fails.append(f"{tag} subject '{ph.get('id')}' @{worst_b[0]:.1f}s: bottom y={worst_b[1]:.0f} "
+                             f"(y<={bottom_max:.0f} chahiye)")
+            info.append(f"subject '{ph.get('id')}': width {worst_lo[1] * 100:.1f}–{worst_hi[1] * 100:.1f}%, "
+                        f"bottom max {worst_b[1]:.0f}px")
+
+        # labels: Inter 40 px, short leaders jo ek doosre ko kaatte nahi
         labels = sc.get("labels") or []
+        if int(sc.get("label_size") or 0) != SCENE_LABEL_FONT:
+            fails.append(f"{tag}: label_size {sc.get('label_size')} (Batch 3B mein {SCENE_LABEL_FONT} px)")
+        leader_max = float(sc.get("leader_max") or 0)
+        if leader_max <= 0 or leader_max > 260:
+            fails.append(f"{tag}: leader_max {sc.get('leader_max')} (chhoti leader chahiye, <=260 px)")
         if len(labels) > SCENE_LABEL_MAX:
             fails.append(f"{tag}: {len(labels)} labels (max {SCENE_LABEL_MAX})")
         boxes = []
+        over = set()
         for lab in labels:
             lead = round(float(lab.get("spoken", 0)) - float(lab.get("at", 0)), 3)
             if abs(lead - SCENE_LABEL_LEAD) > 0.011:
                 fails.append(f"{tag} label '{lab['id']}': shabd se {lead:.3f}s pehle (0.15 s hona chahiye)")
             if float(lab.get("at", 0)) > dur:
                 fails.append(f"{tag} label '{lab['id']}': scene ke baad aata hai")
-            samples = [lab["at"] + 0.2, (lab["at"] + dur) / 2, max(lab["at"], dur - 0.5)]
-            for t in samples:
+            samples_t = [lab["at"] + 0.2, (lab["at"] + dur) / 2, max(lab["at"], dur - 0.5)]
+            for t in samples_t:
                 box = SG.label_box(lab, t, sc)
                 if box["x0"] < SG.SAFE_X or box["x1"] > SG.W - SG.SAFE_X or \
                         box["y0"] < SG.SAFE_Y or box["y1"] > SG.CAPTION_BAND_TOP:
                     fails.append(f"{tag} label '{lab['id']}' @{t:.1f}s: SAFE/caption band se bahar")
-                bb = SG.object_bbox(sc, t)
-                if bb and SG.box_hits(box["x0"], box["y0"], box["x1"], box["y1"], bb):
-                    fails.append(f"{tag} label '{lab['id']}' @{t:.1f}s: object par chadh raha hai")
                 if box["x0"] <= box["anchor"]["x"] <= box["x1"] and \
                         box["y0"] <= box["anchor"]["y"] <= box["y1"]:
                     fails.append(f"{tag} label '{lab['id']}' @{t:.1f}s: box apne anchor par (object ke upar)")
+                if leader_max and box["leader_len"] > leader_max:
+                    fails.append(f"{tag} label '{lab['id']}' @{t:.1f}s: leader {box['leader_len']:.0f} px "
+                                 f"(<= {leader_max:.0f} chahiye — chhoti leader)")
+                bb = SG.subject_bbox(sc, t, next((p2 for p2 in phases
+                                                  if float(p2.get("from") or 0) <= t <= float(p2.get("to") or dur)), None))
+                if bb and SG.box_hits(box["x0"], box["y0"], box["x1"], box["y1"], bb):
+                    over.add(lab["id"])
             boxes.append((lab, SG.label_box(lab, lab["at"] + 0.2, sc)))
+        for lid in sorted(over):
+            warns.append(f"{tag} label '{lid}': subject ke upar (jaan-boojh kar — dark interior / "
+                         f"night side, leader se subject par point karta hai)")
         for i in range(len(boxes)):
             for j in range(i + 1, len(boxes)):
                 a, b = boxes[i][0], boxes[j][0]
@@ -467,38 +521,85 @@ def check(spec):
                         fails.append(f"{tag}: labels '{a['id']}' aur '{b['id']}' {t:.1f}s par "
                                      f"takra rahe hain")
                         break
+                    if SG.leaders_cross(ba, bb):
+                        fails.append(f"{tag}: leaders '{a['id']}' aur '{b['id']}' {t:.1f}s par "
+                                     f"ek doosre ko kaat rahe hain")
+                        break
                     t += step
 
-        # notes (disclosure)
+        # notes (disclosure): SAFE ke andar, caption band se alag
         for note in sc.get("notes") or []:
             w = SG.label_width(note["text"], int(note["size"]))
-            if note["x"] < SG.SAFE_X or note["x"] + w > SG.W - SG.SAFE_X:
+            x0 = note["x"] - w if note.get("align") == "right" else note["x"]
+            x1 = note["x"] if note.get("align") == "right" else note["x"] + w
+            y1 = note["y"] + int(note["size"])
+            if x0 < SG.SAFE_X or x1 > SG.W - SG.SAFE_X:
                 fails.append(f"{tag} note '{note['id']}': SAFE se bahar")
-            if note["y"] < SG.SAFE_Y or note["y"] + int(note["size"]) > SG.CAPTION_BAND_TOP:
-                fails.append(f"{tag} note '{note['id']}': caption band par")
+            if note["y"] < SG.SAFE_Y or y1 > SG.H - SG.SAFE_Y:
+                fails.append(f"{tag} note '{note['id']}': safe area se bahar (neeche)")
+            if y1 > SG.CAPTION_BAND_TOP and note["y"] < 975:
+                fails.append(f"{tag} note '{note['id']}': captions ke upar/andar aa raha hai")
             if int(note["size"]) > 20 and note["id"] == "not-to-scale":
                 fails.append(f"{tag} note '{note['id']}': 20 px hona chahiye")
+        if sc.get("kind") == "orbit":
+            nts = [n for n in (sc.get("notes") or []) if n.get("id") == "not-to-scale"]
+            if not nts:
+                fails.append(f"{tag}: 'NOT TO SCALE' disclosure nahi")
+            else:
+                n = nts[0]
+                if n.get("align") != "right" or n["x"] < SG.W - SG.SAFE_X - 40:
+                    fails.append(f"{tag}: 'NOT TO SCALE' bottom-right mein nahi")
+                if not (950 <= n["y"] <= 985):
+                    fails.append(f"{tag}: 'NOT TO SCALE' safe area ke neeche nahi (y {n['y']})")
+
+        # credits on screen (NASA / CC0 / CC BY model)
+        credits = str(sc.get("credits") or "")
+        if not credits:
+            fails.append(f"{tag}: on-screen credit nahi (licence credit dikhana zaroori)")
 
         # scene-specific facts
         if sc.get("kind") == "lightpath":
             o = sc.get("optics") or {}
             if abs(float(o.get("primary", {}).get("dia", 0)) - 2.4) > 1e-6:
                 fails.append(f"{tag}: primary mirror 2.4 m nahi")
+            if float(o.get("primary", {}).get("hole", 0)) <= 0:
+                fails.append(f"{tag}: primary mein asli central hole nahi")
             if abs(float(o.get("secondary", {}).get("dia", 0)) - 0.3) > 1e-6:
                 fails.append(f"{tag}: secondary mirror 0.3 m nahi")
             if float(o.get("instruments", {}).get("z", 0)) >= float(o.get("primary", {}).get("z", 0)):
                 fails.append(f"{tag}: instruments primary ke peeche nahi hain")
+            if float(o.get("tube", {}).get("wall", 0)) < 0.03:
+                fails.append(f"{tag}: half-section mein wall thickness nahi ({o.get('tube', {}).get('wall')})")
+            if int(o.get("tube", {}).get("baffles", 0)) < 4:
+                fails.append(f"{tag}: andar baffle rings nahi")
+            if abs(float(o.get("tube", {}).get("cut", 0)) - 0.5) > 1e-6:
+                fails.append(f"{tag}: half-section nahi (cut {o.get('tube', {}).get('cut')})")
+            if float(sc.get("view_deg") or 90) > 15:
+                fails.append(f"{tag}: camera {sc.get('view_deg')} deg par (near side view max 15)")
             steps = (sc.get("rays") or {}).get("steps") or []
             if len(steps) != 4:
                 fails.append(f"{tag}: rays ke {len(steps)} step (4 chahiye: andar, primary, secondary, hole)")
             for step in steps:
-                times_ok = [float(step["at"]), float(step["at"]) + float(step["draw"])]
-                if times_ok[1] > dur:
+                if float(step["at"]) + float(step["draw"]) > dur:
                     fails.append(f"{tag}: ray step scene ke baahar")
-            if float((sc.get("rays") or {}).get("width", 0)) != 3:
-                fails.append(f"{tag}: rays 3 px nahi")
-            info.append(f"scene lightpath: {len(labels)} labels, holes "
-                        f"{o.get('primary', {}).get('hole')} m, 4 ray steps")
+                if float(step["draw"]) <= 0:
+                    fails.append(f"{tag}: ray step ka draw 0 (leg turant nahi khinchti)")
+            rays = sc.get("rays") or {}
+            if float(rays.get("width", 0)) != 4:
+                fails.append(f"{tag}: rays 4 px nahi")
+            radii = rays.get("radius") or []
+            az = [float(a) for a in (rays.get("azimuth_deg") or [])]
+            if len(radii) != 2 or len(az) != 2:
+                fails.append(f"{tag}: 2 symmetric rays chahiye (mile {len(radii)})")
+            elif abs(float(radii[0]) - float(radii[1])) > 1e-6 or abs(az[0] + az[1]) > 1e-6:
+                fails.append(f"{tag}: rays symmetric nahi (radius {radii}, azimuth {az})")
+            if float(rays.get("head", 0)) <= 0:
+                fails.append(f"{tag}: ray ka moving head nahi")
+            ext = sc.get("exterior") or {}
+            if not ext or "fade_from" not in ext or "fade_to" not in ext:
+                fails.append(f"{tag}: exterior opening / cross-fade JSON mein nahi")
+            info.append(f"scene lightpath: {len(labels)} labels, wall {o.get('tube', {}).get('wall')} m, "
+                        f"hole {o.get('primary', {}).get('hole')} m, 2 rays x 4 legs")
         if sc.get("kind") == "orbit":
             orb = sc.get("orbit") or {}
             if abs(float(orb.get("inclination_deg", 0)) - ORBIT_INCLINATION) > 1e-6:
@@ -511,6 +612,31 @@ def check(spec):
                     fails.append(f"{tag}: orbit radius {orb.get('radius_ratio')} != true scale {want:.4f}")
             if sc.get("marker") is None:
                 fails.append(f"{tag}: marker JSON mein nahi")
+            for key in ("day_texture", "night_texture"):
+                tex = (sc.get("earth") or {}).get(key)
+                if not tex:
+                    fails.append(f"{tag}: {key} nahi (raat ki taraf ke bina Blue Marble adhoora)")
+                elif not os.path.exists(os.path.join(ROOT, "public", tex)):
+                    fails.append(f"{tag}: {key} file nahi mili: public/{tex}")
+            mk = sc.get("marker") or {}
+            if int(mk.get("trail_steps", 0)) < 4:
+                fails.append(f"{tag}: Hubble ke peeche fading trail nahi")
+
+        # model: licence + manifest (Batch 3B: sirf NASA / CC0 / CC BY)
+        model = sc.get("model")
+        if model:
+            lic = str(model.get("licence") or "")
+            if not any(ok.lower() in lic.lower() for ok in ("NASA", "CC0", "CC BY")):
+                fails.append(f"{tag}: model licence '{lic}' allowed nahi (NASA / CC0 / CC BY)")
+            if not model.get("credit") or not model.get("source"):
+                fails.append(f"{tag}: model ka credit/source JSON mein nahi")
+            url = str(model.get("url") or "").lstrip("/")
+            man = os.path.join(ROOT, "public", os.path.dirname(url), "manifest.json")
+            if not os.path.exists(man):
+                fails.append(f"{tag}: model manifest nahi mila ({man})")
+            if "NASA" not in credits:
+                fails.append(f"{tag}: on-screen credit mein NASA nahi")
+            info.append(f"model: {os.path.basename(url)} ({lic})")
 
     # ---- 7. das board ----
     return fails, warns, info

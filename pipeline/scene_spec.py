@@ -47,9 +47,15 @@ def build(scene_id):
     beat_id = authored["beat"]
     entry, wav, dur = beat_data(video_id, beat_id)
     scene = dict(authored["scene"])
-    scene["dur"] = round(dur, 3)
 
     words = entry["words"]
+    # Batch 3B: scene apne vaakya ke aakhri shabd par khatam hoti hai (+0.3 s),
+    # wav ke trailing silence par nahi.
+    sentence_end = round(max(float(w["end"]) for w in words), 3)
+    pad = float(scene.pop("sentence_pad", 0.3))
+    scene["sentence_end"] = sentence_end
+    dur = round(sentence_end + pad, 3)
+    scene["dur"] = dur
     by_norm = {}
     for w in words:
         by_norm.setdefault(norm(w["text"]), []).append(w)
@@ -79,8 +85,13 @@ def build(scene_id):
         events.append({"at": float(step["at"]), "what": f"ray {step['label']}"})
     for note in scene.get("notes", []):
         events.append({"at": note["at"], "what": f"note {note['id']}"})
+    if scene.get("exterior"):
+        events.append({"at": float(scene["exterior"].get("fade_from", 1.0)), "what": "model se cutaway par cross-fade"})
+    if scene.get("model") and scene["kind"] != "orbit":
+        events.append({"at": 0.15, "what": "NASA model bahar se (exterior opening)"})
     if scene["kind"] == "orbit":
         events.append({"at": 0.0, "what": "marker ring par chalta hai (har frame)"})
+        events.append({"at": 0.6, "what": "note not-to-scale"})
     tick = float(scene.get("camera_ticks") or 0)
     if tick > 0:
         at = tick
