@@ -176,7 +176,8 @@ jobs:
             done < /tmp/$ID-proof.txt
 
             python pipeline/report.py "$ID" "Preview: out/video-$ID.mp4 (scale $SCALE)"
-            python pipeline/check_sync.py "$ID" --append "reports/$ID.md" || true
+            python pipeline/check_sync.py "$ID" --audio "out/video-$ID.mp4" \
+              --append "reports/$ID.md" || true
           done
           } 2>&1 | tee reports/ci.txt
 

@@ -1,6 +1,6 @@
 # Screen text vs awaaz — `hubble-telescope`
 
-Video 180.60 s · overlays 8 · **PASS**
+Video 180.57 s · overlays 8 · **PASS**
 
 | # | overlay | screen text | appear (s) | spoken (s) | diff (s) | on screen (s) | source | verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

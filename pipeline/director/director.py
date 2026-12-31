@@ -161,7 +161,7 @@ def clause_for(raw, number):
     return str(raw)
 
 
-def find_number(beat_i, number, words_by_beat, starts, chapters, count):
+def find_number(beat_i, number, words_by_beat, chapters, count):
     """Pehle isi beat mein, phir isi chapter ke doosre beat mein bola gaya number."""
     idx = spoken_index(words_by_beat[beat_i], number)
     if idx is not None:
@@ -241,21 +241,47 @@ def main(video_id, limit=0):
     count = min(limit, len(beats)) if limit > 0 else len(beats)
     chapters = [b.get("chapter", "") for b in beats]
 
-    # Chapter card ka waqt: card se pehle 2.5 sec chuppi, phir beat.
-    cards, starts, seen_chapters, t = [], [], set(), 0.0
-    for i, length in enumerate(lengths):
+    # Chapter card ka waqt: card se pehle 2.5 sec chuppi, phir beat ki awaaz.
+    cards, seen_chapters = [], set()
+    for i in range(count):
         chapter = chapters[i]
         m = re.fullmatch(r"c(\d+)", chapter)
         if m and chapter not in seen_chapters:
             seen_chapters.add(chapter)
-            cards.append({"i": i, "at": round(t, 3), "num": int(m.group(1))})
-            t += CARD_PAUSE
-        starts.append(t)
-        t += length + (gap if i + 1 < len(lengths) else 0)
+            cards.append({"i": i, "num": int(m.group(1))})
+
+    # Shot ka waqt (chuppi kisi ek padosi beat ka hissa banti hai, taaki shot
+    # bekaar na badhe - card khud poori screen dhak leta hai).
+    spans = [lengths[i] + (gap if i + 1 < len(lengths) else 0.0) for i in range(len(lengths))]
+
+    def shots_for(span, fade=FADE):
+        return max(1, math.ceil(span / max(0.5, MAX_SHOT - fade)))
+
+    for card in cards:
+        i = card["i"]
+        if i == 0:
+            card["owner"] = 0
+            spans[0] += CARD_PAUSE
+            continue
+        prev_extra = shots_for(spans[i - 1] + CARD_PAUSE) - shots_for(spans[i - 1])
+        next_extra = shots_for(spans[i] + CARD_PAUSE) - shots_for(spans[i])
+        card["owner"] = i - 1 if prev_extra <= next_extra else i
+        spans[card["owner"]] += CARD_PAUSE
+
+    span_start, t = [], 0.0
+    for span in spans:
+        span_start.append(t)
+        t += span
     end = t
 
+    # Awaaz ka waqt: chuppi ke baad hi beat shuru hota hai
+    speech_start = []
+    for i in range(len(spans)):
+        extra = CARD_PAUSE if any(c["i"] == i and c["owner"] == i for c in cards) else 0.0
+        speech_start.append(span_start[i] + extra)
+
     def stop_at(i):
-        return starts[i + 1] if i + 1 < count else end
+        return span_start[i + 1] if i + 1 < count else end
 
     # Approved media wale beats ke "runs". Jis beat par koi approved file nahi,
     # uska time padosi approved shot mein chala jaata hai (khali shot nahi banta).
@@ -263,7 +289,7 @@ def main(video_id, limit=0):
     i = 0
     while i < count:
         if pools[i]:
-            runs.append({"i": i, "s": starts[i], "stop": stop_at(i), "pool": pools[i]})
+            runs.append({"i": i, "s": span_start[i], "stop": stop_at(i), "pool": pools[i]})
             i += 1
         elif runs:
             runs[-1]["stop"] = stop_at(i)
@@ -275,7 +301,7 @@ def main(video_id, limit=0):
                 j += 1
             if j >= count:
                 sys.exit("Koi approved media nahi mila. Pehle Media workflow chalao.")
-            runs.append({"i": j, "s": starts[i], "stop": stop_at(j), "pool": pools[j]})
+            runs.append({"i": j, "s": span_start[i], "stop": stop_at(j), "pool": pools[j]})
             NOTES.append(f"Beat {beats[j]['id']}: shuru ke khali beats is shot mein aaye")
             i = j + 1
 
@@ -299,15 +325,16 @@ def main(video_id, limit=0):
     for card in cards:
         if card["i"] >= count or card["num"] > len(roadmap):
             continue
-        overlays.append({"t_from": round(card["at"], 2),
-                         "t_to": round(card["at"] + CARD_PAUSE, 2),
+        pause = speech_start[card["i"]] - CARD_PAUSE
+        overlays.append({"t_from": round(pause, 2),
+                         "t_to": round(pause + CARD_PAUSE, 2),
                          "type": "chaptercard",
                          "props": {"number": card["num"], "title": roadmap[card["num"] - 1]},
                          "sync": {"pause": True, "beat": beats[card["i"]]["id"]}})
 
     # 2) Captions + overlays
     for i, beat in enumerate(beats[:count]):
-        s, length = starts[i], lengths[i]
+        s, length = speech_start[i], lengths[i]
         words += [{"text": w["text"], "start": round(s + w["start"], 3),
                    "end": round(s + w["end"], 3), **({"emphasis": w["emphasis"]} if w["emphasis"] else {})}
                   for w in words_by_beat[i]]
@@ -319,7 +346,7 @@ def main(video_id, limit=0):
         if kind == "number":
             raw, nums = number_in_show(show)
             for n in nums:
-                hit = find_number(i, n, words_by_beat, starts, chapters, count)
+                hit = find_number(i, n, words_by_beat, chapters, count)
                 if not hit:
                     NOTES.append(f"Beat {beats[i]['id']}: number {n} beat/ chapter mein "
                                  f"kahin bola nahi gaya, overlay nahi bana")
@@ -336,7 +363,7 @@ def main(video_id, limit=0):
                 if T.label_has_number(label, n):
                     NOTES.append(f"Beat {beats[i]['id']}: label mein number dohra raha tha: {label}")
                     label = T.label_from_clause(label, n) or label
-                t_from, t_to = sync_window(words_by_beat[j], idx, starts[j], end)
+                t_from, t_to = sync_window(words_by_beat[j], idx, speech_start[j], end)
                 w = words_by_beat[j][idx]
                 overlays.append({"t_from": t_from, "t_to": t_to, "type": "bignumber",
                                  "props": {"value": n, "decimals": T.decimals(n),
@@ -344,7 +371,7 @@ def main(video_id, limit=0):
                                            "unit": (d.get("unit", "") if j == i else ""),
                                            "label": label},
                                  "sync": {"beat": beats[j]["id"], "word": w["text"],
-                                          "spoken": round(starts[j] + w["start"], 3),
+                                          "spoken": round(speech_start[j] + w["start"], 3),
                                           "source": "whisper" if w["aligned"] else "interp"}})
                 if j != i:
                     NOTES.append(f"Beat {beats[i]['id']}: number {n} beat {beats[j]['id']} mein bola "
@@ -404,7 +431,7 @@ def main(video_id, limit=0):
 
     audio = {"voice": f"videos/{video_id}/voice/voice_full.wav", "voiceVolume": 1,
              "fadeIn": 0.3, "fadeOut": 1.5,
-             "voiceParts": voice_parts(cards, starts, src_starts, total, count)}
+             "voiceParts": voice_parts(cards, speech_start, src_starts, total, count)}
     for name in ("music.mp3", "music.wav"):
         if (ROOT / "public/audio" / name).exists():
             audio.update({"music": f"audio/{name}", "musicVolume": 0.25,
