@@ -154,9 +154,10 @@ export const limitHighlights = (words: Word[], perSentence = CAP_MAX_HIGHLIGHTS)
   return out;
 };
 
-// Group ko <=42 chars ki rows mein todo. Do se zyada rows bane to shabd thodte
-// nahi (sync toota hua dikhega) - rows ko do hisson mein barabar baant dete hain.
-export const splitRows = (line: Word[], maxChars = CAP_LINE_CHARS): Word[][] => {
+// Ek line ki chaudai (words ke beech ek space).
+const rowChars = (r: Word[]) => r.reduce((n, w) => n + w.text.length + 1, 0) - 1;
+
+const greedyRows = (line: Word[], maxChars: number): Word[][] => {
   const rows: Word[][] = [];
   let cur: Word[] = [];
   let chars = 0;
@@ -172,18 +173,30 @@ export const splitRows = (line: Word[], maxChars = CAP_LINE_CHARS): Word[][] => 
     }
   }
   if (cur.length) rows.push(cur);
-  if (rows.length <= CAP_MAX_ROWS) return rows;
-  const total = line.reduce((n, w) => n + w.text.length + 1, 0);
-  let acc = 0;
-  let cut = 1;
-  for (let i = 0; i < line.length - 1; i++) {
-    acc += line[i].text.length + 1;
-    if (acc >= total / 2) {
-      cut = i + 1;
-      break;
+  return rows;
+};
+
+// Group ko <=42 chars ki rows mein todo. Widow ("par." akela doosri line par) aur
+// 3+ rows dono par rows ko barabar baantte hain - shabd kabhi girte nahi.
+export const splitRows = (line: Word[], maxChars = CAP_LINE_CHARS): Word[][] => {
+  const rows = greedyRows(line, maxChars);
+  const two = rows.length === 2;
+  const widow = two && rowChars(rows[1]) < 0.4 * (rowChars(rows[0]) + rowChars(rows[1]));
+  if (rows.length <= CAP_MAX_ROWS && !widow) return rows;
+
+  let bestCut = 1;
+  let bestCost = Infinity;
+  for (let cut = 1; cut < line.length; cut++) {
+    const a = rowChars(line.slice(0, cut));
+    const b = rowChars(line.slice(cut));
+    const over = Math.max(0, a - maxChars) + Math.max(0, b - maxChars);
+    const cost = over * 1000 + Math.abs(a - b);
+    if (cost < bestCost) {
+      bestCost = cost;
+      bestCut = cut;
     }
   }
-  return [line.slice(0, cut), line.slice(cut)];
+  return [line.slice(0, bestCut), line.slice(bestCut)];
 };
 
 // Ek caption group (max 2 rows) ko line-by-line render karo.

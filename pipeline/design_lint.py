@@ -101,20 +101,25 @@ def greedy_rows(words, max_chars=CAP_LINE_CHARS):
     return rows
 
 
+def row_chars(row):
+    return sum(len(w["text"]) + 1 for w in row) - 1
+
+
 def caption_rows(words, max_chars=CAP_LINE_CHARS):
-    """CaptionStyles.splitRows ka hi logic (42 chars, max 2 rows)."""
-    rows, dropped = greedy_rows(words, max_chars), 0
-    if len(rows) > CAP_MAX_ROWS:
-        # Engine bhi yahi karta hai: shabd nahi girte, rows do hisson mein bantti hain
-        total = sum(len(w["text"]) + 1 for w in words)
-        acc, cut = 0, 1
-        for i in range(len(words) - 1):
-            acc += len(words[i]["text"]) + 1
-            if acc >= total / 2:
-                cut = i + 1
-                break
-        rows = [words[:cut], words[cut:]]
-    return rows, dropped
+    """CaptionStyles.splitRows ka hi logic (42 chars, max 2 rows, widow balance)."""
+    rows = greedy_rows(words, max_chars)
+    two = len(rows) == 2
+    widow = two and row_chars(rows[1]) < 0.4 * (row_chars(rows[0]) + row_chars(rows[1]))
+    if len(rows) <= CAP_MAX_ROWS and not widow:
+        return rows, 0
+    best_cut, best_cost = 1, float("inf")
+    for cut in range(1, len(words)):
+        a, b = row_chars(words[:cut]), row_chars(words[cut:])
+        over = max(0, a - max_chars) + max(0, b - max_chars)
+        cost = over * 1000 + abs(a - b)
+        if cost < best_cost:
+            best_cost, best_cut = cost, cut
+    return [words[:best_cut], words[best_cut:]], 0
 
 
 def strip_highlights(words):
