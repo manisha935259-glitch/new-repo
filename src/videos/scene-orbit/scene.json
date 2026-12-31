@@ -2,13 +2,13 @@
   "video_id": "hubble-telescope",
   "beat": 6,
   "why": "Narration: 'NASA ke mutabik Hubble lagbhag har 95 minute mein Earth ka ek chakkar poora karta hai.' — orbit, altitude aur inclination isi mein. Scene beat ke poore vaakya par khatam (+0.3 s).",
-  "credit": "Earth: NASA Blue Marble + Black Marble · 3D: NASA 3D Resources · orbit numbers: NASA",
+  "credit": "Earth: NASA Blue Marble + Black Marble · 3D Hubble: NASA 3D Resources (A.glb, NASA) · orbit: NASA",
   "scene": {
     "kind": "orbit",
     "background": "#05070D",
     "toneMapping": "ACESFilmic",
-    "exposure": 1.05,
-    "env_intensity": 0.35,
+    "exposure": 1.0,
+    "env_intensity": 0.15,
     "sentence_pad": 0.3,
     "label_size": 40,
     "leader_max": 190,
@@ -22,7 +22,7 @@
           0.6
         ],
         "temp": "warm-white",
-        "intensity": 3.6
+        "intensity": 2.4
       },
       {
         "kind": "fill",
@@ -32,7 +32,7 @@
           -0.7
         ],
         "temp": "warm-white",
-        "intensity": 0.54
+        "intensity": 0.36
       },
       {
         "kind": "rim",
@@ -81,7 +81,20 @@
       "rim": 0.012,
       "rotation_deg": 286,
       "rotation_per_sec": 0.55,
-      "source": "NASA Blue Marble (Reto Stöckli, NASA Earth Observatory, 4096×2048) + NASA Black Marble raat ki roshni (4096×2048) — dono NASA ke asli assets, teen-globe/three.js ke example folders se mirror kiye gaye (NASA host is sandbox se reachable nahi)"
+      "source": "NASA Blue Marble (Reto Stöckli, NASA Earth Observatory, 4096×2048) + NASA Black Marble raat ki roshni (4096×2048) — dono NASA ke asli assets, teen-globe/three.js ke example folders se mirror kiye gaye (NASA host is sandbox se reachable nahi)",
+      "atmosphere": {
+        "inner": {
+          "scale": 1.008,
+          "power": 6.0,
+          "strength": 0.5
+        },
+        "outer": {
+          "scale": 1.03,
+          "power": 3.5,
+          "strength": 0.16
+        }
+      },
+      "night_gain": 1.8
     },
     "orbit": {
       "altitude": 483,
@@ -128,9 +141,9 @@
         "id": "orbit-period",
         "text": "95 MINUTE ORBIT",
         "anchor": "marker",
-        "dx": 36,
+        "dx": -36,
         "dy": -80,
-        "side": "right",
+        "side": "left",
         "word": "95",
         "lead": 0.15,
         "source": "nasa"

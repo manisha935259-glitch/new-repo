@@ -63,11 +63,11 @@ const Shell: React.FC<{spec: Spec}> = ({spec}) => {
       {/* andar: matte black */}
       <mesh geometry={geo.inner}>
         <meshStandardMaterial
-          color={COLORS.space}
-          metalness={0.05}
-          roughness={0.96}
+          color="#0E131B"
+          metalness={0.12}
+          roughness={0.88}
           side={THREE.DoubleSide}
-          envMapIntensity={0.15}
+          envMapIntensity={0.55}
         />
       </mesh>
       {/* cut faces — wall thickness */}
@@ -93,13 +93,13 @@ const Shell: React.FC<{spec: Spec}> = ({spec}) => {
         const z = -len / 2 + (len / (tube.baffles + 1)) * (i + 1);
         return (
           <mesh key={`b${i}`} position={[0, 0, z]}>
-            <cylinderGeometry args={[rIn * 0.99, rIn * 0.99, 0.04, 64, 1, true, Math.PI, Math.PI]} />
+            <cylinderGeometry args={[rIn * 0.9, rIn * 0.9, 0.05, 64, 1, true, Math.PI, Math.PI]} />
             <meshStandardMaterial
-              color={COLORS.space}
-              metalness={0.1}
-              roughness={0.95}
+              color="#1B2430"
+              metalness={0.25}
+              roughness={0.72}
               side={THREE.DoubleSide}
-              envMapIntensity={0.12}
+              envMapIntensity={0.7}
             />
           </mesh>
         );
@@ -140,6 +140,11 @@ const Primary: React.FC<{spec: Spec}> = ({spec}) => {
         <ringGeometry args={[primary.hole / 2, primary.hole / 2 + 0.012, 96]} />
         <meshStandardMaterial color={COLORS.white} metalness={0.9} roughness={0.3} side={THREE.DoubleSide} />
       </mesh>
+      {/* mirror cell ka kinara (bezel) */}
+      <mesh position={[0, 0, primary.sag]}>
+        <ringGeometry args={[primary.dia / 2, primary.dia / 2 + 0.05, 96]} />
+        <meshStandardMaterial color={COLORS.soft} metalness={0.85} roughness={0.35} side={THREE.DoubleSide} />
+      </mesh>
     </group>
   );
 };
@@ -168,6 +173,10 @@ const Secondary: React.FC<{spec: Spec}> = ({spec}) => {
         <cylinderGeometry args={[secondary.dia / 2, secondary.dia / 2, 0.06, 64]} />
         <meshStandardMaterial color={COLORS.white} metalness={1} roughness={0.08} envMapIntensity={1.4} />
       </mesh>
+      <mesh position={[0, 0, secondary.z - 0.033]} rotation={[0, 0, 0]}>
+        <ringGeometry args={[secondary.dia / 2, secondary.dia / 2 + 0.02, 64]} />
+        <meshStandardMaterial color={COLORS.soft} metalness={0.85} roughness={0.35} side={THREE.DoubleSide} />
+      </mesh>
       {struts.map((s, i) => (
         <mesh key={i} position={s.mid} quaternion={s.q}>
           <cylinderGeometry args={[0.014, 0.014, s.len, 8]} />
@@ -187,7 +196,7 @@ const InstrumentBay: React.FC<{spec: Spec}> = ({spec}) => {
     <group position={[0, 0, instruments.z]}>
       <mesh>
         <boxGeometry args={[sx, sy, sz]} />
-        <meshStandardMaterial color={COLORS.space} metalness={0.2} roughness={0.9} />
+        <meshStandardMaterial color="#191F28" metalness={0.3} roughness={0.72} envMapIntensity={0.7} />
       </mesh>
       {/* ek focal plane */}
       <mesh position={[0, 0, planeZ]}>

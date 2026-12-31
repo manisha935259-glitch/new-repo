@@ -5,7 +5,7 @@ import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
-import {COLORS, FONTS, SAFE} from '../design/tokens';
+import {COLORS} from '../design/tokens';
 import {poseAt} from './geom';
 import {LabelLayer} from './LabelLayer';
 import {LightPathBody} from './LightPathScene';
@@ -42,7 +42,7 @@ const Body: React.FC<{scene: Scene}> = ({scene}) => {
 const Canvas: React.FC<{scene: Scene; dur: number; fade?: number}> = ({scene, dur, fade = 1}) => {
   const start = poseAt(scene.camera, 0);
   return (
-    <div style={{position: 'absolute', inset: 0, opacity: fade}}>
+    <div style={{position: 'absolute', inset: 0, opacity: fade, background: scene.background}}>
       <ThreeCanvas
         width={1920}
         height={1080}
@@ -61,25 +61,6 @@ const Canvas: React.FC<{scene: Scene; dur: number; fade?: number}> = ({scene, du
     </div>
   );
 };
-
-// Model ka credit screen par (Batch 3B: licence ke saath credit dikhana zaroori)
-const Credit: React.FC<{text: string}> = ({text}) => (
-  <div
-    style={{
-      position: 'absolute',
-      left: SAFE.x,
-      top: SAFE.y - 22,
-      fontFamily: FONTS.mono,
-      fontSize: 18,
-      letterSpacing: 1.2,
-      color: COLORS.soft,
-      opacity: 0.78,
-      whiteSpace: 'nowrap',
-    }}
-  >
-    {text}
-  </div>
-);
 
 export const SceneLayer: React.FC<{scene: Scene; dur: number}> = ({scene, dur}) => {
   const frame = useCurrentFrame();
@@ -100,7 +81,6 @@ export const SceneLayer: React.FC<{scene: Scene; dur: number}> = ({scene, dur}) 
         <Canvas scene={{...scene, kind: 'model', model: scene.model} as Scene} dur={dur} fade={fade} />
       )}
       <LabelLayer scene={scene} dur={dur} />
-      {scene.credits ? <Credit text={scene.credits} /> : null}
     </AbsoluteFill>
   );
 };

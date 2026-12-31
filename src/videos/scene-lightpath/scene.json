@@ -16,32 +16,60 @@
     "lights": [
       {
         "kind": "key",
-        "dir": [0.55, 0.72, 0.42],
+        "dir": [
+          0.55,
+          0.72,
+          0.42
+        ],
         "temp": "warm-white",
         "intensity": 3.4
       },
       {
         "kind": "fill",
-        "dir": [-0.6, -0.2, -0.55],
+        "dir": [
+          -0.6,
+          -0.2,
+          -0.55
+        ],
         "temp": "warm-white",
         "intensity": 0.51
       },
       {
         "kind": "rim",
-        "dir": [-0.35, 0.55, -0.75],
+        "dir": [
+          -0.35,
+          0.55,
+          -0.75
+        ],
         "temp": "warm-white",
         "intensity": 1.5
       }
     ],
     "camera": {
       "from": {
-        "pos": [19.6, 4.3, 4.3],
-        "target": [0.3, 0.5, -0.1],
+        "pos": [
+          19.6,
+          4.3,
+          4.3
+        ],
+        "target": [
+          0.3,
+          0.5,
+          -0.1
+        ],
         "fov": 30
       },
       "to": {
-        "pos": [21.2, 3.2, 2.9],
-        "target": [0.1, 0.55, -0.3],
+        "pos": [
+          21.2,
+          3.2,
+          2.9
+        ],
+        "target": [
+          0.1,
+          0.55,
+          -0.3
+        ],
         "fov": 30
       },
       "ease": "inOut"
@@ -56,10 +84,18 @@
     "model": {
       "url": "/models/hubble/model.glb",
       "fit_size": 11.0,
-      "position": [0, 4.4, 0],
+      "position": [
+        0,
+        4.4,
+        0
+      ],
       "rotation_deg": 0,
       "spin_deg_per_sec": 0,
-      "tilt_deg": [0, 0, 0],
+      "tilt_deg": [
+        0,
+        0,
+        0
+      ],
       "licence": "NASA",
       "author": "NASA",
       "source": "https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Hubble%20Space%20Telescope%20%28A%29/Hubble%20Space%20Telescope%20%28A%29.glb",
@@ -89,7 +125,11 @@
       "instruments": {
         "z": -5.0,
         "count": 4,
-        "size": [0.85, 0.85, 2.4],
+        "size": [
+          0.85,
+          0.85,
+          2.4
+        ],
         "source": "NASA: chaar axial instruments 'immediately behind the primary mirror' — https://science.nasa.gov/asset/hubble/hubble-space-telescopes-internal-components-light-path/"
       },
       "axes": {
@@ -98,24 +138,50 @@
       }
     },
     "rays": {
-      "radius": [1.12, 1.12],
-      "azimuth_deg": [-22, 22],
+      "radius": [
+        1.12,
+        1.12
+      ],
+      "azimuth_deg": [
+        -22,
+        22
+      ],
       "width": 4,
       "head": 0.05,
       "steps": [
-        { "at": 2.45, "draw": 0.65, "label": "aage se andar" },
-        { "at": 3.10, "draw": 0.85, "label": "primary se secondary" },
-        { "at": 3.95, "draw": 0.95, "label": "secondary se hole ke through" },
-        { "at": 4.90, "draw": 0.75, "label": "hole se instruments tak" }
+        {
+          "at": 2.45,
+          "draw": 0.65,
+          "label": "aage se andar"
+        },
+        {
+          "at": 3.1,
+          "draw": 0.85,
+          "label": "primary se secondary"
+        },
+        {
+          "at": 3.95,
+          "draw": 0.95,
+          "label": "secondary se hole ke through"
+        },
+        {
+          "at": 4.9,
+          "draw": 0.75,
+          "label": "hole se instruments tak"
+        }
       ]
     },
     "labels": [
       {
         "id": "primary",
         "text": "PRIMARY MIRROR",
-        "anchor": [0.75, 0.62, -1.6],
+        "anchor": [
+          0.75,
+          0.62,
+          -1.6
+        ],
         "dx": -30,
-        "dy": -72,
+        "dy": -112,
         "side": "right",
         "word": "primary",
         "lead": 0.15,
@@ -124,7 +190,11 @@
       {
         "id": "secondary",
         "text": "SECONDARY MIRROR",
-        "anchor": [0, 0.16, 3.3],
+        "anchor": [
+          0,
+          0.16,
+          3.3
+        ],
         "dx": 26,
         "dy": -86,
         "side": "left",
@@ -135,7 +205,11 @@
       {
         "id": "instruments",
         "text": "INSTRUMENTS",
-        "anchor": [0.6, 0.5, -4.6],
+        "anchor": [
+          0.6,
+          0.5,
+          -4.6
+        ],
         "dx": -30,
         "dy": 62,
         "side": "right",
@@ -152,7 +226,10 @@
         "to": 1.05,
         "what": "NASA model, bahar se (silhouette 1.05:1 — top frame se bahar)",
         "points": "model",
-        "width_frac": [0.65, 0.75],
+        "width_frac": [
+          0.65,
+          0.75
+        ],
         "bottom_max": 820
       },
       {
@@ -161,7 +238,10 @@
         "to": 99,
         "what": "half-section cutaway",
         "points": "shell",
-        "width_frac": [0.65, 0.75],
+        "width_frac": [
+          0.65,
+          0.75
+        ],
         "bottom_max": 820
       }
     ],

@@ -552,8 +552,8 @@ def check(spec):
                 if not (950 <= n["y"] <= 985):
                     fails.append(f"{tag}: 'NOT TO SCALE' safe area ke neeche nahi (y {n['y']})")
 
-        # credits on screen (NASA / CC0 / CC BY model)
-        credits = str(sc.get("credits") or "")
+        # credits on screen: Engine shot ka `credit` field neeche dikhata hai
+        credits = str(shot.get("credit") or "")
         if not credits:
             fails.append(f"{tag}: on-screen credit nahi (licence credit dikhana zaroori)")
 

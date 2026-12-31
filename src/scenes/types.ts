@@ -117,6 +117,11 @@ export type OrbitScene = SceneBase & {
     rim: number;
     rotation_deg: number;
     rotation_per_sec: number;
+    night_gain: number;
+    atmosphere: {
+      inner: {scale: number; power: number; strength: number};
+      outer: {scale: number; power: number; strength: number};
+    };
     source: string;
   };
   orbit: {

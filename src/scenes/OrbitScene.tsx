@@ -24,9 +24,9 @@ const ringPoints = (radius: number, incDeg: number, steps = 240): Vec3[] =>
   Array.from({length: steps + 1}).map((_, k) => onRing((360 * k) / steps, radius, incDeg));
 
 // Raat ki taraf: din ke texture ke upar additive city lights, sirf suraj se door hisse par
-const nightMaterial = (map: THREE.Texture, sun: THREE.Vector3) =>
+const nightMaterial = (map: THREE.Texture, sun: THREE.Vector3, gain: number) =>
   new THREE.ShaderMaterial({
-    uniforms: {uNight: {value: map}, uSun: {value: sun}},
+    uniforms: {uNight: {value: map}, uSun: {value: sun}, uGain: {value: gain}},
     vertexShader: `
       varying vec2 vUv;
       varying vec3 vN;
@@ -38,13 +38,14 @@ const nightMaterial = (map: THREE.Texture, sun: THREE.Vector3) =>
     fragmentShader: `
       uniform sampler2D uNight;
       uniform vec3 uSun;
+      uniform float uGain;
       varying vec2 vUv;
       varying vec3 vN;
       void main() {
         float lit = dot(normalize(vN), normalize(uSun));
-        float night = smoothstep(0.10, -0.22, lit);
+        float night = smoothstep(0.06, -0.30, lit);
         vec3 c = texture2D(uNight, vUv).rgb;
-        gl_FragColor = vec4(c * night, 1.0);
+        gl_FragColor = vec4(c * night * uGain, 1.0);
       }`,
     blending: THREE.AdditiveBlending,
     transparent: true,
@@ -94,26 +95,27 @@ const Earth: React.FC<{spec: Spec}> = ({spec}) => {
     night.colorSpace = THREE.SRGBColorSpace;
     day.anisotropy = 8;
   }, [day, night]);
-  const nightMat = useMemo(() => nightMaterial(night, sun), [night, sun]);
-  const atmIn = useMemo(() => atmosphereMaterial(2.4, 0.55), []);
-  const atmOut = useMemo(() => atmosphereMaterial(3.4, 0.28), []);
+  const nightMat = useMemo(() => nightMaterial(night, sun, earth.night_gain ?? 1), [night, sun, earth.night_gain]);
+  const atm = earth.atmosphere;
+  const atmIn = useMemo(() => atmosphereMaterial(atm.inner.power, atm.inner.strength), [atm]);
+  const atmOut = useMemo(() => atmosphereMaterial(atm.outer.power, atm.outer.strength), [atm]);
   const spin = (earth.rotation_deg + earth.rotation_per_sec * t) * DEG;
 
   return (
     <group>
       <mesh rotation={[0, spin, 0]}>
         <sphereGeometry args={[earth.radius, 160, 96]} />
-        <meshStandardMaterial map={day} roughness={0.95} metalness={0} />
+        <meshStandardMaterial map={day} roughness={1} metalness={0} envMapIntensity={0} />
       </mesh>
       <mesh rotation={[0, spin, 0]} scale={1.0015}>
         <sphereGeometry args={[earth.radius, 160, 96]} />
         <primitive object={nightMat} attach="material" />
       </mesh>
-      <mesh scale={1.012}>
+      <mesh scale={atm.inner.scale}>
         <sphereGeometry args={[earth.radius, 96, 64]} />
         <primitive object={atmIn} attach="material" />
       </mesh>
-      <mesh scale={1.03}>
+      <mesh scale={atm.outer.scale}>
         <sphereGeometry args={[earth.radius, 96, 64]} />
         <primitive object={atmOut} attach="material" />
       </mesh>
