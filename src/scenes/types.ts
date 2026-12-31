@@ -67,7 +67,7 @@ export type LightPathScene = SceneBase & {
   kind: 'lightpath';
   units: 'm';
   optics: Optics;
-  rays: {radius: number[]; steps: RayStep[]; width: number};
+  rays: {radius: number[]; azimuth_deg: number[]; steps: RayStep[]; width: number};
 };
 
 export type OrbitScene = SceneBase & {

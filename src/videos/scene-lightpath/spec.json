@@ -102,9 +102,9 @@
         },
         "rays": {
           "radius": [
-            1.15,
-            0.9,
-            0.55
+            1.12,
+            1.0,
+            0.72
           ],
           "width": 3,
           "steps": [
@@ -128,6 +128,11 @@
               "draw": 0.9,
               "label": "hole se instruments tak"
             }
+          ],
+          "azimuth_deg": [
+            -32,
+            -78,
+            -124
           ]
         },
         "labels": [

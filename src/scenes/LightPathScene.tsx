@@ -123,9 +123,10 @@ const Instruments: React.FC<{spec: Spec}> = ({spec}) => {
 // raha hai wahi screen ka ek accent element hai; purane steps white (ek accent rule).
 const Rays: React.FC<{spec: Spec; t: number}> = ({spec, t}) => {
   const {rays} = spec;
-  // Rays ka plane camera ki taraf jhukta hai (angle -45°), taaki bounce ka V saaf dikhe
-  const angle = -Math.PI * 0.25;
-  const paths = rays.radius.map((r) => rayPath(spec, r, angle));
+  // Har ray ka apna azimuth (JSON se) — primary ke face par fan banta hai
+  const paths = rays.radius.map((r, i) =>
+    rayPath(spec, r, ((rays.azimuth_deg[i % rays.azimuth_deg.length] ?? -45) * Math.PI) / 180),
+  );
   const drawn: {points: Vec3[]; accent: boolean; key: string}[] = [];
   rays.steps.forEach((step, si) => {
     if (t < step.at) return;
