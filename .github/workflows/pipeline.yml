@@ -205,11 +205,18 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git status --short | head -20
           git add -A src/videos public/videos reports STATUS.md
           git diff --cached --quiet && echo "kuch naya nahi" && exit 0
           git commit -m "pipeline: media/voice/spec/report update"
-          git pull --rebase
-          git push
+          # Design job saath hi push karta hai — 3 baar try, autostash se unstaged bhi sambhalta hai
+          for i in 1 2 3; do
+            if git pull --rebase --autostash && git push; then exit 0; fi
+            echo "push try $i fail hua, phir se"
+            sleep 5
+          done
+          echo "::error::commit push 3 baar fail — dekho git output"
+          exit 1
 
   # DESIGN.md Batch 1 ka proof: demo render + stills. Ye job hard gate hai (design fail = red CI).
 
