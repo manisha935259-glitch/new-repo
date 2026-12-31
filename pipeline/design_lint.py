@@ -262,12 +262,21 @@ def check(spec):
                 vid = f.split("/")[1] if f.startswith("videos/") else spec.get("id", "")
                 spans.append((vid, f.split("/")[-1], float(spec["shots"][k].get("crop", 0.5)),
                               max(0.0, float(o["t_from"]) - t0)))
+        measured = clean = True
         for vid, fname, crop, at in spans:
-            if not FRAME.side_clean(vid, fname, o["type"], side, crop, at):
-                fails.append(f"{o['type']} @{float(o['t_from']):.2f}s: {side} side par "
-                             f"{fname} ka main object card ko chhoota hai")
+            e = FRAME.band_edge(vid, fname, o["type"], side, crop, at)
+            if e is None:
+                measured = False
                 break
-        else:
+            if e > FRAME.EDGE_BUSY:
+                clean = False
+                fails.append(f"{o['type']} @{float(o['t_from']):.2f}s: {side} side par "
+                             f"{fname} ka main object card ko chhoota hai (edge {e:.1f})")
+                break
+        if not measured:
+            warns.append(f"{o['type']} @{float(o['t_from']):.2f}s: framing naap nahi paye "
+                         f"(PIL/ffmpeg?) — sirf side check hua")
+        elif clean:
             info.append(f"{o['type']} @{float(o['t_from']):.2f}s side {side} — object saaf")
     if FRAME is not None and any((sh.get("transition") or {}).get("type") == "lumaFade"
                                  for sh in spec["shots"]):

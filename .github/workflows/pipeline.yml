@@ -234,6 +234,8 @@ jobs:
         run: |
           mkdir -p reports/design
           npm install
+          # design_lint card framing naapta hai (PIL) — gate ko asli rakhne ke liye
+          pip install --quiet pillow
 
       - name: Type check
         run: npx tsc --noEmit
