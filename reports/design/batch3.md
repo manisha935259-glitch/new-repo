@@ -65,7 +65,7 @@ Model ka test-render: 7,672 triangles · 10 textures · 5 materials · aspect 1.
 | light path | `reports/design/b3b-lightpath.mp4` (12.4 s, asli awaaz) | `b3b-lightpath-0{1..6}-*.png` | `b3-lightpath-0{1..8}-*.png` |
 | orbit | `reports/design/b3b-orbit.mp4` (10.44 s, asli awaaz) | `b3b-orbit-0{1..6}-*.png` | `b3-orbit-0{1..8}-*.png` |
 
-Render time (half res, CI): **lightpath 154 s, orbit 135 s** (`b3b-scene-render-time.txt`).
+Render time (half res, CI): **lightpath 126 s, orbit 109 s** (`b3b-scene-render-time.txt`).
 Batch 3 mein 38 s / 33 s tha — model load + 2 canvas + env map ka kharcha.
 
 ## 4. Score (honest, 6 stills dekh kar)
