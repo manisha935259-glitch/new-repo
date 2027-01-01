@@ -4,7 +4,7 @@
   "repo": "hexgrad/Kokoro-82M",
   "lang": "h",
   "rate_hz": 24000,
-  "lock_created": true,
+  "lock_created": false,
   "files_sha256": {
     "config.json": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f",
     "kokoro-v1_0.pth": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
@@ -31,7 +31,7 @@
           "trimmed_to_20s": false,
           "phonemes": "cɔːbˈiːs ʌpɾˈɛːl ʊnnˈiːs sˈɔː nˈʌbbeː. spˈeːs ʃˈʌʈəl ɖˈɪskəʋɾi seː ˈeːk ʈeːlˈiːskoːp spˈeːs mẽː bʰˈeːɟaː ɡˈʌjaː. ˌʊskˌaː nˈaːm tʰaː hˈʌbəl spˈeːs ʈeːlˈiːskoːp. mˈɪʃən kaː mˈʌkəsˌəd tʰaː dˈuːɾ ki ɡɛːlˈeːksɪjˌõ ki ˈʌslˌi təsʋˈiːɾẽː lˈeːnaː.",
           "unknown_symbols": [],
-          "gen_sec": 6.4
+          "gen_sec": 8.5
         },
         "nums": {
           "mp3": "reports/voice-samples/hf_alpha-nums.mp3",
@@ -41,7 +41,7 @@
           "trimmed_to_20s": false,
           "phonemes": "cɔːbˈiːs ʌpɾˈɛːl ʊnnˈiːs sˈɔː nˈʌbbeː. dˈoː dˈʌʃəmˌələʋ cˈaːɾ mˈiːʈəɾ. pəɲcˈaːnʋˌeː mˈɪnəʈ. ˈeːk dˈʌʃəmˌələʋ sˈaːt mˈɪlɪjˌən. tˈeːɾəh bˈɪlɪjˌən sˈaːl. nˈaːsaː. hˈʌbəl spˈeːs ʈeːlˈiːskoːp. spˈeːs ʃˈʌʈəl ɖˈɪskəʋɾi. nˈɪjɾˌɪnpʰɾaːɾˈeːɖ. ʋˈaːɪɖ fˈiːlɖ ˈẽːɖ plɛːnˈeːʈɾˌi kˈɛːmɾˌaː ʈˈuː.",
           "unknown_symbols": [],
-          "gen_sec": 7.2
+          "gen_sec": 9.3
         }
       }
     },
@@ -59,7 +59,7 @@
           "trimmed_to_20s": false,
           "phonemes": "cɔːbˈiːs ʌpɾˈɛːl ʊnnˈiːs sˈɔː nˈʌbbeː. spˈeːs ʃˈʌʈəl ɖˈɪskəʋɾi seː ˈeːk ʈeːlˈiːskoːp spˈeːs mẽː bʰˈeːɟaː ɡˈʌjaː. ˌʊskˌaː nˈaːm tʰaː hˈʌbəl spˈeːs ʈeːlˈiːskoːp. mˈɪʃən kaː mˈʌkəsˌəd tʰaː dˈuːɾ ki ɡɛːlˈeːksɪjˌõ ki ˈʌslˌi təsʋˈiːɾẽː lˈeːnaː.",
           "unknown_symbols": [],
-          "gen_sec": 4.5
+          "gen_sec": 6.3
         },
         "nums": {
           "mp3": "reports/voice-samples/hf_beta-nums.mp3",
@@ -69,7 +69,7 @@
           "trimmed_to_20s": false,
           "phonemes": "cɔːbˈiːs ʌpɾˈɛːl ʊnnˈiːs sˈɔː nˈʌbbeː. dˈoː dˈʌʃəmˌələʋ cˈaːɾ mˈiːʈəɾ. pəɲcˈaːnʋˌeː mˈɪnəʈ. ˈeːk dˈʌʃəmˌələʋ sˈaːt mˈɪlɪjˌən. tˈeːɾəh bˈɪlɪjˌən sˈaːl. nˈaːsaː. hˈʌbəl spˈeːs ʈeːlˈiːskoːp. spˈeːs ʃˈʌʈəl ɖˈɪskəʋɾi. nˈɪjɾˌɪnpʰɾaːɾˈeːɖ. ʋˈaːɪɖ fˈiːlɖ ˈẽːɖ plɛːnˈeːʈɾˌi kˈɛːmɾˌaː ʈˈuː.",
           "unknown_symbols": [],
-          "gen_sec": 6.3
+          "gen_sec": 8.2
         }
       }
     },
@@ -87,7 +87,7 @@
           "trimmed_to_20s": false,
           "phonemes": "cɔːbˈiːs ʌpɾˈɛːl ʊnnˈiːs sˈɔː nˈʌbbeː. spˈeːs ʃˈʌʈəl ɖˈɪskəʋɾi seː ˈeːk ʈeːlˈiːskoːp spˈeːs mẽː bʰˈeːɟaː ɡˈʌjaː. ˌʊskˌaː nˈaːm tʰaː hˈʌbəl spˈeːs ʈeːlˈiːskoːp. mˈɪʃən kaː mˈʌkəsˌəd tʰaː dˈuːɾ ki ɡɛːlˈeːksɪjˌõ ki ˈʌslˌi təsʋˈiːɾẽː lˈeːnaː.",
           "unknown_symbols": [],
-          "gen_sec": 6.2
+          "gen_sec": 8.6
         },
         "nums": {
           "mp3": "reports/voice-samples/hm_omega-nums.mp3",
@@ -97,7 +97,7 @@
           "trimmed_to_20s": false,
           "phonemes": "cɔːbˈiːs ʌpɾˈɛːl ʊnnˈiːs sˈɔː nˈʌbbeː. dˈoː dˈʌʃəmˌələʋ cˈaːɾ mˈiːʈəɾ. pəɲcˈaːnʋˌeː mˈɪnəʈ. ˈeːk dˈʌʃəmˌələʋ sˈaːt mˈɪlɪjˌən. tˈeːɾəh bˈɪlɪjˌən sˈaːl. nˈaːsaː. hˈʌbəl spˈeːs ʈeːlˈiːskoːp. spˈeːs ʃˈʌʈəl ɖˈɪskəʋɾi. nˈɪjɾˌɪnpʰɾaːɾˈeːɖ. ʋˈaːɪɖ fˈiːlɖ ˈẽːɖ plɛːnˈeːʈɾˌi kˈɛːmɾˌaː ʈˈuː.",
           "unknown_symbols": [],
-          "gen_sec": 7.5
+          "gen_sec": 10.0
         }
       }
     },
@@ -115,7 +115,7 @@
           "trimmed_to_20s": false,
           "phonemes": "cɔːbˈiːs ʌpɾˈɛːl ʊnnˈiːs sˈɔː nˈʌbbeː. spˈeːs ʃˈʌʈəl ɖˈɪskəʋɾi seː ˈeːk ʈeːlˈiːskoːp spˈeːs mẽː bʰˈeːɟaː ɡˈʌjaː. ˌʊskˌaː nˈaːm tʰaː hˈʌbəl spˈeːs ʈeːlˈiːskoːp. mˈɪʃən kaː mˈʌkəsˌəd tʰaː dˈuːɾ ki ɡɛːlˈeːksɪjˌõ ki ˈʌslˌi təsʋˈiːɾẽː lˈeːnaː.",
           "unknown_symbols": [],
-          "gen_sec": 6.9
+          "gen_sec": 8.8
         },
         "nums": {
           "mp3": "reports/voice-samples/hm_psi-nums.mp3",
@@ -125,7 +125,7 @@
           "trimmed_to_20s": false,
           "phonemes": "cɔːbˈiːs ʌpɾˈɛːl ʊnnˈiːs sˈɔː nˈʌbbeː. dˈoː dˈʌʃəmˌələʋ cˈaːɾ mˈiːʈəɾ. pəɲcˈaːnʋˌeː mˈɪnəʈ. ˈeːk dˈʌʃəmˌələʋ sˈaːt mˈɪlɪjˌən. tˈeːɾəh bˈɪlɪjˌən sˈaːl. nˈaːsaː. hˈʌbəl spˈeːs ʈeːlˈiːskoːp. spˈeːs ʃˈʌʈəl ɖˈɪskəʋɾi. nˈɪjɾˌɪnpʰɾaːɾˈeːɖ. ʋˈaːɪɖ fˈiːlɖ ˈẽːɖ plɛːnˈeːʈɾˌi kˈɛːmɾˌaː ʈˈuː.",
           "unknown_symbols": [],
-          "gen_sec": 7.0
+          "gen_sec": 9.5
         }
       }
     }
@@ -222,5 +222,5 @@
       "same_phonemes": false
     }
   ],
-  "generated": "2027-01-01 04:16 UTC"
+  "generated": "2027-01-01 04:32 UTC"
 }

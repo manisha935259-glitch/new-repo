@@ -2,7 +2,7 @@
 
 Kokoro `kokoro==0.9.4` · model `hexgrad/Kokoro-82M` (sha256 pinned) · lang `h` (hi) · 24000 Hz · 114 vocab symbols
 
-Banaya: 2027-01-01 04:16 UTC
+Banaya: 2027-01-01 04:32 UTC
 
 ## Files (beat 1 = 20 s tak, plus numbers/English test)
 
