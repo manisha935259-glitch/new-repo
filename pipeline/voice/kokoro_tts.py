@@ -152,6 +152,22 @@ def to_wav(samples, path):
     return len(pcm) // (CHANNELS * WIDTH) / RATE
 
 
+def trim_edges(samples, keep=0.15, rel=0.02, floor=3e-4):
+    """Aage-peeche ki khamoshi kaato, `keep` sec chhod do (default 0.15 s)."""
+    import numpy as np
+    if len(samples) == 0:
+        return samples
+    peak = float(np.abs(samples).max())
+    if peak <= floor:
+        return samples
+    idx = np.where(np.abs(samples) > max(peak * rel, floor))[0]
+    if not len(idx):
+        return samples
+    k = int(keep * RATE)
+    a, b = max(0, int(idx[0]) - k), min(len(samples), int(idx[-1]) + 1 + k)
+    return samples[a:b]
+
+
 def unknown_phonemes(phonemes, vocab):
     """vocab ke bahar ke symbols (warna model unhe drop/KeyError karta hai)."""
     if not vocab:

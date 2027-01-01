@@ -19,7 +19,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kokoro_tts as K  # noqa: E402
 
 ROOT = K.ROOT
-GAP = 0.3   # beats ke beech chuppi (sec)
+GAP = 0.3      # beats ke beech chuppi (sec)
+SPEED = 1.0    # Kokoro ki speed
+TRIM = 0.15    # har beat ke dono sire par itni khamoshi chhodo
 
 
 def word_times(text, start, end):
@@ -99,15 +101,18 @@ def main(video_id):
         if not text:
             raise SystemExit(f"beat {bid}: tts_text.json mein text nahi (tts_text_check.py chalao)")
         t0 = time.time()
-        samples, phones, _ = K.synth(pipe, text, voice, voice_file=vfile)
+        samples, phones, _ = K.synth(pipe, text, voice, voice_file=vfile, speed=SPEED)
+        raw = len(samples) / K.RATE
+        samples = K.trim_edges(samples, keep=TRIM)
         dur = K.to_wav(samples, vdir / f"{name}.wav")
         unknown = K.unknown_phonemes(phones, info["vocab"])
         items.append((beat["id"], name, text, dur))
-        print(f"  {name}: {dur:.2f} s (banane mein {time.time() - t0:.1f} s)"
+        print(f"  {name}: {dur:.2f} s (bina trim {raw:.2f} s, banane mein {time.time() - t0:.1f} s)"
               + (f" | vocab ke bahar: {' '.join(unknown)}" if unknown else ""))
 
     total = build(items, vdir, vid_dir / "voice_timing.json")
-    print(f"voice_full.wav + voice_timing.json bane | total {total:.1f} sec | voice {voice}")
+    print(f"voice_full.wav + voice_timing.json bane | total {total:.1f} sec | "
+          f"voice {voice} | speed {SPEED} | trim {TRIM} s")
 
 
 if __name__ == "__main__":

@@ -4,6 +4,14 @@
 - Caption ka TEXT script se aata hai; yahan sirf TIME milta hai.
 - Jo shabd theek se align na ho, woh report mein "unaligned" list hota hai.
 
+Do mode:
+1. **Devanagari mode** (jab `src/videos/<id>/tts_text.json` ho): audio Hindi hai,
+   whisper Devanagari sunta hai. Pehle Devanagari shabdon ka alignment hota hai
+   (tts_text ke shabd vs whisper ke shabd), phir `tts_map` se har Devanagari shabd
+   apne Roman caption shabd par map hota hai. Isse Roman caption ko sach mein bole
+   gaye shabd ka waqt milta hai.
+2. **Purana mode** (koi tts_text.json nahi): script ke Roman shabd seedha whisper se.
+
 Output: src/videos/<id>/word_times.json  +  reports/align-<id>.md
 """
 import hashlib
@@ -16,7 +24,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "voice"))
 from lib import text as T  # noqa: E402
+import tts_map as M  # noqa: E402
 
 MODEL_NAME = os.environ.get("ALIGN_MODEL", "small")
 MATCH_MIN = 0.5     # isse kam milan = alag shabd
@@ -166,9 +176,13 @@ def build_times(script_toks, asr_words, dur):
             prev_i, prev_end = i, float(asr_words[j]["end"])
         else:
             prev_i = i
-    # saaf karo: kram, 0..dur, kam se kam 0.06 sec
+    return _tidy_times(script_toks, res, dur)
+
+
+def _tidy_times(toks, res, dur):
+    """Kram mein, 0..dur ke andar, kam se kam 0.06 sec — final word list."""
     out, last = [], 0.0
-    for i, (word, _emph) in enumerate(script_toks):
+    for i, (word, _emph) in enumerate(toks):
         item = res.get(i) or {"start": last, "end": last + 0.12, "aligned": False}
         start = min(max(0.0, float(item["start"])), max(0.0, float(dur) - 0.02))
         end = min(float(item["end"]), float(dur))
@@ -180,6 +194,18 @@ def build_times(script_toks, asr_words, dur):
                     "aligned": bool(item.get("aligned"))})
         last = start
     return out
+
+
+def build_times_tts(script_toks, dev_toks, mapping, asr_words, dur):
+    """Devanagari alignment -> Roman caption ke waqt.
+
+    Returns (roman_words, dev_words). Devanagari ke teen shabd ("उन्नीस सौ नब्बे")
+    ek Roman shabd ("1990") ban jate hain: start = pehla, end = aakhri.
+    """
+    dev_words = build_times(dev_toks, asr_words, dur)
+    mapped = M.apply(dev_toks, mapping, dev_words)
+    res = {i: item for i, item in enumerate(mapped) if item}
+    return _tidy_times(script_toks, res, dur), dev_words
 
 
 def estimate_times(script_toks, dur):
@@ -214,17 +240,35 @@ def main(video_id, force=False):
         print(f"word_times.json cache hit ({MODEL_NAME}), ASR dobara nahi chala")
         return
 
+    tts = M.load_maps(video_id)
     model = load_model()
     report, unaligned, matched, total = [], [], 0, 0
     beats_out = []
+    dev_matched, dev_total = 0, 0
     for i, beat in enumerate(beats):
         text = known_text(beat.get("text", ""))
         toks = T.tokens(beat.get("text", ""))
         dur = wav_sec(wavs[i])
-        asr, lang, prob = transcribe(model, wavs[i], text)
-        words = build_times(toks, asr, dur)
+        bid = str(beat["id"]).lstrip("b")
+        dev_text, mapping = tts.get(bid, ("", None))
+        dev_toks = []
+        if dev_text:
+            dev_toks = [(w, None) for w in M.dev_tokens(dev_text)]
+            if not mapping:
+                mapping = M.derive(beat.get("text", ""), dev_text)
+            ok, bad = M.check(beat.get("text", ""), dev_text, mapping)
+            if not ok:
+                sys.exit(f"beat {bid}: tts_map galat — {bad}")
+            asr, lang, prob = transcribe(model, wavs[i], dev_text)
+            words, dev_words = build_times_tts(toks, dev_toks, mapping, asr, dur)
+            dev_hit = sum(1 for w in dev_words if w["aligned"])
+            dev_matched += dev_hit
+            dev_total += len(dev_words)
+        else:
+            asr, lang, prob = transcribe(model, wavs[i], text)
+            words, dev_hit = build_times(toks, asr, dur), 0
         hit = sum(1 for w in words if w["aligned"])
-        if toks and hit / len(toks) < RETRY_BELOW:
+        if not dev_text and toks and hit / len(toks) < RETRY_BELOW:
             asr2, lang2, prob2 = transcribe(model, wavs[i], text, language="en")
             if asr2:
                 words2 = build_times(toks, asr2, dur)
@@ -235,6 +279,7 @@ def main(video_id, force=False):
         matched += hit
         beats_out.append({"id": beat["id"], "dur": round(dur, 3), "words": words,
                           "matched": hit, "total": len(words),
+                          "dev_matched": dev_hit, "dev_total": len(dev_toks),
                           "language": lang or "?", "confidence": round(prob, 2),
                           "asr": [w["text"] for w in asr]})
         for w in words:
@@ -247,11 +292,17 @@ def main(video_id, force=False):
 
     pct = 100.0 * matched / max(1, total)
     data = {"video_id": video_id, "model": MODEL_NAME, "wav": signature,
+            "mode": "devanagari" if tts else "script",
             "matched": matched, "total": total, "percent": round(pct, 1),
+            "dev_matched": dev_matched, "dev_total": dev_total,
             "beats": beats_out, "unaligned": unaligned}
     out_path.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
 
+    mode_line = (f"Devanagari → Roman mode: Devanagari shabd **{dev_matched}/{dev_total}** aligned, "
+                 f"phir Roman captions par mapped."
+                 if tts else "Script (Roman) mode.")
     lines = [f"# Word timing (faster-whisper `{MODEL_NAME}`)", "",
+             mode_line, "",
              f"Aligned: **{matched}/{total}** shabd ({pct:.1f}%) · "
              f"unaligned: **{len(unaligned)}**", "",
              "| beat | shabd | aligned | % | bhasha | sec |", "| --- | --- | --- | --- | --- | --- |"]
@@ -266,7 +317,8 @@ def main(video_id, force=False):
     reports.mkdir(exist_ok=True)
     (reports / f"align-{video_id}.md").write_text("\n".join(lines) + "\n", "utf-8")
 
-    print(f"Aligned {matched}/{total} ({pct:.1f}%), unaligned {len(unaligned)}")
+    print(f"Aligned {matched}/{total} ({pct:.1f}%), unaligned {len(unaligned)}"
+          + (f" | Devanagari {dev_matched}/{dev_total}" if tts else ""))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write(f"\n### Word timing ({MODEL_NAME})\nAligned {matched}/{total} "

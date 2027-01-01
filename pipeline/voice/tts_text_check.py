@@ -9,6 +9,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import tts_map as M  # noqa: E402
 DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 BAD_CHARS = re.compile(r"[A-Za-z0-9\[\]*_/]")
 PAUSE_END = (".", "?", "!")
@@ -54,6 +56,22 @@ def main(video_id):
         elif tw != rw:
             warns.append(f"beat {bid}: shabd {tw} vs script {rw} (+{tw - rw}) — number ki "
                          f"wajah se theek, alignment mein map karna hoga")
+
+    # Devanagari -> Roman naksha (map) sahi hai?
+    for beat in script["beats"]:
+        bid = str(beat["id"]).lstrip("b")
+        entry = beats.get(bid) or {}
+        if not str(entry.get("text", "")).strip():
+            continue
+        if entry.get("map"):
+            ok, bad = M.check(beat.get("text", ""), entry["text"], entry["map"])
+            if not ok:
+                fails.append(f"beat {bid}: map galat — {bad}")
+        else:
+            derived = M.derive(beat.get("text", ""), entry["text"])
+            ok, bad = M.check(beat.get("text", ""), entry["text"], derived)
+            if ok:
+                warns.append(f"beat {bid}: map file mein nahi (align khud nikaal lega)")
 
     extra = [k for k in beats if k not in {str(b["id"]).lstrip("b") for b in script["beats"]}]
     if extra:
