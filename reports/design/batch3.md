@@ -32,16 +32,13 @@ chahiye**)
 
 **Nahi kiya / khula (honest):**
 
-1. **Exterior opening ka top crop.** NASA model ka silhouette ~1.05:1 (solar arrays dono axis par
-   phaile hain — test-render dekho). 65–75% width par model 1350–1450 px lamba hota hai, par
-   y=820 ke upar sirf 740 px jagah hai. Isliye rule #1 (width) aur rule #2 (bottom ≤ 820) satisfy
-   karte hue model ka **top frame se bahar** hai (bottom 723 px, width 69.0%). Poore model ko frame
-   mein lene ke liye usko 37% width par dikhana padega — wo width rule todta hai. Ye choice
-   jaan-boojh kar li gayi hai; agar aap chahein to exterior ko 37% par (poore model ke saath)
-   dikha sakte hain, par tab width rule nahi rahega.
-2. **Labels subject ke upar aate hain** (3 lightpath + 1 orbit). Rule sirf captions ke liye tha;
-   labels ke liye jagah nahi bachti (subject 70% width leta hai). Labels dark interior / night side
-   par hain, leader se subject par point karte hain — lint isko warn karta hai, fail nahi.
+1. ~~Exterior opening ka top crop~~ → **fix ho gaya (pass 5).** Exterior shot ab fit-in-frame hai:
+   poora model frame ke andar (top 138 px, bottom 792 px), width 37.1% — user ne is shot ke liye
+   width rule khaas taur par waive kar diya tha. Cutaway par 65–75% ka rasta nahi chala (4:1
+   subject), isliye cutaway 60.5–61.1% par hai — labels ko subject ke bahar jagah mil jati hai.
+2. ~~Labels subject ke upar aate hain~~ → **fix ho gaya (pass 5).** Light path 60% width par aane se
+   teeno labels (secondary, primary, instruments) subject ke *upar*, usse bahar baithe hain; orbit
+   ka "95 MINUTE ORBIT" label Earth ke neeche, disc se bahar. Dono scenes ab **DESIGN PASS (0 warn)**.
 3. **Tube diameter 3.2 m + wall 0.12 m + baffles schematic hain** (NASA number nahi mila) —
    screen par disclosure: "TUBE & BAFFLES: SCHEMATIC".
 4. Model (B) candidate — NASA ka doosra Hubble file — **rejected**: 0 images / 0 materials
@@ -51,9 +48,13 @@ chahiye**)
 
 | Phase | Subject | Width | Bottom | Note |
 | --- | --- | --- | --- | --- |
-| lightpath exterior (0–1.05 s) | NASA model | 69.0% | 723 px | top crop (upar dekho) |
-| lightpath cutaway (2.1 s–end) | half-section barrel | 69.1–72.2% | 777 px | — |
-| orbit (poora) | Earth disc | 72.3–74.3% | 781 px | limb top frame se bahar |
+| lightpath exterior (0.6–1.35 s) | NASA model | 37.1% | 792 px | poora model frame mein (width rule waive, user ki hidayat) |
+| lightpath cutaway (0.8 s–end) | half-section barrel | 60.5–61.1% | 772 px | labels subject ke bahar, upar |
+| orbit (poora) | Earth disc | 60.0–61.0% | 666 px | limb top frame se bahar (jaan-boojh kar), label Earth ke neeche |
+
+Camera: lightpath `[58.51,8.35,10.32] → [57.92,8.77,9.29]`, target `[0.3,0.9,-0.1]`, fov 12
+(view 12.4°), model `fit_size 7.6` at `[0,1.8,0]`; orbit camera `[0.6,1.1,23.6] → [1.3,1.45,23.2]`,
+target `[0,-5.2,0]`, fov 30. Caption band `CAPTION_BAND_TOP = 845` (subject 781 tak aata hai).
 
 Model ka test-render: 7,672 triangles · 10 textures · 5 materials · aspect 1.09 / 1.24 / 1.02 →
 **textured + sahi object** (`reports/design/b3b-model-test-az0{00,45,90}.png`, JSON bhi).
@@ -65,19 +66,22 @@ Model ka test-render: 7,672 triangles · 10 textures · 5 materials · aspect 1.
 | light path | `reports/design/b3b-lightpath.mp4` (12.4 s, asli awaaz) | `b3b-lightpath-0{1..6}-*.png` | `b3-lightpath-0{1..8}-*.png` |
 | orbit | `reports/design/b3b-orbit.mp4` (10.44 s, asli awaaz) | `b3b-orbit-0{1..6}-*.png` | `b3-orbit-0{1..8}-*.png` |
 
-Render time (half res, CI): **lightpath 126 s, orbit 109 s** (`b3b-scene-render-time.txt`).
+Render time (half res, CI, pass 5): **lightpath 173 s, orbit 139 s** (`b3b-scene-render-time.txt`).
 Batch 3 mein 38 s / 33 s tha — model load + 2 canvas + env map ka kharcha.
 
 ## 4. Score (honest, 6 stills dekh kar)
 
-| | Batch 3 | Batch 3B | Kyun |
+| | Batch 3 | 3B pass 4 | 3B pass 5 |
 | --- | --- | --- | --- |
-| Light path | 5/10 | **7/10** | asli NASA model + section with wall thickness, baffles, mirror hole, 2 symmetric rays; par interior bahut dark hai aur frame ka upar ka hissa khaali (4:1 subject 16:9 frame mein), exterior crop |
-| Orbit | 5/10 | **8/10** | Blue Marble + night side + patli atmosphere, ring sach mein Earth ke peeche, trail, NOT TO SCALE — bas Earth ka top crop aur night side thoda dark |
-| **Batch 3B** | 5/10 | **7.5/10** | — |
+| Light path | 5/10 | 7/10 | **8/10** |
+| Orbit | 5/10 | 8/10 | **8/10** |
+| **Batch 3B** | 5/10 | 7.5/10 | **8/10** |
 
-Jo abhi bhi 7 se upar nahi jata: (a) exterior ka top crop, (b) light path frame ka khaali upper
-half, (c) labels subject ke upar (jagah ki majboori).
+Kyun badha: exterior ab poora frame mein (koi crop nahi), cutaway 60% par (labels ke liye jagah),
+teeno labels + orbit label subject ke bahar, schematic note chhota aur neeche-daayen.
+Jo abhi bhi 8 se upar nahi jata: (a) cutaway ka interior dark hai (rays hi roshni hain),
+(b) orbit mein Earth ka top crop — close-up chahta hai, par "poora Earth" nahi dikhta,
+(c) upper half light path mein abhi bhi khaali (subject horizon band mein baithta hai).
 
 ## 5. Licences (poori list `public/scenes/LICENSES.md`)
 
@@ -92,15 +96,51 @@ half, (c) labels subject ke upar (jagah ki majboori).
 ## 6. Gates
 
 ```
-python pipeline/design_lint.py --spec src/videos/scene-lightpath/spec.json   → DESIGN PASS (3 warn)
-python pipeline/design_lint.py --spec src/videos/scene-orbit/spec.json      → DESIGN PASS (1 warn)
+python pipeline/design_lint.py --spec src/videos/scene-lightpath/spec.json   → DESIGN PASS (0 warn)
+python pipeline/design_lint.py --spec src/videos/scene-orbit/spec.json      → DESIGN PASS (0 warn)
 python pipeline/check_sync.py scene-lightpath                               → SYNC CHECK PASS
 python pipeline/check_sync.py scene-orbit                                   → SYNC CHECK PASS
 npx tsc --noEmit                                                            → clean
 ```
 
-CI (workflow `Pipeline`, design job): lint, sync, model test-render, dono scene renders + 6 stills
-per scene — **green**. `pipeline` job (film ka media/voice/director/preview chain) is run mein
-fail hua; uska STATUS.md output pichhle green run (53001543839) se bilkul same hai, aur wo chain
-scenes ko chhooti bhi nahi (main video spec mein koi `scene:` shot nahi) — isliye Batch 3B se
-related nahi.
+CI (workflow `Pipeline`): **run `53080712455` = success** — design job aur pipeline job, dono green
+(branch `arena/76fae8ec-new-repo`, commit `cb876a6`). Isi run ke design job ne naye stills banaye
+(`reports/design/b3b-*`, commit `7f54dae`).
+
+## 7. Pipeline job ke red runs ka asli kaaran (fix ke saath)
+
+**Kaaran.** Workflow ka step 8 (`Checks -> Voice -> Media -> Director -> Preview`) har us video par
+chalti hai jiske paas `src/videos/<id>/script.json` hai — yaani `hubble-telescope`, `voyager-1`,
+`voyager-test`. Loop `set -e` par chalti hai aur iteration ka **pehla** command
+`python pipeline/script/check_script.py "$ID"` hai. `voyager-1` aur `voyager-test` legacy drafts
+hain (missing `chapter`, missing `show.type`, "Voyager 1" digit mein, 15 s ki script) — check_script
+unke liye ERROR deta hai aur **exit 1** karta hai, isliye poora step wahin ruk jata tha. Yeh
+`check_script.py` ka pichhla (main par 12:36 ka) rule hai, Batch 3B se nahi aaya — par tab se hi
+CI red tha kyunki uske baad ke runs bina `video_id` (saare scripts) dispatch hue.
+
+**Saboot (logs blob storage par hain, sandbox se reachable nahi — isliye artifacts/commits se):**
+
+- Failing run `53010752370` (job `164139698180`): step 8 fail, par uske baad ke steps (Preview file /
+  Reports / Commit) `if: always()` ki wajah se phir bhi chale → bot commit `cecece5`.
+  Us commit mein sirf do cheezein hain: `STATUS.md` (report.py ne likha) aur
+  `reports/sync-hubble-telescope.md` ka audio-check section — yaani **hubble ka iteration poora
+  hua, aur loop uske turant baad mari** = `check_script.py voyager-1`.
+- Wahi command locally isi branch par: `check_script.py voyager-1` → 12 ERROR → exit 1;
+  `check_script.py voyager-test` → 10 ERROR → exit 1; `check_script.py hubble-telescope` → exit 0.
+- Timing bhi milti hai: fail 4 m 29 s vs pichhla green run 4 m 26 s — hubble (~4 min) ke baad
+  turant fail, koi extra kaam nahi.
+- Pichhla green run `53001543839` ka `pipeline-previews-39` artifact **exactly** 81,093,596 bytes
+  hai — failing run ke `pipeline-previews-43` se byte-for-byte same, matlab us run mein bhi sirf
+  hubble bana tha; wo run `video_id=hubble-telescope` ke saath dispatch hua tha, isliye voyager
+  kabhi loop mein aaya hi nahi.
+
+**Fix** (`.github/workflows/pipeline.yml`, step "Kaun se video"): auto run (jab `video_id` input
+khali ho) legacy drafts — `voyager-1`, `voyager-test` — ko list se hata deta hai; manual run mein
+`video_id=voyager-1` dekar wo ab bhi chalte hain. Gate khud nahi hataayi gayi: production script
+(`hubble-telescope`) par check_script abhi bhi hard fail hai.
+
+**Verified:** run `53080712455` (bina koi input, branch `cb876a6`) — `pipeline` job **green**
+(step 8 = 4 m 30 s, hubble ka iteration poora; us run ka bot commit `e74891d` mein sirf hubble ke
+files hain — voyager loop mein aaye hi nahi) aur
+`design` job **green** (scene lint 0 warn, dono renders, 6+6 stills). Run IDs: green = `53080712455`,
+pichhle red = `53010752370`, `53009386587`, `53008283054`, `53006516617`.
