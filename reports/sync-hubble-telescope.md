@@ -11,13 +11,13 @@ Video 227.13 s · overlays 9 · **PASS**
 | 5 | bignumber | 95 — MINUTE PER ORBIT | 71.57 | 71.72 | 0.15 | 4.00 | whisper | OK |
 | 6 | bignumber | 5 — SPACEWALKS | 171.96 | 172.11 | 0.15 | 4.00 | whisper | OK |
 | 7 | bignumber | 1.7 — MILLION OBSERVATIONS | 188.37 | 188.52 | 0.15 | 4.00 | whisper | OK |
-| 8 | bignumber | 13 — BILLION SAAL PURANI ROSHNI | 202.27 | 202.42 | 0.15 | 4.00 | whisper | OK |
+| 8 | bignumber | 13 — BILLION SAAL PURANI ROSHNI | 202.31 | 202.46 | 0.15 | 4.00 | whisper | OK |
 | 9 | termcard | Secondary mirror — yaani doosre aaine; roshni takrati hai | 90.11 | 90.26 | 0.15 | 3.60 | whisper | OK |
 
 ## Chapter card ki chuppi (render ki awaaz se naapa)
 
 | card | chuppi (s) | awaaz level | limit | bolne ka level | 0.1s profile |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 38.38-40.88 | 0 | 262 | 2180 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
-| 2 | 82.40-84.90 | 0 | 262 | 2180 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
-| 3 | 132.04-134.54 | 0 | 262 | 2180 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
+| 1 | 38.38-40.88 | 0 | 261 | 2175 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
+| 2 | 82.40-84.90 | 0 | 261 | 2175 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
+| 3 | 132.04-134.54 | 0 | 261 | 2175 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |

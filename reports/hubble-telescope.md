@@ -11,7 +11,7 @@
 - Rejected files (never used): 67
 - Captions: 490 words, script 490 words, mismatch 0
 - Chapter card pauses: 3 × 2.5 sec = 7.5 sec chuppi (no speech, no caption)
-- Word timing: 485/490 shabd whisper se aligned (model small)
+- Word timing: 486/490 shabd whisper se aligned (model small)
 
 Preview: out/video-hubble-telescope.mp4 (scale 0.5)
 
@@ -130,7 +130,7 @@ Source URL har file ke liye `src/videos/hubble-telescope/media_index.json` mein 
 - Repeat hui media: videos/hubble-telescope/media/b10_2.jpg, videos/hubble-telescope/media/b11_1.jpg, videos/hubble-telescope/media/b11_2.jpg, videos/hubble-telescope/media/b12_1.jpg, videos/hubble-telescope/media/b12_2.jpg, videos/hubble-telescope/media/b12_3.jpg, videos/hubble-telescope/media/b13_1.jpg, videos/hubble-telescope/media/b13_2.jpg, videos/hubble-telescope/media/b14_1.jpg, videos/hubble-telescope/media/b14_2.jpg, videos/hubble-telescope/media/b15_1.jpg, videos/hubble-telescope/media/b15_2.jpg
 - 31 files UNCHECKED (relevance PASS nahi hui)
 
-Word timing: 485/490 shabd whisper se (`word_times.json`, model small); voice_timing.json ke andaze ab sirf fallback hain.
+Word timing: 486/490 shabd whisper se (`word_times.json`, model small); voice_timing.json ke andaze ab sirf fallback hain.
 
 
 # Screen text vs awaaz — `hubble-telescope`
@@ -146,13 +146,13 @@ Video 227.13 s · overlays 9 · **PASS**
 | 5 | bignumber | 95 — MINUTE PER ORBIT | 71.57 | 71.72 | 0.15 | 4.00 | whisper | OK |
 | 6 | bignumber | 5 — SPACEWALKS | 171.96 | 172.11 | 0.15 | 4.00 | whisper | OK |
 | 7 | bignumber | 1.7 — MILLION OBSERVATIONS | 188.37 | 188.52 | 0.15 | 4.00 | whisper | OK |
-| 8 | bignumber | 13 — BILLION SAAL PURANI ROSHNI | 202.27 | 202.42 | 0.15 | 4.00 | whisper | OK |
+| 8 | bignumber | 13 — BILLION SAAL PURANI ROSHNI | 202.31 | 202.46 | 0.15 | 4.00 | whisper | OK |
 | 9 | termcard | Secondary mirror — yaani doosre aaine; roshni takrati hai | 90.11 | 90.26 | 0.15 | 3.60 | whisper | OK |
 
 ## Chapter card ki chuppi (render ki awaaz se naapa)
 
 | card | chuppi (s) | awaaz level | limit | bolne ka level | 0.1s profile |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 38.38-40.88 | 0 | 262 | 2180 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
-| 2 | 82.40-84.90 | 0 | 262 | 2180 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
-| 3 | 132.04-134.54 | 0 | 262 | 2180 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
+| 1 | 38.38-40.88 | 0 | 261 | 2175 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
+| 2 | 82.40-84.90 | 0 | 261 | 2175 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
+| 3 | 132.04-134.54 | 0 | 261 | 2175 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |

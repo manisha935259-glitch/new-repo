@@ -1,8 +1,8 @@
 # Word timing (faster-whisper `small`)
 
-Devanagari → Roman mode: Devanagari shabd **491/500** aligned, phir Roman captions par mapped.
+Devanagari → Roman mode: Devanagari shabd **493/500** aligned, phir Roman captions par mapped.
 
-Aligned: **485/490** shabd (99.0%) · unaligned: **5**
+Aligned: **486/490** shabd (99.2%) · unaligned: **4**
 
 | beat | shabd | aligned | % | bhasha | sec |
 | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Aligned: **485/490** shabd (99.0%) · unaligned: **5**
 | 9 | 36 | 36 | 100% | hi 0.99 | 16.12 |
 | 10 | 34 | 34 | 100% | hi 1.0 | 13.72 |
 | 11 | 32 | 32 | 100% | hi 0.99 | 14.15 |
-| 12 | 34 | 32 | 94% | hi 0.98 | 17.08 |
+| 12 | 34 | 33 | 97% | hi 0.97 | 17.07 |
 | 13 | 34 | 34 | 100% | hi 0.99 | 16.3 |
 | 14 | 35 | 35 | 100% | hi 1.0 | 14.17 |
 | 15 | 37 | 37 | 100% | hi 0.98 | 15.67 |
@@ -27,5 +27,4 @@ Aligned: **485/490** shabd (99.0%) · unaligned: **5**
 - beat 1: `24`
 - beat 1: `April`
 - beat 1: `1990.`
-- beat 12: `December`
 - beat 12: `gaye`
