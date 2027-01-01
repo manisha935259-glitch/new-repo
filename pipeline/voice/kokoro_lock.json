@@ -1,0 +1,31 @@
+{
+  "repo": "hexgrad/Kokoro-82M",
+  "package": "kokoro==0.9.4",
+  "note": "sha256 pins \u2014 upstream badla to run fail hota hai",
+  "files": {
+    "config.json": {
+      "sha256": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f",
+      "bytes": 2351
+    },
+    "kokoro-v1_0.pth": {
+      "sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "bytes": 327212226
+    },
+    "voices/hf_alpha.pt": {
+      "sha256": "06906fe05746d13a79c5c01e21fd7233b05027221a933c9ada650f5aafc8f044",
+      "bytes": 523425
+    },
+    "voices/hf_beta.pt": {
+      "sha256": "63c0a1a6272e98d43f4511bba40e30dd9c8ceaf5f39af869509b9f51a71c503e",
+      "bytes": 523420
+    },
+    "voices/hm_omega.pt": {
+      "sha256": "b55f02a8e8483fffe0afa566e7d22ed8013acf47ad4f6bbee2795a840155703e",
+      "bytes": 523425
+    },
+    "voices/hm_psi.pt": {
+      "sha256": "2f0f055cea4f1083f4ef127ece48d71606347f6557dbb961c0ca5740a2da485b",
+      "bytes": 523351
+    }
+  }
+}
