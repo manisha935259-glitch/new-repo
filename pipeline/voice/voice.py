@@ -1,7 +1,12 @@
-"""Beat-wise voice: Gemini 3.8 Flash TTS (Orus), plain. Purani wav dobara nahi banti."""
-import base64
-import hashlib
-import io
+"""Beat-wise voice: Kokoro-82M Hindi (offline, GitHub Actions mein). Koi API key, koi quota nahi.
+
+Har beat ka Devanagari text `src/videos/<id>/tts_text.json` se aata hai (script.json
+Roman captions ke liye hai, wahi rehta hai). Voice `tts_text.json` ke `"voice"` field
+se aati hai (ya env KOKORO_VOICE se). Voice chuni nahi gayi to ye script kuch nahi
+karti — purani wav files jaisi hain waisi rehti hain.
+
+Chalane ka tarika:  python pipeline/voice/voice.py hubble-telescope
+"""
 import json
 import os
 import re
@@ -10,85 +15,18 @@ import time
 import wave
 from pathlib import Path
 
-import requests
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import kokoro_tts as K  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
-MODEL = "gemini-3.8-flash-tts"
-VOICE = "Orus"
-URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
-RATE, CHANNELS, WIDTH = 24000, 1, 2
+ROOT = K.ROOT
 GAP = 0.3   # beats ke beech chuppi (sec)
-WAIT = 13   # free tier: 5 request per minute
-
-
-def clean(text):
-    """Script markup hatao: [Naam] aur *shabd* ke bracket/star."""
-    return re.sub(r"\s+", " ", re.sub(r"[\[\]*]", "", text)).strip()
-
-
-def to_wav(data):
-    if data[:4] == b"RIFF":
-        return data
-    buf = io.BytesIO()
-    with wave.open(buf, "wb") as w:
-        w.setnchannels(CHANNELS)
-        w.setsampwidth(WIDTH)
-        w.setframerate(RATE)
-        w.writeframes(data)
-    return buf.getvalue()
-
-
-def synth(text, key):
-    """Returns (wav_bytes, status). status: ok | quota | error"""
-    body = {
-        "contents": [{"role": "user", "parts": [{"text": text}]}],
-        "generationConfig": {
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {"voiceConfig": {"voice": VOICE}},
-        },
-    }
-    headers = {"x-goog-api-key": key, "Content-Type": "application/json"}
-    for attempt in range(3):
-        try:
-            r = requests.post(URL, headers=headers, json=body, timeout=180)
-        except requests.RequestException as e:
-            print(f"  ! network: {type(e).__name__}")
-            time.sleep(10)
-            continue
-        if r.status_code == 200:
-            try:
-                part = r.json()["candidates"][0]["content"]["parts"][0]
-                return to_wav(base64.b64decode(part["inlineData"]["data"])), "ok"
-            except (KeyError, IndexError, ValueError, TypeError):
-                print("  ! response mein audio nahi mila")
-                return None, "error"
-        msg = ""
-        try:
-            msg = str(r.json().get("error", {}).get("message", ""))[:200]
-        except ValueError:
-            pass
-        print(f"  ! HTTP {r.status_code}: {msg}")
-        if r.status_code == 429:
-            if attempt == 0:
-                time.sleep(45)
-                continue
-            return None, "quota"
-        if r.status_code >= 500:
-            time.sleep(10)
-            continue
-        return None, "error"
-    return None, "error"
-
-
-def read_wav(path):
-    with wave.open(str(path), "rb") as w:
-        if (w.getnchannels(), w.getsampwidth(), w.getframerate()) != (CHANNELS, WIDTH, RATE):
-            raise ValueError(f"{path.name}: 24kHz mono 16-bit nahi hai")
-        return w.readframes(w.getnframes()), w.getnframes() / RATE
 
 
 def word_times(text, start, end):
-    """Andaaza: shabd ki lambai aur viraam ke hisaab se time baanto."""
+    """Andaaza: shabd ki lambai aur viraam ke hisaab se time baanto.
+
+    (Asli alignment alag step hai — Devanagari se Roman captions par map hota hai.)
+    """
     words = text.split()
     if not words:
         return []
@@ -109,10 +47,14 @@ def word_times(text, start, end):
 
 
 def build(items, vdir, timing_path):
-    silence = bytes(int(RATE * GAP) * CHANNELS * WIDTH)
+    """voice_full.wav + voice_timing.json (kisi bhi purani wav par se)."""
+    silence = bytes(int(K.RATE * GAP) * K.CHANNELS * K.WIDTH)
     t, chunks, timing = 0.0, [], []
-    for beat_id, name, text in items:
-        frames, dur = read_wav(vdir / f"{name}.wav")
+    for beat_id, name, text, dur in items:
+        with wave.open(str(vdir / f"{name}.wav"), "rb") as w:
+            if (w.getnchannels(), w.getsampwidth(), w.getframerate()) != (K.CHANNELS, K.WIDTH, K.RATE):
+                raise SystemExit(f"{name}.wav 24kHz mono 16-bit nahi hai")
+            frames, dur = w.readframes(w.getnframes()), w.getnframes() / K.RATE
         start, end = t, t + dur
         timing.append({
             "beat_id": beat_id, "start": round(start, 3), "end": round(end, 3),
@@ -121,83 +63,52 @@ def build(items, vdir, timing_path):
         chunks += [frames, silence]
         t = end + GAP
     with wave.open(str(vdir / "voice_full.wav"), "wb") as w:
-        w.setnchannels(CHANNELS)
-        w.setsampwidth(WIDTH)
-        w.setframerate(RATE)
+        w.setnchannels(K.CHANNELS)
+        w.setsampwidth(K.WIDTH)
+        w.setframerate(K.RATE)
         w.writeframes(b"".join(chunks[:-1]))
     timing_path.write_text(json.dumps(timing, indent=2, ensure_ascii=False), "utf-8")
     return timing[-1]["end"]
 
 
 def main(video_id):
-    key = os.environ.get("GEMINI_KEY", "").strip()
-    max_calls = int(os.environ.get("MAX_CALLS") or 5)
     vid_dir = ROOT / "src/videos" / video_id
+    doc = json.loads((vid_dir / "tts_text.json").read_text("utf-8"))
+    voice = (os.environ.get("KOKORO_VOICE") or doc.get("voice") or "").strip()
+
     script = json.loads((vid_dir / "script.json").read_text("utf-8"))
     vdir = ROOT / "public/videos" / video_id / "voice"
     vdir.mkdir(parents=True, exist_ok=True)
-    cache_path = vdir / "cache.json"
-    cache = json.loads(cache_path.read_text("utf-8")) if cache_path.exists() else {}
 
-    items, pending, changed = [], [], []
-    calls, stopped = 0, False
+    if not voice:
+        print(f"voice chuni nahi gayi (tts_text.json ka \"voice\" khali hai) — kuch nahi badla.\n"
+              f"Samples dekho: reports/voice-samples/README.md")
+        return
+    if voice not in K.VOICES:
+        raise SystemExit(f"'{voice}' Kokoro Hindi voice nahi hai. Ye hain: {', '.join(K.VOICES)}")
 
+    pipe, model, info, paths = K.load()
+    vfile = paths[f"voices/{voice}.pt"]
+    print(f"kokoro {info['package']} · voice {voice} · {len(script['beats'])} beats")
+
+    items = []
     for beat in script["beats"]:
-        num = str(beat["id"]).lstrip("b")
-        name = f"beat_{int(num):02d}" if num.isdigit() else f"beat_{num}"
-        text = clean(beat.get("text", ""))
+        bid = str(beat["id"]).lstrip("b")
+        name = f"beat_{int(bid):02d}" if bid.isdigit() else f"beat_{bid}"
+        text = (doc["beats"].get(bid) or {}).get("text")
         if not text:
-            print(f"Beat {beat['id']}: text khali, skip")
-            continue
-        items.append((beat["id"], name, text))
-        h = hashlib.md5(text.encode("utf-8")).hexdigest()[:12]
-        path = vdir / f"{name}.wav"
+            raise SystemExit(f"beat {bid}: tts_text.json mein text nahi (tts_text_check.py chalao)")
+        t0 = time.time()
+        samples, phones, _ = K.synth(pipe, text, voice, voice_file=vfile)
+        dur = K.to_wav(samples, vdir / f"{name}.wav")
+        unknown = K.unknown_phonemes(phones, info["vocab"])
+        items.append((beat["id"], name, text, dur))
+        print(f"  {name}: {dur:.2f} s (banane mein {time.time() - t0:.1f} s)"
+              + (f" | vocab ke bahar: {' '.join(unknown)}" if unknown else ""))
 
-        if path.exists():
-            if cache.get(name, h) != h:
-                changed.append(name)
-            cache.setdefault(name, h)
-            continue
-        if stopped or calls >= max_calls:
-            pending.append(name)
-            continue
-        if not key:
-            sys.exit("GEMINI_KEY secret nahi mila")
-        if calls:
-            time.sleep(WAIT)
-        print(f"Beat {beat['id']}: awaaz bana raha hoon...")
-        wav, status = synth(text, key)
-        calls += 1
-        if wav:
-            path.write_bytes(wav)
-            cache[name] = h
-        else:
-            pending.append(name)
-            if status == "quota":
-                stopped = True
-                print("  ! Aaj ki free limit khatam. Kal dobara run karo.")
-
-    cache_path.write_text(json.dumps(cache, indent=2), "utf-8")
-
-    done = len(items) - len(pending)
-    lines = [f"Beats ready: {done}/{len(items)}"]
-    if pending:
-        lines.append("Baaki: " + ", ".join(pending) + " (workflow dobara chalao)")
-    elif items:
-        try:
-            total = build(items, vdir, vid_dir / "voice_timing.json")
-            lines.append(f"voice_full.wav + voice_timing.json bane | total {total:.1f} sec")
-        except (ValueError, wave.Error) as e:
-            lines.append(f"Build fail: {e}")
-    if changed:
-        lines.append("Text badla par purani wav hai: " + ", ".join(changed)
-                     + " (wav delete karke dobara chalao)")
-    summary = " | ".join(lines)
-    print(summary)
-    if os.environ.get("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
-            f.write(summary + "\n")
+    total = build(items, vdir, vid_dir / "voice_timing.json")
+    print(f"voice_full.wav + voice_timing.json bane | total {total:.1f} sec | voice {voice}")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1] if len(sys.argv) > 1 else "hubble-telescope")

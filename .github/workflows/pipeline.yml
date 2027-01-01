@@ -1,10 +1,9 @@
 name: Pipeline
 
 # Ek hi workflow: script.json add/change hone par checks -> voice -> media ->
-# director -> preview, saare beats ke liye. Voice pehle chalta hai, taaki media
-# ki vision usi Gemini quota ko na kha jaye.
-# Voice ki daily limit ho to bacche beats agle scheduled run (cron) mein
-# apne aap poore hote hain - bane hue wav dobara nahi bante.
+# director -> preview, saare beats ke liye.
+# Voice: Kokoro-82M Hindi, offline (koi API key, koi daily quota, koi resume nahi).
+# Gemini sirf ek jagah bacha hai - media ki vision relevance (GEMINI_KEY).
 # Preview default aadhe size (960x540) par. Poora 1080p sirf manual input se.
 
 on:
@@ -49,7 +48,6 @@ jobs:
     env:
       GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
       PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
-      MAX_CALLS: ${{ github.event.inputs.max_calls || '5' }}
       RESOLUTION: ${{ github.event.inputs.resolution || 'half' }}
       VIDEO_ID_IN: ${{ github.event.inputs.video_id || '' }}
       STILLS_FRAMES: ${{ github.event.inputs.stills_frames || '300,940,1620' }}
@@ -77,6 +75,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg tesseract-ocr
           pip install requests pillow pytesseract faster-whisper
+          # voice: Kokoro-82M Hindi (offline, pinned) — koi API key nahi
+          pip install -r pipeline/voice/requirements.txt
           npm install
 
       - name: Kaun se video
@@ -121,13 +121,15 @@ jobs:
             echo "--- checks"
             python pipeline/script/check_script.py "$ID"
 
-            echo "--- voice (pehle: media ki vision iska quota na khaye)"
+            echo "--- voice (Kokoro Hindi; voice chuni na ho to kuch nahi badalta)"
+            python pipeline/voice/tts_text_check.py "$ID"
             python pipeline/voice/voice.py "$ID"
+            # voice files na hon to aage ke steps (align/director/preview) nahi chal sakte
             BEATS=$(python -c "import json;print(len(json.load(open('src/videos/$ID/script.json'))['beats']))")
             WAVS=$(ls public/videos/$ID/voice/beat_*.wav 2>/dev/null | wc -l || true)
             if [ "$WAVS" -ne "$BEATS" ] || [ ! -f "public/videos/$ID/voice/voice_full.wav" ]; then
-              echo "Voice adhoori ($WAVS/$BEATS). Agle scheduled run mein aage badhegi."
-              python pipeline/report.py "$ID" "Voice adhoori: $WAVS/$BEATS beats, director/preview baaki"
+              echo "voice files nahi hain ($WAVS/$BEATS) — is video ko chhod rahe hain"
+              python pipeline/report.py "$ID" "Voice nahi: $WAVS/$BEATS beats, director/preview baaki"
               continue
             fi
 

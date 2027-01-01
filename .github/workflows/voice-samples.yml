@@ -1,0 +1,96 @@
+name: Voice samples (Kokoro Hindi)
+
+# Kokoro-82M Hindi ke saare voices ka 20 s sample (beat 1) + numbers/English test.
+# Offline: koi API key nahi, koi quota nahi. Sab pinned (pipeline/voice/requirements.txt
+# + pipeline/voice/kokoro_lock.json ke sha256).
+# Output reports/voice-samples/ mein jaata hai aur commit ho jaata hai — browser mein sun lo.
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "Video folder (src/videos/<id>)"
+        required: false
+        default: "hubble-telescope"
+  push:
+    paths:
+      - "pipeline/voice/kokoro_tts.py"
+      - "pipeline/voice/sample_voices.py"
+      - "pipeline/voice/requirements.txt"
+      - "src/videos/*/tts_text.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voice-samples
+  cancel-in-progress: false
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      VIDEO_ID: ${{ github.event.inputs.video_id || 'hubble-telescope' }}
+      # HF cache repo ke andar — taaki pip/step ke beech model dobara download na ho
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: HF cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/huggingface
+          key: kokoro-82m-v1_0-${{ hashFiles('pipeline/voice/kokoro_lock.json') }}
+
+      - name: Tools (ffmpeg for mp3)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          # CPU-only torch: CUDA wheel ki zaroorat nahi (ghost 2 GB bachta hai)
+          pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.5.1"
+          pip install -r pipeline/voice/requirements.txt
+
+      - name: Pinned versions
+        run: |
+          python - <<'PY'
+          import importlib.metadata as md
+          for p in ("kokoro", "misaki", "torch", "transformers", "numpy",
+                    "phonemizer-fork", "espeakng-loader"):
+              try:
+                  print(f"{p}=={md.version(p)}")
+              except md.PackageNotFoundError:
+                  print(f"{p}: NAHI MILA")
+          PY
+
+      - name: Input check
+        run: |
+          [[ "$VIDEO_ID" =~ ^[a-z0-9_-]+$ ]] || { echo "galat video_id"; exit 1; }
+          python pipeline/voice/tts_text_check.py "$VIDEO_ID"
+
+      - name: Samples
+        run: python pipeline/voice/sample_voices.py "$VIDEO_ID"
+
+      - name: Upload (artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-samples-${{ github.run_number }}
+          path: reports/voice-samples
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A reports/voice-samples pipeline/voice/kokoro_lock.json
+          git diff --cached --quiet && echo "kuch naya nahi" && exit 0
+          git commit -m "voice: Kokoro Hindi samples ($VIDEO_ID)"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash && git push; then exit 0; fi
+            echo "push try $i fail hua, phir se"; sleep 5
+          done
+          echo "::error::commit push 3 baar fail"; exit 1

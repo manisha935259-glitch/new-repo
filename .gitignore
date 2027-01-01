@@ -9,3 +9,6 @@ dist/
 # Python
 __pycache__/
 *.pyc
+
+# Kokoro/HF cache (CI mein cache action use hota hai)
+.cache/

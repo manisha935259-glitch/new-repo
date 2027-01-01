@@ -1,27 +1,37 @@
 name: Voice
 
+# Kokoro-82M Hindi se saare beats (offline, pinned). Koi API key, koi quota, koi resume
+# nahi — har run sab beats dobara banata hai, isliye output hamesha ek jaisa rehta hai.
+# Voice tts_text.json ke "voice" field se aati hai (ya input se override).
+
 on:
   workflow_dispatch:
     inputs:
       video_id:
         description: "Video folder (src/videos/<id>)"
         required: true
-        default: voyager-test
-      max_calls:
-        description: "Is run mein kitne beats banane hain (free limit 10 per day)"
-        required: true
-        default: "5"
+        default: hubble-telescope
+      voice:
+        description: "Kokoro Hindi voice (khali = tts_text.json wali). hf_alpha | hf_beta | hm_omega | hm_psi"
+        required: false
+        default: ""
 
 permissions:
   contents: write
 
+concurrency:
+  group: voice
+  cancel-in-progress: false
+
 jobs:
   voice:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     env:
       VIDEO_ID: ${{ inputs.video_id }}
-      MAX_CALLS: ${{ inputs.max_calls }}
-      GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+      KOKORO_VOICE: ${{ inputs.voice }}
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+      HF_HUB_DISABLE_TELEMETRY: "1"
     steps:
       - uses: actions/checkout@v4
 
@@ -29,23 +39,35 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: HF cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/huggingface
+          key: kokoro-82m-v1_0-${{ hashFiles('pipeline/voice/kokoro_lock.json') }}
+
       - name: Input check
         run: |
           [[ "$VIDEO_ID" =~ ^[a-z0-9_-]+$ ]] || { echo "Galat video_id"; exit 1; }
-          [[ "$MAX_CALLS" =~ ^([1-9]|10)$ ]] || { echo "max_calls 1 se 10"; exit 1; }
           test -f "src/videos/$VIDEO_ID/script.json" || { echo "script.json nahi mila"; exit 1; }
+          python pipeline/voice/tts_text_check.py "$VIDEO_ID"
 
       - name: Tools
-        run: pip install requests
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.5.1"
+          pip install -r pipeline/voice/requirements.txt
 
-      - name: Voice
+      - name: Voice (Kokoro Hindi)
         run: python pipeline/voice/voice.py "$VIDEO_ID"
 
       - name: Voice files
         uses: actions/upload-artifact@v4
         with:
           name: voice-${{ inputs.video_id }}
-          path: public/videos/${{ inputs.video_id }}/voice
+          path: |
+            public/videos/${{ inputs.video_id }}/voice
+            src/videos/${{ inputs.video_id }}/voice_timing.json
 
       - name: Commit
         run: |
@@ -53,7 +75,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A "public/videos/$VIDEO_ID/voice"
           [ -f "src/videos/$VIDEO_ID/voice_timing.json" ] && git add "src/videos/$VIDEO_ID/voice_timing.json"
-          git diff --cached --quiet && exit 0
-          git commit -m "voice: $VIDEO_ID"
-          git pull --rebase
-          git push
+          git diff --cached --quiet && echo "kuch naya nahi" && exit 0
+          git commit -m "voice: $VIDEO_ID (Kokoro Hindi)"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash && git push; then exit 0; fi
+            echo "push try $i fail hua, phir se"; sleep 5
+          done
+          echo "::error::commit push 3 baar fail"; exit 1

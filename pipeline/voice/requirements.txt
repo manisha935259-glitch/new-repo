@@ -1,0 +1,10 @@
+# Kokoro Hindi TTS — pinned (offline in GitHub Actions, koi API key nahi)
+# CI mein: pip install -r pipeline/voice/requirements.txt
+kokoro==0.9.4
+misaki[en]==0.9.4
+# espeak-ng wheel ke saath aata hai (espeakng-loader), alag apt install nahi chahiye
+phonemizer-fork==3.3.2
+espeakng-loader==0.2.4
+numpy==1.26.4
+torch==2.5.1
+transformers==4.46.3
