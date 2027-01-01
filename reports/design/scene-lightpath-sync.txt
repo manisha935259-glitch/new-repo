@@ -1,11 +1,11 @@
 # Screen text vs awaaz — `scene-lightpath`
 
-Video 12.40 s · overlays 3 · **PASS**
+Video 15.47 s · overlays 3 · **PASS**
 
 | # | overlay | screen text | appear (s) | spoken (s) | diff (s) | on screen (s) | source | verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | scene:primary | PRIMARY MIRROR | 2.37 | 2.52 | 0.15 | 10.03 | scene-json | OK |
-| 2 | scene:secondary | SECONDARY MIRROR | 3.37 | 3.52 | 0.15 | 9.03 | scene-json | OK |
-| 3 | scene:instruments | INSTRUMENTS | 5.25 | 5.40 | 0.15 | 7.15 | scene-json | OK |
+| 1 | scene:primary | PRIMARY MIRROR | 3.59 | 3.74 | 0.15 | 11.87 | scene-json | OK |
+| 2 | scene:secondary | SECONDARY MIRROR | 4.63 | 4.78 | 0.15 | 10.83 | scene-json | OK |
+| 3 | scene:instruments | INSTRUMENTS | 6.63 | 6.78 | 0.15 | 8.83 | scene-json | OK |
 
 SYNC CHECK PASS: har screen text apne shabd ke saath, card ke waqt chuppi

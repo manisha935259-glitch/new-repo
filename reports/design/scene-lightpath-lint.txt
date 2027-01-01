@@ -1,10 +1,12 @@
 design_lint: src/videos/scene-lightpath/spec.json
-  .. video 12.40s, 1 shots
-  .. longest shot 12.40s
+  .. video 15.47s, 1 shots
+  .. longest shot 15.47s
   .. captions: 4 groups
   .. subject 'exterior': width 37.1–37.1% (koi band nahi), bottom max 792px
   .. subject 'cutaway': width 60.5–61.1%, bottom max 772px
   .. scene lightpath: 3 labels, wall 0.12 m, hole 0.61 m, 2 rays x 4 legs
   .. model: model.glb (NASA)
+  FAIL shot s1: 15.47s > 14.0s
+  FAIL scene lightpath: 15.46s > 14.0s
 
-DESIGN PASS (0 warn)
+2 design fail, 0 warn

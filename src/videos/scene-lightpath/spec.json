@@ -3,7 +3,7 @@
   "shots": [
     {
       "id": "s1",
-      "dur": 12.4,
+      "dur": 15.46,
       "file": "scene:lightpath",
       "motion": {
         "type": "static"
@@ -193,9 +193,9 @@
             "word": "primary",
             "lead": 0.15,
             "source": "nasa",
-            "at": 2.37,
-            "until": 12.3,
-            "spoken": 2.52
+            "at": 3.59,
+            "until": 15.36,
+            "spoken": 3.74
           },
           {
             "id": "secondary",
@@ -211,9 +211,9 @@
             "word": "secondary",
             "lead": 0.15,
             "source": "nasa",
-            "at": 3.37,
-            "until": 12.3,
-            "spoken": 3.52
+            "at": 4.63,
+            "until": 15.36,
+            "spoken": 4.78
           },
           {
             "id": "instruments",
@@ -229,9 +229,9 @@
             "word": "instruments",
             "lead": 0.15,
             "source": "nasa",
-            "at": 5.25,
-            "until": 12.3,
-            "spoken": 5.4
+            "at": 6.63,
+            "until": 15.36,
+            "spoken": 6.78
           }
         ],
         "notes": [
@@ -243,7 +243,7 @@
             "y": 978,
             "align": "right",
             "at": 0.8,
-            "until": 12.3
+            "until": 15.36
           }
         ],
         "subject": [
@@ -271,8 +271,8 @@
           }
         ],
         "camera_ticks": 2.5,
-        "sentence_end": 12.1,
-        "dur": 12.4,
+        "sentence_end": 15.16,
+        "dur": 15.46,
         "events": [
           {
             "at": 0.0,
@@ -291,10 +291,6 @@
             "what": "model se cutaway par cross-fade"
           },
           {
-            "at": 2.37,
-            "what": "label primary"
-          },
-          {
             "at": 2.45,
             "what": "ray aage se andar"
           },
@@ -307,12 +303,16 @@
             "what": "ray primary se secondary"
           },
           {
-            "at": 3.37,
-            "what": "label secondary"
+            "at": 3.59,
+            "what": "label primary"
           },
           {
             "at": 3.95,
             "what": "ray secondary se hole ke through"
+          },
+          {
+            "at": 4.63,
+            "what": "label secondary"
           },
           {
             "at": 4.9,
@@ -323,7 +323,7 @@
             "what": "camera move jaari (ek hi continuous move)"
           },
           {
-            "at": 5.25,
+            "at": 6.63,
             "what": "label instruments"
           },
           {
@@ -332,6 +332,14 @@
           },
           {
             "at": 10.0,
+            "what": "camera move jaari (ek hi continuous move)"
+          },
+          {
+            "at": 12.5,
+            "what": "camera move jaari (ek hi continuous move)"
+          },
+          {
+            "at": 15.0,
             "what": "camera move jaari (ek hi continuous move)"
           }
         ]
@@ -348,177 +356,177 @@
       {
         "text": "Is",
         "start": 0.0,
-        "end": 0.14
+        "end": 0.3
       },
       {
         "text": "3D",
-        "start": 0.14,
-        "end": 0.5
+        "start": 0.3,
+        "end": 0.56
       },
       {
         "text": "diagram",
-        "start": 0.5,
-        "end": 0.78
+        "start": 0.72,
+        "end": 1.4
       },
       {
         "text": "mein",
-        "start": 0.78,
-        "end": 1.02
+        "start": 1.4,
+        "end": 1.96
       },
       {
         "text": "roshni",
-        "start": 1.02,
-        "end": 1.46
+        "start": 1.96,
+        "end": 2.38
       },
       {
         "text": "ka",
-        "start": 1.46,
-        "end": 1.56
+        "start": 2.38,
+        "end": 2.56
       },
       {
         "text": "raasta",
-        "start": 1.56,
-        "end": 1.84
+        "start": 2.56,
+        "end": 3.0
       },
       {
         "text": "dekho:",
-        "start": 1.84,
-        "end": 2.18
+        "start": 3.0,
+        "end": 3.36
       },
       {
         "text": "primary",
-        "start": 2.52,
-        "end": 2.86
+        "start": 3.74,
+        "end": 4.22
       },
       {
         "text": "mirror",
-        "start": 2.86,
-        "end": 3.26
+        "start": 4.22,
+        "end": 4.56
       },
       {
         "text": "se",
-        "start": 3.26,
-        "end": 3.52
+        "start": 4.56,
+        "end": 4.78
       },
       {
         "text": "secondary",
-        "start": 3.52,
-        "end": 4.06
+        "start": 4.78,
+        "end": 5.36
       },
       {
         "text": "mirror,",
-        "start": 4.06,
-        "end": 4.76
+        "start": 5.36,
+        "end": 5.72
       },
       {
         "text": "phir",
-        "start": 4.76,
-        "end": 5.02
+        "start": 6.04,
+        "end": 6.26
       },
       {
         "text": "science",
-        "start": 5.02,
-        "end": 5.4
+        "start": 6.26,
+        "end": 6.78
       },
       {
         "text": "instruments",
-        "start": 5.4,
-        "end": 5.78
+        "start": 6.78,
+        "end": 7.64
       },
       {
         "text": "tak.",
-        "start": 5.78,
-        "end": 6.12
+        "start": 7.64,
+        "end": 7.9
       },
       {
         "text": "Camera",
-        "start": 6.6,
-        "end": 7.02
+        "start": 8.28,
+        "end": 8.64
       },
       {
         "text": "roshni",
-        "start": 7.02,
-        "end": 7.68
+        "start": 8.64,
+        "end": 9.16
       },
       {
         "text": "ko",
-        "start": 7.68,
-        "end": 7.78
+        "start": 9.16,
+        "end": 9.48
       },
       {
         "text": "digital",
-        "start": 7.78,
-        "end": 8.08
-      },
-      {
-        "text": "data",
-        "start": 8.08,
-        "end": 8.44
-      },
-      {
-        "text": "mein",
-        "start": 8.44,
-        "end": 8.6
-      },
-      {
-        "text": "badalta",
-        "start": 8.6,
-        "end": 8.9
-      },
-      {
-        "text": "hai,",
-        "start": 8.9,
-        "end": 9.12
-      },
-      {
-        "text": "jise",
-        "start": 9.52,
-        "end": 9.68
-      },
-      {
-        "text": "computer",
-        "start": 9.68,
+        "start": 9.48,
         "end": 10.14
       },
       {
-        "text": "Earth",
+        "text": "data",
         "start": 10.14,
-        "end": 10.62
+        "end": 10.5
+      },
+      {
+        "text": "mein",
+        "start": 10.5,
+        "end": 10.72
+      },
+      {
+        "text": "badalta",
+        "start": 10.72,
+        "end": 11.18
+      },
+      {
+        "text": "hai,",
+        "start": 11.18,
+        "end": 11.36
+      },
+      {
+        "text": "jise",
+        "start": 11.78,
+        "end": 12.04
+      },
+      {
+        "text": "computer",
+        "start": 12.04,
+        "end": 12.72
+      },
+      {
+        "text": "Earth",
+        "start": 12.72,
+        "end": 13.1
       },
       {
         "text": "par",
-        "start": 10.62,
-        "end": 10.78
+        "start": 13.1,
+        "end": 13.34
       },
       {
         "text": "bhejne",
-        "start": 10.78,
-        "end": 11.12
+        "start": 13.34,
+        "end": 13.84
       },
       {
         "text": "ke",
-        "start": 11.12,
-        "end": 11.22
+        "start": 13.84,
+        "end": 13.98
       },
       {
         "text": "liye",
-        "start": 11.22,
-        "end": 11.34
+        "start": 13.98,
+        "end": 14.2
       },
       {
         "text": "taiyaar",
-        "start": 11.34,
-        "end": 11.68
+        "start": 14.2,
+        "end": 14.64
       },
       {
         "text": "karta",
-        "start": 11.68,
-        "end": 11.92
+        "start": 14.64,
+        "end": 15.0
       },
       {
         "text": "hai.",
-        "start": 11.92,
-        "end": 12.1
+        "start": 15.0,
+        "end": 15.16
       }
     ]
   },
@@ -532,7 +540,7 @@
       {
         "at": 0.0,
         "start": 0.0,
-        "dur": 12.4
+        "dur": 15.46
       }
     ]
   }

@@ -5,7 +5,6 @@ design_lint: src/videos/design-demo/spec.json
   .. datelocation @0.00s side left — object saaf
   .. termcard @21.36s side right — object saaf
   .. lumaFade pura kaala 0.056s (limit 0.10s)
-  .. captions: 9 groups
-  !! 1 highlight strip honge (max 2/sentence)
+  .. captions: 8 groups
 
-DESIGN PASS (1 warn)
+DESIGN PASS (0 warn)
