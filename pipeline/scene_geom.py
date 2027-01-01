@@ -10,7 +10,7 @@ SAFE_Y = 80
 W = 1920
 H = 1080
 MARGIN = 24
-CAPTION_BAND_TOP = 740
+CAPTION_BAND_TOP = 845  # Batch 3B: captions 850 se neeche (2 rows, bottom 110 px)
 LABEL_SIZE = 40          # Batch 3B: labels Inter 40 px
 LEADER = 2
 

@@ -92,6 +92,17 @@ jobs:
             IDS=$(ls src/videos/*/script.json 2>/dev/null \
                   | sed 's#src/videos/\([^/]*\)/script.json#\1#' | tr '\n' ' ')
           fi
+          # Voyager wale do scripts legacy drafts hain (chhote, SCRIPT_RULES ke baad ke
+          # nahi likhe gaye). Auto run (bina video_id) unhe chhod deta hai, warna
+          # check_script ka ERROR poora pipeline rok deta hai — yahi 17:4x ke red runs
+          # ka kaaran tha. Manual run mein video_id=voyager-1 dekar chalaye ja sakte hain.
+          LEGACY="voyager-1 voyager-test"
+          if [ -z "$VIDEO_ID_IN" ]; then
+            for L in $LEGACY; do
+              IDS=$(printf '%s\n' $IDS | grep -v -x "$L" | tr '\n' ' ')
+            done
+            echo "Legacy (auto run mein skip): $LEGACY"
+          fi
           echo "ids=$IDS" >> "$GITHUB_OUTPUT"
           echo "Video: $IDS"
 

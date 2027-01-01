@@ -11,7 +11,7 @@
     "env_intensity": 1.35,
     "sentence_pad": 0.3,
     "label_size": 40,
-    "leader_max": 190,
+    "leader_max": 255,
     "credits": "3D: NASA 3D Resources · Hubble Space Telescope (A).glb · NASA media guidelines",
     "lights": [
       {
@@ -48,26 +48,26 @@
     "camera": {
       "from": {
         "pos": [
-          48.75,
-          9.5,
-          5.75
+          58.51,
+          8.35,
+          10.32
         ],
         "target": [
           0.3,
-          0.6,
+          0.9,
           -0.1
         ],
         "fov": 12
       },
       "to": {
         "pos": [
-          51.7,
-          8.1,
-          4.6
+          57.92,
+          8.77,
+          9.29
         ],
         "target": [
           0.1,
-          0.6,
+          0.9,
           -0.3
         ],
         "fov": 12
@@ -75,7 +75,7 @@
       "ease": "inOut"
     },
     "units": "m",
-    "view_deg": 10.3,
+    "view_deg": 12.4,
     "exterior": {
       "from": 0.0,
       "fade_from": 1.05,
@@ -85,10 +85,10 @@
     },
     "model": {
       "url": "/models/hubble/model.glb",
-      "fit_size": 12.0,
+      "fit_size": 7.6,
       "position": [
         0,
-        5,
+        1.8,
         0
       ],
       "rotation_deg": 0,
@@ -182,9 +182,9 @@
           0.62,
           -1.6
         ],
-        "dx": -30,
-        "dy": -112,
-        "side": "right",
+        "dx": 0,
+        "dy": -174,
+        "side": "left",
         "word": "primary",
         "lead": 0.15,
         "source": "nasa"
@@ -197,8 +197,8 @@
           0.16,
           3.3
         ],
-        "dx": 26,
-        "dy": -86,
+        "dx": 0,
+        "dy": -215,
         "side": "left",
         "word": "secondary",
         "lead": 0.15,
@@ -212,9 +212,9 @@
           0.5,
           -4.6
         ],
-        "dx": -30,
-        "dy": 62,
-        "side": "right",
+        "dx": 80,
+        "dy": -177,
+        "side": "left",
         "word": "instruments",
         "lead": 0.15,
         "source": "nasa"
@@ -225,9 +225,9 @@
         "id": "schematic-parts",
         "text": "TUBE & BAFFLES: SCHEMATIC",
         "size": 20,
-        "x": 120,
+        "x": 1800,
         "y": 978,
-        "align": "left",
+        "align": "right",
         "at": 0.8
       }
     ],
@@ -236,13 +236,11 @@
         "id": "exterior",
         "from": 0.0,
         "to": 1.05,
-        "what": "NASA model, bahar se (silhouette 1.05:1 — top frame se bahar)",
+        "what": "NASA model, bahar se — poora model frame mein (width rule is shot par lagu nahi)",
         "points": "model",
-        "width_frac": [
-          0.65,
-          0.75
-        ],
-        "bottom_max": 820
+        "width_frac": null,
+        "bottom_max": 820,
+        "fit_in_frame": true
       },
       {
         "id": "cutaway",
@@ -251,8 +249,8 @@
         "what": "half-section cutaway",
         "points": "shell",
         "width_frac": [
-          0.65,
-          0.75
+          0.58,
+          0.62
         ],
         "bottom_max": 820
       }

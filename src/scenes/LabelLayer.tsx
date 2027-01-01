@@ -10,7 +10,7 @@ import type {Scene, SceneLabel, SceneNote} from './types';
 
 export const LABEL_SIZE = 40; // Batch 3B: Inter 40 px
 export const LEADER_SIZE = 2;
-export const CAPTION_BAND_TOP = 740; // captions iske neeche hote hain
+export const CAPTION_BAND_TOP = 845; // captions iske neeche hote hain (850+)
 const MARGIN = 24;
 
 // Width ka andaza: Python lint bhi yahi formula use karta hai (scene_geom.label_width).

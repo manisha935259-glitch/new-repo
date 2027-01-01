@@ -452,21 +452,30 @@ def check(spec):
             if not got:
                 fails.append(f"{tag}: subject '{ph.get('id')}' ka koi sample nahi (phase dur ke andar?)")
                 continue
-            lo, hi = ph.get("width_frac") or list(SG.SUBJECT_WIDTH)
+            band = ph.get("width_frac")            # null = is shot par width rule nahi
             bottom_max = float(ph.get("bottom_max", SG.SUBJECT_BOTTOM))
             ws = [(t, bb["width_frac"]) for t, bb in got]
-            worst_lo = min(ws, key=lambda x: x[1])
-            worst_hi = max(ws, key=lambda x: x[1])
             worst_b = max(((t, bb["y1"]) for t, bb in got), key=lambda x: x[1])
-            for t, wf in ws:
-                if wf < float(lo) - 1e-6 or wf > float(hi) + 1e-6:
-                    fails.append(f"{tag} subject '{ph.get('id')}' @{t:.1f}s: width {wf * 100:.1f}% "
-                                 f"({float(lo) * 100:.0f}–{float(hi) * 100:.0f}% chahiye)")
+            if band:
+                lo, hi = float(band[0]), float(band[1])
+                for t, wf in ws:
+                    if wf < lo - 1e-6 or wf > hi + 1e-6:
+                        fails.append(f"{tag} subject '{ph.get('id')}' @{t:.1f}s: width {wf * 100:.1f}% "
+                                     f"({lo * 100:.0f}–{hi * 100:.0f}% chahiye)")
+                info.append(f"subject '{ph.get('id')}': width {min(w for _, w in ws) * 100:.1f}–"
+                            f"{max(w for _, w in ws) * 100:.1f}%, bottom max {worst_b[1]:.0f}px")
+            else:
+                info.append(f"subject '{ph.get('id')}': width {min(w for _, w in ws) * 100:.1f}–"
+                            f"{max(w for _, w in ws) * 100:.1f}% (koi band nahi), bottom max {worst_b[1]:.0f}px")
             if worst_b[1] > bottom_max + 0.5:
                 fails.append(f"{tag} subject '{ph.get('id')}' @{worst_b[0]:.1f}s: bottom y={worst_b[1]:.0f} "
                              f"(y<={bottom_max:.0f} chahiye)")
-            info.append(f"subject '{ph.get('id')}': width {worst_lo[1] * 100:.1f}–{worst_hi[1] * 100:.1f}%, "
-                        f"bottom max {worst_b[1]:.0f}px")
+            # poora subject frame ke andar? (Batch 3B: exterior shot ka rule)
+            for t, bb in (got if ph.get("fit_in_frame") else []):
+                if bb["y0"] < SG.SAFE_Y - 0.5:
+                    fails.append(f"{tag} subject '{ph.get('id')}' @{t:.1f}s: top y={bb['y0']:.0f} "
+                                 f"frame se bahar (poora model dikhna chahiye)")
+                    break
 
         # labels: Inter 40 px, short leaders jo ek doosre ko kaatte nahi
         labels = sc.get("labels") or []
