@@ -2,3718 +2,3687 @@
  "video_id": "hubble-telescope",
  "model": "small",
  "wav": {
-  "beat_01.wav": "68044ba64e177eb9",
-  "beat_02.wav": "975f58014242ca04",
-  "beat_03.wav": "d374c17738b8cd93",
-  "beat_04.wav": "cb60b6f31326e91d",
-  "beat_05.wav": "f5c61312664ec91a",
-  "beat_06.wav": "d5db5bbd3fb42354",
-  "beat_07.wav": "d33f8fff1ae76f9c",
-  "beat_08.wav": "076611a6b0f3efa0",
-  "beat_09.wav": "33aaba41db2afb55",
-  "beat_10.wav": "8840fff1263242c2",
-  "beat_11.wav": "28228fd2fb86c1f5",
-  "beat_12.wav": "b27133a6b9537d48",
-  "beat_13.wav": "0932dc2d7de31bfb",
-  "beat_14.wav": "5137e0337ff51881",
-  "beat_15.wav": "f6e995d5e3eecf26"
+  "beat_01.wav": "3c25b7cfc2c7983f",
+  "beat_02.wav": "d631d5c7c86299b6",
+  "beat_03.wav": "d1e4fcc23696f0fe",
+  "beat_04.wav": "f87a1277698a6874",
+  "beat_05.wav": "e36dd8f0c5c4deb9",
+  "beat_06.wav": "599aca5c81dfe103",
+  "beat_07.wav": "5b05ffd4d223eaa4",
+  "beat_08.wav": "ad311ac6f14f28d8",
+  "beat_09.wav": "e36da249c3dbfe0f",
+  "beat_10.wav": "6cced5717e0d9a4a",
+  "beat_11.wav": "ea54c39663a3a72a",
+  "beat_12.wav": "1a20756d816da43c",
+  "beat_13.wav": "39b718c1ad19ae51",
+  "beat_14.wav": "7aaaa03e7ca3959a",
+  "beat_15.wav": "8ae52e26f28f841c"
  },
- "matched": 447,
+ "mode": "devanagari",
+ "matched": 485,
  "total": 490,
- "percent": 91.2,
+ "percent": 99.0,
+ "dev_matched": 491,
+ "dev_total": 500,
  "beats": [
   {
    "id": 1,
-   "dur": 11.64,
+   "dur": 14.096,
    "words": [
     {
      "text": "24",
      "start": 0.0,
-     "end": 0.26,
-     "aligned": true
+     "end": 0.464,
+     "aligned": false
     },
     {
      "text": "April",
-     "start": 0.26,
-     "end": 0.66,
-     "aligned": true
+     "start": 0.464,
+     "end": 0.994,
+     "aligned": false
     },
     {
      "text": "1990.",
-     "start": 0.66,
-     "end": 1.28,
-     "aligned": true
+     "start": 0.994,
+     "end": 2.32,
+     "aligned": false
     },
     {
      "text": "Space",
-     "start": 1.92,
-     "end": 2.28,
+     "start": 2.32,
+     "end": 3.06,
      "aligned": true
     },
     {
      "text": "Shuttle",
-     "start": 2.28,
-     "end": 2.7,
+     "start": 3.06,
+     "end": 3.48,
      "aligned": true
     },
     {
      "text": "Discovery",
-     "start": 2.7,
-     "end": 3.12,
+     "start": 3.48,
+     "end": 4.02,
      "aligned": true
     },
     {
      "text": "se",
-     "start": 3.12,
-     "end": 3.38,
+     "start": 4.02,
+     "end": 4.52,
      "aligned": true
     },
     {
      "text": "ek",
-     "start": 3.38,
-     "end": 3.54,
+     "start": 4.52,
+     "end": 4.82,
      "aligned": true
     },
     {
      "text": "telescope",
-     "start": 3.54,
-     "end": 3.92,
+     "start": 4.82,
+     "end": 5.58,
      "aligned": true
     },
     {
      "text": "space",
-     "start": 3.92,
-     "end": 4.28,
+     "start": 5.58,
+     "end": 5.96,
      "aligned": true
     },
     {
      "text": "mein",
-     "start": 4.28,
-     "end": 4.44,
+     "start": 5.96,
+     "end": 6.16,
      "aligned": true
     },
     {
      "text": "bheja",
-     "start": 4.44,
-     "end": 4.68,
+     "start": 6.16,
+     "end": 6.52,
      "aligned": true
     },
     {
      "text": "gaya.",
-     "start": 4.68,
-     "end": 4.9,
+     "start": 6.52,
+     "end": 7.22,
      "aligned": true
     },
     {
      "text": "Uska",
-     "start": 5.54,
-     "end": 5.92,
+     "start": 7.28,
+     "end": 7.56,
      "aligned": true
     },
     {
      "text": "naam",
-     "start": 5.92,
-     "end": 6.2,
+     "start": 7.56,
+     "end": 7.94,
      "aligned": true
     },
     {
      "text": "tha",
-     "start": 6.2,
-     "end": 6.36,
+     "start": 7.94,
+     "end": 8.14,
      "aligned": true
     },
     {
      "text": "Hubble",
-     "start": 6.36,
-     "end": 6.62,
+     "start": 8.14,
+     "end": 8.54,
      "aligned": true
     },
     {
      "text": "Space",
-     "start": 6.62,
-     "end": 7.0,
+     "start": 8.54,
+     "end": 8.92,
      "aligned": true
     },
     {
      "text": "Telescope.",
-     "start": 7.0,
-     "end": 7.62,
+     "start": 8.92,
+     "end": 9.66,
      "aligned": true
     },
     {
      "text": "Mission",
-     "start": 8.06,
-     "end": 8.5,
+     "start": 9.98,
+     "end": 10.32,
      "aligned": true
     },
     {
      "text": "ka",
-     "start": 8.5,
-     "end": 8.68,
+     "start": 10.32,
+     "end": 10.5,
      "aligned": true
     },
     {
      "text": "maksad",
-     "start": 8.68,
-     "end": 9.04,
-     "aligned": true
-    },
-    {
-     "text": "tha",
-     "start": 9.04,
-     "end": 9.28,
-     "aligned": true
-    },
-    {
-     "text": "door",
-     "start": 9.28,
-     "end": 9.64,
-     "aligned": true
-    },
-    {
-     "text": "ki",
-     "start": 9.64,
-     "end": 9.88,
-     "aligned": true
-    },
-    {
-     "text": "galaxies",
-     "start": 9.88,
-     "end": 10.26,
-     "aligned": true
-    },
-    {
-     "text": "ki",
-     "start": 10.26,
-     "end": 10.54,
-     "aligned": true
-    },
-    {
-     "text": "asli",
-     "start": 10.54,
+     "start": 10.5,
      "end": 10.96,
      "aligned": true
     },
     {
-     "text": "tasveerein",
+     "text": "tha",
      "start": 10.96,
-     "end": 11.32,
+     "end": 11.2,
+     "aligned": true
+    },
+    {
+     "text": "door",
+     "start": 11.2,
+     "end": 11.52,
+     "aligned": true
+    },
+    {
+     "text": "ki",
+     "start": 11.52,
+     "end": 11.8,
+     "aligned": true
+    },
+    {
+     "text": "galaxies",
+     "start": 11.8,
+     "end": 12.44,
+     "aligned": true
+    },
+    {
+     "text": "ki",
+     "start": 12.44,
+     "end": 12.68,
+     "aligned": true
+    },
+    {
+     "text": "asli",
+     "start": 12.68,
+     "end": 13.1,
+     "aligned": true
+    },
+    {
+     "text": "tasveerein",
+     "start": 13.1,
+     "end": 13.62,
      "aligned": true
     },
     {
      "text": "lena.",
-     "start": 11.32,
-     "end": 11.56,
+     "start": 13.62,
+     "end": 13.96,
      "aligned": true
     }
    ],
-   "matched": 30,
+   "matched": 27,
    "total": 30,
+   "dev_matched": 27,
+   "dev_total": 32,
    "language": "hi",
    "confidence": 0.99,
    "asr": [
-    "64",
-    "April",
-    "1990.",
-    "Space",
-    "Shuttle",
-    "Discovery",
-    "se",
-    "ek",
-    "telescope",
-    "space",
-    "mein",
-    "bheja",
-    "gaya.",
-    "Uska",
-    "naam",
-    "tha",
-    "Hubble",
-    "Space",
-    "Telescope.",
-    "Mission",
-    "ka",
-    "maksad",
-    "tha",
-    "door",
-    "ki",
-    "galaxies",
-    "ki",
-    "asli",
-    "วस्алистveere",
-    "lena."
+    "स्पेस",
+    "शटल",
+    "डिस्कवरी",
+    "से",
+    "एक",
+    "टेलीस्कोप",
+    "स्पेस",
+    "में",
+    "भेजा",
+    "गया.",
+    "उसका",
+    "नाम",
+    "था",
+    "हबल",
+    "स्पेस",
+    "टेलीस्कोप.",
+    "मिशन",
+    "का",
+    "मकसद",
+    "था",
+    "दूर",
+    "की",
+    "गैलेक्सियों",
+    "की",
+    "असली",
+    "तस्वीरे",
+    "लेना."
    ]
   },
   {
    "id": 2,
-   "dur": 9.2,
+   "dur": 13.044,
    "words": [
     {
      "text": "Lekin",
      "start": 0.0,
-     "end": 0.28,
+     "end": 0.54,
      "aligned": true
     },
     {
      "text": "pehli",
-     "start": 0.28,
-     "end": 0.58,
+     "start": 0.54,
+     "end": 0.92,
      "aligned": true
     },
     {
      "text": "tasveerein",
-     "start": 0.74,
-     "end": 1.04,
+     "start": 0.92,
+     "end": 1.5,
      "aligned": true
     },
     {
      "text": "aane",
-     "start": 1.04,
-     "end": 1.26,
+     "start": 1.5,
+     "end": 1.86,
      "aligned": true
     },
     {
      "text": "ke",
-     "start": 1.26,
-     "end": 1.42,
+     "start": 1.86,
+     "end": 2.02,
      "aligned": true
     },
     {
      "text": "baad",
-     "start": 1.42,
-     "end": 1.62,
+     "start": 2.02,
+     "end": 2.34,
      "aligned": true
     },
     {
      "text": "scientists",
-     "start": 1.62,
-     "end": 2.06,
+     "start": 2.34,
+     "end": 3.34,
      "aligned": true
     },
     {
      "text": "ke",
-     "start": 2.06,
-     "end": 2.2,
+     "start": 3.34,
+     "end": 3.5,
      "aligned": true
     },
     {
      "text": "saamne",
-     "start": 2.2,
-     "end": 2.56,
+     "start": 3.5,
+     "end": 4.14,
      "aligned": true
     },
     {
      "text": "ek",
-     "start": 2.56,
-     "end": 2.76,
+     "start": 4.14,
+     "end": 4.54,
      "aligned": true
     },
     {
      "text": "aisi",
-     "start": 2.76,
-     "end": 3.12,
+     "start": 4.54,
+     "end": 4.86,
      "aligned": true
     },
     {
      "text": "dikkat",
-     "start": 3.12,
-     "end": 3.56,
+     "start": 4.86,
+     "end": 5.2,
      "aligned": true
     },
     {
      "text": "thi,",
-     "start": 3.56,
-     "end": 3.74,
+     "start": 5.2,
+     "end": 5.46,
      "aligned": true
     },
     {
      "text": "jiski",
-     "start": 3.74,
-     "end": 4.36,
+     "start": 5.92,
+     "end": 6.26,
      "aligned": true
     },
     {
      "text": "ummeed",
-     "start": 4.36,
-     "end": 4.7,
-     "aligned": true
-    },
-    {
-     "text": "kisi",
-     "start": 4.7,
-     "end": 5.02,
-     "aligned": true
-    },
-    {
-     "text": "ne",
-     "start": 5.02,
-     "end": 5.22,
-     "aligned": true
-    },
-    {
-     "text": "nahi",
-     "start": 5.22,
-     "end": 5.3,
-     "aligned": true
-    },
-    {
-     "text": "ki",
-     "start": 5.3,
-     "end": 5.44,
-     "aligned": true
-    },
-    {
-     "text": "thi.",
-     "start": 5.44,
-     "end": 5.72,
-     "aligned": true
-    },
-    {
-     "text": "Mission",
-     "start": 5.72,
-     "end": 6.24,
-     "aligned": true
-    },
-    {
-     "text": "ko",
-     "start": 6.24,
-     "end": 6.38,
-     "aligned": true
-    },
-    {
-     "text": "bachane",
-     "start": 6.38,
+     "start": 6.26,
      "end": 6.76,
      "aligned": true
     },
     {
-     "text": "ke",
+     "text": "kisi",
      "start": 6.76,
-     "end": 6.9,
+     "end": 7.1,
      "aligned": true
     },
     {
-     "text": "liye",
-     "start": 6.9,
-     "end": 7.26,
+     "text": "ne",
+     "start": 7.1,
+     "end": 7.24,
      "aligned": true
     },
     {
-     "text": "ek",
-     "start": 7.26,
-     "end": 7.46,
-     "aligned": true
-    },
-    {
-     "text": "repair",
-     "start": 7.46,
-     "end": 7.82,
-     "aligned": true
-    },
-    {
-     "text": "mission",
-     "start": 7.82,
-     "end": 8.08,
+     "text": "nahi",
+     "start": 7.24,
+     "end": 7.5,
      "aligned": true
     },
     {
      "text": "ki",
-     "start": 8.08,
-     "end": 8.2,
+     "start": 7.5,
+     "end": 7.64,
+     "aligned": true
+    },
+    {
+     "text": "thi.",
+     "start": 7.64,
+     "end": 7.88,
+     "aligned": true
+    },
+    {
+     "text": "Mission",
+     "start": 8.36,
+     "end": 8.64,
+     "aligned": true
+    },
+    {
+     "text": "ko",
+     "start": 8.64,
+     "end": 8.82,
+     "aligned": true
+    },
+    {
+     "text": "bachane",
+     "start": 8.82,
+     "end": 9.3,
+     "aligned": true
+    },
+    {
+     "text": "ke",
+     "start": 9.3,
+     "end": 9.44,
+     "aligned": true
+    },
+    {
+     "text": "liye",
+     "start": 9.44,
+     "end": 10.06,
+     "aligned": true
+    },
+    {
+     "text": "ek",
+     "start": 10.06,
+     "end": 10.34,
+     "aligned": true
+    },
+    {
+     "text": "repair",
+     "start": 10.34,
+     "end": 10.88,
+     "aligned": true
+    },
+    {
+     "text": "mission",
+     "start": 10.88,
+     "end": 11.34,
+     "aligned": true
+    },
+    {
+     "text": "ki",
+     "start": 11.34,
+     "end": 11.54,
      "aligned": true
     },
     {
      "text": "zaroorat",
-     "start": 8.2,
-     "end": 8.48,
+     "start": 11.54,
+     "end": 12.08,
      "aligned": true
     },
     {
      "text": "padne",
-     "start": 8.48,
-     "end": 8.78,
+     "start": 12.08,
+     "end": 12.42,
      "aligned": true
     },
     {
      "text": "wali",
-     "start": 8.78,
-     "end": 9.02,
-     "aligned": false
+     "start": 12.42,
+     "end": 12.72,
+     "aligned": true
     },
     {
      "text": "thi.",
-     "start": 9.02,
-     "end": 9.18,
+     "start": 12.72,
+     "end": 12.9,
      "aligned": true
     }
    ],
-   "matched": 32,
+   "matched": 33,
    "total": 33,
+   "dev_matched": 33,
+   "dev_total": 33,
    "language": "hi",
    "confidence": 0.99,
    "asr": [
-    "lekin",
-    "pehli",
-    "ocas",
-    "उस्वीरे",
+    "लेकिन",
+    "पहली",
+    "तस्वीरे",
     "आने",
     "के",
     "बाद",
-    "साँन्टिस",
+    "साइंटिस्ट्स",
     "के",
     "सामने",
     "एक",
-    "आईसी",
-    "दिककत",
-    "ती",
+    "ऐसी",
+    "दिक्कत",
+    "थी,",
     "जिसकी",
-    "उम्मीत",
+    "उम्मीद",
     "किसी",
     "ने",
     "नहीं",
     "की",
-    "ती",
+    "थी.",
     "मिशन",
     "को",
     "बचाने",
     "के",
     "लिए",
     "एक",
-    "रेपैर",
+    "रिपेयर",
     "मिशन",
     "की",
-    "जरुवत",
-    "पडने",
+    "ज़रूरत",
+    "पड़ने",
     "वाली",
-    "थी"
+    "थी."
    ]
   },
   {
    "id": 3,
-   "dur": 8.18,
+   "dur": 10.336,
    "words": [
     {
      "text": "Zameen",
      "start": 0.0,
-     "end": 0.36,
+     "end": 0.58,
      "aligned": true
     },
     {
      "text": "se",
-     "start": 0.36,
-     "end": 0.48,
+     "start": 0.58,
+     "end": 0.88,
      "aligned": true
     },
     {
      "text": "upar",
-     "start": 0.48,
-     "end": 0.78,
+     "start": 0.88,
+     "end": 1.26,
      "aligned": true
     },
     {
      "text": "Hubble",
-     "start": 0.78,
-     "end": 1.02,
+     "start": 1.26,
+     "end": 1.56,
      "aligned": true
     },
     {
      "text": "ko",
-     "start": 1.02,
-     "end": 1.22,
+     "start": 1.56,
+     "end": 1.78,
      "aligned": true
     },
     {
      "text": "kya",
-     "start": 1.22,
-     "end": 1.48,
+     "start": 1.78,
+     "end": 2.06,
      "aligned": true
     },
     {
      "text": "faayda",
-     "start": 1.48,
-     "end": 1.76,
+     "start": 2.06,
+     "end": 2.5,
      "aligned": true
     },
     {
      "text": "mila?",
-     "start": 1.76,
-     "end": 2.02,
+     "start": 2.5,
+     "end": 2.82,
      "aligned": true
     },
     {
      "text": "Iska",
-     "start": 2.5,
-     "end": 2.76,
+     "start": 3.26,
+     "end": 3.54,
      "aligned": true
     },
     {
      "text": "mirror",
-     "start": 2.76,
-     "end": 2.96,
+     "start": 3.54,
+     "end": 3.98,
      "aligned": true
     },
     {
      "text": "roshni",
-     "start": 2.96,
-     "end": 3.48,
+     "start": 3.98,
+     "end": 4.58,
      "aligned": true
     },
     {
      "text": "ko",
-     "start": 3.48,
-     "end": 3.64,
-     "aligned": true
-    },
-    {
-     "text": "kaise",
-     "start": 3.64,
-     "end": 4.0,
-     "aligned": true
-    },
-    {
-     "text": "tasveer",
-     "start": 4.0,
-     "end": 4.36,
-     "aligned": true
-    },
-    {
-     "text": "banata",
-     "start": 4.36,
-     "end": 4.68,
-     "aligned": true
-    },
-    {
-     "text": "hai?",
-     "start": 4.68,
+     "start": 4.58,
      "end": 4.84,
      "aligned": true
     },
     {
+     "text": "kaise",
+     "start": 4.84,
+     "end": 5.3,
+     "aligned": true
+    },
+    {
+     "text": "tasveer",
+     "start": 5.3,
+     "end": 5.76,
+     "aligned": true
+    },
+    {
+     "text": "banata",
+     "start": 5.76,
+     "end": 6.22,
+     "aligned": true
+    },
+    {
+     "text": "hai?",
+     "start": 6.22,
+     "end": 6.42,
+     "aligned": true
+    },
+    {
      "text": "Aur",
-     "start": 5.38,
-     "end": 5.44,
+     "start": 6.76,
+     "end": 7.02,
      "aligned": true
     },
     {
      "text": "pehli",
-     "start": 5.42,
-     "end": 5.84,
+     "start": 7.02,
+     "end": 7.38,
      "aligned": true
     },
     {
      "text": "galti",
-     "start": 5.84,
-     "end": 6.28,
+     "start": 7.38,
+     "end": 7.86,
      "aligned": true
     },
     {
      "text": "ko",
-     "start": 6.28,
-     "end": 6.4,
+     "start": 7.86,
+     "end": 8.42,
      "aligned": true
     },
     {
      "text": "astronauts",
-     "start": 6.4,
-     "end": 6.9,
+     "start": 8.42,
+     "end": 9.2,
      "aligned": true
     },
     {
      "text": "ne",
-     "start": 6.9,
-     "end": 7.2,
+     "start": 9.2,
+     "end": 9.36,
      "aligned": true
     },
     {
      "text": "kaise",
-     "start": 7.2,
-     "end": 7.68,
+     "start": 9.36,
+     "end": 9.7,
      "aligned": true
     },
     {
      "text": "sudhaara?",
-     "start": 7.68,
-     "end": 8.08,
+     "start": 9.7,
+     "end": 10.18,
      "aligned": true
     }
    ],
    "matched": 24,
    "total": 24,
+   "dev_matched": 24,
+   "dev_total": 24,
    "language": "hi",
    "confidence": 1.0,
    "asr": [
-    "Zameen",
-    "se",
-    "upar",
-    "Hubble",
-    "ko",
-    "kya",
-    "faayda",
-    "mila?",
-    "Iska",
-    "mirror",
-    "roshni",
-    "ko",
-    "kaise",
-    "Ṭasveer",
-    "banata",
-    "hai?",
-    "Aur",
-    "pehli",
-    "galti",
-    "ko",
-    "astronauts",
-    "ne",
-    "kaise",
-    "sudhaara?"
+    "जमीन",
+    "से",
+    "उपर",
+    "हबल",
+    "को",
+    "क्या",
+    "फ़ायदा",
+    "मिला?",
+    "इसका",
+    "मिरर",
+    "रोशनी",
+    "को",
+    "कैसे",
+    "तस्वीर",
+    "बनाता",
+    "है?",
+    "और",
+    "पहली",
+    "गलती",
+    "को",
+    "ऐस्ट्रोनॉट्स",
+    "ने",
+    "कैसे",
+    "सुधारा?"
    ]
   },
   {
    "id": 4,
-   "dur": 11.76,
+   "dur": 14.317,
    "words": [
     {
      "text": "Hubble",
      "start": 0.0,
-     "end": 0.2,
-     "aligned": false
+     "end": 0.36,
+     "aligned": true
     },
     {
      "text": "Space",
-     "start": 0.2,
-     "end": 0.54,
+     "start": 0.36,
+     "end": 0.76,
      "aligned": true
     },
     {
      "text": "Telescope",
-     "start": 0.54,
-     "end": 1.12,
+     "start": 0.76,
+     "end": 1.52,
      "aligned": true
     },
     {
      "text": "ko",
-     "start": 1.12,
-     "end": 1.36,
+     "start": 1.52,
+     "end": 1.76,
      "aligned": true
     },
     {
      "text": "24",
-     "start": 1.36,
-     "end": 1.94,
+     "start": 1.76,
+     "end": 2.56,
      "aligned": true
     },
     {
      "text": "April",
-     "start": 1.94,
-     "end": 2.42,
+     "start": 2.56,
+     "end": 3.06,
      "aligned": true
     },
     {
      "text": "1990",
-     "start": 2.42,
-     "end": 3.02,
-     "aligned": true
-    },
-    {
-     "text": "ko",
-     "start": 3.02,
-     "end": 3.64,
-     "aligned": true
-    },
-    {
-     "text": "Space",
-     "start": 3.64,
+     "start": 3.06,
      "end": 4.22,
      "aligned": true
     },
     {
-     "text": "Shuttle",
+     "text": "ko",
      "start": 4.22,
-     "end": 4.62,
+     "end": 4.64,
+     "aligned": true
+    },
+    {
+     "text": "Space",
+     "start": 4.64,
+     "end": 5.12,
+     "aligned": true
+    },
+    {
+     "text": "Shuttle",
+     "start": 5.12,
+     "end": 5.56,
      "aligned": true
     },
     {
      "text": "Discovery",
-     "start": 4.62,
-     "end": 4.692,
-     "aligned": false
+     "start": 5.56,
+     "end": 6.1,
+     "aligned": true
     },
     {
      "text": "se",
-     "start": 4.692,
-     "end": 4.752,
-     "aligned": false
+     "start": 6.1,
+     "end": 6.42,
+     "aligned": true
     },
     {
      "text": "launch",
-     "start": 4.718,
-     "end": 4.777,
-     "aligned": false
+     "start": 6.42,
+     "end": 6.82,
+     "aligned": true
     },
     {
      "text": "kiya",
-     "start": 4.769,
-     "end": 4.829,
-     "aligned": false
+     "start": 6.82,
+     "end": 7.1,
+     "aligned": true
     },
     {
      "text": "gaya.",
-     "start": 4.808,
-     "end": 4.868,
-     "aligned": false
+     "start": 7.1,
+     "end": 7.62,
+     "aligned": true
     },
     {
      "text": "Ye",
-     "start": 4.854,
-     "end": 4.914,
-     "aligned": false
-    },
-    {
-     "text": "Earth",
-     "start": 4.88,
-     "end": 5.08,
-     "aligned": true
-    },
-    {
-     "text": "ke",
-     "start": 5.08,
-     "end": 5.14,
-     "aligned": false
-    },
-    {
-     "text": "ird-gird",
-     "start": 5.103,
-     "end": 5.163,
-     "aligned": false
-    },
-    {
-     "text": "orbit",
-     "start": 5.103,
-     "end": 5.163,
-     "aligned": true
-    },
-    {
-     "text": "mein",
-     "start": 5.103,
-     "end": 5.3,
-     "aligned": true
-    },
-    {
-     "text": "gaya,",
-     "start": 5.3,
-     "end": 8.5,
-     "aligned": true
-    },
-    {
-     "text": "yaani",
-     "start": 8.96,
-     "end": 9.12,
-     "aligned": true
-    },
-    {
-     "text": "ek",
-     "start": 9.12,
-     "end": 9.34,
-     "aligned": true
-    },
-    {
-     "text": "tay",
-     "start": 9.34,
-     "end": 9.4,
-     "aligned": false
-    },
-    {
-     "text": "raaste",
-     "start": 9.38,
-     "end": 10.04,
-     "aligned": true
-    },
-    {
-     "text": "par",
-     "start": 10.04,
-     "end": 10.18,
-     "aligned": true
-    },
-    {
-     "text": "lagataar",
-     "start": 10.18,
-     "end": 10.96,
-     "aligned": true
-    },
-    {
-     "text": "chakkar",
-     "start": 11.06,
-     "end": 11.26,
-     "aligned": true
-    },
-    {
-     "text": "lagata",
-     "start": 11.26,
-     "end": 11.72,
-     "aligned": true
-    },
-    {
-     "text": "hai.",
-     "start": 11.72,
-     "end": 11.76,
-     "aligned": true
-    }
-   ],
-   "matched": 21,
-   "total": 31,
-   "language": "hi",
-   "confidence": 1.0,
-   "asr": [
-    "rover",
-    "space",
-    "telescope",
-    "ko",
-    "24",
-    "April",
-    "1990",
-    "ko",
-    "space",
-    "shuttle",
-    "déc",
-    "Gotcha",
-    "ед",
-    "rocket",
-    "mein",
-    "gaya,",
-    "yani",
-    "ek",
-    "KIRASTE",
-    "par",
-    "lagataar",
-    "chase",
-    "kar",
-    "lagataar",
-    "hi."
-   ]
-  },
-  {
-   "id": 5,
-   "dur": 10.52,
-   "words": [
-    {
-     "text": "Earth",
-     "start": 0.0,
-     "end": 0.22,
-     "aligned": true
-    },
-    {
-     "text": "ka",
-     "start": 0.22,
-     "end": 0.4,
-     "aligned": true
-    },
-    {
-     "text": "atmosphere",
-     "start": 0.4,
-     "end": 0.82,
-     "aligned": true
-    },
-    {
-     "text": "sitaaron",
-     "start": 0.82,
-     "end": 1.6,
-     "aligned": true
-    },
-    {
-     "text": "ki",
-     "start": 1.6,
-     "end": 1.74,
-     "aligned": true
-    },
-    {
-     "text": "roshni",
-     "start": 1.74,
-     "end": 2.1,
-     "aligned": true
-    },
-    {
-     "text": "ko",
-     "start": 2.1,
-     "end": 2.22,
-     "aligned": true
-    },
-    {
-     "text": "hilata",
-     "start": 2.22,
-     "end": 2.64,
-     "aligned": true
-    },
-    {
-     "text": "aur",
-     "start": 2.64,
-     "end": 3.18,
-     "aligned": true
-    },
-    {
-     "text": "kuch",
-     "start": 3.18,
-     "end": 3.44,
-     "aligned": true
-    },
-    {
-     "text": "roshni",
-     "start": 3.44,
-     "end": 3.82,
-     "aligned": true
-    },
-    {
-     "text": "ko",
-     "start": 3.82,
-     "end": 3.94,
-     "aligned": true
-    },
-    {
-     "text": "rokta",
-     "start": 3.94,
-     "end": 4.32,
-     "aligned": true
-    },
-    {
-     "text": "hai.",
-     "start": 4.32,
-     "end": 4.48,
-     "aligned": true
-    },
-    {
-     "text": "Hubble",
-     "start": 4.9,
-     "end": 5.22,
-     "aligned": true
-    },
-    {
-     "text": "iske",
-     "start": 5.22,
-     "end": 5.6,
-     "aligned": true
-    },
-    {
-     "text": "upar",
-     "start": 5.6,
-     "end": 5.96,
-     "aligned": true
-    },
-    {
-     "text": "kaam",
-     "start": 5.96,
-     "end": 6.16,
-     "aligned": true
-    },
-    {
-     "text": "karta",
-     "start": 6.16,
-     "end": 6.4,
-     "aligned": true
-    },
-    {
-     "text": "hai,",
-     "start": 6.4,
-     "end": 6.56,
-     "aligned": true
-    },
-    {
-     "text": "isliye",
-     "start": 6.88,
-     "end": 7.2,
-     "aligned": true
-    },
-    {
-     "text": "use",
-     "start": 7.2,
-     "end": 7.38,
-     "aligned": true
-    },
-    {
-     "text": "zameen",
-     "start": 7.38,
-     "end": 7.9,
-     "aligned": true
-    },
-    {
-     "text": "ke",
-     "start": 7.9,
+     "start": 7.82,
      "end": 7.96,
      "aligned": true
     },
     {
-     "text": "telescope",
+     "text": "Earth",
      "start": 7.96,
-     "end": 8.32,
+     "end": 8.24,
      "aligned": true
     },
     {
-     "text": "se",
-     "start": 8.32,
-     "end": 8.62,
+     "text": "ke",
+     "start": 8.24,
+     "end": 8.64,
      "aligned": true
     },
     {
-     "text": "kai",
-     "start": 8.62,
-     "end": 8.96,
+     "text": "ird-gird",
+     "start": 8.94,
+     "end": 9.32,
      "aligned": true
     },
     {
-     "text": "baar",
-     "start": 8.96,
-     "end": 9.28,
+     "text": "orbit",
+     "start": 9.32,
+     "end": 9.88,
      "aligned": true
     },
     {
-     "text": "zyada",
-     "start": 9.28,
-     "end": 9.5,
+     "text": "mein",
+     "start": 9.88,
+     "end": 10.08,
      "aligned": true
     },
     {
-     "text": "saaf",
-     "start": 9.5,
-     "end": 9.9,
+     "text": "gaya,",
+     "start": 10.08,
+     "end": 10.38,
      "aligned": true
     },
     {
-     "text": "view",
-     "start": 9.9,
-     "end": 10.06,
+     "text": "yaani",
+     "start": 10.74,
+     "end": 11.2,
      "aligned": true
     },
     {
-     "text": "milta",
-     "start": 10.06,
-     "end": 10.36,
+     "text": "ek",
+     "start": 11.2,
+     "end": 11.52,
+     "aligned": true
+    },
+    {
+     "text": "tay",
+     "start": 11.52,
+     "end": 11.78,
+     "aligned": true
+    },
+    {
+     "text": "raaste",
+     "start": 11.78,
+     "end": 12.38,
+     "aligned": true
+    },
+    {
+     "text": "par",
+     "start": 12.38,
+     "end": 12.6,
+     "aligned": true
+    },
+    {
+     "text": "lagataar",
+     "start": 12.6,
+     "end": 13.2,
+     "aligned": true
+    },
+    {
+     "text": "chakkar",
+     "start": 13.2,
+     "end": 13.58,
+     "aligned": true
+    },
+    {
+     "text": "lagata",
+     "start": 13.58,
+     "end": 14.04,
      "aligned": true
     },
     {
      "text": "hai.",
-     "start": 10.36,
-     "end": 10.5,
+     "start": 14.04,
+     "end": 14.18,
+     "aligned": true
+    }
+   ],
+   "matched": 31,
+   "total": 31,
+   "dev_matched": 33,
+   "dev_total": 33,
+   "language": "hi",
+   "confidence": 0.99,
+   "asr": [
+    "हबल",
+    "स्पेस",
+    "टेलीस्कोप",
+    "को",
+    "चौबीस",
+    "अप्रैल",
+    "उन्नीस",
+    "सौ",
+    "नब्ब्बे",
+    "को",
+    "स्पेस",
+    "शटल",
+    "डिस्कवरी",
+    "से",
+    "लॉन्च",
+    "किया",
+    "गया.",
+    "ये",
+    "अर्थ",
+    "के",
+    "इर्द",
+    "गिर्द",
+    "अर्बिट",
+    "में",
+    "गया,",
+    "यानी",
+    "एक",
+    "तय",
+    "रास्ते",
+    "पर",
+    "लगातार",
+    "चक्कर",
+    "लगाता",
+    "है."
+   ]
+  },
+  {
+   "id": 5,
+   "dur": 13.403,
+   "words": [
+    {
+     "text": "Earth",
+     "start": 0.0,
+     "end": 0.36,
+     "aligned": true
+    },
+    {
+     "text": "ka",
+     "start": 0.36,
+     "end": 0.74,
+     "aligned": true
+    },
+    {
+     "text": "atmosphere",
+     "start": 0.74,
+     "end": 1.52,
+     "aligned": true
+    },
+    {
+     "text": "sitaaron",
+     "start": 1.52,
+     "end": 2.16,
+     "aligned": true
+    },
+    {
+     "text": "ki",
+     "start": 2.16,
+     "end": 2.36,
+     "aligned": true
+    },
+    {
+     "text": "roshni",
+     "start": 2.36,
+     "end": 2.88,
+     "aligned": true
+    },
+    {
+     "text": "ko",
+     "start": 2.88,
+     "end": 3.04,
+     "aligned": true
+    },
+    {
+     "text": "hilata",
+     "start": 3.04,
+     "end": 3.6,
+     "aligned": true
+    },
+    {
+     "text": "aur",
+     "start": 3.6,
+     "end": 4.18,
+     "aligned": true
+    },
+    {
+     "text": "kuch",
+     "start": 4.18,
+     "end": 4.44,
+     "aligned": true
+    },
+    {
+     "text": "roshni",
+     "start": 4.44,
+     "end": 4.98,
+     "aligned": true
+    },
+    {
+     "text": "ko",
+     "start": 4.98,
+     "end": 5.14,
+     "aligned": true
+    },
+    {
+     "text": "rokta",
+     "start": 5.14,
+     "end": 5.56,
+     "aligned": true
+    },
+    {
+     "text": "hai.",
+     "start": 5.56,
+     "end": 5.74,
+     "aligned": true
+    },
+    {
+     "text": "Hubble",
+     "start": 6.16,
+     "end": 6.46,
+     "aligned": true
+    },
+    {
+     "text": "iske",
+     "start": 6.46,
+     "end": 6.9,
+     "aligned": true
+    },
+    {
+     "text": "upar",
+     "start": 6.9,
+     "end": 7.26,
+     "aligned": true
+    },
+    {
+     "text": "kaam",
+     "start": 7.26,
+     "end": 7.56,
+     "aligned": true
+    },
+    {
+     "text": "karta",
+     "start": 7.56,
+     "end": 7.96,
+     "aligned": true
+    },
+    {
+     "text": "hai,",
+     "start": 7.96,
+     "end": 8.26,
+     "aligned": true
+    },
+    {
+     "text": "isliye",
+     "start": 8.54,
+     "end": 9.08,
+     "aligned": true
+    },
+    {
+     "text": "use",
+     "start": 9.08,
+     "end": 9.38,
+     "aligned": true
+    },
+    {
+     "text": "zameen",
+     "start": 9.38,
+     "end": 9.94,
+     "aligned": true
+    },
+    {
+     "text": "ke",
+     "start": 9.94,
+     "end": 10.22,
+     "aligned": true
+    },
+    {
+     "text": "telescope",
+     "start": 10.22,
+     "end": 10.9,
+     "aligned": true
+    },
+    {
+     "text": "se",
+     "start": 10.9,
+     "end": 11.18,
+     "aligned": true
+    },
+    {
+     "text": "kai",
+     "start": 11.18,
+     "end": 11.4,
+     "aligned": true
+    },
+    {
+     "text": "baar",
+     "start": 11.4,
+     "end": 11.72,
+     "aligned": true
+    },
+    {
+     "text": "zyada",
+     "start": 11.72,
+     "end": 12.2,
+     "aligned": true
+    },
+    {
+     "text": "saaf",
+     "start": 12.2,
+     "end": 12.62,
+     "aligned": true
+    },
+    {
+     "text": "view",
+     "start": 12.62,
+     "end": 12.74,
+     "aligned": true
+    },
+    {
+     "text": "milta",
+     "start": 12.74,
+     "end": 13.12,
+     "aligned": true
+    },
+    {
+     "text": "hai.",
+     "start": 13.12,
+     "end": 13.26,
      "aligned": true
     }
    ],
    "matched": 33,
    "total": 33,
+   "dev_matched": 33,
+   "dev_total": 33,
    "language": "hi",
-   "confidence": 1.0,
+   "confidence": 0.99,
    "asr": [
-    "Earth",
-    "ka",
-    "atmosphere",
-    "sitaaron",
-    "ki",
-    "roshni",
-    "ko",
-    "hilata",
-    "aur",
-    "kuch",
-    "roshni",
-    "ko",
-    "rokta",
-    "hai.",
-    "Hubble",
-    "iske",
-    "upar",
-    "kaam",
-    "karta",
-    "hai,",
-    "isliye",
-    "use",
-    "zameen",
-    "ke",
-    "telescope",
-    "se",
-    "kai",
-    "baar",
-    "zyada",
-    "saaf",
-    "view",
-    "milta",
-    "hai."
+    "अर्थ",
+    "का",
+    "एटमॉस्फियर",
+    "सितारों",
+    "की",
+    "रोशनी",
+    "को",
+    "हिलाता",
+    "और",
+    "कुछ",
+    "रोशनी",
+    "को",
+    "रोकता",
+    "है.",
+    "हबल",
+    "इसके",
+    "उपर",
+    "काम",
+    "करता",
+    "है,",
+    "इसलिए",
+    "उसे",
+    "जमीन",
+    "के",
+    "टेलीस्कोप",
+    "से",
+    "कई",
+    "बार",
+    "ज्यादा",
+    "साफ़",
+    "व्यू",
+    "मिलता",
+    "है."
    ]
   },
   {
    "id": 6,
-   "dur": 10.17,
+   "dur": 12.901,
    "words": [
     {
      "text": "NASA",
      "start": 0.0,
-     "end": 0.38,
+     "end": 0.58,
      "aligned": true
     },
     {
      "text": "ke",
-     "start": 0.38,
-     "end": 0.56,
+     "start": 0.58,
+     "end": 0.76,
      "aligned": true
     },
     {
      "text": "mutabik",
-     "start": 0.56,
-     "end": 1.0,
+     "start": 0.76,
+     "end": 1.42,
      "aligned": true
     },
     {
      "text": "Hubble",
-     "start": 1.0,
-     "end": 1.28,
+     "start": 1.42,
+     "end": 1.76,
      "aligned": true
     },
     {
      "text": "lagbhag",
-     "start": 1.28,
-     "end": 2.24,
+     "start": 1.76,
+     "end": 2.22,
      "aligned": true
     },
     {
      "text": "har",
-     "start": 2.24,
-     "end": 2.48,
+     "start": 2.22,
+     "end": 2.52,
      "aligned": true
     },
     {
      "text": "95",
-     "start": 2.48,
-     "end": 2.78,
+     "start": 2.52,
+     "end": 3.34,
      "aligned": true
     },
     {
      "text": "minute",
-     "start": 2.78,
-     "end": 3.32,
+     "start": 3.34,
+     "end": 3.68,
      "aligned": true
     },
     {
      "text": "mein",
-     "start": 3.32,
-     "end": 3.5,
+     "start": 3.68,
+     "end": 4.16,
      "aligned": true
     },
     {
      "text": "Earth",
-     "start": 3.5,
-     "end": 3.84,
-     "aligned": true
-    },
-    {
-     "text": "ka",
-     "start": 3.84,
-     "end": 4.04,
-     "aligned": true
-    },
-    {
-     "text": "ek",
-     "start": 4.04,
+     "start": 4.16,
      "end": 4.38,
      "aligned": true
     },
     {
-     "text": "chakkar",
+     "text": "ka",
      "start": 4.38,
-     "end": 4.78,
+     "end": 4.9,
+     "aligned": true
+    },
+    {
+     "text": "ek",
+     "start": 4.9,
+     "end": 5.14,
+     "aligned": true
+    },
+    {
+     "text": "chakkar",
+     "start": 5.14,
+     "end": 5.56,
      "aligned": true
     },
     {
      "text": "poora",
-     "start": 4.78,
-     "end": 5.04,
+     "start": 5.56,
+     "end": 5.88,
      "aligned": true
     },
     {
      "text": "karta",
-     "start": 5.04,
-     "end": 5.32,
+     "start": 5.88,
+     "end": 6.26,
      "aligned": true
     },
     {
      "text": "hai.",
-     "start": 5.32,
-     "end": 5.44,
+     "start": 6.26,
+     "end": 6.46,
      "aligned": true
     },
     {
      "text": "Ye",
-     "start": 5.88,
-     "end": 6.12,
+     "start": 6.9,
+     "end": 7.12,
      "aligned": true
     },
     {
      "text": "ultraviolet",
-     "start": 6.12,
-     "end": 7.24,
+     "start": 7.12,
+     "end": 8.06,
      "aligned": true
     },
     {
      "text": "yaani",
-     "start": 7.24,
-     "end": 7.54,
+     "start": 8.06,
+     "end": 8.6,
      "aligned": true
     },
     {
      "text": "aankhon",
-     "start": 7.54,
-     "end": 8.02,
+     "start": 8.6,
+     "end": 9.24,
      "aligned": true
     },
     {
      "text": "se",
-     "start": 8.02,
-     "end": 8.14,
+     "start": 9.24,
+     "end": 9.54,
      "aligned": true
     },
     {
      "text": "na",
-     "start": 8.14,
-     "end": 8.32,
+     "start": 9.54,
+     "end": 9.66,
      "aligned": true
     },
     {
      "text": "dikhne",
-     "start": 8.32,
-     "end": 8.62,
+     "start": 9.66,
+     "end": 10.14,
      "aligned": true
     },
     {
      "text": "wali",
-     "start": 8.62,
-     "end": 8.86,
+     "start": 10.14,
+     "end": 10.56,
      "aligned": true
     },
     {
      "text": "roshni",
-     "start": 8.86,
-     "end": 9.22,
+     "start": 10.56,
+     "end": 11.16,
      "aligned": true
     },
     {
      "text": "bhi",
-     "start": 9.22,
-     "end": 9.34,
+     "start": 11.16,
+     "end": 11.56,
      "aligned": true
     },
     {
      "text": "record",
-     "start": 9.34,
-     "end": 9.56,
+     "start": 11.56,
+     "end": 12.02,
      "aligned": true
     },
     {
      "text": "kar",
-     "start": 9.56,
-     "end": 9.7,
+     "start": 12.02,
+     "end": 12.2,
      "aligned": true
     },
     {
      "text": "sakta",
-     "start": 9.7,
-     "end": 10.02,
+     "start": 12.2,
+     "end": 12.62,
      "aligned": true
     },
     {
      "text": "hai.",
-     "start": 10.02,
-     "end": 10.14,
+     "start": 12.62,
+     "end": 12.76,
      "aligned": true
     }
    ],
    "matched": 30,
    "total": 30,
+   "dev_matched": 30,
+   "dev_total": 30,
    "language": "hi",
    "confidence": 0.99,
    "asr": [
-    "NASA",
-    "ke",
-    "mutabik",
-    "Hubble",
-    "lagbhag",
-    "har",
-    "95",
-    "minute",
-    "mein",
-    "Earth",
-    "ka",
-    "ek",
-    "chakkar",
-    "poora",
-    "karta",
-    "hai.",
-    "Ye",
-    "ultraviolet",
-    "yaani",
-    "aankhon",
-    "se",
-    "na",
-    "dikhne",
-    "wali",
-    "roshni",
-    "bhi",
-    "record",
-    "kar",
-    "sakta",
-    "hai."
+    "नासा",
+    "के",
+    "मुताबिक",
+    "हबल",
+    "लगभग",
+    "हर",
+    "पंचानवे",
+    "मिनट",
+    "में",
+    "अर्थ",
+    "का",
+    "एक",
+    "चक्कर",
+    "पूरा",
+    "करता",
+    "है.",
+    "ये",
+    "अल्ट्रावायलेट",
+    "यानी",
+    "आँँखों",
+    "से",
+    "न",
+    "दिखने",
+    "वाली",
+    "रोशनी",
+    "भी",
+    "रिकौर",
+    "कर",
+    "सकता",
+    "है."
    ]
   },
   {
    "id": 7,
-   "dur": 11.41,
+   "dur": 14.833,
    "words": [
     {
      "text": "Ab",
      "start": 0.0,
-     "end": 0.184,
-     "aligned": false
-    },
-    {
-     "text": "telescope",
-     "start": 0.184,
-     "end": 0.69,
-     "aligned": false
-    },
-    {
-     "text": "ke",
-     "start": 0.69,
-     "end": 0.874,
-     "aligned": false
-    },
-    {
-     "text": "andar",
-     "start": 0.874,
-     "end": 1.195,
-     "aligned": false
-    },
-    {
-     "text": "dekho.",
-     "start": 1.195,
-     "end": 1.563,
-     "aligned": false
-    },
-    {
-     "text": "Hubble",
-     "start": 1.563,
-     "end": 1.931,
-     "aligned": false
-    },
-    {
-     "text": "ka",
-     "start": 1.931,
-     "end": 2.115,
-     "aligned": false
-    },
-    {
-     "text": "2.4",
-     "start": 2.115,
-     "end": 2.345,
-     "aligned": false
-    },
-    {
-     "text": "meter",
-     "start": 2.345,
-     "end": 2.667,
-     "aligned": false
-    },
-    {
-     "text": "ka",
-     "start": 2.667,
-     "end": 2.851,
-     "aligned": false
-    },
-    {
-     "text": "primary",
-     "start": 2.851,
-     "end": 3.264,
-     "aligned": false
-    },
-    {
-     "text": "mirror,",
-     "start": 3.264,
-     "end": 3.678,
-     "aligned": false
-    },
-    {
-     "text": "yaani",
-     "start": 3.678,
-     "end": 4.0,
-     "aligned": false
-    },
-    {
-     "text": "bada",
-     "start": 4.0,
-     "end": 4.68,
-     "aligned": true
-    },
-    {
-     "text": "aaina,",
-     "start": 4.68,
-     "end": 5.36,
-     "aligned": true
-    },
-    {
-     "text": "aane",
-     "start": 5.68,
-     "end": 6.04,
-     "aligned": true
-    },
-    {
-     "text": "wali",
-     "start": 6.04,
-     "end": 6.3,
-     "aligned": true
-    },
-    {
-     "text": "roshni",
-     "start": 6.3,
-     "end": 6.66,
-     "aligned": true
-    },
-    {
-     "text": "jama",
-     "start": 6.66,
-     "end": 6.88,
-     "aligned": true
-    },
-    {
-     "text": "karta",
-     "start": 6.88,
-     "end": 7.2,
-     "aligned": true
-    },
-    {
-     "text": "hai.",
-     "start": 7.2,
-     "end": 7.32,
-     "aligned": true
-    },
-    {
-     "text": "Phir",
-     "start": 7.68,
-     "end": 7.9,
-     "aligned": true
-    },
-    {
-     "text": "roshni",
-     "start": 7.9,
-     "end": 8.34,
-     "aligned": true
-    },
-    {
-     "text": "chhote",
-     "start": 8.34,
-     "end": 8.74,
-     "aligned": true
-    },
-    {
-     "text": "secondary",
-     "start": 8.74,
-     "end": 9.16,
-     "aligned": true
-    },
-    {
-     "text": "mirror,",
-     "start": 9.16,
-     "end": 9.74,
-     "aligned": true
-    },
-    {
-     "text": "yaani",
-     "start": 9.74,
-     "end": 10.02,
-     "aligned": true
-    },
-    {
-     "text": "doosre",
-     "start": 10.02,
-     "end": 10.44,
-     "aligned": true
-    },
-    {
-     "text": "aaine,",
-     "start": 10.44,
-     "end": 10.66,
-     "aligned": true
-    },
-    {
-     "text": "se",
-     "start": 10.76,
-     "end": 10.82,
-     "aligned": true
-    },
-    {
-     "text": "takrati",
-     "start": 10.82,
-     "end": 11.26,
-     "aligned": true
-    },
-    {
-     "text": "hai.",
-     "start": 11.26,
-     "end": 11.38,
-     "aligned": true
-    }
-   ],
-   "matched": 19,
-   "total": 32,
-   "language": "hi",
-   "confidence": 1.0,
-   "asr": [
-    "bada",
-    "aaina,",
-    "aane",
-    "wali",
-    "roshni",
-    "jama",
-    "karta",
-    "hai.",
-    "Phir",
-    "roshni",
-    "chhote",
-    "secondary",
-    "mirror,",
-    "yaani",
-    "doosre",
-    "aaine,",
-    "se",
-    "takrati",
-    "hai."
-   ]
-  },
-  {
-   "id": 8,
-   "dur": 12.13,
-   "words": [
-    {
-     "text": "Is",
-     "start": 0.0,
-     "end": 0.14,
-     "aligned": true
-    },
-    {
-     "text": "3D",
-     "start": 0.14,
-     "end": 0.5,
-     "aligned": true
-    },
-    {
-     "text": "diagram",
-     "start": 0.5,
-     "end": 0.78,
-     "aligned": true
-    },
-    {
-     "text": "mein",
-     "start": 0.78,
-     "end": 1.02,
-     "aligned": true
-    },
-    {
-     "text": "roshni",
-     "start": 1.02,
-     "end": 1.46,
-     "aligned": true
-    },
-    {
-     "text": "ka",
-     "start": 1.46,
-     "end": 1.56,
-     "aligned": true
-    },
-    {
-     "text": "raasta",
-     "start": 1.56,
-     "end": 1.84,
-     "aligned": true
-    },
-    {
-     "text": "dekho:",
-     "start": 1.84,
-     "end": 2.18,
-     "aligned": true
-    },
-    {
-     "text": "primary",
-     "start": 2.52,
-     "end": 2.86,
-     "aligned": true
-    },
-    {
-     "text": "mirror",
-     "start": 2.86,
-     "end": 3.26,
-     "aligned": true
-    },
-    {
-     "text": "se",
-     "start": 3.26,
-     "end": 3.52,
-     "aligned": true
-    },
-    {
-     "text": "secondary",
-     "start": 3.52,
-     "end": 4.06,
-     "aligned": true
-    },
-    {
-     "text": "mirror,",
-     "start": 4.06,
-     "end": 4.76,
-     "aligned": true
-    },
-    {
-     "text": "phir",
-     "start": 4.76,
-     "end": 5.02,
-     "aligned": true
-    },
-    {
-     "text": "science",
-     "start": 5.02,
-     "end": 5.4,
-     "aligned": true
-    },
-    {
-     "text": "instruments",
-     "start": 5.4,
-     "end": 5.78,
-     "aligned": true
-    },
-    {
-     "text": "tak.",
-     "start": 5.78,
-     "end": 6.12,
-     "aligned": true
-    },
-    {
-     "text": "Camera",
-     "start": 6.6,
-     "end": 7.02,
-     "aligned": true
-    },
-    {
-     "text": "roshni",
-     "start": 7.02,
-     "end": 7.68,
-     "aligned": true
-    },
-    {
-     "text": "ko",
-     "start": 7.68,
-     "end": 7.78,
-     "aligned": true
-    },
-    {
-     "text": "digital",
-     "start": 7.78,
-     "end": 8.08,
-     "aligned": true
-    },
-    {
-     "text": "data",
-     "start": 8.08,
-     "end": 8.44,
-     "aligned": true
-    },
-    {
-     "text": "mein",
-     "start": 8.44,
-     "end": 8.6,
-     "aligned": true
-    },
-    {
-     "text": "badalta",
-     "start": 8.6,
-     "end": 8.9,
-     "aligned": true
-    },
-    {
-     "text": "hai,",
-     "start": 8.9,
-     "end": 9.12,
-     "aligned": true
-    },
-    {
-     "text": "jise",
-     "start": 9.52,
-     "end": 9.68,
-     "aligned": true
-    },
-    {
-     "text": "computer",
-     "start": 9.68,
-     "end": 10.14,
-     "aligned": true
-    },
-    {
-     "text": "Earth",
-     "start": 10.14,
-     "end": 10.62,
-     "aligned": true
-    },
-    {
-     "text": "par",
-     "start": 10.62,
-     "end": 10.78,
-     "aligned": true
-    },
-    {
-     "text": "bhejne",
-     "start": 10.78,
-     "end": 11.12,
-     "aligned": true
-    },
-    {
-     "text": "ke",
-     "start": 11.12,
-     "end": 11.22,
-     "aligned": true
-    },
-    {
-     "text": "liye",
-     "start": 11.22,
-     "end": 11.34,
-     "aligned": true
-    },
-    {
-     "text": "taiyaar",
-     "start": 11.34,
-     "end": 11.68,
-     "aligned": true
-    },
-    {
-     "text": "karta",
-     "start": 11.68,
-     "end": 11.92,
-     "aligned": true
-    },
-    {
-     "text": "hai.",
-     "start": 11.92,
-     "end": 12.1,
-     "aligned": true
-    }
-   ],
-   "matched": 35,
-   "total": 35,
-   "language": "hi",
-   "confidence": 1.0,
-   "asr": [
-    "Is",
-    "3D",
-    "diagram",
-    "mein",
-    "roshni",
-    "ka",
-    "raasta",
-    "dekho,",
-    "primary",
-    "mirror",
-    "se",
-    "secondary",
-    "mirror,",
-    "phir",
-    "science",
-    "instruments",
-    "tak.",
-    "Camera",
-    "roshni",
-    "ko",
-    "digital",
-    "data",
-    "mein",
-    "badalta",
-    "hai,",
-    "jise",
-    "computer",
-    "Earth",
-    "par",
-    "bhejne",
-    "ke",
-    "liye",
-    "taiyaar",
-    "karta",
-    "hai."
-   ]
-  },
-  {
-   "id": 9,
-   "dur": 12.48,
-   "words": [
-    {
-     "text": "Alag",
-     "start": 0.0,
-     "end": 0.22,
-     "aligned": true
-    },
-    {
-     "text": "instruments",
-     "start": 0.22,
-     "end": 0.58,
-     "aligned": true
-    },
-    {
-     "text": "alag",
-     "start": 0.58,
-     "end": 1.22,
-     "aligned": true
-    },
-    {
-     "text": "tarah",
-     "start": 1.22,
-     "end": 1.48,
-     "aligned": true
-    },
-    {
-     "text": "ki",
-     "start": 1.48,
-     "end": 1.58,
-     "aligned": true
-    },
-    {
-     "text": "roshni",
-     "start": 1.58,
-     "end": 1.96,
-     "aligned": true
-    },
-    {
-     "text": "record",
-     "start": 1.96,
-     "end": 2.24,
-     "aligned": true
-    },
-    {
-     "text": "karte",
-     "start": 2.24,
-     "end": 2.6,
-     "aligned": true
-    },
-    {
-     "text": "hain.",
-     "start": 2.6,
-     "end": 2.76,
-     "aligned": true
-    },
-    {
-     "text": "Hubble",
-     "start": 3.0,
-     "end": 3.48,
-     "aligned": true
-    },
-    {
-     "text": "near-infrared",
-     "start": 3.82,
-     "end": 4.42,
-     "aligned": true
-    },
-    {
-     "text": "yaani",
-     "start": 4.42,
-     "end": 4.94,
-     "aligned": true
-    },
-    {
-     "text": "aankhon",
-     "start": 4.94,
-     "end": 5.38,
-     "aligned": true
-    },
-    {
-     "text": "se",
-     "start": 5.38,
-     "end": 5.5,
-     "aligned": true
-    },
-    {
-     "text": "na",
-     "start": 5.5,
-     "end": 5.7,
-     "aligned": true
-    },
-    {
-     "text": "dikhne",
-     "start": 5.7,
-     "end": 6.04,
-     "aligned": true
-    },
-    {
-     "text": "wali",
-     "start": 6.04,
-     "end": 6.3,
-     "aligned": true
-    },
-    {
-     "text": "infrared",
-     "start": 6.3,
-     "end": 6.58,
-     "aligned": true
-    },
-    {
-     "text": "roshni",
-     "start": 6.58,
-     "end": 7.18,
-     "aligned": true
-    },
-    {
-     "text": "ke",
-     "start": 7.18,
-     "end": 7.3,
-     "aligned": true
-    },
-    {
-     "text": "saath",
-     "start": 7.3,
-     "end": 7.62,
-     "aligned": true
-    },
-    {
-     "text": "visible",
-     "start": 7.62,
-     "end": 8.1,
-     "aligned": true
-    },
-    {
-     "text": "light",
-     "start": 8.1,
-     "end": 8.46,
-     "aligned": true
-    },
-    {
-     "text": "bhi",
-     "start": 8.46,
-     "end": 8.6,
-     "aligned": true
-    },
-    {
-     "text": "observe",
-     "start": 8.6,
-     "end": 8.84,
-     "aligned": true
-    },
-    {
-     "text": "karta",
-     "start": 8.84,
-     "end": 9.24,
-     "aligned": true
-    },
-    {
-     "text": "hai.",
-     "start": 9.24,
-     "end": 9.38,
-     "aligned": true
-    },
-    {
-     "text": "Isi",
-     "start": 10.08,
-     "end": 10.32,
-     "aligned": true
-    },
-    {
-     "text": "se",
-     "start": 10.32,
-     "end": 10.46,
-     "aligned": true
-    },
-    {
-     "text": "door",
-     "start": 10.46,
-     "end": 10.66,
-     "aligned": true
-    },
-    {
-     "text": "ki",
-     "start": 10.66,
-     "end": 10.82,
-     "aligned": true
-    },
-    {
-     "text": "galaxies",
-     "start": 10.82,
-     "end": 11.18,
-     "aligned": true
-    },
-    {
-     "text": "ki",
-     "start": 11.18,
-     "end": 11.46,
-     "aligned": true
-    },
-    {
-     "text": "tasveerein",
-     "start": 11.46,
-     "end": 11.94,
-     "aligned": true
-    },
-    {
-     "text": "mumkin",
-     "start": 11.94,
-     "end": 12.2,
-     "aligned": true
-    },
-    {
-     "text": "hui.",
-     "start": 12.2,
-     "end": 12.46,
-     "aligned": true
-    }
-   ],
-   "matched": 36,
-   "total": 36,
-   "language": "hi",
-   "confidence": 1.0,
-   "asr": [
-    "Alag",
-    "instruments",
-    "alag",
-    "tarah",
-    "ki",
-    "roshni",
-    "record",
-    "karte",
-    "hain.",
-    "Hubble",
-    "near",
-    "-infrared",
-    "yaani",
-    "aankhon",
-    "se",
-    "na",
-    "dikhne",
-    "wali",
-    "infrared",
-    "roshni",
-    "ke",
-    "saath",
-    "visible",
-    "light",
-    "bhi",
-    "observe",
-    "karta",
-    "hai.",
-    "Isi",
-    "se",
-    "door",
-    "ki",
-    "galaxies",
-    "ki",
-    "Ṭasveerein",
-    "mumkin",
-    "hui."
-   ]
-  },
-  {
-   "id": 10,
-   "dur": 11.03,
-   "words": [
-    {
-     "text": "Launch",
-     "start": 0.0,
-     "end": 0.06,
-     "aligned": false
-    },
-    {
-     "text": "ke",
-     "start": 0.052,
-     "end": 0.112,
-     "aligned": false
-    },
-    {
-     "text": "baad",
-     "start": 0.077,
-     "end": 0.137,
-     "aligned": false
-    },
-    {
-     "text": "pata",
-     "start": 0.116,
-     "end": 0.176,
-     "aligned": false
-    },
-    {
-     "text": "chala",
-     "start": 0.155,
-     "end": 0.215,
-     "aligned": false
-    },
-    {
-     "text": "ki",
-     "start": 0.155,
      "end": 0.36,
      "aligned": true
     },
     {
-     "text": "primary",
+     "text": "telescope",
      "start": 0.36,
-     "end": 1.86,
+     "end": 1.04,
      "aligned": true
     },
     {
-     "text": "mirror",
-     "start": 1.86,
-     "end": 2.08,
+     "text": "ke",
+     "start": 1.04,
+     "end": 1.3,
      "aligned": true
     },
     {
-     "text": "mein",
-     "start": 2.08,
-     "end": 2.22,
+     "text": "andar",
+     "start": 1.3,
+     "end": 1.7,
      "aligned": true
     },
     {
-     "text": "ek",
-     "start": 2.22,
-     "end": 2.4,
-     "aligned": true
-    },
-    {
-     "text": "optical",
-     "start": 2.4,
-     "end": 2.76,
-     "aligned": true
-    },
-    {
-     "text": "flaw",
-     "start": 2.76,
-     "end": 3.06,
-     "aligned": true
-    },
-    {
-     "text": "tha.",
-     "start": 3.06,
-     "end": 3.3,
-     "aligned": true
-    },
-    {
-     "text": "Roshni",
-     "start": 3.68,
-     "end": 4.08,
-     "aligned": true
-    },
-    {
-     "text": "sahi",
-     "start": 4.08,
-     "end": 4.38,
-     "aligned": true
-    },
-    {
-     "text": "jagah",
-     "start": 4.38,
-     "end": 4.62,
-     "aligned": true
-    },
-    {
-     "text": "focus",
-     "start": 4.62,
-     "end": 4.86,
-     "aligned": true
-    },
-    {
-     "text": "nahi",
-     "start": 4.86,
-     "end": 5.22,
-     "aligned": true
-    },
-    {
-     "text": "ho",
-     "start": 5.22,
-     "end": 5.3,
-     "aligned": true
-    },
-    {
-     "text": "rahi",
-     "start": 5.3,
-     "end": 5.46,
-     "aligned": true
-    },
-    {
-     "text": "thi,",
-     "start": 5.46,
-     "end": 5.64,
-     "aligned": true
-    },
-    {
-     "text": "isliye",
-     "start": 6.0,
-     "end": 6.4,
+     "text": "dekho.",
+     "start": 1.7,
+     "end": 2.1,
      "aligned": true
     },
     {
      "text": "Hubble",
-     "start": 6.4,
-     "end": 6.64,
+     "start": 2.52,
+     "end": 2.8,
      "aligned": true
     },
     {
-     "text": "ki",
-     "start": 6.64,
+     "text": "ka",
+     "start": 2.8,
+     "end": 3.06,
+     "aligned": true
+    },
+    {
+     "text": "2.4",
+     "start": 3.06,
+     "end": 4.22,
+     "aligned": true
+    },
+    {
+     "text": "meter",
+     "start": 4.22,
+     "end": 4.7,
+     "aligned": true
+    },
+    {
+     "text": "ka",
+     "start": 4.7,
+     "end": 4.96,
+     "aligned": true
+    },
+    {
+     "text": "primary",
+     "start": 4.96,
+     "end": 5.36,
+     "aligned": true
+    },
+    {
+     "text": "mirror,",
+     "start": 5.36,
+     "end": 5.72,
+     "aligned": true
+    },
+    {
+     "text": "yaani",
+     "start": 6.12,
+     "end": 6.46,
+     "aligned": true
+    },
+    {
+     "text": "bada",
+     "start": 6.46,
      "end": 6.84,
      "aligned": true
     },
     {
-     "text": "shuruati",
+     "text": "aaina,",
      "start": 6.84,
-     "end": 7.3,
+     "end": 7.36,
      "aligned": true
     },
     {
-     "text": "images",
-     "start": 7.3,
-     "end": 7.6,
+     "text": "aane",
+     "start": 7.36,
+     "end": 7.88,
      "aligned": true
     },
     {
-     "text": "dhundhli",
-     "start": 7.6,
-     "end": 8.1,
+     "text": "wali",
+     "start": 7.88,
+     "end": 8.26,
      "aligned": true
     },
     {
-     "text": "aayi.",
-     "start": 8.1,
+     "text": "roshni",
+     "start": 8.26,
      "end": 8.8,
      "aligned": true
     },
     {
-     "text": "Ye",
+     "text": "jama",
      "start": 8.8,
      "end": 9.06,
      "aligned": true
     },
     {
-     "text": "ek",
+     "text": "karta",
      "start": 9.06,
-     "end": 9.28,
+     "end": 9.42,
      "aligned": true
     },
     {
-     "text": "serious",
-     "start": 9.28,
-     "end": 9.78,
+     "text": "hai.",
+     "start": 9.42,
+     "end": 9.6,
      "aligned": true
     },
     {
-     "text": "engineering",
-     "start": 9.78,
-     "end": 10.3,
-     "aligned": true
-    },
-    {
-     "text": "failure",
-     "start": 10.3,
-     "end": 10.62,
-     "aligned": true
-    },
-    {
-     "text": "tha.",
-     "start": 10.62,
-     "end": 10.92,
-     "aligned": true
-    }
-   ],
-   "matched": 29,
-   "total": 34,
-   "language": "hi",
-   "confidence": 1.0,
-   "asr": [
-    "ॐak",
-    "ौprymeree",
-    "mere",
-    "mein",
-    "ek",
-    "optical",
-    "flaw",
-    "tha.",
-    "Roshni",
-    "sahi",
-    "jagah",
-    "focus",
-    "nahi",
-    "ho",
-    "rahi",
-    "thi.",
-    "Isliye",
-    "Hubble",
-    "ki",
-    "shuruati",
-    "images",
-    "dhundhli",
-    "aayi.",
-    "Ye",
-    "ek",
-    "serious",
-    "engineering",
-    "failure",
-    "tha."
-   ]
-  },
-  {
-   "id": 11,
-   "dur": 11.32,
-   "words": [
-    {
-     "text": "NASA",
-     "start": 0.0,
-     "end": 0.34,
-     "aligned": true
-    },
-    {
-     "text": "ke",
-     "start": 0.34,
-     "end": 0.56,
-     "aligned": true
-    },
-    {
-     "text": "engineers",
-     "start": 0.56,
-     "end": 1.04,
-     "aligned": true
-    },
-    {
-     "text": "ne",
-     "start": 1.04,
-     "end": 1.34,
-     "aligned": true
-    },
-    {
-     "text": "camera",
-     "start": 1.34,
-     "end": 1.68,
-     "aligned": true
-    },
-    {
-     "text": "mein",
-     "start": 1.68,
-     "end": 1.96,
-     "aligned": true
-    },
-    {
-     "text": "corrective",
-     "start": 1.96,
-     "end": 2.52,
-     "aligned": true
-    },
-    {
-     "text": "optics",
-     "start": 2.52,
-     "end": 2.82,
-     "aligned": true
-    },
-    {
-     "text": "jode,",
-     "start": 2.82,
-     "end": 3.08,
-     "aligned": true
-    },
-    {
-     "text": "yaani",
-     "start": 3.36,
-     "end": 3.7,
-     "aligned": true
-    },
-    {
-     "text": "extra",
-     "start": 3.7,
-     "end": 4.04,
-     "aligned": true
-    },
-    {
-     "text": "aaine",
-     "start": 4.04,
-     "end": 4.5,
-     "aligned": true
-    },
-    {
-     "text": "jo",
-     "start": 4.5,
-     "end": 4.74,
-     "aligned": true
-    },
-    {
-     "text": "mirror",
-     "start": 4.74,
-     "end": 5.04,
-     "aligned": true
-    },
-    {
-     "text": "ki",
-     "start": 5.04,
-     "end": 5.28,
-     "aligned": true
-    },
-    {
-     "text": "galti",
-     "start": 5.28,
-     "end": 5.66,
-     "aligned": true
-    },
-    {
-     "text": "ke",
-     "start": 5.66,
-     "end": 5.74,
-     "aligned": true
-    },
-    {
-     "text": "bawajood",
-     "start": 5.74,
-     "end": 6.26,
+     "text": "Phir",
+     "start": 10.02,
+     "end": 10.22,
      "aligned": true
     },
     {
      "text": "roshni",
-     "start": 6.26,
-     "end": 6.72,
+     "start": 10.22,
+     "end": 10.74,
      "aligned": true
     },
     {
-     "text": "ko",
-     "start": 6.72,
-     "end": 6.84,
+     "text": "chhote",
+     "start": 10.74,
+     "end": 11.18,
      "aligned": true
     },
     {
-     "text": "focus",
-     "start": 6.84,
-     "end": 7.14,
+     "text": "secondary",
+     "start": 11.18,
+     "end": 11.76,
      "aligned": true
     },
     {
-     "text": "kar",
-     "start": 7.14,
-     "end": 7.38,
+     "text": "mirror,",
+     "start": 11.76,
+     "end": 12.12,
      "aligned": true
     },
     {
-     "text": "sakein.",
-     "start": 7.38,
-     "end": 7.76,
+     "text": "yaani",
+     "start": 12.46,
+     "end": 12.86,
      "aligned": true
     },
     {
-     "text": "Naya",
-     "start": 8.04,
-     "end": 8.42,
+     "text": "doosre",
+     "start": 12.86,
+     "end": 13.32,
      "aligned": true
     },
     {
-     "text": "camera",
-     "start": 8.42,
-     "end": 8.78,
+     "text": "aaine,",
+     "start": 13.32,
+     "end": 13.8,
      "aligned": true
     },
     {
-     "text": "Wide",
-     "start": 8.78,
-     "end": 9.24,
+     "text": "se",
+     "start": 13.8,
+     "end": 14.08,
      "aligned": true
     },
     {
-     "text": "Field",
-     "start": 9.24,
-     "end": 9.68,
+     "text": "takrati",
+     "start": 14.08,
+     "end": 14.56,
      "aligned": true
     },
     {
-     "text": "and",
-     "start": 9.68,
-     "end": 10.0,
-     "aligned": true
-    },
-    {
-     "text": "Planetary",
-     "start": 10.0,
-     "end": 10.56,
-     "aligned": true
-    },
-    {
-     "text": "Camera",
-     "start": 10.56,
-     "end": 10.82,
-     "aligned": true
-    },
-    {
-     "text": "Two",
-     "start": 10.82,
-     "end": 11.08,
-     "aligned": true
-    },
-    {
-     "text": "tha.",
-     "start": 11.08,
-     "end": 11.24,
+     "text": "hai.",
+     "start": 14.56,
+     "end": 14.7,
      "aligned": true
     }
    ],
    "matched": 32,
    "total": 32,
-   "language": "en",
+   "dev_matched": 34,
+   "dev_total": 34,
+   "language": "hi",
    "confidence": 1.0,
    "asr": [
-    "NASA",
-    "ke",
-    "engineers",
-    "ne",
-    "camera",
-    "mein",
-    "corrective",
-    "optics",
-    "jode,",
-    "yaani",
-    "extra",
-    "aaine",
-    "jo",
-    "mirror",
-    "ki",
-    "galti",
-    "ke",
-    "bawajood",
-    "roshni",
-    "ko",
-    "focus",
-    "kar",
-    "sakein.",
-    "Naya",
-    "camera",
-    "Wide",
-    "Field",
-    "and",
-    "Planetary",
-    "Camera",
-    "Two",
-    "tha."
+    "अब",
+    "टेलीस्कोप",
+    "के",
+    "अंदर",
+    "देखो,",
+    "हबल",
+    "का",
+    "दो",
+    "दशमलव",
+    "चार",
+    "मीटर",
+    "का",
+    "प्राइमरी",
+    "मिरर,",
+    "यानी",
+    "बड़ा",
+    "आइना",
+    "आने",
+    "वाली",
+    "रोशनी",
+    "जमा",
+    "करता",
+    "है.",
+    "फिर",
+    "रोशनी",
+    "चोटे",
+    "सेकेंडरी",
+    "मिरर,",
+    "यानी",
+    "दूसरे",
+    "आइने",
+    "से",
+    "टकराती",
+    "है."
    ]
   },
   {
-   "id": 12,
-   "dur": 14.48,
+   "id": 8,
+   "dur": 15.29,
    "words": [
     {
-     "text": "December",
+     "text": "Is",
      "start": 0.0,
-     "end": 0.613,
-     "aligned": false
-    },
-    {
-     "text": "1993",
-     "start": 0.613,
-     "end": 0.981,
-     "aligned": false
-    },
-    {
-     "text": "mein",
-     "start": 0.981,
-     "end": 1.348,
-     "aligned": false
-    },
-    {
-     "text": "pehli",
-     "start": 1.348,
-     "end": 1.777,
-     "aligned": false
-    },
-    {
-     "text": "servicing",
-     "start": 1.777,
-     "end": 2.451,
-     "aligned": false
-    },
-    {
-     "text": "mission,",
-     "start": 2.451,
-     "end": 3.064,
-     "aligned": false
-    },
-    {
-     "text": "yaani",
-     "start": 3.064,
-     "end": 3.493,
-     "aligned": false
-    },
-    {
-     "text": "astronauts",
-     "start": 3.493,
-     "end": 4.229,
-     "aligned": false
-    },
-    {
-     "text": "ka",
-     "start": 4.229,
-     "end": 4.474,
-     "aligned": false
-    },
-    {
-     "text": "orbit",
-     "start": 4.474,
-     "end": 4.903,
-     "aligned": false
-    },
-    {
-     "text": "mein",
-     "start": 4.903,
-     "end": 5.27,
-     "aligned": false
-    },
-    {
-     "text": "jaakar",
-     "start": 5.27,
-     "end": 5.761,
-     "aligned": false
-    },
-    {
-     "text": "repair,",
-     "start": 5.761,
-     "end": 6.312,
-     "aligned": false
-    },
-    {
-     "text": "hui.",
-     "start": 6.312,
-     "end": 6.68,
-     "aligned": false
-    },
-    {
-     "text": "Astronauts",
-     "start": 6.68,
-     "end": 7.38,
+     "end": 0.3,
      "aligned": true
     },
     {
-     "text": "ne",
-     "start": 7.38,
+     "text": "3D",
+     "start": 0.3,
+     "end": 0.56,
+     "aligned": true
+    },
+    {
+     "text": "diagram",
+     "start": 0.72,
+     "end": 1.4,
+     "aligned": true
+    },
+    {
+     "text": "mein",
+     "start": 1.4,
+     "end": 1.96,
+     "aligned": true
+    },
+    {
+     "text": "roshni",
+     "start": 1.96,
+     "end": 2.38,
+     "aligned": true
+    },
+    {
+     "text": "ka",
+     "start": 2.38,
+     "end": 2.56,
+     "aligned": true
+    },
+    {
+     "text": "raasta",
+     "start": 2.56,
+     "end": 3.0,
+     "aligned": true
+    },
+    {
+     "text": "dekho:",
+     "start": 3.0,
+     "end": 3.36,
+     "aligned": true
+    },
+    {
+     "text": "primary",
+     "start": 3.74,
+     "end": 4.22,
+     "aligned": true
+    },
+    {
+     "text": "mirror",
+     "start": 4.22,
+     "end": 4.56,
+     "aligned": true
+    },
+    {
+     "text": "se",
+     "start": 4.56,
+     "end": 4.78,
+     "aligned": true
+    },
+    {
+     "text": "secondary",
+     "start": 4.78,
+     "end": 5.36,
+     "aligned": true
+    },
+    {
+     "text": "mirror,",
+     "start": 5.36,
+     "end": 5.72,
+     "aligned": true
+    },
+    {
+     "text": "phir",
+     "start": 6.04,
+     "end": 6.26,
+     "aligned": true
+    },
+    {
+     "text": "science",
+     "start": 6.26,
+     "end": 6.78,
+     "aligned": true
+    },
+    {
+     "text": "instruments",
+     "start": 6.78,
+     "end": 7.64,
+     "aligned": true
+    },
+    {
+     "text": "tak.",
+     "start": 7.64,
+     "end": 7.9,
+     "aligned": true
+    },
+    {
+     "text": "Camera",
+     "start": 8.28,
+     "end": 8.64,
+     "aligned": true
+    },
+    {
+     "text": "roshni",
+     "start": 8.64,
+     "end": 9.16,
+     "aligned": true
+    },
+    {
+     "text": "ko",
+     "start": 9.16,
+     "end": 9.48,
+     "aligned": true
+    },
+    {
+     "text": "digital",
+     "start": 9.48,
+     "end": 10.14,
+     "aligned": true
+    },
+    {
+     "text": "data",
+     "start": 10.14,
+     "end": 10.5,
+     "aligned": true
+    },
+    {
+     "text": "mein",
+     "start": 10.5,
+     "end": 10.72,
+     "aligned": true
+    },
+    {
+     "text": "badalta",
+     "start": 10.72,
+     "end": 11.18,
+     "aligned": true
+    },
+    {
+     "text": "hai,",
+     "start": 11.18,
+     "end": 11.36,
+     "aligned": true
+    },
+    {
+     "text": "jise",
+     "start": 11.78,
+     "end": 12.04,
+     "aligned": true
+    },
+    {
+     "text": "computer",
+     "start": 12.04,
+     "end": 12.72,
+     "aligned": true
+    },
+    {
+     "text": "Earth",
+     "start": 12.72,
+     "end": 13.1,
+     "aligned": true
+    },
+    {
+     "text": "par",
+     "start": 13.1,
+     "end": 13.34,
+     "aligned": true
+    },
+    {
+     "text": "bhejne",
+     "start": 13.34,
+     "end": 13.84,
+     "aligned": true
+    },
+    {
+     "text": "ke",
+     "start": 13.84,
+     "end": 13.98,
+     "aligned": true
+    },
+    {
+     "text": "liye",
+     "start": 13.98,
+     "end": 14.2,
+     "aligned": true
+    },
+    {
+     "text": "taiyaar",
+     "start": 14.2,
+     "end": 14.64,
+     "aligned": true
+    },
+    {
+     "text": "karta",
+     "start": 14.64,
+     "end": 15.0,
+     "aligned": true
+    },
+    {
+     "text": "hai.",
+     "start": 15.0,
+     "end": 15.16,
+     "aligned": true
+    }
+   ],
+   "matched": 35,
+   "total": 35,
+   "dev_matched": 35,
+   "dev_total": 35,
+   "language": "hi",
+   "confidence": 1.0,
+   "asr": [
+    "इस",
+    "त्री",
+    "-टी",
+    "डायग्राम",
+    "में",
+    "रोशनी",
+    "का",
+    "रास्ता",
+    "देखो,",
+    "प्राइमरी",
+    "मिरर",
+    "से",
+    "सेकेंडरी",
+    "मिरर,",
+    "फिर",
+    "साइंस",
+    "इंस्ट्रूमेंट्स",
+    "तक,",
+    "कैमरा",
+    "रोशनी",
+    "को",
+    "दिजिटल",
+    "डेटा",
+    "में",
+    "बदलता",
+    "है,",
+    "जिसे",
+    "कंप्यूटर",
+    "अर्थ",
+    "पर",
+    "भेजने",
+    "के",
+    "लिए",
+    "तैयार",
+    "करता",
+    "है."
+   ]
+  },
+  {
+   "id": 9,
+   "dur": 16.119,
+   "words": [
+    {
+     "text": "Alag",
+     "start": 0.0,
+     "end": 0.48,
+     "aligned": true
+    },
+    {
+     "text": "instruments",
+     "start": 0.48,
+     "end": 1.3,
+     "aligned": true
+    },
+    {
+     "text": "alag",
+     "start": 1.3,
+     "end": 1.62,
+     "aligned": true
+    },
+    {
+     "text": "tarah",
+     "start": 1.62,
+     "end": 1.9,
+     "aligned": true
+    },
+    {
+     "text": "ki",
+     "start": 1.9,
+     "end": 2.38,
+     "aligned": true
+    },
+    {
+     "text": "roshni",
+     "start": 2.38,
+     "end": 2.92,
+     "aligned": true
+    },
+    {
+     "text": "record",
+     "start": 2.92,
+     "end": 3.34,
+     "aligned": true
+    },
+    {
+     "text": "karte",
+     "start": 3.34,
+     "end": 3.72,
+     "aligned": true
+    },
+    {
+     "text": "hain.",
+     "start": 3.72,
+     "end": 4.28,
+     "aligned": true
+    },
+    {
+     "text": "Hubble",
+     "start": 4.3,
+     "end": 4.6,
+     "aligned": true
+    },
+    {
+     "text": "near-infrared",
+     "start": 4.9,
+     "end": 5.44,
+     "aligned": true
+    },
+    {
+     "text": "yaani",
+     "start": 5.44,
+     "end": 5.94,
+     "aligned": true
+    },
+    {
+     "text": "aankhon",
+     "start": 5.94,
+     "end": 6.56,
+     "aligned": true
+    },
+    {
+     "text": "se",
+     "start": 6.56,
+     "end": 6.9,
+     "aligned": true
+    },
+    {
+     "text": "na",
+     "start": 6.9,
+     "end": 7.06,
+     "aligned": true
+    },
+    {
+     "text": "dikhne",
+     "start": 7.06,
      "end": 7.5,
      "aligned": true
     },
     {
-     "text": "paanch",
+     "text": "wali",
      "start": 7.5,
-     "end": 7.96,
+     "end": 7.94,
      "aligned": true
     },
     {
-     "text": "spacewalks,",
-     "start": 7.96,
-     "end": 8.8,
+     "text": "infrared",
+     "start": 8.22,
+     "end": 8.98,
      "aligned": true
     },
     {
-     "text": "yaani",
-     "start": 8.82,
-     "end": 9.04,
-     "aligned": true
-    },
-    {
-     "text": "spacecraft",
-     "start": 9.04,
+     "text": "roshni",
+     "start": 8.98,
      "end": 9.58,
      "aligned": true
     },
     {
      "text": "ke",
      "start": 9.58,
-     "end": 9.84,
+     "end": 9.78,
      "aligned": true
     },
     {
-     "text": "bahar",
-     "start": 9.84,
-     "end": 10.14,
+     "text": "saath",
+     "start": 9.78,
+     "end": 10.08,
      "aligned": true
     },
     {
-     "text": "kiye",
-     "start": 10.14,
-     "end": 10.38,
+     "text": "visible",
+     "start": 10.08,
+     "end": 10.58,
      "aligned": true
     },
     {
-     "text": "gaye",
-     "start": 10.38,
-     "end": 10.56,
+     "text": "light",
+     "start": 10.58,
+     "end": 11.06,
      "aligned": true
     },
     {
-     "text": "kaam,",
-     "start": 10.56,
-     "end": 11.02,
+     "text": "bhi",
+     "start": 11.06,
+     "end": 11.32,
      "aligned": true
     },
     {
-     "text": "ke",
-     "start": 11.08,
-     "end": 11.3,
+     "text": "observe",
+     "start": 11.32,
+     "end": 11.92,
      "aligned": true
     },
     {
-     "text": "dauran",
-     "start": 11.3,
-     "end": 11.74,
+     "text": "karta",
+     "start": 11.92,
+     "end": 12.28,
      "aligned": true
     },
     {
-     "text": "naya",
-     "start": 11.74,
-     "end": 12.04,
-     "aligned": true
-    },
-    {
-     "text": "camera",
-     "start": 12.04,
+     "text": "hai.",
+     "start": 12.28,
      "end": 12.46,
      "aligned": true
     },
     {
-     "text": "aur",
+     "text": "Isi",
      "start": 12.46,
-     "end": 12.84,
-     "aligned": true
-    },
-    {
-     "text": "corrective",
-     "start": 12.84,
-     "end": 13.32,
-     "aligned": true
-    },
-    {
-     "text": "system",
-     "start": 13.32,
-     "end": 13.66,
-     "aligned": true
-    },
-    {
-     "text": "install",
-     "start": 13.66,
-     "end": 14.1,
-     "aligned": true
-    },
-    {
-     "text": "kiya.",
-     "start": 14.1,
-     "end": 14.46,
-     "aligned": true
-    }
-   ],
-   "matched": 20,
-   "total": 34,
-   "language": "hi",
-   "confidence": 0.95,
-   "asr": [
-    "ASTONAUTS",
-    "NE",
-    "PAAN",
-    "SPACEWALKS,",
-    "yaani",
-    "spacecraft",
-    "ke",
-    "bahar",
-    "kiye",
-    "gaye",
-    "kaam,",
-    "ke",
-    "dauran",
-    "naya",
-    "camera",
-    "aur",
-    "corrective",
-    "system",
-    "install",
-    "kiya."
-   ]
-  },
-  {
-   "id": 13,
-   "dur": 12.03,
-   "words": [
-    {
-     "text": "Baad",
-     "start": 0.0,
-     "end": 0.38,
-     "aligned": true
-    },
-    {
-     "text": "ke",
-     "start": 0.38,
-     "end": 0.5,
-     "aligned": true
-    },
-    {
-     "text": "chaar",
-     "start": 0.5,
-     "end": 0.86,
-     "aligned": true
-    },
-    {
-     "text": "servicing",
-     "start": 0.86,
-     "end": 1.26,
-     "aligned": true
-    },
-    {
-     "text": "missions",
-     "start": 1.26,
-     "end": 1.52,
-     "aligned": true
-    },
-    {
-     "text": "mein",
-     "start": 1.52,
-     "end": 1.8,
-     "aligned": true
-    },
-    {
-     "text": "instruments",
-     "start": 1.8,
-     "end": 2.24,
-     "aligned": true
-    },
-    {
-     "text": "aur",
-     "start": 2.24,
-     "end": 2.62,
-     "aligned": true
-    },
-    {
-     "text": "purze",
-     "start": 2.62,
-     "end": 2.98,
-     "aligned": true
-    },
-    {
-     "text": "upgrade",
-     "start": 2.98,
-     "end": 3.34,
-     "aligned": true
-    },
-    {
-     "text": "hue.",
-     "start": 3.34,
-     "end": 3.54,
-     "aligned": true
-    },
-    {
-     "text": "Ab",
-     "start": 4.18,
-     "end": 4.28,
-     "aligned": true
-    },
-    {
-     "text": "tak",
-     "start": 4.28,
-     "end": 4.42,
-     "aligned": true
-    },
-    {
-     "text": "jaankari",
-     "start": 4.42,
-     "end": 4.92,
-     "aligned": true
-    },
-    {
-     "text": "ke",
-     "start": 4.92,
-     "end": 5.06,
-     "aligned": true
-    },
-    {
-     "text": "mutabik,",
-     "start": 5.06,
-     "end": 5.5,
-     "aligned": true
-    },
-    {
-     "text": "Hubble",
-     "start": 5.58,
-     "end": 5.84,
-     "aligned": true
-    },
-    {
-     "text": "ne",
-     "start": 5.84,
-     "end": 6.08,
-     "aligned": true
-    },
-    {
-     "text": "1.7",
-     "start": 6.48,
-     "end": 7.1,
-     "aligned": true
-    },
-    {
-     "text": "million",
-     "start": 7.1,
-     "end": 7.48,
+     "end": 13.1,
      "aligned": true
     },
     {
      "text": "se",
-     "start": 7.48,
-     "end": 7.68,
+     "start": 13.1,
+     "end": 13.34,
      "aligned": true
     },
     {
-     "text": "zyada",
-     "start": 7.68,
-     "end": 7.94,
+     "text": "door",
+     "start": 13.34,
+     "end": 13.6,
      "aligned": true
     },
     {
-     "text": "observations",
-     "start": 7.94,
-     "end": 8.34,
+     "text": "ki",
+     "start": 13.6,
+     "end": 13.88,
      "aligned": true
     },
     {
-     "text": "kiye",
-     "start": 8.34,
-     "end": 8.8,
+     "text": "galaxies",
+     "start": 13.88,
+     "end": 14.54,
      "aligned": true
     },
     {
-     "text": "hain.",
-     "start": 8.8,
-     "end": 9.42,
+     "text": "ki",
+     "start": 14.54,
+     "end": 14.72,
      "aligned": true
     },
     {
-     "text": "Inse",
-     "start": 9.42,
-     "end": 9.74,
+     "text": "tasveerein",
+     "start": 14.72,
+     "end": 15.26,
      "aligned": true
     },
     {
-     "text": "scientists",
-     "start": 9.74,
-     "end": 10.12,
+     "text": "mumkin",
+     "start": 15.26,
+     "end": 15.72,
      "aligned": true
     },
     {
-     "text": "ko",
-     "start": 10.12,
-     "end": 10.4,
+     "text": "hui.",
+     "start": 15.72,
+     "end": 16.0,
+     "aligned": true
+    }
+   ],
+   "matched": 36,
+   "total": 36,
+   "dev_matched": 36,
+   "dev_total": 36,
+   "language": "hi",
+   "confidence": 0.99,
+   "asr": [
+    "अलग",
+    "इन्स्ट्रूमेंट्स",
+    "अलग",
+    "तरह",
+    "की",
+    "रोशनी",
+    "रिकौर",
+    "करते",
+    "हैं.",
+    "हबल",
+    "नियर",
+    "-इन्फ्रारेड",
+    "यानी",
+    "आँँखों",
+    "से",
+    "न",
+    "दिखने",
+    "वाली,",
+    "इन्फ्रारेड",
+    "रोशनी",
+    "के",
+    "साथ",
+    "विज़िबल",
+    "लाइट",
+    "भी",
+    "अबज़र्व",
+    "करता",
+    "है.",
+    "इसी",
+    "से",
+    "दूर",
+    "की",
+    "गेलेक्स्यों",
+    "की",
+    "तस्वीरे",
+    "मुमकिन",
+    "हुएई."
+   ]
+  },
+  {
+   "id": 10,
+   "dur": 13.721,
+   "words": [
+    {
+     "text": "Launch",
+     "start": 0.0,
+     "end": 0.46,
      "aligned": true
     },
     {
-     "text": "universe",
-     "start": 10.4,
-     "end": 10.74,
+     "text": "ke",
+     "start": 0.46,
+     "end": 0.64,
      "aligned": true
     },
     {
-     "text": "ko",
-     "start": 10.74,
-     "end": 10.96,
+     "text": "baad",
+     "start": 0.64,
+     "end": 0.9,
      "aligned": true
     },
     {
-     "text": "samajhne",
-     "start": 10.96,
-     "end": 11.36,
+     "text": "pata",
+     "start": 0.9,
+     "end": 1.26,
+     "aligned": true
+    },
+    {
+     "text": "chala",
+     "start": 1.26,
+     "end": 1.56,
+     "aligned": true
+    },
+    {
+     "text": "ki",
+     "start": 1.56,
+     "end": 1.86,
+     "aligned": true
+    },
+    {
+     "text": "primary",
+     "start": 1.86,
+     "end": 2.3,
+     "aligned": true
+    },
+    {
+     "text": "mirror",
+     "start": 2.3,
+     "end": 2.54,
      "aligned": true
     },
     {
      "text": "mein",
-     "start": 11.36,
-     "end": 11.48,
+     "start": 2.54,
+     "end": 3.1,
      "aligned": true
     },
     {
-     "text": "madad",
-     "start": 11.48,
-     "end": 11.76,
+     "text": "ek",
+     "start": 3.1,
+     "end": 3.36,
      "aligned": true
     },
     {
-     "text": "mili.",
-     "start": 11.76,
-     "end": 12.0,
+     "text": "optical",
+     "start": 3.36,
+     "end": 3.84,
+     "aligned": true
+    },
+    {
+     "text": "flaw",
+     "start": 3.84,
+     "end": 4.1,
+     "aligned": true
+    },
+    {
+     "text": "tha.",
+     "start": 4.1,
+     "end": 4.34,
+     "aligned": true
+    },
+    {
+     "text": "Roshni",
+     "start": 4.84,
+     "end": 5.24,
+     "aligned": true
+    },
+    {
+     "text": "sahi",
+     "start": 5.24,
+     "end": 5.54,
+     "aligned": true
+    },
+    {
+     "text": "jagah",
+     "start": 5.54,
+     "end": 5.9,
+     "aligned": true
+    },
+    {
+     "text": "focus",
+     "start": 5.9,
+     "end": 6.58,
+     "aligned": true
+    },
+    {
+     "text": "nahi",
+     "start": 6.58,
+     "end": 6.9,
+     "aligned": true
+    },
+    {
+     "text": "ho",
+     "start": 6.9,
+     "end": 7.0,
+     "aligned": true
+    },
+    {
+     "text": "rahi",
+     "start": 7.0,
+     "end": 7.24,
+     "aligned": true
+    },
+    {
+     "text": "thi,",
+     "start": 7.24,
+     "end": 7.44,
+     "aligned": true
+    },
+    {
+     "text": "isliye",
+     "start": 7.82,
+     "end": 8.22,
+     "aligned": true
+    },
+    {
+     "text": "Hubble",
+     "start": 8.22,
+     "end": 8.5,
+     "aligned": true
+    },
+    {
+     "text": "ki",
+     "start": 8.5,
+     "end": 8.7,
+     "aligned": true
+    },
+    {
+     "text": "shuruati",
+     "start": 8.7,
+     "end": 9.3,
+     "aligned": true
+    },
+    {
+     "text": "images",
+     "start": 9.3,
+     "end": 10.0,
+     "aligned": true
+    },
+    {
+     "text": "dhundhli",
+     "start": 10.0,
+     "end": 10.56,
+     "aligned": true
+    },
+    {
+     "text": "aayi.",
+     "start": 10.56,
+     "end": 10.92,
+     "aligned": true
+    },
+    {
+     "text": "Ye",
+     "start": 11.28,
+     "end": 11.44,
+     "aligned": true
+    },
+    {
+     "text": "ek",
+     "start": 11.44,
+     "end": 11.66,
+     "aligned": true
+    },
+    {
+     "text": "serious",
+     "start": 11.66,
+     "end": 12.22,
+     "aligned": true
+    },
+    {
+     "text": "engineering",
+     "start": 12.22,
+     "end": 12.96,
+     "aligned": true
+    },
+    {
+     "text": "failure",
+     "start": 12.96,
+     "end": 13.4,
+     "aligned": true
+    },
+    {
+     "text": "tha.",
+     "start": 13.4,
+     "end": 13.56,
      "aligned": true
     }
    ],
    "matched": 34,
    "total": 34,
-   "language": "en",
+   "dev_matched": 34,
+   "dev_total": 34,
+   "language": "hi",
    "confidence": 1.0,
    "asr": [
-    "Baad",
-    "ke",
-    "chaar",
-    "servicing",
-    "missions",
-    "mein",
-    "instruments",
-    "aur",
-    "purze",
-    "upgrade",
-    "hue.",
-    "Ab",
-    "tak",
-    "jaankari",
-    "ke",
-    "mutabik,",
-    "Hubble",
-    "ne",
-    "1",
-    ".7",
-    "million",
-    "se",
-    "zyada",
-    "observations",
-    "kiye",
-    "hain.",
-    "Inse",
-    "scientists",
-    "ko",
-    "universe",
-    "ko",
-    "samajne",
-    "mein",
-    "madad",
-    "mili."
+    "लॉन्च",
+    "के",
+    "बाद",
+    "पता",
+    "चला",
+    "कि",
+    "प्राइमरी",
+    "मिरर",
+    "में",
+    "एक",
+    "अप्टिकल",
+    "फ़्लॉ",
+    "था.",
+    "रोशनी",
+    "सही",
+    "जगह",
+    "फ़ोकस",
+    "नहीं",
+    "हो",
+    "रही",
+    "थी.",
+    "इसलिए",
+    "हबल",
+    "की",
+    "शुर्वाती",
+    "इमेजेज़",
+    "धुँँधली",
+    "आईं.",
+    "ये",
+    "एक",
+    "सीरियस",
+    "इंजीनिरिंग",
+    "फ़ेल्योर",
+    "था."
    ]
   },
   {
-   "id": 14,
-   "dur": 10.96,
+   "id": 11,
+   "dur": 14.146,
    "words": [
     {
-     "text": "Hubble",
+     "text": "NASA",
      "start": 0.0,
-     "end": 0.2,
+     "end": 0.6,
+     "aligned": true
+    },
+    {
+     "text": "ke",
+     "start": 0.6,
+     "end": 0.86,
+     "aligned": true
+    },
+    {
+     "text": "engineers",
+     "start": 0.86,
+     "end": 1.56,
      "aligned": true
     },
     {
      "text": "ne",
-     "start": 0.2,
-     "end": 0.44,
+     "start": 1.56,
+     "end": 1.76,
      "aligned": true
     },
     {
-     "text": "universe",
-     "start": 0.44,
-     "end": 0.78,
+     "text": "camera",
+     "start": 1.76,
+     "end": 2.18,
      "aligned": true
     },
     {
      "text": "mein",
-     "start": 0.78,
-     "end": 1.06,
+     "start": 2.18,
+     "end": 2.68,
      "aligned": true
     },
     {
-     "text": "bahut",
-     "start": 1.06,
-     "end": 1.54,
+     "text": "corrective",
+     "start": 2.68,
+     "end": 3.24,
      "aligned": true
     },
     {
-     "text": "door",
-     "start": 1.54,
-     "end": 1.78,
+     "text": "optics",
+     "start": 3.24,
+     "end": 3.84,
      "aligned": true
     },
     {
-     "text": "tak",
-     "start": 1.78,
-     "end": 2.0,
+     "text": "jode,",
+     "start": 3.84,
+     "end": 4.22,
      "aligned": true
     },
     {
-     "text": "dekha",
-     "start": 2.0,
-     "end": 2.3,
+     "text": "yaani",
+     "start": 4.62,
+     "end": 5.0,
      "aligned": true
     },
     {
-     "text": "hai.",
-     "start": 2.3,
-     "end": 2.42,
+     "text": "extra",
+     "start": 5.0,
+     "end": 5.66,
      "aligned": true
     },
     {
-     "text": "Kuch",
-     "start": 2.72,
-     "end": 2.98,
+     "text": "aaine",
+     "start": 5.66,
+     "end": 6.16,
      "aligned": true
     },
     {
-     "text": "galaxies",
-     "start": 2.98,
-     "end": 3.34,
+     "text": "jo",
+     "start": 6.16,
+     "end": 6.44,
+     "aligned": true
+    },
+    {
+     "text": "mirror",
+     "start": 6.44,
+     "end": 6.74,
      "aligned": true
     },
     {
      "text": "ki",
-     "start": 3.34,
-     "end": 3.62,
+     "start": 6.74,
+     "end": 6.92,
      "aligned": true
     },
     {
-     "text": "roshni",
-     "start": 3.62,
-     "end": 3.98,
-     "aligned": true
-    },
-    {
-     "text": "lagbhag",
-     "start": 3.98,
-     "end": 4.38,
-     "aligned": true
-    },
-    {
-     "text": "13",
-     "start": 4.38,
-     "end": 4.92,
-     "aligned": true
-    },
-    {
-     "text": "billion",
-     "start": 4.92,
-     "end": 5.36,
-     "aligned": true
-    },
-    {
-     "text": "saal",
-     "start": 5.36,
-     "end": 5.76,
-     "aligned": true
-    },
-    {
-     "text": "purani",
-     "start": 5.76,
-     "end": 6.08,
-     "aligned": true
-    },
-    {
-     "text": "hai.",
-     "start": 6.08,
-     "end": 6.22,
-     "aligned": true
-    },
-    {
-     "text": "Yaani",
-     "start": 6.6,
-     "end": 6.94,
-     "aligned": true
-    },
-    {
-     "text": "hum",
-     "start": 6.94,
-     "end": 7.1,
-     "aligned": true
-    },
-    {
-     "text": "unhe",
-     "start": 7.1,
+     "text": "galti",
+     "start": 6.92,
      "end": 7.34,
      "aligned": true
     },
     {
-     "text": "us",
+     "text": "ke",
      "start": 7.34,
-     "end": 7.6,
+     "end": 7.58,
      "aligned": true
     },
     {
-     "text": "daur",
-     "start": 7.6,
-     "end": 7.92,
+     "text": "bawajood",
+     "start": 7.58,
+     "end": 8.16,
      "aligned": true
     },
     {
-     "text": "mein",
-     "start": 7.92,
-     "end": 8.02,
+     "text": "roshni",
+     "start": 8.16,
+     "end": 8.96,
      "aligned": true
     },
     {
-     "text": "dekh",
-     "start": 8.02,
-     "end": 8.26,
+     "text": "ko",
+     "start": 8.96,
+     "end": 9.14,
      "aligned": true
     },
     {
-     "text": "rahe",
-     "start": 8.26,
-     "end": 8.46,
+     "text": "focus",
+     "start": 9.14,
+     "end": 9.6,
      "aligned": true
     },
     {
-     "text": "hain,",
-     "start": 8.46,
-     "end": 8.56,
+     "text": "kar",
+     "start": 9.6,
+     "end": 9.78,
      "aligned": true
     },
     {
-     "text": "jab",
-     "start": 8.62,
-     "end": 8.68,
+     "text": "sakein.",
+     "start": 9.78,
+     "end": 10.18,
      "aligned": true
     },
     {
-     "text": "universe",
-     "start": 8.68,
-     "end": 9.02,
+     "text": "Naya",
+     "start": 10.48,
+     "end": 10.76,
      "aligned": true
     },
     {
-     "text": "bilkul",
-     "start": 9.02,
-     "end": 9.48,
+     "text": "camera",
+     "start": 10.76,
+     "end": 11.3,
      "aligned": true
     },
     {
-     "text": "shuruaati",
-     "start": 9.48,
-     "end": 10.24,
+     "text": "Wide",
+     "start": 11.3,
+     "end": 11.8,
      "aligned": true
     },
     {
-     "text": "halat",
-     "start": 10.24,
-     "end": 10.58,
+     "text": "Field",
+     "start": 11.8,
+     "end": 12.3,
      "aligned": true
     },
     {
-     "text": "mein",
-     "start": 10.58,
-     "end": 10.68,
+     "text": "and",
+     "start": 12.3,
+     "end": 12.66,
+     "aligned": true
+    },
+    {
+     "text": "Planetary",
+     "start": 12.66,
+     "end": 13.2,
+     "aligned": true
+    },
+    {
+     "text": "Camera",
+     "start": 13.2,
+     "end": 13.6,
+     "aligned": true
+    },
+    {
+     "text": "Two",
+     "start": 13.6,
+     "end": 13.78,
      "aligned": true
     },
     {
      "text": "tha.",
-     "start": 10.68,
-     "end": 10.82,
+     "start": 13.78,
+     "end": 14.0,
      "aligned": true
     }
    ],
-   "matched": 35,
-   "total": 35,
+   "matched": 32,
+   "total": 32,
+   "dev_matched": 32,
+   "dev_total": 32,
    "language": "hi",
-   "confidence": 1.0,
+   "confidence": 0.99,
    "asr": [
-    "Hubble",
-    "ne",
-    "universe",
-    "mein",
-    "bahut",
-    "door",
-    "tak",
-    "dekha",
-    "hai.",
-    "Kuch",
-    "galaxies",
-    "ki",
-    "roshni",
-    "lagbhag",
-    "13",
-    "billion",
-    "saal",
-    "purani",
-    "hai.",
-    "Yaani",
-    "hum",
-    "unhe",
-    "us",
-    "daur",
-    "mein",
-    "dekh",
-    "rahe",
-    "hain,",
-    "jab",
-    "universe",
-    "bilkul",
-    "shuruaati",
-    "halat",
-    "mein",
-    "tha."
+    "नासा",
+    "के",
+    "इंजीनियर्स",
+    "ने",
+    "कैमरा",
+    "में",
+    "करेक्टिव",
+    "आप्टिक्स",
+    "जोड़े,",
+    "यानी",
+    "एक्स्ट्रा",
+    "आइने",
+    "जो",
+    "मिरर",
+    "की",
+    "गलती",
+    "के",
+    "बावजुद",
+    "रोशनी",
+    "को",
+    "फ़ोकस",
+    "कर",
+    "सकें.",
+    "नया",
+    "कैमरा",
+    "वाइड",
+    "फील्ड",
+    "एंड",
+    "प्लैनेटरी",
+    "कैमरा",
+    "टू",
+    "था."
    ]
   },
   {
-   "id": 15,
-   "dur": 11.52,
+   "id": 12,
+   "dur": 17.076,
    "words": [
     {
-     "text": "Shuruat",
+     "text": "December",
+     "start": 0.0,
+     "end": 0.408,
+     "aligned": false
+    },
+    {
+     "text": "1993",
+     "start": 0.408,
+     "end": 1.88,
+     "aligned": true
+    },
+    {
+     "text": "mein",
+     "start": 1.88,
+     "end": 2.38,
+     "aligned": true
+    },
+    {
+     "text": "pehli",
+     "start": 2.38,
+     "end": 2.72,
+     "aligned": true
+    },
+    {
+     "text": "servicing",
+     "start": 2.72,
+     "end": 3.3,
+     "aligned": true
+    },
+    {
+     "text": "mission,",
+     "start": 3.3,
+     "end": 3.66,
+     "aligned": true
+    },
+    {
+     "text": "yaani",
+     "start": 4.04,
+     "end": 4.48,
+     "aligned": true
+    },
+    {
+     "text": "astronauts",
+     "start": 4.48,
+     "end": 5.28,
+     "aligned": true
+    },
+    {
+     "text": "ka",
+     "start": 5.28,
+     "end": 5.52,
+     "aligned": true
+    },
+    {
+     "text": "orbit",
+     "start": 5.52,
+     "end": 6.04,
+     "aligned": true
+    },
+    {
+     "text": "mein",
+     "start": 6.04,
+     "end": 6.26,
+     "aligned": true
+    },
+    {
+     "text": "jaakar",
+     "start": 6.26,
+     "end": 6.7,
+     "aligned": true
+    },
+    {
+     "text": "repair,",
+     "start": 6.7,
+     "end": 7.22,
+     "aligned": true
+    },
+    {
+     "text": "hui.",
+     "start": 7.42,
+     "end": 7.76,
+     "aligned": true
+    },
+    {
+     "text": "Astronauts",
+     "start": 7.76,
+     "end": 8.94,
+     "aligned": true
+    },
+    {
+     "text": "ne",
+     "start": 8.94,
+     "end": 9.1,
+     "aligned": true
+    },
+    {
+     "text": "paanch",
+     "start": 9.1,
+     "end": 9.54,
+     "aligned": true
+    },
+    {
+     "text": "spacewalks,",
+     "start": 9.54,
+     "end": 10.28,
+     "aligned": true
+    },
+    {
+     "text": "yaani",
+     "start": 10.28,
+     "end": 11.0,
+     "aligned": true
+    },
+    {
+     "text": "spacecraft",
+     "start": 11.0,
+     "end": 11.8,
+     "aligned": true
+    },
+    {
+     "text": "ke",
+     "start": 11.8,
+     "end": 11.94,
+     "aligned": true
+    },
+    {
+     "text": "bahar",
+     "start": 11.94,
+     "end": 12.28,
+     "aligned": true
+    },
+    {
+     "text": "kiye",
+     "start": 12.28,
+     "end": 12.52,
+     "aligned": true
+    },
+    {
+     "text": "gaye",
+     "start": 12.52,
+     "end": 12.58,
+     "aligned": false
+    },
+    {
+     "text": "kaam,",
+     "start": 12.52,
+     "end": 13.04,
+     "aligned": true
+    },
+    {
+     "text": "ke",
+     "start": 13.04,
+     "end": 13.54,
+     "aligned": true
+    },
+    {
+     "text": "dauran",
+     "start": 13.54,
+     "end": 13.98,
+     "aligned": true
+    },
+    {
+     "text": "naya",
+     "start": 13.98,
+     "end": 14.28,
+     "aligned": true
+    },
+    {
+     "text": "camera",
+     "start": 14.28,
+     "end": 14.84,
+     "aligned": true
+    },
+    {
+     "text": "aur",
+     "start": 14.84,
+     "end": 15.2,
+     "aligned": true
+    },
+    {
+     "text": "corrective",
+     "start": 15.2,
+     "end": 15.76,
+     "aligned": true
+    },
+    {
+     "text": "system",
+     "start": 15.76,
+     "end": 16.18,
+     "aligned": true
+    },
+    {
+     "text": "install",
+     "start": 16.18,
+     "end": 16.62,
+     "aligned": true
+    },
+    {
+     "text": "kiya.",
+     "start": 16.62,
+     "end": 16.94,
+     "aligned": true
+    }
+   ],
+   "matched": 32,
+   "total": 34,
+   "dev_matched": 32,
+   "dev_total": 36,
+   "language": "hi",
+   "confidence": 0.98,
+   "asr": [
+    "तिरानवे",
+    "में",
+    "पहली",
+    "सर्विसिंग",
+    "मिशन,",
+    "यानी",
+    "ऐस्ट्रोनॉट्स",
+    "का",
+    "अर्बिट",
+    "में",
+    "जाकर",
+    "रिपेयर,",
+    "हुई.",
+    "आस्त्रूनोध्स",
+    "ने",
+    "पांज",
+    "स्पेस्वाख्स",
+    "यानी",
+    "स्पेस्पेस्क्राफ्ट",
+    "के",
+    "बाहर",
+    "किये",
+    "खाम",
+    "के",
+    "दोरान",
+    "नया",
+    "केम्रा",
+    "और",
+    "करेक्टिव",
+    "सिस्तम",
+    "इंस्तल",
+    "किया."
+   ]
+  },
+  {
+   "id": 13,
+   "dur": 16.299,
+   "words": [
+    {
+     "text": "Baad",
      "start": 0.0,
      "end": 0.42,
      "aligned": true
     },
     {
-     "text": "mein",
+     "text": "ke",
      "start": 0.42,
-     "end": 0.6,
+     "end": 0.62,
      "aligned": true
     },
     {
-     "text": "ek",
-     "start": 0.6,
-     "end": 0.82,
+     "text": "chaar",
+     "start": 0.62,
+     "end": 0.94,
      "aligned": true
     },
     {
-     "text": "galat",
-     "start": 0.82,
-     "end": 1.2,
+     "text": "servicing",
+     "start": 0.94,
+     "end": 1.64,
      "aligned": true
     },
     {
-     "text": "mirror",
-     "start": 1.2,
-     "end": 1.36,
+     "text": "missions",
+     "start": 1.64,
+     "end": 2.2,
      "aligned": true
     },
     {
-     "text": "ne",
-     "start": 1.36,
-     "end": 1.58,
+     "text": "mein",
+     "start": 2.2,
+     "end": 2.74,
      "aligned": true
     },
     {
-     "text": "mission",
-     "start": 1.58,
-     "end": 1.84,
-     "aligned": true
-    },
-    {
-     "text": "ko",
-     "start": 1.84,
-     "end": 2.04,
-     "aligned": true
-    },
-    {
-     "text": "rokne",
-     "start": 2.04,
-     "end": 2.4,
-     "aligned": true
-    },
-    {
-     "text": "ki",
-     "start": 2.4,
-     "end": 2.52,
-     "aligned": true
-    },
-    {
-     "text": "dhamki",
-     "start": 2.52,
-     "end": 2.82,
-     "aligned": true
-    },
-    {
-     "text": "di",
-     "start": 2.82,
-     "end": 2.92,
-     "aligned": true
-    },
-    {
-     "text": "thi.",
-     "start": 2.92,
-     "end": 3.14,
-     "aligned": true
-    },
-    {
-     "text": "Lekin",
-     "start": 3.34,
-     "end": 3.9,
-     "aligned": true
-    },
-    {
-     "text": "repair",
-     "start": 3.9,
-     "end": 4.2,
+     "text": "instruments",
+     "start": 2.74,
+     "end": 3.54,
      "aligned": true
     },
     {
      "text": "aur",
-     "start": 4.2,
-     "end": 4.48,
+     "start": 3.54,
+     "end": 3.84,
      "aligned": true
     },
     {
-     "text": "upgrades",
-     "start": 4.48,
-     "end": 4.88,
+     "text": "purze",
+     "start": 3.84,
+     "end": 4.24,
+     "aligned": true
+    },
+    {
+     "text": "upgrade",
+     "start": 4.24,
+     "end": 4.68,
+     "aligned": true
+    },
+    {
+     "text": "hue.",
+     "start": 4.68,
+     "end": 4.96,
+     "aligned": true
+    },
+    {
+     "text": "Ab",
+     "start": 5.4,
+     "end": 5.58,
+     "aligned": true
+    },
+    {
+     "text": "tak",
+     "start": 5.58,
+     "end": 5.76,
+     "aligned": true
+    },
+    {
+     "text": "jaankari",
+     "start": 5.76,
+     "end": 6.4,
      "aligned": true
     },
     {
      "text": "ke",
-     "start": 4.88,
-     "end": 5.12,
+     "start": 6.4,
+     "end": 6.56,
      "aligned": true
     },
     {
-     "text": "baad",
-     "start": 5.12,
-     "end": 5.38,
+     "text": "mutabik,",
+     "start": 6.56,
+     "end": 7.24,
      "aligned": true
     },
     {
-     "text": "wahi",
-     "start": 5.38,
-     "end": 5.68,
+     "text": "Hubble",
+     "start": 7.44,
+     "end": 7.72,
      "aligned": true
     },
     {
-     "text": "telescope",
-     "start": 5.68,
-     "end": 6.06,
+     "text": "ne",
+     "start": 7.72,
+     "end": 8.14,
+     "aligned": true
+    },
+    {
+     "text": "1.7",
+     "start": 8.14,
+     "end": 9.34,
+     "aligned": true
+    },
+    {
+     "text": "million",
+     "start": 9.34,
+     "end": 9.8,
+     "aligned": true
+    },
+    {
+     "text": "se",
+     "start": 9.8,
+     "end": 10.0,
+     "aligned": true
+    },
+    {
+     "text": "zyada",
+     "start": 10.0,
+     "end": 10.66,
+     "aligned": true
+    },
+    {
+     "text": "observations",
+     "start": 10.66,
+     "end": 11.58,
+     "aligned": true
+    },
+    {
+     "text": "kiye",
+     "start": 11.58,
+     "end": 11.84,
+     "aligned": true
+    },
+    {
+     "text": "hain.",
+     "start": 11.84,
+     "end": 12.4,
+     "aligned": true
+    },
+    {
+     "text": "Inse",
+     "start": 12.4,
+     "end": 12.76,
+     "aligned": true
+    },
+    {
+     "text": "scientists",
+     "start": 12.76,
+     "end": 13.52,
+     "aligned": true
+    },
+    {
+     "text": "ko",
+     "start": 13.52,
+     "end": 13.86,
      "aligned": true
     },
     {
      "text": "universe",
-     "start": 6.06,
-     "end": 6.6,
+     "start": 13.86,
+     "end": 14.64,
      "aligned": true
     },
     {
-     "text": "ki",
-     "start": 6.6,
-     "end": 6.88,
+     "text": "ko",
+     "start": 14.64,
+     "end": 14.82,
      "aligned": true
     },
     {
-     "text": "samajh",
-     "start": 6.88,
-     "end": 7.34,
-     "aligned": true
-    },
-    {
-     "text": "badhata",
-     "start": 7.34,
-     "end": 7.62,
-     "aligned": true
-    },
-    {
-     "text": "raha.",
-     "start": 7.62,
-     "end": 7.86,
-     "aligned": true
-    },
-    {
-     "text": "Uski",
-     "start": 8.48,
-     "end": 8.74,
-     "aligned": true
-    },
-    {
-     "text": "kahani",
-     "start": 8.74,
-     "end": 9.12,
-     "aligned": true
-    },
-    {
-     "text": "engineering",
-     "start": 9.12,
-     "end": 9.54,
+     "text": "samajhne",
+     "start": 14.82,
+     "end": 15.38,
      "aligned": true
     },
     {
      "text": "mein",
-     "start": 9.54,
-     "end": 9.86,
+     "start": 15.38,
+     "end": 15.62,
      "aligned": true
     },
     {
-     "text": "chhupe",
-     "start": 9.86,
-     "end": 10.18,
+     "text": "madad",
+     "start": 15.62,
+     "end": 15.9,
      "aligned": true
     },
     {
-     "text": "ek",
-     "start": 10.18,
-     "end": 10.36,
+     "text": "mili.",
+     "start": 15.9,
+     "end": 16.2,
+     "aligned": true
+    }
+   ],
+   "matched": 34,
+   "total": 34,
+   "dev_matched": 36,
+   "dev_total": 36,
+   "language": "hi",
+   "confidence": 0.99,
+   "asr": [
+    "बाद",
+    "के",
+    "चार",
+    "सर्विसिंग",
+    "मिशन्स",
+    "में",
+    "इंस्ट्रूमेंट्स",
+    "और",
+    "पुरज़े",
+    "अपग्रेड",
+    "हुए.",
+    "अब",
+    "तक",
+    "जानकारी",
+    "के",
+    "मुताबिक,",
+    "हबल",
+    "ने",
+    "एक",
+    "दशमलव",
+    "सात",
+    "मिलियन",
+    "से",
+    "ज़्यादा",
+    "अबज़र्वेशन्स",
+    "किए",
+    "हैं.",
+    "इंसे",
+    "साईन्टिस्त्स",
+    "को",
+    "उनिवर्स",
+    "को",
+    "समजने",
+    "में",
+    "मदद",
+    "मिली"
+   ]
+  },
+  {
+   "id": 14,
+   "dur": 14.168,
+   "words": [
+    {
+     "text": "Hubble",
+     "start": 0.0,
+     "end": 0.38,
      "aligned": true
     },
     {
-     "text": "sabak",
-     "start": 10.36,
-     "end": 10.78,
+     "text": "ne",
+     "start": 0.38,
+     "end": 0.6,
      "aligned": true
     },
     {
-     "text": "par",
-     "start": 10.78,
-     "end": 10.88,
+     "text": "universe",
+     "start": 0.6,
+     "end": 1.16,
      "aligned": true
     },
     {
-     "text": "khatam",
-     "start": 10.88,
-     "end": 11.2,
+     "text": "mein",
+     "start": 1.16,
+     "end": 1.62,
      "aligned": true
     },
     {
-     "text": "hoti",
-     "start": 11.2,
-     "end": 11.4,
+     "text": "bahut",
+     "start": 1.62,
+     "end": 1.94,
+     "aligned": true
+    },
+    {
+     "text": "door",
+     "start": 1.94,
+     "end": 2.18,
+     "aligned": true
+    },
+    {
+     "text": "tak",
+     "start": 2.18,
+     "end": 2.42,
+     "aligned": true
+    },
+    {
+     "text": "dekha",
+     "start": 2.42,
+     "end": 2.74,
      "aligned": true
     },
     {
      "text": "hai.",
-     "start": 11.4,
-     "end": 11.5,
+     "start": 2.74,
+     "end": 2.96,
+     "aligned": true
+    },
+    {
+     "text": "Kuch",
+     "start": 3.34,
+     "end": 3.52,
+     "aligned": true
+    },
+    {
+     "text": "galaxies",
+     "start": 3.52,
+     "end": 4.24,
+     "aligned": true
+    },
+    {
+     "text": "ki",
+     "start": 4.24,
+     "end": 4.48,
+     "aligned": true
+    },
+    {
+     "text": "roshni",
+     "start": 4.48,
+     "end": 5.0,
+     "aligned": true
+    },
+    {
+     "text": "lagbhag",
+     "start": 5.0,
+     "end": 5.44,
+     "aligned": true
+    },
+    {
+     "text": "13",
+     "start": 5.44,
+     "end": 5.94,
+     "aligned": true
+    },
+    {
+     "text": "billion",
+     "start": 5.94,
+     "end": 6.56,
+     "aligned": true
+    },
+    {
+     "text": "saal",
+     "start": 6.56,
+     "end": 6.92,
+     "aligned": true
+    },
+    {
+     "text": "purani",
+     "start": 6.92,
+     "end": 7.38,
+     "aligned": true
+    },
+    {
+     "text": "hai.",
+     "start": 7.38,
+     "end": 7.6,
+     "aligned": true
+    },
+    {
+     "text": "Yaani",
+     "start": 8.04,
+     "end": 8.38,
+     "aligned": true
+    },
+    {
+     "text": "hum",
+     "start": 8.38,
+     "end": 8.82,
+     "aligned": true
+    },
+    {
+     "text": "unhe",
+     "start": 8.82,
+     "end": 9.56,
+     "aligned": true
+    },
+    {
+     "text": "us",
+     "start": 9.56,
+     "end": 9.72,
+     "aligned": true
+    },
+    {
+     "text": "daur",
+     "start": 9.72,
+     "end": 10.04,
+     "aligned": true
+    },
+    {
+     "text": "mein",
+     "start": 10.04,
+     "end": 10.3,
+     "aligned": true
+    },
+    {
+     "text": "dekh",
+     "start": 10.3,
+     "end": 10.54,
+     "aligned": true
+    },
+    {
+     "text": "rahe",
+     "start": 10.54,
+     "end": 10.78,
+     "aligned": true
+    },
+    {
+     "text": "hain,",
+     "start": 10.78,
+     "end": 11.3,
+     "aligned": true
+    },
+    {
+     "text": "jab",
+     "start": 11.3,
+     "end": 11.58,
+     "aligned": true
+    },
+    {
+     "text": "universe",
+     "start": 11.58,
+     "end": 12.24,
+     "aligned": true
+    },
+    {
+     "text": "bilkul",
+     "start": 12.24,
+     "end": 12.78,
+     "aligned": true
+    },
+    {
+     "text": "shuruaati",
+     "start": 12.78,
+     "end": 13.28,
+     "aligned": true
+    },
+    {
+     "text": "halat",
+     "start": 13.28,
+     "end": 13.62,
+     "aligned": true
+    },
+    {
+     "text": "mein",
+     "start": 13.62,
+     "end": 13.88,
+     "aligned": true
+    },
+    {
+     "text": "tha.",
+     "start": 13.88,
+     "end": 14.02,
+     "aligned": true
+    }
+   ],
+   "matched": 35,
+   "total": 35,
+   "dev_matched": 35,
+   "dev_total": 35,
+   "language": "hi",
+   "confidence": 1.0,
+   "asr": [
+    "हबल",
+    "ने",
+    "यूनिवर्स",
+    "में",
+    "बहुत",
+    "दूर",
+    "तक",
+    "देखा",
+    "है.",
+    "कुछ",
+    "गैलेक्सियों",
+    "की",
+    "रोशनी",
+    "लगभग",
+    "तेरह",
+    "बिलियन",
+    "साल",
+    "पुरानी",
+    "है.",
+    "यानी",
+    "हम",
+    "उनहें",
+    "उस",
+    "दूर",
+    "में",
+    "देख",
+    "रहे",
+    "हैं,",
+    "जब",
+    "यूनिवर्स",
+    "बिल्कुल",
+    "शुरुआती",
+    "हालत",
+    "में",
+    "था."
+   ]
+  },
+  {
+   "id": 15,
+   "dur": 15.672,
+   "words": [
+    {
+     "text": "Shuruat",
+     "start": 0.0,
+     "end": 0.56,
+     "aligned": true
+    },
+    {
+     "text": "mein",
+     "start": 0.56,
+     "end": 0.94,
+     "aligned": true
+    },
+    {
+     "text": "ek",
+     "start": 0.94,
+     "end": 1.16,
+     "aligned": true
+    },
+    {
+     "text": "galat",
+     "start": 1.16,
+     "end": 1.52,
+     "aligned": true
+    },
+    {
+     "text": "mirror",
+     "start": 1.52,
+     "end": 1.94,
+     "aligned": true
+    },
+    {
+     "text": "ne",
+     "start": 1.94,
+     "end": 2.2,
+     "aligned": true
+    },
+    {
+     "text": "mission",
+     "start": 2.2,
+     "end": 2.62,
+     "aligned": true
+    },
+    {
+     "text": "ko",
+     "start": 2.62,
+     "end": 2.88,
+     "aligned": true
+    },
+    {
+     "text": "rokne",
+     "start": 2.88,
+     "end": 3.38,
+     "aligned": true
+    },
+    {
+     "text": "ki",
+     "start": 3.38,
+     "end": 3.56,
+     "aligned": true
+    },
+    {
+     "text": "dhamki",
+     "start": 3.56,
+     "end": 3.98,
+     "aligned": true
+    },
+    {
+     "text": "di",
+     "start": 4.14,
+     "end": 4.24,
+     "aligned": true
+    },
+    {
+     "text": "thi.",
+     "start": 4.24,
+     "end": 4.38,
+     "aligned": true
+    },
+    {
+     "text": "Lekin",
+     "start": 4.88,
+     "end": 5.38,
+     "aligned": true
+    },
+    {
+     "text": "repair",
+     "start": 5.38,
+     "end": 6.0,
+     "aligned": true
+    },
+    {
+     "text": "aur",
+     "start": 6.0,
+     "end": 6.44,
+     "aligned": true
+    },
+    {
+     "text": "upgrades",
+     "start": 6.44,
+     "end": 7.1,
+     "aligned": true
+    },
+    {
+     "text": "ke",
+     "start": 7.1,
+     "end": 7.26,
+     "aligned": true
+    },
+    {
+     "text": "baad",
+     "start": 7.26,
+     "end": 7.54,
+     "aligned": true
+    },
+    {
+     "text": "wahi",
+     "start": 7.54,
+     "end": 7.92,
+     "aligned": true
+    },
+    {
+     "text": "telescope",
+     "start": 7.92,
+     "end": 8.88,
+     "aligned": true
+    },
+    {
+     "text": "universe",
+     "start": 8.88,
+     "end": 9.6,
+     "aligned": true
+    },
+    {
+     "text": "ki",
+     "start": 9.6,
+     "end": 9.78,
+     "aligned": true
+    },
+    {
+     "text": "samajh",
+     "start": 9.78,
+     "end": 10.2,
+     "aligned": true
+    },
+    {
+     "text": "badhata",
+     "start": 10.2,
+     "end": 10.74,
+     "aligned": true
+    },
+    {
+     "text": "raha.",
+     "start": 10.74,
+     "end": 11.0,
+     "aligned": true
+    },
+    {
+     "text": "Uski",
+     "start": 11.42,
+     "end": 11.76,
+     "aligned": true
+    },
+    {
+     "text": "kahani",
+     "start": 11.76,
+     "end": 12.3,
+     "aligned": true
+    },
+    {
+     "text": "engineering",
+     "start": 12.3,
+     "end": 13.26,
+     "aligned": true
+    },
+    {
+     "text": "mein",
+     "start": 13.26,
+     "end": 13.52,
+     "aligned": true
+    },
+    {
+     "text": "chhupe",
+     "start": 13.52,
+     "end": 13.9,
+     "aligned": true
+    },
+    {
+     "text": "ek",
+     "start": 13.9,
+     "end": 14.24,
+     "aligned": true
+    },
+    {
+     "text": "sabak",
+     "start": 14.24,
+     "end": 14.56,
+     "aligned": true
+    },
+    {
+     "text": "par",
+     "start": 14.56,
+     "end": 14.76,
+     "aligned": true
+    },
+    {
+     "text": "khatam",
+     "start": 14.76,
+     "end": 15.02,
+     "aligned": true
+    },
+    {
+     "text": "hoti",
+     "start": 15.02,
+     "end": 15.38,
+     "aligned": true
+    },
+    {
+     "text": "hai.",
+     "start": 15.38,
+     "end": 15.54,
      "aligned": true
     }
    ],
    "matched": 37,
    "total": 37,
+   "dev_matched": 37,
+   "dev_total": 37,
    "language": "hi",
-   "confidence": 0.96,
+   "confidence": 0.98,
    "asr": [
-    "Shuruat",
-    "mein",
-    "ek",
-    "galat",
-    "mirror",
-    "ne",
-    "mission",
-    "ko",
-    "rokne",
-    "ki",
-    "dhamki",
-    "di",
-    "thi.",
-    "Lekin",
-    "repair",
-    "aur",
-    "upgrades",
-    "ke",
-    "baad",
-    "wahi",
-    "telescope",
-    "universe",
-    "ki",
-    "samajh",
-    "badhata",
-    "raha.",
-    "Uski",
-    "kahani",
-    "engineering",
-    "mein",
-    "chhupe",
-    "ek",
-    "sabak",
-    "par",
-    "khatam",
-    "hoti",
-    "hai."
+    "शुरुवात",
+    "में",
+    "एक",
+    "गलत",
+    "मिरर",
+    "ने",
+    "मिशन",
+    "को",
+    "रोकने",
+    "की",
+    "दमकी",
+    "दी",
+    "दी",
+    "थी.",
+    "लेकिन",
+    "रिपेयर",
+    "और",
+    "अपग्रेड्स",
+    "के",
+    "बाद",
+    "वही",
+    "टेलीस्कोप",
+    "यूनिवर्स",
+    "की",
+    "समझ",
+    "बढ़ाता",
+    "रहा.",
+    "उसकी",
+    "कहानी",
+    "इंजीनियरिंग",
+    "में",
+    "छुपे",
+    "एक",
+    "सबक",
+    "पर",
+    "ख़त्म",
+    "होती",
+    "है."
    ]
   }
  ],
  "unaligned": [
   {
-   "beat": 2,
-   "text": "wali"
+   "beat": 1,
+   "text": "24"
   },
   {
-   "beat": 4,
-   "text": "Hubble"
+   "beat": 1,
+   "text": "April"
   },
   {
-   "beat": 4,
-   "text": "Discovery"
-  },
-  {
-   "beat": 4,
-   "text": "se"
-  },
-  {
-   "beat": 4,
-   "text": "launch"
-  },
-  {
-   "beat": 4,
-   "text": "kiya"
-  },
-  {
-   "beat": 4,
-   "text": "gaya."
-  },
-  {
-   "beat": 4,
-   "text": "Ye"
-  },
-  {
-   "beat": 4,
-   "text": "ke"
-  },
-  {
-   "beat": 4,
-   "text": "ird-gird"
-  },
-  {
-   "beat": 4,
-   "text": "tay"
-  },
-  {
-   "beat": 7,
-   "text": "Ab"
-  },
-  {
-   "beat": 7,
-   "text": "telescope"
-  },
-  {
-   "beat": 7,
-   "text": "ke"
-  },
-  {
-   "beat": 7,
-   "text": "andar"
-  },
-  {
-   "beat": 7,
-   "text": "dekho."
-  },
-  {
-   "beat": 7,
-   "text": "Hubble"
-  },
-  {
-   "beat": 7,
-   "text": "ka"
-  },
-  {
-   "beat": 7,
-   "text": "2.4"
-  },
-  {
-   "beat": 7,
-   "text": "meter"
-  },
-  {
-   "beat": 7,
-   "text": "ka"
-  },
-  {
-   "beat": 7,
-   "text": "primary"
-  },
-  {
-   "beat": 7,
-   "text": "mirror,"
-  },
-  {
-   "beat": 7,
-   "text": "yaani"
-  },
-  {
-   "beat": 10,
-   "text": "Launch"
-  },
-  {
-   "beat": 10,
-   "text": "ke"
-  },
-  {
-   "beat": 10,
-   "text": "baad"
-  },
-  {
-   "beat": 10,
-   "text": "pata"
-  },
-  {
-   "beat": 10,
-   "text": "chala"
+   "beat": 1,
+   "text": "1990."
   },
   {
    "beat": 12,
@@ -3721,55 +3690,7 @@
   },
   {
    "beat": 12,
-   "text": "1993"
-  },
-  {
-   "beat": 12,
-   "text": "mein"
-  },
-  {
-   "beat": 12,
-   "text": "pehli"
-  },
-  {
-   "beat": 12,
-   "text": "servicing"
-  },
-  {
-   "beat": 12,
-   "text": "mission,"
-  },
-  {
-   "beat": 12,
-   "text": "yaani"
-  },
-  {
-   "beat": 12,
-   "text": "astronauts"
-  },
-  {
-   "beat": 12,
-   "text": "ka"
-  },
-  {
-   "beat": 12,
-   "text": "orbit"
-  },
-  {
-   "beat": 12,
-   "text": "mein"
-  },
-  {
-   "beat": 12,
-   "text": "jaakar"
-  },
-  {
-   "beat": 12,
-   "text": "repair,"
-  },
-  {
-   "beat": 12,
-   "text": "hui."
+   "text": "gaye"
   }
  ]
 }

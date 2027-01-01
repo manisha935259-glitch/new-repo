@@ -4,14 +4,14 @@
 
 - Date: 2027-01-01
 - Beats in script.json: 15
-- Shots in spec.json: 33
-- Duration (spec, Engine layout): 180.53 sec
-- voice_full.wav: 173.03 sec
+- Shots in spec.json: 43
+- Duration (spec, Engine layout): 227.13 sec
+- voice_full.wav: 219.62 sec
 - Media files in index: 31 (PASS 0, UNCHECKED 31)
 - Rejected files (never used): 67
 - Captions: 490 words, script 490 words, mismatch 0
 - Chapter card pauses: 3 × 2.5 sec = 7.5 sec chuppi (no speech, no caption)
-- Word timing: 447/490 shabd whisper se aligned (model small)
+- Word timing: 485/490 shabd whisper se aligned (model small)
 
 Preview: out/video-hubble-telescope.mp4 (scale 0.5)
 
@@ -127,31 +127,32 @@ Source URL har file ke liye `src/videos/hubble-telescope/media_index.json` mein 
 
 ## Problems
 
-- Repeat hui media: videos/hubble-telescope/media/b15_1.jpg, videos/hubble-telescope/media/b15_2.jpg
+- Repeat hui media: videos/hubble-telescope/media/b10_2.jpg, videos/hubble-telescope/media/b11_1.jpg, videos/hubble-telescope/media/b11_2.jpg, videos/hubble-telescope/media/b12_1.jpg, videos/hubble-telescope/media/b12_2.jpg, videos/hubble-telescope/media/b12_3.jpg, videos/hubble-telescope/media/b13_1.jpg, videos/hubble-telescope/media/b13_2.jpg, videos/hubble-telescope/media/b14_1.jpg, videos/hubble-telescope/media/b14_2.jpg, videos/hubble-telescope/media/b15_1.jpg, videos/hubble-telescope/media/b15_2.jpg
 - 31 files UNCHECKED (relevance PASS nahi hui)
 
-Word timing: 447/490 shabd whisper se (`word_times.json`, model small); voice_timing.json ke andaze ab sirf fallback hain.
+Word timing: 485/490 shabd whisper se (`word_times.json`, model small); voice_timing.json ke andaze ab sirf fallback hain.
 
 
 # Screen text vs awaaz — `hubble-telescope`
 
-Video 180.53 s · overlays 8 · **PASS**
+Video 227.13 s · overlays 9 · **PASS**
 
 | # | overlay | screen text | appear (s) | spoken (s) | diff (s) | on screen (s) | source | verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | chaptercard | CHAPTER 1: Hubble ko space mein kyun bheja gaya? | 29.92 | — | — | 2.50 | chuppi | OK |
-| 2 | chaptercard | CHAPTER 2: Hubble tasveerein kaise capture karta hai? | 65.77 | — | — | 2.50 | chuppi | OK |
-| 3 | chaptercard | CHAPTER 3: Pehli galti ko kaise theek kiya gaya? | 105.19 | — | — | 2.50 | chuppi | OK |
-| 4 | kicker | Hubble ko space mein kyun bheja gaya? | 22.07 | 22.22 | 0.15 | 4.00 | whisper | OK |
-| 5 | bignumber | 95 — MINUTE PER ORBIT | 57.63 | 57.78 | 0.15 | 4.00 | whisper | OK |
-| 6 | bignumber | 5 — SPACEWALKS | 137.99 | 138.14 | 0.15 | 4.00 | whisper | OK |
-| 7 | bignumber | 1.7 — MILLION OBSERVATIONS | 151.75 | 151.90 | 0.15 | 4.00 | whisper | OK |
-| 8 | bignumber | 13 — BILLION SAAL PURANI ROSHNI | 161.98 | 162.13 | 0.15 | 4.00 | whisper | OK |
+| 1 | chaptercard | CHAPTER 1: Hubble ko space mein kyun bheja gaya? | 38.38 | — | — | 2.50 | chuppi | OK |
+| 2 | chaptercard | CHAPTER 2: Hubble tasveerein kaise capture karta hai? | 82.40 | — | — | 2.50 | chuppi | OK |
+| 3 | chaptercard | CHAPTER 3: Pehli galti ko kaise theek kiya gaya? | 132.04 | — | — | 2.50 | chuppi | OK |
+| 4 | kicker | Hubble ko space mein kyun bheja gaya? | 28.85 | 29.00 | 0.15 | 4.00 | whisper | OK |
+| 5 | bignumber | 95 — MINUTE PER ORBIT | 71.57 | 71.72 | 0.15 | 4.00 | whisper | OK |
+| 6 | bignumber | 5 — SPACEWALKS | 171.96 | 172.11 | 0.15 | 4.00 | whisper | OK |
+| 7 | bignumber | 1.7 — MILLION OBSERVATIONS | 188.37 | 188.52 | 0.15 | 4.00 | whisper | OK |
+| 8 | bignumber | 13 — BILLION SAAL PURANI ROSHNI | 202.27 | 202.42 | 0.15 | 4.00 | whisper | OK |
+| 9 | termcard | Secondary mirror — yaani doosre aaine; roshni takrati hai | 90.11 | 90.26 | 0.15 | 3.60 | whisper | OK |
 
 ## Chapter card ki chuppi (render ki awaaz se naapa)
 
 | card | chuppi (s) | awaaz level | limit | bolne ka level | 0.1s profile |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 29.92-32.42 | 43 | 383 | 3191 | 43 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
-| 2 | 65.77-68.27 | 0 | 383 | 3191 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
-| 3 | 105.19-107.69 | 28 | 383 | 3191 | 28 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
+| 1 | 38.38-40.88 | 0 | 262 | 2180 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
+| 2 | 82.40-84.90 | 0 | 262 | 2180 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
+| 3 | 132.04-134.54 | 0 | 262 | 2180 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |

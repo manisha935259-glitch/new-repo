@@ -3,7 +3,7 @@
  "shots": [
   {
    "id": "s1",
-   "dur": 5.97,
+   "dur": 4.799,
    "file": "videos/hubble-telescope/media/b1_1.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
@@ -14,7 +14,7 @@
   },
   {
    "id": "s2",
-   "dur": 5.97,
+   "dur": 4.799,
    "file": "videos/hubble-telescope/media/b1_2.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
@@ -29,7 +29,7 @@
   },
   {
    "id": "s3",
-   "dur": 4.75,
+   "dur": 4.799,
    "file": "videos/hubble-telescope/media/b2_1.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
@@ -45,7 +45,7 @@
   },
   {
    "id": "s4",
-   "dur": 5.25,
+   "dur": 6.672,
    "file": "videos/hubble-telescope/media/b2_3.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
@@ -60,29 +60,13 @@
   },
   {
    "id": "s5",
-   "dur": 4.24,
-   "file": "videos/hubble-telescope/media/b3_1.jpg",
-   "credit": "Image: NASA/GSFC",
+   "dur": 7.172,
+   "file": "videos/hubble-telescope/media/b2_2.jpg",
+   "credit": "Image: NASA/MSFC",
    "motion": {
     "type": "pullout",
     "amount": 0.08,
     "ease": "linear"
-   },
-   "transition": {
-    "type": "lumaFade",
-    "dur": 0.5
-   }
-  },
-  {
-   "id": "s6",
-   "dur": 4.74,
-   "file": "videos/hubble-telescope/media/b2_2.jpg",
-   "credit": "Image: NASA/MSFC",
-   "motion": {
-    "type": "pan",
-    "amount": 0.08,
-    "ease": "linear",
-    "dir": "right"
    },
    "transition": {
     "type": "cut",
@@ -90,9 +74,38 @@
    }
   },
   {
+   "id": "s6",
+   "dur": 5.318,
+   "file": "videos/hubble-telescope/media/b3_1.jpg",
+   "credit": "Image: NASA/GSFC",
+   "motion": {
+    "type": "pan",
+    "amount": 0.08,
+    "ease": "linear",
+    "dir": "right"
+   },
+   "transition": {
+    "type": "dissolve",
+    "dur": 0.5
+   }
+  },
+  {
    "id": "s7",
-   "dur": 3.0,
+   "dur": 5.818,
    "file": "videos/hubble-telescope/media/b4_1.mp4",
+   "credit": "Video: NASA/GSFC",
+   "motion": {
+    "type": "static"
+   },
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   }
+  },
+  {
+   "id": "s8",
+   "dur": 2.5,
+   "file": "videos/hubble-telescope/media/b4_2.mp4",
    "credit": "Video: NASA/GSFC",
    "motion": {
     "type": "static"
@@ -103,21 +116,8 @@
    }
   },
   {
-   "id": "s8",
-   "dur": 6.03,
-   "file": "videos/hubble-telescope/media/b4_2.mp4",
-   "credit": "Video: NASA/GSFC",
-   "motion": {
-    "type": "static"
-   },
-   "transition": {
-    "type": "dissolve",
-    "dur": 0.5
-   }
-  },
-  {
    "id": "s9",
-   "dur": 6.03,
+   "dur": 5.372,
    "file": "videos/hubble-telescope/media/b5_2.jpg",
    "credit": "Image: NASA/JSC",
    "motion": {
@@ -133,7 +133,7 @@
   },
   {
    "id": "s10",
-   "dur": 5.41,
+   "dur": 4.872,
    "file": "videos/hubble-telescope/media/b5_3.jpg",
    "credit": "Image: NASA/JSC",
    "motion": {
@@ -142,13 +142,13 @@
     "ease": "linear"
    },
    "transition": {
-    "type": "cut",
-    "dur": 0.0
+    "type": "lumaFade",
+    "dur": 0.5
    }
   },
   {
    "id": "s11",
-   "dur": 5.41,
+   "dur": 4.872,
    "file": "videos/hubble-telescope/media/b5_1.jpg",
    "credit": "Image: NASA/Bill Anders / Wikimedia Commons (Public domain)",
    "motion": {
@@ -163,7 +163,7 @@
   },
   {
    "id": "s12",
-   "dur": 5.735,
+   "dur": 7.352,
    "file": "videos/hubble-telescope/media/b6_1.jpg",
    "credit": "Image: NASA/JSC",
    "motion": {
@@ -179,7 +179,7 @@
   },
   {
    "id": "s13",
-   "dur": 5.735,
+   "dur": 6.852,
    "file": "videos/hubble-telescope/media/b7_1.jpg",
    "credit": "Image: Brainandforce / Wikimedia Commons (CC BY 4.0)",
    "motion": {
@@ -194,7 +194,7 @@
   },
   {
    "id": "s14",
-   "dur": 2.5,
+   "dur": 6.6,
    "file": "videos/hubble-telescope/media/b7_2.jpg",
    "credit": "Image: ESO/J. Emerson/VISTA. Acknowledgment: Cambridge As / Wikimedia Commons (CC BY 4.0)",
    "motion": {
@@ -203,13 +203,13 @@
     "ease": "linear"
    },
    "transition": {
-    "type": "dipBlack",
-    "dur": 0.5
+    "type": "cut",
+    "dur": 0.0
    }
   },
   {
    "id": "s15",
-   "dur": 5.855,
+   "dur": 7.1,
    "file": "videos/hubble-telescope/media/b8_1.jpg",
    "credit": "Image: NASA/JPL/California Institute of Technology",
    "motion": {
@@ -225,7 +225,7 @@
   },
   {
    "id": "s16",
-   "dur": 5.855,
+   "dur": 5.878,
    "file": "videos/hubble-telescope/media/b8_2.jpg",
    "credit": "Image: NASA/Space Telescope Science Institute",
    "motion": {
@@ -234,13 +234,13 @@
     "ease": "linear"
    },
    "transition": {
-    "type": "cut",
-    "dur": 0.0
+    "type": "dipBlack",
+    "dur": 0.5
    }
   },
   {
    "id": "s17",
-   "dur": 6.715,
+   "dur": 6.378,
    "file": "videos/hubble-telescope/media/b9_1.jpg",
    "credit": "Image: NASA/JSC",
    "motion": {
@@ -255,7 +255,7 @@
   },
   {
    "id": "s18",
-   "dur": 6.215,
+   "dur": 5.878,
    "file": "videos/hubble-telescope/media/b9_2.jpg",
    "credit": "Image: NASA/JSC",
    "motion": {
@@ -271,7 +271,7 @@
   },
   {
    "id": "s19",
-   "dur": 6.39,
+   "dur": 5.197,
    "file": "videos/hubble-telescope/media/b10_2.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
@@ -286,7 +286,7 @@
   },
   {
    "id": "s20",
-   "dur": 6.89,
+   "dur": 5.697,
    "file": "videos/hubble-telescope/media/b10_1.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
@@ -301,7 +301,7 @@
   },
   {
    "id": "s21",
-   "dur": 6.915,
+   "dur": 5.197,
    "file": "videos/hubble-telescope/media/b11_1.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
@@ -311,13 +311,13 @@
     "dir": "left"
    },
    "transition": {
-    "type": "dipBlack",
+    "type": "lumaFade",
     "dur": 0.5
    }
   },
   {
    "id": "s22",
-   "dur": 6.915,
+   "dur": 5.473,
    "file": "videos/hubble-telescope/media/b11_2.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
@@ -332,7 +332,7 @@
   },
   {
    "id": "s23",
-   "dur": 6.31,
+   "dur": 5.973,
    "file": "videos/hubble-telescope/media/b12_1.jpg",
    "credit": "Image: NASA/JSC",
    "motion": {
@@ -347,7 +347,7 @@
   },
   {
    "id": "s24",
-   "dur": 5.81,
+   "dur": 5.973,
    "file": "videos/hubble-telescope/media/b12_2.jpg",
    "credit": "Image: NASA/JSC",
    "motion": {
@@ -363,7 +363,7 @@
   },
   {
    "id": "s25",
-   "dur": 4.927,
+   "dur": 2.5,
    "file": "videos/hubble-telescope/media/b12_3.jpg",
    "credit": "Image: NASA/JSC",
    "motion": {
@@ -372,13 +372,13 @@
     "ease": "linear"
    },
    "transition": {
-    "type": "cut",
-    "dur": 0.0
+    "type": "dipBlack",
+    "dur": 0.5
    }
   },
   {
    "id": "s26",
-   "dur": 4.927,
+   "dur": 4.674,
    "file": "videos/hubble-telescope/media/b13_1.jpg",
    "credit": "Image: NASA/JPL/California Institute of Technology",
    "motion": {
@@ -393,7 +393,7 @@
   },
   {
    "id": "s27",
-   "dur": 4.927,
+   "dur": 4.674,
    "file": "videos/hubble-telescope/media/b13_2.jpg",
    "credit": "Image: NASA/ESA/Pontificia Universidad Cat&oacute;lica de Chile",
    "motion": {
@@ -409,7 +409,7 @@
   },
   {
    "id": "s28",
-   "dur": 6.665,
+   "dur": 4.674,
    "file": "videos/hubble-telescope/media/b14_1.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
@@ -424,7 +424,7 @@
   },
   {
    "id": "s29",
-   "dur": 6.165,
+   "dur": 5.315,
    "file": "videos/hubble-telescope/media/b14_2.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
@@ -433,13 +433,13 @@
     "ease": "linear"
    },
    "transition": {
-    "type": "dissolve",
-    "dur": 0.5
+    "type": "cut",
+    "dur": 0.0
    }
   },
   {
    "id": "s30",
-   "dur": 5.63,
+   "dur": 4.816,
    "file": "videos/hubble-telescope/media/b15_1.jpg",
    "credit": "Image: NASA/GSFC",
    "motion": {
@@ -449,13 +449,13 @@
     "dir": "right"
    },
    "transition": {
-    "type": "cut",
-    "dur": 0.0
+    "type": "dissolve",
+    "dur": 0.5
    }
   },
   {
    "id": "s31",
-   "dur": 5.63,
+   "dur": 4.815,
    "file": "videos/hubble-telescope/media/b15_2.jpg",
    "credit": "Image: NASA",
    "motion": {
@@ -470,9 +470,9 @@
   },
   {
    "id": "s32",
-   "dur": 6.26,
-   "file": "videos/hubble-telescope/media/b15_1.jpg",
-   "credit": "Image: NASA/GSFC",
+   "dur": 5.792,
+   "file": "videos/hubble-telescope/media/b12_1.jpg",
+   "credit": "Image: NASA/JSC",
    "motion": {
     "type": "pullout",
     "amount": 0.08,
@@ -485,9 +485,101 @@
   },
   {
    "id": "s33",
-   "dur": 5.8,
-   "file": "videos/hubble-telescope/media/b15_2.jpg",
-   "credit": "Image: NASA",
+   "dur": 6.292,
+   "file": "videos/hubble-telescope/media/b12_2.jpg",
+   "credit": "Image: NASA/JSC",
+   "motion": {
+    "type": "pan",
+    "amount": 0.08,
+    "ease": "linear",
+    "dir": "left"
+   },
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   }
+  },
+  {
+   "id": "s34",
+   "dur": 5.792,
+   "file": "videos/hubble-telescope/media/b12_3.jpg",
+   "credit": "Image: NASA/JSC",
+   "motion": {
+    "type": "pushin",
+    "amount": 0.08,
+    "ease": "linear"
+   },
+   "transition": {
+    "type": "dissolve",
+    "dur": 0.5
+   }
+  },
+  {
+   "id": "s35",
+   "dur": 5.533,
+   "file": "videos/hubble-telescope/media/b13_1.jpg",
+   "credit": "Image: NASA/JPL/California Institute of Technology",
+   "motion": {
+    "type": "pullout",
+    "amount": 0.08,
+    "ease": "linear"
+   },
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   }
+  },
+  {
+   "id": "s36",
+   "dur": 5.533,
+   "file": "videos/hubble-telescope/media/b13_2.jpg",
+   "credit": "Image: NASA/ESA/Pontificia Universidad Cat&oacute;lica de Chile",
+   "motion": {
+    "type": "pan",
+    "amount": 0.08,
+    "ease": "linear",
+    "dir": "right"
+   },
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   }
+  },
+  {
+   "id": "s37",
+   "dur": 5.533,
+   "file": "videos/hubble-telescope/media/b11_1.jpg",
+   "credit": "Image: NASA/GSFC",
+   "motion": {
+    "type": "pushin",
+    "amount": 0.08,
+    "ease": "linear"
+   },
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   }
+  },
+  {
+   "id": "s38",
+   "dur": 5.323,
+   "file": "videos/hubble-telescope/media/b14_1.jpg",
+   "credit": "Image: NASA/GSFC",
+   "motion": {
+    "type": "pullout",
+    "amount": 0.08,
+    "ease": "linear"
+   },
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   }
+  },
+  {
+   "id": "s39",
+   "dur": 4.823,
+   "file": "videos/hubble-telescope/media/b14_2.jpg",
+   "credit": "Image: NASA/GSFC",
    "motion": {
     "type": "pan",
     "amount": 0.08,
@@ -498,12 +590,73 @@
     "type": "dissolve",
     "dur": 0.5
    }
+  },
+  {
+   "id": "s40",
+   "dur": 4.823,
+   "file": "videos/hubble-telescope/media/b15_1.jpg",
+   "credit": "Image: NASA/GSFC",
+   "motion": {
+    "type": "pushin",
+    "amount": 0.08,
+    "ease": "linear"
+   },
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   }
+  },
+  {
+   "id": "s41",
+   "dur": 5.224,
+   "file": "videos/hubble-telescope/media/b15_2.jpg",
+   "credit": "Image: NASA",
+   "motion": {
+    "type": "pullout",
+    "amount": 0.08,
+    "ease": "linear"
+   },
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   }
+  },
+  {
+   "id": "s42",
+   "dur": 5.724,
+   "file": "videos/hubble-telescope/media/b11_2.jpg",
+   "credit": "Image: NASA/GSFC",
+   "motion": {
+    "type": "pan",
+    "amount": 0.08,
+    "ease": "linear",
+    "dir": "right"
+   },
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   }
+  },
+  {
+   "id": "s43",
+   "dur": 5.224,
+   "file": "videos/hubble-telescope/media/b10_2.jpg",
+   "credit": "Image: NASA/GSFC",
+   "motion": {
+    "type": "pushin",
+    "amount": 0.08,
+    "ease": "linear"
+   },
+   "transition": {
+    "type": "dissolve",
+    "dur": 0.5
+   }
   }
  ],
  "overlays": [
   {
-   "t_from": 29.92,
-   "t_to": 32.42,
+   "t_from": 38.38,
+   "t_to": 40.88,
    "type": "chaptercard",
    "props": {
     "number": 1,
@@ -515,8 +668,8 @@
    }
   },
   {
-   "t_from": 65.77,
-   "t_to": 68.27,
+   "t_from": 82.4,
+   "t_to": 84.9,
    "type": "chaptercard",
    "props": {
     "number": 2,
@@ -528,8 +681,8 @@
    }
   },
   {
-   "t_from": 105.19,
-   "t_to": 107.69,
+   "t_from": 132.04,
+   "t_to": 134.54,
    "type": "chaptercard",
    "props": {
     "number": 3,
@@ -541,8 +694,8 @@
    }
   },
   {
-   "t_from": 22.07,
-   "t_to": 26.07,
+   "t_from": 28.85,
+   "t_to": 32.85,
    "type": "kicker",
    "props": {
     "text": "Hubble ko space mein kyun bheja gaya?"
@@ -550,13 +703,13 @@
    "sync": {
     "beat": 3,
     "word": "Hubble",
-    "spoken": 22.22,
+    "spoken": 29.0,
     "source": "whisper"
    }
   },
   {
-   "t_from": 57.63,
-   "t_to": 61.63,
+   "t_from": 71.57,
+   "t_to": 75.57,
    "type": "bignumber",
    "props": {
     "value": 95,
@@ -568,13 +721,13 @@
    "sync": {
     "beat": 6,
     "word": "95",
-    "spoken": 57.78,
+    "spoken": 71.717,
     "source": "whisper"
    }
   },
   {
-   "t_from": 137.99,
-   "t_to": 141.99,
+   "t_from": 171.96,
+   "t_to": 175.96,
    "type": "bignumber",
    "props": {
     "value": 5,
@@ -586,13 +739,13 @@
    "sync": {
     "beat": 12,
     "word": "paanch",
-    "spoken": 138.14,
+    "spoken": 172.107,
     "source": "whisper"
    }
   },
   {
-   "t_from": 151.75,
-   "t_to": 155.75,
+   "t_from": 188.37,
+   "t_to": 192.37,
    "type": "bignumber",
    "props": {
     "value": 1.7,
@@ -604,13 +757,13 @@
    "sync": {
     "beat": 13,
     "word": "1.7",
-    "spoken": 151.9,
+    "spoken": 188.523,
     "source": "whisper"
    }
   },
   {
-   "t_from": 161.98,
-   "t_to": 165.98,
+   "t_from": 202.27,
+   "t_to": 206.27,
    "type": "bignumber",
    "props": {
     "value": 13,
@@ -622,7 +775,23 @@
    "sync": {
     "beat": 14,
     "word": "13",
-    "spoken": 162.13,
+    "spoken": 202.421,
+    "source": "whisper"
+   }
+  },
+  {
+   "t_from": 90.11,
+   "t_to": 93.71,
+   "type": "termcard",
+   "props": {
+    "term": "Secondary mirror",
+    "meaning": "yaani doosre aaine; roshni takrati hai",
+    "side": "right"
+   },
+   "sync": {
+    "beat": 7,
+    "word": "mirror,",
+    "spoken": 90.258,
     "source": "whisper"
    }
   }
@@ -633,2477 +802,2477 @@
    {
     "text": "24",
     "start": 0.0,
-    "end": 0.26,
+    "end": 0.464,
     "emphasis": "num"
    },
    {
     "text": "April",
-    "start": 0.26,
-    "end": 0.66
+    "start": 0.464,
+    "end": 0.994
    },
    {
     "text": "1990.",
-    "start": 0.66,
-    "end": 1.28,
+    "start": 0.994,
+    "end": 2.32,
     "emphasis": "num"
    },
    {
     "text": "Space",
-    "start": 1.92,
-    "end": 2.28
+    "start": 2.32,
+    "end": 3.06
    },
    {
     "text": "Shuttle",
-    "start": 2.28,
-    "end": 2.7
+    "start": 3.06,
+    "end": 3.48
    },
    {
     "text": "Discovery",
-    "start": 2.7,
-    "end": 3.12
+    "start": 3.48,
+    "end": 4.02
    },
    {
     "text": "se",
-    "start": 3.12,
-    "end": 3.38
+    "start": 4.02,
+    "end": 4.52
    },
    {
     "text": "ek",
-    "start": 3.38,
-    "end": 3.54
+    "start": 4.52,
+    "end": 4.82
    },
    {
     "text": "telescope",
-    "start": 3.54,
-    "end": 3.92
+    "start": 4.82,
+    "end": 5.58
    },
    {
     "text": "space",
-    "start": 3.92,
-    "end": 4.28
+    "start": 5.58,
+    "end": 5.96
    },
    {
     "text": "mein",
-    "start": 4.28,
-    "end": 4.44
+    "start": 5.96,
+    "end": 6.16
    },
    {
     "text": "bheja",
-    "start": 4.44,
-    "end": 4.68
+    "start": 6.16,
+    "end": 6.52
    },
    {
     "text": "gaya.",
-    "start": 4.68,
-    "end": 4.9
+    "start": 6.52,
+    "end": 7.22
    },
    {
     "text": "Uska",
-    "start": 5.54,
-    "end": 5.92
+    "start": 7.28,
+    "end": 7.56
    },
    {
     "text": "naam",
-    "start": 5.92,
-    "end": 6.2
+    "start": 7.56,
+    "end": 7.94
    },
    {
     "text": "tha",
-    "start": 6.2,
-    "end": 6.36
+    "start": 7.94,
+    "end": 8.14
    },
    {
     "text": "Hubble",
-    "start": 6.36,
-    "end": 6.62,
+    "start": 8.14,
+    "end": 8.54,
     "emphasis": "name"
    },
    {
     "text": "Space",
-    "start": 6.62,
-    "end": 7.0,
+    "start": 8.54,
+    "end": 8.92,
     "emphasis": "name"
    },
    {
     "text": "Telescope.",
-    "start": 7.0,
-    "end": 7.62,
+    "start": 8.92,
+    "end": 9.66,
     "emphasis": "name"
    },
    {
     "text": "Mission",
-    "start": 8.06,
-    "end": 8.5
+    "start": 9.98,
+    "end": 10.32
    },
    {
     "text": "ka",
-    "start": 8.5,
-    "end": 8.68
+    "start": 10.32,
+    "end": 10.5
    },
    {
     "text": "maksad",
-    "start": 8.68,
-    "end": 9.04
-   },
-   {
-    "text": "tha",
-    "start": 9.04,
-    "end": 9.28
-   },
-   {
-    "text": "door",
-    "start": 9.28,
-    "end": 9.64
-   },
-   {
-    "text": "ki",
-    "start": 9.64,
-    "end": 9.88
-   },
-   {
-    "text": "galaxies",
-    "start": 9.88,
-    "end": 10.26
-   },
-   {
-    "text": "ki",
-    "start": 10.26,
-    "end": 10.54
-   },
-   {
-    "text": "asli",
-    "start": 10.54,
+    "start": 10.5,
     "end": 10.96
    },
    {
-    "text": "tasveerein",
+    "text": "tha",
     "start": 10.96,
-    "end": 11.32
+    "end": 11.2
+   },
+   {
+    "text": "door",
+    "start": 11.2,
+    "end": 11.52
+   },
+   {
+    "text": "ki",
+    "start": 11.52,
+    "end": 11.8
+   },
+   {
+    "text": "galaxies",
+    "start": 11.8,
+    "end": 12.44
+   },
+   {
+    "text": "ki",
+    "start": 12.44,
+    "end": 12.68
+   },
+   {
+    "text": "asli",
+    "start": 12.68,
+    "end": 13.1
+   },
+   {
+    "text": "tasveerein",
+    "start": 13.1,
+    "end": 13.62
    },
    {
     "text": "lena.",
-    "start": 11.32,
-    "end": 11.56
+    "start": 13.62,
+    "end": 13.96
    },
    {
     "text": "Lekin",
-    "start": 11.94,
-    "end": 12.22
+    "start": 14.396,
+    "end": 14.936
    },
    {
     "text": "pehli",
-    "start": 12.22,
-    "end": 12.52
+    "start": 14.936,
+    "end": 15.316
    },
    {
     "text": "tasveerein",
-    "start": 12.68,
-    "end": 12.98
+    "start": 15.316,
+    "end": 15.896
    },
    {
     "text": "aane",
-    "start": 12.98,
-    "end": 13.2
+    "start": 15.896,
+    "end": 16.256
    },
    {
     "text": "ke",
-    "start": 13.2,
-    "end": 13.36
+    "start": 16.256,
+    "end": 16.416
    },
    {
     "text": "baad",
-    "start": 13.36,
-    "end": 13.56
+    "start": 16.416,
+    "end": 16.736
    },
    {
     "text": "scientists",
-    "start": 13.56,
-    "end": 14.0
+    "start": 16.736,
+    "end": 17.736
    },
    {
     "text": "ke",
-    "start": 14.0,
-    "end": 14.14
+    "start": 17.736,
+    "end": 17.896
    },
    {
     "text": "saamne",
-    "start": 14.14,
-    "end": 14.5
+    "start": 17.896,
+    "end": 18.536
    },
    {
     "text": "ek",
-    "start": 14.5,
-    "end": 14.7
+    "start": 18.536,
+    "end": 18.936
    },
    {
     "text": "aisi",
-    "start": 14.7,
-    "end": 15.06
+    "start": 18.936,
+    "end": 19.256
    },
    {
     "text": "dikkat",
-    "start": 15.06,
-    "end": 15.5
+    "start": 19.256,
+    "end": 19.596
    },
    {
     "text": "thi,",
-    "start": 15.5,
-    "end": 15.68
+    "start": 19.596,
+    "end": 19.856
    },
    {
     "text": "jiski",
-    "start": 15.68,
-    "end": 16.3
+    "start": 20.316,
+    "end": 20.656
    },
    {
     "text": "ummeed",
-    "start": 16.3,
-    "end": 16.64
+    "start": 20.656,
+    "end": 21.156
    },
    {
     "text": "kisi",
-    "start": 16.64,
-    "end": 16.96
+    "start": 21.156,
+    "end": 21.496
    },
    {
     "text": "ne",
-    "start": 16.96,
-    "end": 17.16
+    "start": 21.496,
+    "end": 21.636
    },
    {
     "text": "nahi",
-    "start": 17.16,
-    "end": 17.24
+    "start": 21.636,
+    "end": 21.896
    },
    {
     "text": "ki",
-    "start": 17.24,
-    "end": 17.38
+    "start": 21.896,
+    "end": 22.036
    },
    {
     "text": "thi.",
-    "start": 17.38,
-    "end": 17.66
+    "start": 22.036,
+    "end": 22.276
    },
    {
     "text": "Mission",
-    "start": 17.66,
-    "end": 18.18
+    "start": 22.756,
+    "end": 23.036
    },
    {
     "text": "ko",
-    "start": 18.18,
-    "end": 18.32
+    "start": 23.036,
+    "end": 23.216
    },
    {
     "text": "bachane",
-    "start": 18.32,
-    "end": 18.7
+    "start": 23.216,
+    "end": 23.696
    },
    {
     "text": "ke",
-    "start": 18.7,
-    "end": 18.84
+    "start": 23.696,
+    "end": 23.836
    },
    {
     "text": "liye",
-    "start": 18.84,
-    "end": 19.2
+    "start": 23.836,
+    "end": 24.456
    },
    {
     "text": "ek",
-    "start": 19.2,
-    "end": 19.4
+    "start": 24.456,
+    "end": 24.736
    },
    {
     "text": "repair",
-    "start": 19.4,
-    "end": 19.76
+    "start": 24.736,
+    "end": 25.276
    },
    {
     "text": "mission",
-    "start": 19.76,
-    "end": 20.02
+    "start": 25.276,
+    "end": 25.736
    },
    {
     "text": "ki",
-    "start": 20.02,
-    "end": 20.14
+    "start": 25.736,
+    "end": 25.936
    },
    {
     "text": "zaroorat",
-    "start": 20.14,
-    "end": 20.42
+    "start": 25.936,
+    "end": 26.476
    },
    {
     "text": "padne",
-    "start": 20.42,
-    "end": 20.72
+    "start": 26.476,
+    "end": 26.816
    },
    {
     "text": "wali",
-    "start": 20.72,
-    "end": 20.96
+    "start": 26.816,
+    "end": 27.116
    },
    {
     "text": "thi.",
-    "start": 20.96,
-    "end": 21.12
+    "start": 27.116,
+    "end": 27.296
    },
    {
     "text": "Zameen",
-    "start": 21.44,
-    "end": 21.8
+    "start": 27.74,
+    "end": 28.32
    },
    {
     "text": "se",
-    "start": 21.8,
-    "end": 21.92
+    "start": 28.32,
+    "end": 28.62
    },
    {
     "text": "upar",
-    "start": 21.92,
-    "end": 22.22
+    "start": 28.62,
+    "end": 29.0
    },
    {
     "text": "Hubble",
-    "start": 22.22,
-    "end": 22.46
+    "start": 29.0,
+    "end": 29.3
    },
    {
     "text": "ko",
-    "start": 22.46,
-    "end": 22.66
-   },
-   {
-    "text": "kya",
-    "start": 22.66,
-    "end": 22.92
-   },
-   {
-    "text": "faayda",
-    "start": 22.92,
-    "end": 23.2
-   },
-   {
-    "text": "mila?",
-    "start": 23.2,
-    "end": 23.46
-   },
-   {
-    "text": "Iska",
-    "start": 23.94,
-    "end": 24.2
-   },
-   {
-    "text": "mirror",
-    "start": 24.2,
-    "end": 24.4
-   },
-   {
-    "text": "roshni",
-    "start": 24.4,
-    "end": 24.92
-   },
-   {
-    "text": "ko",
-    "start": 24.92,
-    "end": 25.08
-   },
-   {
-    "text": "kaise",
-    "start": 25.08,
-    "end": 25.44
-   },
-   {
-    "text": "tasveer",
-    "start": 25.44,
-    "end": 25.8
-   },
-   {
-    "text": "banata",
-    "start": 25.8,
-    "end": 26.12
-   },
-   {
-    "text": "hai?",
-    "start": 26.12,
-    "end": 26.28
-   },
-   {
-    "text": "Aur",
-    "start": 26.82,
-    "end": 26.88
-   },
-   {
-    "text": "pehli",
-    "start": 26.86,
-    "end": 27.28
-   },
-   {
-    "text": "galti",
-    "start": 27.28,
-    "end": 27.72
-   },
-   {
-    "text": "ko",
-    "start": 27.72,
-    "end": 27.84
-   },
-   {
-    "text": "astronauts",
-    "start": 27.84,
-    "end": 28.34
-   },
-   {
-    "text": "ne",
-    "start": 28.34,
-    "end": 28.64
-   },
-   {
-    "text": "kaise",
-    "start": 28.64,
-    "end": 29.12
-   },
-   {
-    "text": "sudhaara?",
-    "start": 29.12,
+    "start": 29.3,
     "end": 29.52
    },
    {
+    "text": "kya",
+    "start": 29.52,
+    "end": 29.8
+   },
+   {
+    "text": "faayda",
+    "start": 29.8,
+    "end": 30.24
+   },
+   {
+    "text": "mila?",
+    "start": 30.24,
+    "end": 30.56
+   },
+   {
+    "text": "Iska",
+    "start": 31.0,
+    "end": 31.28
+   },
+   {
+    "text": "mirror",
+    "start": 31.28,
+    "end": 31.72
+   },
+   {
+    "text": "roshni",
+    "start": 31.72,
+    "end": 32.32
+   },
+   {
+    "text": "ko",
+    "start": 32.32,
+    "end": 32.58
+   },
+   {
+    "text": "kaise",
+    "start": 32.58,
+    "end": 33.04
+   },
+   {
+    "text": "tasveer",
+    "start": 33.04,
+    "end": 33.5
+   },
+   {
+    "text": "banata",
+    "start": 33.5,
+    "end": 33.96
+   },
+   {
+    "text": "hai?",
+    "start": 33.96,
+    "end": 34.16
+   },
+   {
+    "text": "Aur",
+    "start": 34.5,
+    "end": 34.76
+   },
+   {
+    "text": "pehli",
+    "start": 34.76,
+    "end": 35.12
+   },
+   {
+    "text": "galti",
+    "start": 35.12,
+    "end": 35.6
+   },
+   {
+    "text": "ko",
+    "start": 35.6,
+    "end": 36.16
+   },
+   {
+    "text": "astronauts",
+    "start": 36.16,
+    "end": 36.94
+   },
+   {
+    "text": "ne",
+    "start": 36.94,
+    "end": 37.1
+   },
+   {
+    "text": "kaise",
+    "start": 37.1,
+    "end": 37.44
+   },
+   {
+    "text": "sudhaara?",
+    "start": 37.44,
+    "end": 37.92
+   },
+   {
     "text": "Hubble",
-    "start": 32.42,
-    "end": 32.62,
+    "start": 40.877,
+    "end": 41.237,
     "emphasis": "name"
    },
    {
     "text": "Space",
-    "start": 32.62,
-    "end": 32.96,
+    "start": 41.237,
+    "end": 41.637,
     "emphasis": "name"
    },
    {
     "text": "Telescope",
-    "start": 32.96,
-    "end": 33.54,
+    "start": 41.637,
+    "end": 42.397,
     "emphasis": "name"
    },
    {
     "text": "ko",
-    "start": 33.54,
-    "end": 33.78
+    "start": 42.397,
+    "end": 42.637
    },
    {
     "text": "24",
-    "start": 33.78,
-    "end": 34.36,
+    "start": 42.637,
+    "end": 43.437,
     "emphasis": "num"
    },
    {
     "text": "April",
-    "start": 34.36,
-    "end": 34.84
+    "start": 43.437,
+    "end": 43.937
    },
    {
     "text": "1990",
-    "start": 34.84,
-    "end": 35.44,
+    "start": 43.937,
+    "end": 45.097,
     "emphasis": "num"
    },
    {
     "text": "ko",
-    "start": 35.44,
-    "end": 36.06
+    "start": 45.097,
+    "end": 45.517
    },
    {
     "text": "Space",
-    "start": 36.06,
-    "end": 36.64,
+    "start": 45.517,
+    "end": 45.997,
     "emphasis": "name"
    },
    {
     "text": "Shuttle",
-    "start": 36.64,
-    "end": 37.04,
+    "start": 45.997,
+    "end": 46.437,
     "emphasis": "name"
    },
    {
     "text": "Discovery",
-    "start": 37.04,
-    "end": 37.112,
+    "start": 46.437,
+    "end": 46.977,
     "emphasis": "name"
    },
    {
     "text": "se",
-    "start": 37.112,
-    "end": 37.172
+    "start": 46.977,
+    "end": 47.297
    },
    {
     "text": "launch",
-    "start": 37.138,
-    "end": 37.197
+    "start": 47.297,
+    "end": 47.697
    },
    {
     "text": "kiya",
-    "start": 37.189,
-    "end": 37.249
+    "start": 47.697,
+    "end": 47.977
    },
    {
     "text": "gaya.",
-    "start": 37.228,
-    "end": 37.288
+    "start": 47.977,
+    "end": 48.497
    },
    {
     "text": "Ye",
-    "start": 37.274,
-    "end": 37.334
+    "start": 48.697,
+    "end": 48.837
    },
    {
     "text": "Earth",
-    "start": 37.3,
-    "end": 37.5
+    "start": 48.837,
+    "end": 49.117
    },
    {
     "text": "ke",
-    "start": 37.5,
-    "end": 37.56
+    "start": 49.117,
+    "end": 49.517
    },
    {
     "text": "ird-gird",
-    "start": 37.523,
-    "end": 37.583
+    "start": 49.817,
+    "end": 50.197
    },
    {
     "text": "orbit",
-    "start": 37.523,
-    "end": 37.583
+    "start": 50.197,
+    "end": 50.757
    },
    {
     "text": "mein",
-    "start": 37.523,
-    "end": 37.72
+    "start": 50.757,
+    "end": 50.957
    },
    {
     "text": "gaya,",
-    "start": 37.72,
-    "end": 40.92
+    "start": 50.957,
+    "end": 51.257
    },
    {
     "text": "yaani",
-    "start": 41.38,
-    "end": 41.54
+    "start": 51.617,
+    "end": 52.077
    },
    {
     "text": "ek",
-    "start": 41.54,
-    "end": 41.76
+    "start": 52.077,
+    "end": 52.397
    },
    {
     "text": "tay",
-    "start": 41.76,
-    "end": 41.82
+    "start": 52.397,
+    "end": 52.657
    },
    {
     "text": "raaste",
-    "start": 41.8,
-    "end": 42.46
+    "start": 52.657,
+    "end": 53.257
    },
    {
     "text": "par",
-    "start": 42.46,
-    "end": 42.6
+    "start": 53.257,
+    "end": 53.477
    },
    {
     "text": "lagataar",
-    "start": 42.6,
-    "end": 43.38
+    "start": 53.477,
+    "end": 54.077
    },
    {
     "text": "chakkar",
-    "start": 43.48,
-    "end": 43.68
+    "start": 54.077,
+    "end": 54.457
    },
    {
     "text": "lagata",
-    "start": 43.68,
-    "end": 44.14
+    "start": 54.457,
+    "end": 54.917
    },
    {
     "text": "hai.",
-    "start": 44.14,
-    "end": 44.18
+    "start": 54.917,
+    "end": 55.057
    },
    {
     "text": "Earth",
-    "start": 44.48,
-    "end": 44.7
+    "start": 55.493,
+    "end": 55.853
    },
    {
     "text": "ka",
-    "start": 44.7,
-    "end": 44.88
+    "start": 55.853,
+    "end": 56.233
    },
    {
     "text": "atmosphere",
-    "start": 44.88,
-    "end": 45.3
+    "start": 56.233,
+    "end": 57.013
    },
    {
     "text": "sitaaron",
-    "start": 45.3,
-    "end": 46.08
+    "start": 57.013,
+    "end": 57.653
    },
    {
     "text": "ki",
-    "start": 46.08,
-    "end": 46.22
+    "start": 57.653,
+    "end": 57.853
    },
    {
     "text": "roshni",
-    "start": 46.22,
-    "end": 46.58
+    "start": 57.853,
+    "end": 58.373
    },
    {
     "text": "ko",
-    "start": 46.58,
-    "end": 46.7
+    "start": 58.373,
+    "end": 58.533
    },
    {
     "text": "hilata",
-    "start": 46.7,
-    "end": 47.12
+    "start": 58.533,
+    "end": 59.093
    },
    {
     "text": "aur",
-    "start": 47.12,
-    "end": 47.66
+    "start": 59.093,
+    "end": 59.673
    },
    {
     "text": "kuch",
-    "start": 47.66,
-    "end": 47.92
+    "start": 59.673,
+    "end": 59.933
    },
    {
     "text": "roshni",
-    "start": 47.92,
-    "end": 48.3
+    "start": 59.933,
+    "end": 60.473
    },
    {
     "text": "ko",
-    "start": 48.3,
-    "end": 48.42
+    "start": 60.473,
+    "end": 60.633
    },
    {
     "text": "rokta",
-    "start": 48.42,
-    "end": 48.8
+    "start": 60.633,
+    "end": 61.053
    },
    {
     "text": "hai.",
-    "start": 48.8,
-    "end": 48.96
+    "start": 61.053,
+    "end": 61.233
    },
    {
     "text": "Hubble",
-    "start": 49.38,
-    "end": 49.7
+    "start": 61.653,
+    "end": 61.953
    },
    {
     "text": "iske",
-    "start": 49.7,
-    "end": 50.08
+    "start": 61.953,
+    "end": 62.393
    },
    {
     "text": "upar",
-    "start": 50.08,
-    "end": 50.44
+    "start": 62.393,
+    "end": 62.753
    },
    {
     "text": "kaam",
-    "start": 50.44,
-    "end": 50.64
+    "start": 62.753,
+    "end": 63.053
    },
    {
     "text": "karta",
-    "start": 50.64,
-    "end": 50.88
+    "start": 63.053,
+    "end": 63.453
    },
    {
     "text": "hai,",
-    "start": 50.88,
-    "end": 51.04
+    "start": 63.453,
+    "end": 63.753
    },
    {
     "text": "isliye",
-    "start": 51.36,
-    "end": 51.68
+    "start": 64.033,
+    "end": 64.573
    },
    {
     "text": "use",
-    "start": 51.68,
-    "end": 51.86
+    "start": 64.573,
+    "end": 64.873
    },
    {
     "text": "zameen",
-    "start": 51.86,
-    "end": 52.38
+    "start": 64.873,
+    "end": 65.433
    },
    {
     "text": "ke",
-    "start": 52.38,
-    "end": 52.44
+    "start": 65.433,
+    "end": 65.713
    },
    {
     "text": "telescope",
-    "start": 52.44,
-    "end": 52.8
+    "start": 65.713,
+    "end": 66.393
    },
    {
     "text": "se",
-    "start": 52.8,
-    "end": 53.1
+    "start": 66.393,
+    "end": 66.673
    },
    {
     "text": "kai",
-    "start": 53.1,
-    "end": 53.44
+    "start": 66.673,
+    "end": 66.893
    },
    {
     "text": "baar",
-    "start": 53.44,
-    "end": 53.76
+    "start": 66.893,
+    "end": 67.213
    },
    {
     "text": "zyada",
-    "start": 53.76,
-    "end": 53.98
+    "start": 67.213,
+    "end": 67.693
    },
    {
     "text": "saaf",
-    "start": 53.98,
-    "end": 54.38
+    "start": 67.693,
+    "end": 68.113
    },
    {
     "text": "view",
-    "start": 54.38,
-    "end": 54.54
+    "start": 68.113,
+    "end": 68.233
    },
    {
     "text": "milta",
-    "start": 54.54,
-    "end": 54.84
+    "start": 68.233,
+    "end": 68.613
    },
    {
     "text": "hai.",
-    "start": 54.84,
-    "end": 54.98
+    "start": 68.613,
+    "end": 68.753
    },
    {
     "text": "NASA",
-    "start": 55.3,
-    "end": 55.68
+    "start": 69.197,
+    "end": 69.777
    },
    {
     "text": "ke",
-    "start": 55.68,
-    "end": 55.86
+    "start": 69.777,
+    "end": 69.957
    },
    {
     "text": "mutabik",
-    "start": 55.86,
-    "end": 56.3
+    "start": 69.957,
+    "end": 70.617
    },
    {
     "text": "Hubble",
-    "start": 56.3,
-    "end": 56.58
+    "start": 70.617,
+    "end": 70.957
    },
    {
     "text": "lagbhag",
-    "start": 56.58,
-    "end": 57.54
+    "start": 70.957,
+    "end": 71.417
    },
    {
     "text": "har",
-    "start": 57.54,
-    "end": 57.78
+    "start": 71.417,
+    "end": 71.717
    },
    {
     "text": "95",
-    "start": 57.78,
-    "end": 58.08,
+    "start": 71.717,
+    "end": 72.537,
     "emphasis": "num"
    },
    {
     "text": "minute",
-    "start": 58.08,
-    "end": 58.62
+    "start": 72.537,
+    "end": 72.877
    },
    {
     "text": "mein",
-    "start": 58.62,
-    "end": 58.8
+    "start": 72.877,
+    "end": 73.357
    },
    {
     "text": "Earth",
-    "start": 58.8,
-    "end": 59.14
+    "start": 73.357,
+    "end": 73.577
    },
    {
     "text": "ka",
-    "start": 59.14,
-    "end": 59.34
+    "start": 73.577,
+    "end": 74.097
    },
    {
     "text": "ek",
-    "start": 59.34,
-    "end": 59.68
+    "start": 74.097,
+    "end": 74.337
    },
    {
     "text": "chakkar",
-    "start": 59.68,
-    "end": 60.08
+    "start": 74.337,
+    "end": 74.757
    },
    {
     "text": "poora",
-    "start": 60.08,
-    "end": 60.34
+    "start": 74.757,
+    "end": 75.077
    },
    {
     "text": "karta",
-    "start": 60.34,
-    "end": 60.62
+    "start": 75.077,
+    "end": 75.457
    },
    {
     "text": "hai.",
-    "start": 60.62,
-    "end": 60.74
+    "start": 75.457,
+    "end": 75.657
    },
    {
     "text": "Ye",
-    "start": 61.18,
-    "end": 61.42
+    "start": 76.097,
+    "end": 76.317
    },
    {
     "text": "ultraviolet",
-    "start": 61.42,
-    "end": 62.54
+    "start": 76.317,
+    "end": 77.257
    },
    {
     "text": "yaani",
-    "start": 62.54,
-    "end": 62.84
+    "start": 77.257,
+    "end": 77.797
    },
    {
     "text": "aankhon",
-    "start": 62.84,
-    "end": 63.32
+    "start": 77.797,
+    "end": 78.437
    },
    {
     "text": "se",
-    "start": 63.32,
-    "end": 63.44
+    "start": 78.437,
+    "end": 78.737
    },
    {
     "text": "na",
-    "start": 63.44,
-    "end": 63.62
+    "start": 78.737,
+    "end": 78.857
    },
    {
     "text": "dikhne",
-    "start": 63.62,
-    "end": 63.92
+    "start": 78.857,
+    "end": 79.337
    },
    {
     "text": "wali",
-    "start": 63.92,
-    "end": 64.16
+    "start": 79.337,
+    "end": 79.757
    },
    {
     "text": "roshni",
-    "start": 64.16,
-    "end": 64.52
+    "start": 79.757,
+    "end": 80.357
    },
    {
     "text": "bhi",
-    "start": 64.52,
-    "end": 64.64
+    "start": 80.357,
+    "end": 80.757
    },
    {
     "text": "record",
-    "start": 64.64,
-    "end": 64.86
+    "start": 80.757,
+    "end": 81.217
    },
    {
     "text": "kar",
-    "start": 64.86,
-    "end": 65.0
+    "start": 81.217,
+    "end": 81.397
    },
    {
     "text": "sakta",
-    "start": 65.0,
-    "end": 65.32
+    "start": 81.397,
+    "end": 81.817
    },
    {
     "text": "hai.",
-    "start": 65.32,
-    "end": 65.44
+    "start": 81.817,
+    "end": 81.957
    },
    {
     "text": "Ab",
-    "start": 68.27,
-    "end": 68.454
+    "start": 84.898,
+    "end": 85.258
    },
    {
     "text": "telescope",
-    "start": 68.454,
-    "end": 68.96
+    "start": 85.258,
+    "end": 85.938
    },
    {
     "text": "ke",
-    "start": 68.96,
-    "end": 69.144
+    "start": 85.938,
+    "end": 86.198
    },
    {
     "text": "andar",
-    "start": 69.144,
-    "end": 69.465
+    "start": 86.198,
+    "end": 86.598
    },
    {
     "text": "dekho.",
-    "start": 69.465,
-    "end": 69.833
+    "start": 86.598,
+    "end": 86.998
    },
    {
     "text": "Hubble",
-    "start": 69.833,
-    "end": 70.201
+    "start": 87.418,
+    "end": 87.698
    },
    {
     "text": "ka",
-    "start": 70.201,
-    "end": 70.385
+    "start": 87.698,
+    "end": 87.958
    },
    {
     "text": "2.4",
-    "start": 70.385,
-    "end": 70.615,
+    "start": 87.958,
+    "end": 89.118,
     "emphasis": "num"
    },
    {
     "text": "meter",
-    "start": 70.615,
-    "end": 70.937
+    "start": 89.118,
+    "end": 89.598
    },
    {
     "text": "ka",
-    "start": 70.937,
-    "end": 71.121
+    "start": 89.598,
+    "end": 89.858
    },
    {
     "text": "primary",
-    "start": 71.121,
-    "end": 71.534
+    "start": 89.858,
+    "end": 90.258
    },
    {
     "text": "mirror,",
-    "start": 71.534,
-    "end": 71.948
+    "start": 90.258,
+    "end": 90.618
    },
    {
     "text": "yaani",
-    "start": 71.948,
-    "end": 72.27
+    "start": 91.018,
+    "end": 91.358
    },
    {
     "text": "bada",
-    "start": 72.27,
-    "end": 72.95
+    "start": 91.358,
+    "end": 91.738
    },
    {
     "text": "aaina,",
-    "start": 72.95,
-    "end": 73.63
+    "start": 91.738,
+    "end": 92.258
    },
    {
     "text": "aane",
-    "start": 73.95,
-    "end": 74.31
+    "start": 92.258,
+    "end": 92.778
    },
    {
     "text": "wali",
-    "start": 74.31,
-    "end": 74.57
+    "start": 92.778,
+    "end": 93.158
    },
    {
     "text": "roshni",
-    "start": 74.57,
-    "end": 74.93
+    "start": 93.158,
+    "end": 93.698
    },
    {
     "text": "jama",
-    "start": 74.93,
-    "end": 75.15
+    "start": 93.698,
+    "end": 93.958
    },
    {
     "text": "karta",
-    "start": 75.15,
-    "end": 75.47
+    "start": 93.958,
+    "end": 94.318
    },
    {
     "text": "hai.",
-    "start": 75.47,
-    "end": 75.59
+    "start": 94.318,
+    "end": 94.498
    },
    {
     "text": "Phir",
-    "start": 75.95,
-    "end": 76.17
+    "start": 94.918,
+    "end": 95.118
    },
    {
     "text": "roshni",
-    "start": 76.17,
-    "end": 76.61
+    "start": 95.118,
+    "end": 95.638
    },
    {
     "text": "chhote",
-    "start": 76.61,
-    "end": 77.01
+    "start": 95.638,
+    "end": 96.078
    },
    {
     "text": "secondary",
-    "start": 77.01,
-    "end": 77.43
+    "start": 96.078,
+    "end": 96.658
    },
    {
     "text": "mirror,",
-    "start": 77.43,
-    "end": 78.01
+    "start": 96.658,
+    "end": 97.018
    },
    {
     "text": "yaani",
-    "start": 78.01,
-    "end": 78.29
+    "start": 97.358,
+    "end": 97.758
    },
    {
     "text": "doosre",
-    "start": 78.29,
-    "end": 78.71
+    "start": 97.758,
+    "end": 98.218
    },
    {
     "text": "aaine,",
-    "start": 78.71,
-    "end": 78.93
+    "start": 98.218,
+    "end": 98.698
    },
    {
     "text": "se",
-    "start": 79.03,
-    "end": 79.09
+    "start": 98.698,
+    "end": 98.978
    },
    {
     "text": "takrati",
-    "start": 79.09,
-    "end": 79.53
+    "start": 98.978,
+    "end": 99.458
    },
    {
     "text": "hai.",
-    "start": 79.53,
-    "end": 79.65
+    "start": 99.458,
+    "end": 99.598
    },
    {
     "text": "Is",
-    "start": 79.98,
-    "end": 80.12
+    "start": 100.03,
+    "end": 100.33
    },
    {
     "text": "3D",
-    "start": 80.12,
-    "end": 80.48,
+    "start": 100.33,
+    "end": 100.59,
     "emphasis": "num"
    },
    {
     "text": "diagram",
-    "start": 80.48,
-    "end": 80.76
+    "start": 100.75,
+    "end": 101.43
    },
    {
     "text": "mein",
-    "start": 80.76,
-    "end": 81.0
+    "start": 101.43,
+    "end": 101.99
    },
    {
     "text": "roshni",
-    "start": 81.0,
-    "end": 81.44
+    "start": 101.99,
+    "end": 102.41
    },
    {
     "text": "ka",
-    "start": 81.44,
-    "end": 81.54
+    "start": 102.41,
+    "end": 102.59
    },
    {
     "text": "raasta",
-    "start": 81.54,
-    "end": 81.82
+    "start": 102.59,
+    "end": 103.03
    },
    {
     "text": "dekho:",
-    "start": 81.82,
-    "end": 82.16
+    "start": 103.03,
+    "end": 103.39
    },
    {
     "text": "primary",
-    "start": 82.5,
-    "end": 82.84
+    "start": 103.77,
+    "end": 104.25
    },
    {
     "text": "mirror",
-    "start": 82.84,
-    "end": 83.24
+    "start": 104.25,
+    "end": 104.59
    },
    {
     "text": "se",
-    "start": 83.24,
-    "end": 83.5
+    "start": 104.59,
+    "end": 104.81
    },
    {
     "text": "secondary",
-    "start": 83.5,
-    "end": 84.04
+    "start": 104.81,
+    "end": 105.39
    },
    {
     "text": "mirror,",
-    "start": 84.04,
-    "end": 84.74
+    "start": 105.39,
+    "end": 105.75
    },
    {
     "text": "phir",
-    "start": 84.74,
-    "end": 85.0
+    "start": 106.07,
+    "end": 106.29
    },
    {
     "text": "science",
-    "start": 85.0,
-    "end": 85.38
+    "start": 106.29,
+    "end": 106.81
    },
    {
     "text": "instruments",
-    "start": 85.38,
-    "end": 85.76
+    "start": 106.81,
+    "end": 107.67
    },
    {
     "text": "tak.",
-    "start": 85.76,
-    "end": 86.1
+    "start": 107.67,
+    "end": 107.93
    },
    {
     "text": "Camera",
-    "start": 86.58,
-    "end": 87.0
+    "start": 108.31,
+    "end": 108.67
    },
    {
     "text": "roshni",
-    "start": 87.0,
-    "end": 87.66
+    "start": 108.67,
+    "end": 109.19
    },
    {
     "text": "ko",
-    "start": 87.66,
-    "end": 87.76
+    "start": 109.19,
+    "end": 109.51
    },
    {
     "text": "digital",
-    "start": 87.76,
-    "end": 88.06
+    "start": 109.51,
+    "end": 110.17
    },
    {
     "text": "data",
-    "start": 88.06,
-    "end": 88.42
+    "start": 110.17,
+    "end": 110.53
    },
    {
     "text": "mein",
-    "start": 88.42,
-    "end": 88.58
-   },
-   {
-    "text": "badalta",
-    "start": 88.58,
-    "end": 88.88
-   },
-   {
-    "text": "hai,",
-    "start": 88.88,
-    "end": 89.1
-   },
-   {
-    "text": "jise",
-    "start": 89.5,
-    "end": 89.66
-   },
-   {
-    "text": "computer",
-    "start": 89.66,
-    "end": 90.12
-   },
-   {
-    "text": "Earth",
-    "start": 90.12,
-    "end": 90.6
-   },
-   {
-    "text": "par",
-    "start": 90.6,
-    "end": 90.76
-   },
-   {
-    "text": "bhejne",
-    "start": 90.76,
-    "end": 91.1
-   },
-   {
-    "text": "ke",
-    "start": 91.1,
-    "end": 91.2
-   },
-   {
-    "text": "liye",
-    "start": 91.2,
-    "end": 91.32
-   },
-   {
-    "text": "taiyaar",
-    "start": 91.32,
-    "end": 91.66
-   },
-   {
-    "text": "karta",
-    "start": 91.66,
-    "end": 91.9
-   },
-   {
-    "text": "hai.",
-    "start": 91.9,
-    "end": 92.08
-   },
-   {
-    "text": "Alag",
-    "start": 92.41,
-    "end": 92.63
-   },
-   {
-    "text": "instruments",
-    "start": 92.63,
-    "end": 92.99
-   },
-   {
-    "text": "alag",
-    "start": 92.99,
-    "end": 93.63
-   },
-   {
-    "text": "tarah",
-    "start": 93.63,
-    "end": 93.89
-   },
-   {
-    "text": "ki",
-    "start": 93.89,
-    "end": 93.99
-   },
-   {
-    "text": "roshni",
-    "start": 93.99,
-    "end": 94.37
-   },
-   {
-    "text": "record",
-    "start": 94.37,
-    "end": 94.65
-   },
-   {
-    "text": "karte",
-    "start": 94.65,
-    "end": 95.01
-   },
-   {
-    "text": "hain.",
-    "start": 95.01,
-    "end": 95.17
-   },
-   {
-    "text": "Hubble",
-    "start": 95.41,
-    "end": 95.89
-   },
-   {
-    "text": "near-infrared",
-    "start": 96.23,
-    "end": 96.83
-   },
-   {
-    "text": "yaani",
-    "start": 96.83,
-    "end": 97.35
-   },
-   {
-    "text": "aankhon",
-    "start": 97.35,
-    "end": 97.79
-   },
-   {
-    "text": "se",
-    "start": 97.79,
-    "end": 97.91
-   },
-   {
-    "text": "na",
-    "start": 97.91,
-    "end": 98.11
-   },
-   {
-    "text": "dikhne",
-    "start": 98.11,
-    "end": 98.45
-   },
-   {
-    "text": "wali",
-    "start": 98.45,
-    "end": 98.71
-   },
-   {
-    "text": "infrared",
-    "start": 98.71,
-    "end": 98.99
-   },
-   {
-    "text": "roshni",
-    "start": 98.99,
-    "end": 99.59
-   },
-   {
-    "text": "ke",
-    "start": 99.59,
-    "end": 99.71
-   },
-   {
-    "text": "saath",
-    "start": 99.71,
-    "end": 100.03
-   },
-   {
-    "text": "visible",
-    "start": 100.03,
-    "end": 100.51
-   },
-   {
-    "text": "light",
-    "start": 100.51,
-    "end": 100.87
-   },
-   {
-    "text": "bhi",
-    "start": 100.87,
-    "end": 101.01
-   },
-   {
-    "text": "observe",
-    "start": 101.01,
-    "end": 101.25
-   },
-   {
-    "text": "karta",
-    "start": 101.25,
-    "end": 101.65
-   },
-   {
-    "text": "hai.",
-    "start": 101.65,
-    "end": 101.79
-   },
-   {
-    "text": "Isi",
-    "start": 102.49,
-    "end": 102.73
-   },
-   {
-    "text": "se",
-    "start": 102.73,
-    "end": 102.87
-   },
-   {
-    "text": "door",
-    "start": 102.87,
-    "end": 103.07
-   },
-   {
-    "text": "ki",
-    "start": 103.07,
-    "end": 103.23
-   },
-   {
-    "text": "galaxies",
-    "start": 103.23,
-    "end": 103.59
-   },
-   {
-    "text": "ki",
-    "start": 103.59,
-    "end": 103.87
-   },
-   {
-    "text": "tasveerein",
-    "start": 103.87,
-    "end": 104.35
-   },
-   {
-    "text": "mumkin",
-    "start": 104.35,
-    "end": 104.61
-   },
-   {
-    "text": "hui.",
-    "start": 104.61,
-    "end": 104.87
-   },
-   {
-    "text": "Launch",
-    "start": 107.69,
-    "end": 107.75
-   },
-   {
-    "text": "ke",
-    "start": 107.742,
-    "end": 107.802
-   },
-   {
-    "text": "baad",
-    "start": 107.767,
-    "end": 107.827
-   },
-   {
-    "text": "pata",
-    "start": 107.806,
-    "end": 107.866
-   },
-   {
-    "text": "chala",
-    "start": 107.845,
-    "end": 107.905
-   },
-   {
-    "text": "ki",
-    "start": 107.845,
-    "end": 108.05
-   },
-   {
-    "text": "primary",
-    "start": 108.05,
-    "end": 109.55
-   },
-   {
-    "text": "mirror",
-    "start": 109.55,
-    "end": 109.77
-   },
-   {
-    "text": "mein",
-    "start": 109.77,
-    "end": 109.91
-   },
-   {
-    "text": "ek",
-    "start": 109.91,
-    "end": 110.09
-   },
-   {
-    "text": "optical",
-    "start": 110.09,
-    "end": 110.45
-   },
-   {
-    "text": "flaw",
-    "start": 110.45,
+    "start": 110.53,
     "end": 110.75
    },
    {
-    "text": "tha.",
+    "text": "badalta",
     "start": 110.75,
-    "end": 110.99
+    "end": 111.21
    },
    {
-    "text": "Roshni",
-    "start": 111.37,
-    "end": 111.77
+    "text": "hai,",
+    "start": 111.21,
+    "end": 111.39
    },
    {
-    "text": "sahi",
-    "start": 111.77,
+    "text": "jise",
+    "start": 111.81,
     "end": 112.07
    },
    {
-    "text": "jagah",
+    "text": "computer",
     "start": 112.07,
-    "end": 112.31
+    "end": 112.75
    },
    {
-    "text": "focus",
-    "start": 112.31,
-    "end": 112.55
+    "text": "Earth",
+    "start": 112.75,
+    "end": 113.13
    },
    {
-    "text": "nahi",
-    "start": 112.55,
-    "end": 112.91
+    "text": "par",
+    "start": 113.13,
+    "end": 113.37
    },
    {
-    "text": "ho",
-    "start": 112.91,
-    "end": 112.99
-   },
-   {
-    "text": "rahi",
-    "start": 112.99,
-    "end": 113.15
-   },
-   {
-    "text": "thi,",
-    "start": 113.15,
-    "end": 113.33
-   },
-   {
-    "text": "isliye",
-    "start": 113.69,
-    "end": 114.09
-   },
-   {
-    "text": "Hubble",
-    "start": 114.09,
-    "end": 114.33
-   },
-   {
-    "text": "ki",
-    "start": 114.33,
-    "end": 114.53
-   },
-   {
-    "text": "shuruati",
-    "start": 114.53,
-    "end": 114.99
-   },
-   {
-    "text": "images",
-    "start": 114.99,
-    "end": 115.29
-   },
-   {
-    "text": "dhundhli",
-    "start": 115.29,
-    "end": 115.79
-   },
-   {
-    "text": "aayi.",
-    "start": 115.79,
-    "end": 116.49
-   },
-   {
-    "text": "Ye",
-    "start": 116.49,
-    "end": 116.75
-   },
-   {
-    "text": "ek",
-    "start": 116.75,
-    "end": 116.97
-   },
-   {
-    "text": "serious",
-    "start": 116.97,
-    "end": 117.47
-   },
-   {
-    "text": "engineering",
-    "start": 117.47,
-    "end": 117.99
-   },
-   {
-    "text": "failure",
-    "start": 117.99,
-    "end": 118.31
-   },
-   {
-    "text": "tha.",
-    "start": 118.31,
-    "end": 118.61
-   },
-   {
-    "text": "NASA",
-    "start": 119.02,
-    "end": 119.36
+    "text": "bhejne",
+    "start": 113.37,
+    "end": 113.87
    },
    {
     "text": "ke",
-    "start": 119.36,
-    "end": 119.58
+    "start": 113.87,
+    "end": 114.01
    },
    {
-    "text": "engineers",
-    "start": 119.58,
-    "end": 120.06
+    "text": "liye",
+    "start": 114.01,
+    "end": 114.23
    },
    {
-    "text": "ne",
-    "start": 120.06,
-    "end": 120.36
+    "text": "taiyaar",
+    "start": 114.23,
+    "end": 114.67
    },
    {
-    "text": "camera",
-    "start": 120.36,
-    "end": 120.7
+    "text": "karta",
+    "start": 114.67,
+    "end": 115.03
    },
    {
-    "text": "mein",
-    "start": 120.7,
-    "end": 120.98
+    "text": "hai.",
+    "start": 115.03,
+    "end": 115.19
    },
    {
-    "text": "corrective",
-    "start": 120.98,
-    "end": 121.54
+    "text": "Alag",
+    "start": 115.62,
+    "end": 116.1
    },
    {
-    "text": "optics",
-    "start": 121.54,
-    "end": 121.84
+    "text": "instruments",
+    "start": 116.1,
+    "end": 116.92
    },
    {
-    "text": "jode,",
-    "start": 121.84,
-    "end": 122.1
+    "text": "alag",
+    "start": 116.92,
+    "end": 117.24
    },
    {
-    "text": "yaani",
-    "start": 122.38,
-    "end": 122.72
-   },
-   {
-    "text": "extra",
-    "start": 122.72,
-    "end": 123.06
-   },
-   {
-    "text": "aaine",
-    "start": 123.06,
-    "end": 123.52
-   },
-   {
-    "text": "jo",
-    "start": 123.52,
-    "end": 123.76
-   },
-   {
-    "text": "mirror",
-    "start": 123.76,
-    "end": 124.06
+    "text": "tarah",
+    "start": 117.24,
+    "end": 117.52
    },
    {
     "text": "ki",
-    "start": 124.06,
-    "end": 124.3
-   },
-   {
-    "text": "galti",
-    "start": 124.3,
-    "end": 124.68
-   },
-   {
-    "text": "ke",
-    "start": 124.68,
-    "end": 124.76
-   },
-   {
-    "text": "bawajood",
-    "start": 124.76,
-    "end": 125.28
+    "start": 117.52,
+    "end": 118.0
    },
    {
     "text": "roshni",
-    "start": 125.28,
-    "end": 125.74
+    "start": 118.0,
+    "end": 118.54
    },
    {
-    "text": "ko",
-    "start": 125.74,
-    "end": 125.86
+    "text": "record",
+    "start": 118.54,
+    "end": 118.96
+   },
+   {
+    "text": "karte",
+    "start": 118.96,
+    "end": 119.34
+   },
+   {
+    "text": "hain.",
+    "start": 119.34,
+    "end": 119.9
+   },
+   {
+    "text": "Hubble",
+    "start": 119.92,
+    "end": 120.22
+   },
+   {
+    "text": "near-infrared",
+    "start": 120.52,
+    "end": 121.06
+   },
+   {
+    "text": "yaani",
+    "start": 121.06,
+    "end": 121.56
+   },
+   {
+    "text": "aankhon",
+    "start": 121.56,
+    "end": 122.18
+   },
+   {
+    "text": "se",
+    "start": 122.18,
+    "end": 122.52
+   },
+   {
+    "text": "na",
+    "start": 122.52,
+    "end": 122.68
+   },
+   {
+    "text": "dikhne",
+    "start": 122.68,
+    "end": 123.12
+   },
+   {
+    "text": "wali",
+    "start": 123.12,
+    "end": 123.56
+   },
+   {
+    "text": "infrared",
+    "start": 123.84,
+    "end": 124.6
+   },
+   {
+    "text": "roshni",
+    "start": 124.6,
+    "end": 125.2
+   },
+   {
+    "text": "ke",
+    "start": 125.2,
+    "end": 125.4
+   },
+   {
+    "text": "saath",
+    "start": 125.4,
+    "end": 125.7
+   },
+   {
+    "text": "visible",
+    "start": 125.7,
+    "end": 126.2
+   },
+   {
+    "text": "light",
+    "start": 126.2,
+    "end": 126.68
+   },
+   {
+    "text": "bhi",
+    "start": 126.68,
+    "end": 126.94
+   },
+   {
+    "text": "observe",
+    "start": 126.94,
+    "end": 127.54
+   },
+   {
+    "text": "karta",
+    "start": 127.54,
+    "end": 127.9
+   },
+   {
+    "text": "hai.",
+    "start": 127.9,
+    "end": 128.08
+   },
+   {
+    "text": "Isi",
+    "start": 128.08,
+    "end": 128.72
+   },
+   {
+    "text": "se",
+    "start": 128.72,
+    "end": 128.96
+   },
+   {
+    "text": "door",
+    "start": 128.96,
+    "end": 129.22
+   },
+   {
+    "text": "ki",
+    "start": 129.22,
+    "end": 129.5
+   },
+   {
+    "text": "galaxies",
+    "start": 129.5,
+    "end": 130.16
+   },
+   {
+    "text": "ki",
+    "start": 130.16,
+    "end": 130.34
+   },
+   {
+    "text": "tasveerein",
+    "start": 130.34,
+    "end": 130.88
+   },
+   {
+    "text": "mumkin",
+    "start": 130.88,
+    "end": 131.34
+   },
+   {
+    "text": "hui.",
+    "start": 131.34,
+    "end": 131.62
+   },
+   {
+    "text": "Launch",
+    "start": 134.539,
+    "end": 134.999
+   },
+   {
+    "text": "ke",
+    "start": 134.999,
+    "end": 135.179
+   },
+   {
+    "text": "baad",
+    "start": 135.179,
+    "end": 135.439
+   },
+   {
+    "text": "pata",
+    "start": 135.439,
+    "end": 135.799
+   },
+   {
+    "text": "chala",
+    "start": 135.799,
+    "end": 136.099
+   },
+   {
+    "text": "ki",
+    "start": 136.099,
+    "end": 136.399
+   },
+   {
+    "text": "primary",
+    "start": 136.399,
+    "end": 136.839
+   },
+   {
+    "text": "mirror",
+    "start": 136.839,
+    "end": 137.079
+   },
+   {
+    "text": "mein",
+    "start": 137.079,
+    "end": 137.639
+   },
+   {
+    "text": "ek",
+    "start": 137.639,
+    "end": 137.899
+   },
+   {
+    "text": "optical",
+    "start": 137.899,
+    "end": 138.379
+   },
+   {
+    "text": "flaw",
+    "start": 138.379,
+    "end": 138.639
+   },
+   {
+    "text": "tha.",
+    "start": 138.639,
+    "end": 138.879
+   },
+   {
+    "text": "Roshni",
+    "start": 139.379,
+    "end": 139.779
+   },
+   {
+    "text": "sahi",
+    "start": 139.779,
+    "end": 140.079
+   },
+   {
+    "text": "jagah",
+    "start": 140.079,
+    "end": 140.439
    },
    {
     "text": "focus",
-    "start": 125.86,
-    "end": 126.16
+    "start": 140.439,
+    "end": 141.119
    },
    {
-    "text": "kar",
-    "start": 126.16,
-    "end": 126.4
+    "text": "nahi",
+    "start": 141.119,
+    "end": 141.439
    },
    {
-    "text": "sakein.",
-    "start": 126.4,
-    "end": 126.78
+    "text": "ho",
+    "start": 141.439,
+    "end": 141.539
    },
    {
-    "text": "Naya",
-    "start": 127.06,
-    "end": 127.44
+    "text": "rahi",
+    "start": 141.539,
+    "end": 141.779
+   },
+   {
+    "text": "thi,",
+    "start": 141.779,
+    "end": 141.979
+   },
+   {
+    "text": "isliye",
+    "start": 142.359,
+    "end": 142.759
+   },
+   {
+    "text": "Hubble",
+    "start": 142.759,
+    "end": 143.039
+   },
+   {
+    "text": "ki",
+    "start": 143.039,
+    "end": 143.239
+   },
+   {
+    "text": "shuruati",
+    "start": 143.239,
+    "end": 143.839
+   },
+   {
+    "text": "images",
+    "start": 143.839,
+    "end": 144.539
+   },
+   {
+    "text": "dhundhli",
+    "start": 144.539,
+    "end": 145.099
+   },
+   {
+    "text": "aayi.",
+    "start": 145.099,
+    "end": 145.459
+   },
+   {
+    "text": "Ye",
+    "start": 145.819,
+    "end": 145.979
+   },
+   {
+    "text": "ek",
+    "start": 145.979,
+    "end": 146.199
+   },
+   {
+    "text": "serious",
+    "start": 146.199,
+    "end": 146.759
+   },
+   {
+    "text": "engineering",
+    "start": 146.759,
+    "end": 147.499
+   },
+   {
+    "text": "failure",
+    "start": 147.499,
+    "end": 147.939
+   },
+   {
+    "text": "tha.",
+    "start": 147.939,
+    "end": 148.099
+   },
+   {
+    "text": "NASA",
+    "start": 148.56,
+    "end": 149.16
+   },
+   {
+    "text": "ke",
+    "start": 149.16,
+    "end": 149.42
+   },
+   {
+    "text": "engineers",
+    "start": 149.42,
+    "end": 150.12
+   },
+   {
+    "text": "ne",
+    "start": 150.12,
+    "end": 150.32
    },
    {
     "text": "camera",
-    "start": 127.44,
-    "end": 127.8
+    "start": 150.32,
+    "end": 150.74
+   },
+   {
+    "text": "mein",
+    "start": 150.74,
+    "end": 151.24
+   },
+   {
+    "text": "corrective",
+    "start": 151.24,
+    "end": 151.8
+   },
+   {
+    "text": "optics",
+    "start": 151.8,
+    "end": 152.4
+   },
+   {
+    "text": "jode,",
+    "start": 152.4,
+    "end": 152.78
+   },
+   {
+    "text": "yaani",
+    "start": 153.18,
+    "end": 153.56
+   },
+   {
+    "text": "extra",
+    "start": 153.56,
+    "end": 154.22
+   },
+   {
+    "text": "aaine",
+    "start": 154.22,
+    "end": 154.72
+   },
+   {
+    "text": "jo",
+    "start": 154.72,
+    "end": 155.0
+   },
+   {
+    "text": "mirror",
+    "start": 155.0,
+    "end": 155.3
+   },
+   {
+    "text": "ki",
+    "start": 155.3,
+    "end": 155.48
+   },
+   {
+    "text": "galti",
+    "start": 155.48,
+    "end": 155.9
+   },
+   {
+    "text": "ke",
+    "start": 155.9,
+    "end": 156.14
+   },
+   {
+    "text": "bawajood",
+    "start": 156.14,
+    "end": 156.72
+   },
+   {
+    "text": "roshni",
+    "start": 156.72,
+    "end": 157.52
+   },
+   {
+    "text": "ko",
+    "start": 157.52,
+    "end": 157.7
+   },
+   {
+    "text": "focus",
+    "start": 157.7,
+    "end": 158.16
+   },
+   {
+    "text": "kar",
+    "start": 158.16,
+    "end": 158.34
+   },
+   {
+    "text": "sakein.",
+    "start": 158.34,
+    "end": 158.74
+   },
+   {
+    "text": "Naya",
+    "start": 159.04,
+    "end": 159.32
+   },
+   {
+    "text": "camera",
+    "start": 159.32,
+    "end": 159.86
    },
    {
     "text": "Wide",
-    "start": 127.8,
-    "end": 128.26,
+    "start": 159.86,
+    "end": 160.36,
     "emphasis": "name"
    },
    {
     "text": "Field",
-    "start": 128.26,
-    "end": 128.7,
+    "start": 160.36,
+    "end": 160.86,
     "emphasis": "name"
    },
    {
     "text": "and",
-    "start": 128.7,
-    "end": 129.02,
+    "start": 160.86,
+    "end": 161.22,
     "emphasis": "name"
    },
    {
     "text": "Planetary",
-    "start": 129.02,
-    "end": 129.58,
+    "start": 161.22,
+    "end": 161.76,
     "emphasis": "name"
    },
    {
     "text": "Camera",
-    "start": 129.58,
-    "end": 129.84,
+    "start": 161.76,
+    "end": 162.16,
     "emphasis": "name"
    },
    {
     "text": "Two",
-    "start": 129.84,
-    "end": 130.1,
+    "start": 162.16,
+    "end": 162.34,
     "emphasis": "name"
    },
    {
     "text": "tha.",
-    "start": 130.1,
-    "end": 130.26
+    "start": 162.34,
+    "end": 162.56
    },
    {
     "text": "December",
-    "start": 130.64,
-    "end": 131.253
+    "start": 163.007,
+    "end": 163.415
    },
    {
     "text": "1993",
-    "start": 131.253,
-    "end": 131.621,
+    "start": 163.415,
+    "end": 164.887,
     "emphasis": "num"
    },
    {
     "text": "mein",
-    "start": 131.621,
-    "end": 131.988
+    "start": 164.887,
+    "end": 165.387
    },
    {
     "text": "pehli",
-    "start": 131.988,
-    "end": 132.417
+    "start": 165.387,
+    "end": 165.727
    },
    {
     "text": "servicing",
-    "start": 132.417,
-    "end": 133.091
+    "start": 165.727,
+    "end": 166.307
    },
    {
     "text": "mission,",
-    "start": 133.091,
-    "end": 133.704
+    "start": 166.307,
+    "end": 166.667
    },
    {
     "text": "yaani",
-    "start": 133.704,
-    "end": 134.133
+    "start": 167.047,
+    "end": 167.487
    },
    {
     "text": "astronauts",
-    "start": 134.133,
-    "end": 134.869
+    "start": 167.487,
+    "end": 168.287
    },
    {
     "text": "ka",
-    "start": 134.869,
-    "end": 135.114
+    "start": 168.287,
+    "end": 168.527
    },
    {
     "text": "orbit",
-    "start": 135.114,
-    "end": 135.543
+    "start": 168.527,
+    "end": 169.047
    },
    {
     "text": "mein",
-    "start": 135.543,
-    "end": 135.91
+    "start": 169.047,
+    "end": 169.267
    },
    {
     "text": "jaakar",
-    "start": 135.91,
-    "end": 136.401
+    "start": 169.267,
+    "end": 169.707
    },
    {
     "text": "repair,",
-    "start": 136.401,
-    "end": 136.952
+    "start": 169.707,
+    "end": 170.227
    },
    {
     "text": "hui.",
-    "start": 136.952,
-    "end": 137.32
+    "start": 170.427,
+    "end": 170.767
    },
    {
     "text": "Astronauts",
-    "start": 137.32,
-    "end": 138.02
+    "start": 170.767,
+    "end": 171.947
    },
    {
     "text": "ne",
-    "start": 138.02,
-    "end": 138.14
+    "start": 171.947,
+    "end": 172.107
    },
    {
     "text": "paanch",
-    "start": 138.14,
-    "end": 138.6
+    "start": 172.107,
+    "end": 172.547
    },
    {
     "text": "spacewalks,",
-    "start": 138.6,
-    "end": 139.44
+    "start": 172.547,
+    "end": 173.287
    },
    {
     "text": "yaani",
-    "start": 139.46,
-    "end": 139.68
+    "start": 173.287,
+    "end": 174.007
    },
    {
     "text": "spacecraft",
-    "start": 139.68,
-    "end": 140.22
+    "start": 174.007,
+    "end": 174.807
    },
    {
     "text": "ke",
-    "start": 140.22,
-    "end": 140.48
+    "start": 174.807,
+    "end": 174.947
    },
    {
     "text": "bahar",
-    "start": 140.48,
-    "end": 140.78
+    "start": 174.947,
+    "end": 175.287
    },
    {
     "text": "kiye",
-    "start": 140.78,
-    "end": 141.02
+    "start": 175.287,
+    "end": 175.527
    },
    {
     "text": "gaye",
-    "start": 141.02,
-    "end": 141.2
+    "start": 175.527,
+    "end": 175.587
    },
    {
     "text": "kaam,",
-    "start": 141.2,
-    "end": 141.66
+    "start": 175.527,
+    "end": 176.047
    },
    {
     "text": "ke",
-    "start": 141.72,
-    "end": 141.94
+    "start": 176.047,
+    "end": 176.547
    },
    {
     "text": "dauran",
-    "start": 141.94,
-    "end": 142.38
+    "start": 176.547,
+    "end": 176.987
    },
    {
     "text": "naya",
-    "start": 142.38,
-    "end": 142.68
+    "start": 176.987,
+    "end": 177.287
    },
    {
     "text": "camera",
-    "start": 142.68,
-    "end": 143.1
+    "start": 177.287,
+    "end": 177.847
    },
    {
     "text": "aur",
-    "start": 143.1,
-    "end": 143.48
+    "start": 177.847,
+    "end": 178.207
    },
    {
     "text": "corrective",
-    "start": 143.48,
-    "end": 143.96
+    "start": 178.207,
+    "end": 178.767
    },
    {
     "text": "system",
-    "start": 143.96,
-    "end": 144.3
+    "start": 178.767,
+    "end": 179.187
    },
    {
     "text": "install",
-    "start": 144.3,
-    "end": 144.74
+    "start": 179.187,
+    "end": 179.627
    },
    {
     "text": "kiya.",
-    "start": 144.74,
-    "end": 145.1
+    "start": 179.627,
+    "end": 179.947
    },
    {
     "text": "Baad",
-    "start": 145.42,
-    "end": 145.8
+    "start": 180.383,
+    "end": 180.803
    },
    {
     "text": "ke",
-    "start": 145.8,
-    "end": 145.92
+    "start": 180.803,
+    "end": 181.003
    },
    {
     "text": "chaar",
-    "start": 145.92,
-    "end": 146.28
+    "start": 181.003,
+    "end": 181.323
    },
    {
     "text": "servicing",
-    "start": 146.28,
-    "end": 146.68
+    "start": 181.323,
+    "end": 182.023
    },
    {
     "text": "missions",
-    "start": 146.68,
-    "end": 146.94
+    "start": 182.023,
+    "end": 182.583
    },
    {
     "text": "mein",
-    "start": 146.94,
-    "end": 147.22
+    "start": 182.583,
+    "end": 183.123
    },
    {
     "text": "instruments",
-    "start": 147.22,
-    "end": 147.66
+    "start": 183.123,
+    "end": 183.923
    },
    {
     "text": "aur",
-    "start": 147.66,
-    "end": 148.04
+    "start": 183.923,
+    "end": 184.223
    },
    {
     "text": "purze",
-    "start": 148.04,
-    "end": 148.4
+    "start": 184.223,
+    "end": 184.623
    },
    {
     "text": "upgrade",
-    "start": 148.4,
-    "end": 148.76
+    "start": 184.623,
+    "end": 185.063
    },
    {
     "text": "hue.",
-    "start": 148.76,
-    "end": 148.96
+    "start": 185.063,
+    "end": 185.343
    },
    {
     "text": "Ab",
-    "start": 149.6,
-    "end": 149.7
+    "start": 185.783,
+    "end": 185.963
    },
    {
     "text": "tak",
-    "start": 149.7,
-    "end": 149.84
+    "start": 185.963,
+    "end": 186.143
    },
    {
     "text": "jaankari",
-    "start": 149.84,
-    "end": 150.34
+    "start": 186.143,
+    "end": 186.783
    },
    {
     "text": "ke",
-    "start": 150.34,
-    "end": 150.48
+    "start": 186.783,
+    "end": 186.943
    },
    {
     "text": "mutabik,",
-    "start": 150.48,
-    "end": 150.92
+    "start": 186.943,
+    "end": 187.623
    },
    {
     "text": "Hubble",
-    "start": 151.0,
-    "end": 151.26
+    "start": 187.823,
+    "end": 188.103
    },
    {
     "text": "ne",
-    "start": 151.26,
-    "end": 151.5
+    "start": 188.103,
+    "end": 188.523
    },
    {
     "text": "1.7",
-    "start": 151.9,
-    "end": 152.52,
+    "start": 188.523,
+    "end": 189.723,
     "emphasis": "num"
    },
    {
     "text": "million",
-    "start": 152.52,
-    "end": 152.9
+    "start": 189.723,
+    "end": 190.183
    },
    {
     "text": "se",
-    "start": 152.9,
-    "end": 153.1
+    "start": 190.183,
+    "end": 190.383
    },
    {
     "text": "zyada",
-    "start": 153.1,
-    "end": 153.36
+    "start": 190.383,
+    "end": 191.043
    },
    {
     "text": "observations",
-    "start": 153.36,
-    "end": 153.76
+    "start": 191.043,
+    "end": 191.963
    },
    {
     "text": "kiye",
-    "start": 153.76,
-    "end": 154.22
+    "start": 191.963,
+    "end": 192.223
    },
    {
     "text": "hain.",
-    "start": 154.22,
-    "end": 154.84
+    "start": 192.223,
+    "end": 192.783
    },
    {
     "text": "Inse",
-    "start": 154.84,
-    "end": 155.16
+    "start": 192.783,
+    "end": 193.143
    },
    {
     "text": "scientists",
-    "start": 155.16,
-    "end": 155.54
+    "start": 193.143,
+    "end": 193.903
    },
    {
     "text": "ko",
-    "start": 155.54,
-    "end": 155.82
+    "start": 193.903,
+    "end": 194.243
    },
    {
     "text": "universe",
-    "start": 155.82,
-    "end": 156.16
+    "start": 194.243,
+    "end": 195.023
    },
    {
     "text": "ko",
-    "start": 156.16,
-    "end": 156.38
+    "start": 195.023,
+    "end": 195.203
    },
    {
     "text": "samajhne",
-    "start": 156.38,
-    "end": 156.78
+    "start": 195.203,
+    "end": 195.763
    },
    {
     "text": "mein",
-    "start": 156.78,
-    "end": 156.9
+    "start": 195.763,
+    "end": 196.003
    },
    {
     "text": "madad",
-    "start": 156.9,
-    "end": 157.18
+    "start": 196.003,
+    "end": 196.283
    },
    {
     "text": "mili.",
-    "start": 157.18,
-    "end": 157.42
+    "start": 196.283,
+    "end": 196.583
    },
    {
     "text": "Hubble",
-    "start": 157.75,
-    "end": 157.95
+    "start": 196.981,
+    "end": 197.361
    },
    {
     "text": "ne",
-    "start": 157.95,
-    "end": 158.19
+    "start": 197.361,
+    "end": 197.581
    },
    {
     "text": "universe",
-    "start": 158.19,
-    "end": 158.53
+    "start": 197.581,
+    "end": 198.141
    },
    {
     "text": "mein",
-    "start": 158.53,
-    "end": 158.81
+    "start": 198.141,
+    "end": 198.601
    },
    {
     "text": "bahut",
-    "start": 158.81,
-    "end": 159.29
+    "start": 198.601,
+    "end": 198.921
    },
    {
     "text": "door",
-    "start": 159.29,
-    "end": 159.53
+    "start": 198.921,
+    "end": 199.161
    },
    {
     "text": "tak",
-    "start": 159.53,
-    "end": 159.75
+    "start": 199.161,
+    "end": 199.401
    },
    {
     "text": "dekha",
-    "start": 159.75,
-    "end": 160.05
+    "start": 199.401,
+    "end": 199.721
    },
    {
     "text": "hai.",
-    "start": 160.05,
-    "end": 160.17
+    "start": 199.721,
+    "end": 199.941
    },
    {
     "text": "Kuch",
-    "start": 160.47,
-    "end": 160.73
+    "start": 200.321,
+    "end": 200.501
    },
    {
     "text": "galaxies",
-    "start": 160.73,
-    "end": 161.09
+    "start": 200.501,
+    "end": 201.221
    },
    {
     "text": "ki",
-    "start": 161.09,
-    "end": 161.37
+    "start": 201.221,
+    "end": 201.461
    },
    {
     "text": "roshni",
-    "start": 161.37,
-    "end": 161.73
+    "start": 201.461,
+    "end": 201.981
    },
    {
     "text": "lagbhag",
-    "start": 161.73,
-    "end": 162.13
+    "start": 201.981,
+    "end": 202.421
    },
    {
     "text": "13",
-    "start": 162.13,
-    "end": 162.67,
+    "start": 202.421,
+    "end": 202.921,
     "emphasis": "num"
    },
    {
     "text": "billion",
-    "start": 162.67,
-    "end": 163.11
+    "start": 202.921,
+    "end": 203.541
    },
    {
     "text": "saal",
-    "start": 163.11,
-    "end": 163.51
+    "start": 203.541,
+    "end": 203.901
    },
    {
     "text": "purani",
-    "start": 163.51,
-    "end": 163.83
+    "start": 203.901,
+    "end": 204.361
    },
    {
     "text": "hai.",
-    "start": 163.83,
-    "end": 163.97
+    "start": 204.361,
+    "end": 204.581
    },
    {
     "text": "Yaani",
-    "start": 164.35,
-    "end": 164.69
+    "start": 205.021,
+    "end": 205.361
    },
    {
     "text": "hum",
-    "start": 164.69,
-    "end": 164.85
+    "start": 205.361,
+    "end": 205.801
    },
    {
     "text": "unhe",
-    "start": 164.85,
-    "end": 165.09
+    "start": 205.801,
+    "end": 206.541
    },
    {
     "text": "us",
-    "start": 165.09,
-    "end": 165.35
+    "start": 206.541,
+    "end": 206.701
    },
    {
     "text": "daur",
-    "start": 165.35,
-    "end": 165.67
+    "start": 206.701,
+    "end": 207.021
    },
    {
     "text": "mein",
-    "start": 165.67,
-    "end": 165.77
+    "start": 207.021,
+    "end": 207.281
    },
    {
     "text": "dekh",
-    "start": 165.77,
-    "end": 166.01
+    "start": 207.281,
+    "end": 207.521
    },
    {
     "text": "rahe",
-    "start": 166.01,
-    "end": 166.21
+    "start": 207.521,
+    "end": 207.761
    },
    {
     "text": "hain,",
-    "start": 166.21,
-    "end": 166.31
+    "start": 207.761,
+    "end": 208.281
    },
    {
     "text": "jab",
-    "start": 166.37,
-    "end": 166.43
+    "start": 208.281,
+    "end": 208.561
    },
    {
     "text": "universe",
-    "start": 166.43,
-    "end": 166.77
+    "start": 208.561,
+    "end": 209.221
    },
    {
     "text": "bilkul",
-    "start": 166.77,
-    "end": 167.23
+    "start": 209.221,
+    "end": 209.761
    },
    {
     "text": "shuruaati",
-    "start": 167.23,
-    "end": 167.99
+    "start": 209.761,
+    "end": 210.261
    },
    {
     "text": "halat",
-    "start": 167.99,
-    "end": 168.33
+    "start": 210.261,
+    "end": 210.601
    },
    {
     "text": "mein",
-    "start": 168.33,
-    "end": 168.43
+    "start": 210.601,
+    "end": 210.861
    },
    {
     "text": "tha.",
-    "start": 168.43,
-    "end": 168.57
+    "start": 210.861,
+    "end": 211.001
    },
    {
     "text": "Shuruat",
-    "start": 169.01,
-    "end": 169.43
+    "start": 211.45,
+    "end": 212.01
    },
    {
     "text": "mein",
-    "start": 169.43,
-    "end": 169.61
+    "start": 212.01,
+    "end": 212.39
    },
    {
     "text": "ek",
-    "start": 169.61,
-    "end": 169.83
+    "start": 212.39,
+    "end": 212.61
    },
    {
     "text": "galat",
-    "start": 169.83,
-    "end": 170.21
+    "start": 212.61,
+    "end": 212.97
    },
    {
     "text": "mirror",
-    "start": 170.21,
-    "end": 170.37
+    "start": 212.97,
+    "end": 213.39
    },
    {
     "text": "ne",
-    "start": 170.37,
-    "end": 170.59
+    "start": 213.39,
+    "end": 213.65
    },
    {
     "text": "mission",
-    "start": 170.59,
-    "end": 170.85
+    "start": 213.65,
+    "end": 214.07
    },
    {
     "text": "ko",
-    "start": 170.85,
-    "end": 171.05
+    "start": 214.07,
+    "end": 214.33
    },
    {
     "text": "rokne",
-    "start": 171.05,
-    "end": 171.41
+    "start": 214.33,
+    "end": 214.83
    },
    {
     "text": "ki",
-    "start": 171.41,
-    "end": 171.53
+    "start": 214.83,
+    "end": 215.01
    },
    {
     "text": "dhamki",
-    "start": 171.53,
-    "end": 171.83
+    "start": 215.01,
+    "end": 215.43
    },
    {
     "text": "di",
-    "start": 171.83,
-    "end": 171.93
+    "start": 215.59,
+    "end": 215.69
    },
    {
     "text": "thi.",
-    "start": 171.93,
-    "end": 172.15
+    "start": 215.69,
+    "end": 215.83
    },
    {
     "text": "Lekin",
-    "start": 172.35,
-    "end": 172.91
+    "start": 216.33,
+    "end": 216.83
    },
    {
     "text": "repair",
-    "start": 172.91,
-    "end": 173.21
+    "start": 216.83,
+    "end": 217.45
    },
    {
     "text": "aur",
-    "start": 173.21,
-    "end": 173.49
+    "start": 217.45,
+    "end": 217.89
    },
    {
     "text": "upgrades",
-    "start": 173.49,
-    "end": 173.89
+    "start": 217.89,
+    "end": 218.55
    },
    {
     "text": "ke",
-    "start": 173.89,
-    "end": 174.13
+    "start": 218.55,
+    "end": 218.71
    },
    {
     "text": "baad",
-    "start": 174.13,
-    "end": 174.39
+    "start": 218.71,
+    "end": 218.99
    },
    {
     "text": "wahi",
-    "start": 174.39,
-    "end": 174.69
+    "start": 218.99,
+    "end": 219.37
    },
    {
     "text": "telescope",
-    "start": 174.69,
-    "end": 175.07
+    "start": 219.37,
+    "end": 220.33
    },
    {
     "text": "universe",
-    "start": 175.07,
-    "end": 175.61
+    "start": 220.33,
+    "end": 221.05
    },
    {
     "text": "ki",
-    "start": 175.61,
-    "end": 175.89
+    "start": 221.05,
+    "end": 221.23
    },
    {
     "text": "samajh",
-    "start": 175.89,
-    "end": 176.35
+    "start": 221.23,
+    "end": 221.65
    },
    {
     "text": "badhata",
-    "start": 176.35,
-    "end": 176.63
+    "start": 221.65,
+    "end": 222.19
    },
    {
     "text": "raha.",
-    "start": 176.63,
-    "end": 176.87
+    "start": 222.19,
+    "end": 222.45
    },
    {
     "text": "Uski",
-    "start": 177.49,
-    "end": 177.75
+    "start": 222.87,
+    "end": 223.21
    },
    {
     "text": "kahani",
-    "start": 177.75,
-    "end": 178.13
+    "start": 223.21,
+    "end": 223.75
    },
    {
     "text": "engineering",
-    "start": 178.13,
-    "end": 178.55
+    "start": 223.75,
+    "end": 224.71
    },
    {
     "text": "mein",
-    "start": 178.55,
-    "end": 178.87
+    "start": 224.71,
+    "end": 224.97
    },
    {
     "text": "chhupe",
-    "start": 178.87,
-    "end": 179.19
+    "start": 224.97,
+    "end": 225.35
    },
    {
     "text": "ek",
-    "start": 179.19,
-    "end": 179.37
+    "start": 225.35,
+    "end": 225.69
    },
    {
     "text": "sabak",
-    "start": 179.37,
-    "end": 179.79
+    "start": 225.69,
+    "end": 226.01
    },
    {
     "text": "par",
-    "start": 179.79,
-    "end": 179.89
+    "start": 226.01,
+    "end": 226.21
    },
    {
     "text": "khatam",
-    "start": 179.89,
-    "end": 180.21
+    "start": 226.21,
+    "end": 226.47
    },
    {
     "text": "hoti",
-    "start": 180.21,
-    "end": 180.41
+    "start": 226.47,
+    "end": 226.83
    },
    {
     "text": "hai.",
-    "start": 180.41,
-    "end": 180.51
+    "start": 226.83,
+    "end": 226.99
    }
   ],
   "maxWords": 7
@@ -3122,22 +3291,22 @@
    {
     "at": 0.0,
     "start": 0.0,
-    "dur": 29.92
+    "dur": 38.377
    },
    {
-    "at": 32.42,
-    "start": 29.92,
-    "dur": 33.35
+    "at": 40.877,
+    "start": 38.377,
+    "dur": 41.521
    },
    {
-    "at": 68.27,
-    "start": 63.27,
-    "dur": 36.92
+    "at": 84.898,
+    "start": 79.898,
+    "dur": 47.141
    },
    {
-    "at": 107.69,
-    "start": 100.19,
-    "dur": 72.84
+    "at": 134.539,
+    "start": 127.039,
+    "dur": 92.583
    }
   ]
  }

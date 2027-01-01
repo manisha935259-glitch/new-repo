@@ -2,2570 +2,2620 @@
   {
     "beat_id": 1,
     "start": 0.0,
-    "end": 11.64,
+    "end": 14.096,
     "estimated": true,
     "words": [
       {
-        "text": "24",
+        "text": "चौबीस",
         "start": 0.0,
-        "end": 0.188
+        "end": 0.441
       },
       {
-        "text": "April",
-        "start": 0.188,
-        "end": 0.563
+        "text": "अप्रैल",
+        "start": 0.441,
+        "end": 0.991
       },
       {
-        "text": "1990.",
-        "start": 0.563,
-        "end": 1.033
+        "text": "उन्नीस",
+        "start": 0.991,
+        "end": 1.542
       },
       {
-        "text": "Space",
-        "start": 1.033,
-        "end": 1.408
+        "text": "सौ",
+        "start": 1.542,
+        "end": 1.762
       },
       {
-        "text": "Shuttle",
-        "start": 1.408,
-        "end": 1.909
+        "text": "नब्बे.",
+        "start": 1.762,
+        "end": 2.478
       },
       {
-        "text": "Discovery",
-        "start": 1.909,
-        "end": 2.535
+        "text": "स्पेस",
+        "start": 2.478,
+        "end": 2.918
       },
       {
-        "text": "se",
-        "start": 2.535,
-        "end": 2.722
+        "text": "शटल",
+        "start": 2.918,
+        "end": 3.359
       },
       {
-        "text": "ek",
-        "start": 2.722,
-        "end": 2.91
+        "text": "डिस्कवरी",
+        "start": 3.359,
+        "end": 4.02
       },
       {
-        "text": "telescope",
-        "start": 2.91,
-        "end": 3.536
+        "text": "से",
+        "start": 4.02,
+        "end": 4.24
       },
       {
-        "text": "space",
-        "start": 3.536,
-        "end": 3.911
+        "text": "एक",
+        "start": 4.24,
+        "end": 4.57
       },
       {
-        "text": "mein",
-        "start": 3.911,
-        "end": 4.224
+        "text": "टेलीस्कोप",
+        "start": 4.57,
+        "end": 5.231
       },
       {
-        "text": "bheja",
-        "start": 4.224,
-        "end": 4.6
+        "text": "स्पेस",
+        "start": 5.231,
+        "end": 5.671
       },
       {
-        "text": "gaya.",
-        "start": 4.6,
-        "end": 5.069
+        "text": "में",
+        "start": 5.671,
+        "end": 5.892
       },
       {
-        "text": "Uska",
-        "start": 5.069,
-        "end": 5.382
+        "text": "भेजा",
+        "start": 5.892,
+        "end": 6.222
       },
       {
-        "text": "naam",
-        "start": 5.382,
-        "end": 5.695
+        "text": "गया.",
+        "start": 6.222,
+        "end": 6.828
       },
       {
-        "text": "tha",
-        "start": 5.695,
-        "end": 5.945
+        "text": "उसका",
+        "start": 6.828,
+        "end": 7.268
       },
       {
-        "text": "Hubble",
-        "start": 5.945,
-        "end": 6.383
+        "text": "नाम",
+        "start": 7.268,
+        "end": 7.599
       },
       {
-        "text": "Space",
-        "start": 6.383,
-        "end": 6.759
+        "text": "था",
+        "start": 7.599,
+        "end": 7.819
       },
       {
-        "text": "Telescope.",
-        "start": 6.759,
-        "end": 7.541
+        "text": "हबल",
+        "start": 7.819,
+        "end": 8.259
       },
       {
-        "text": "Mission",
-        "start": 7.541,
-        "end": 8.042
+        "text": "स्पेस",
+        "start": 8.259,
+        "end": 8.7
       },
       {
-        "text": "ka",
-        "start": 8.042,
-        "end": 8.229
+        "text": "टेलीस्कोप.",
+        "start": 8.7,
+        "end": 9.636
       },
       {
-        "text": "maksad",
-        "start": 8.229,
-        "end": 8.667
+        "text": "मिशन",
+        "start": 9.636,
+        "end": 10.076
       },
       {
-        "text": "tha",
-        "start": 8.667,
-        "end": 8.918
+        "text": "का",
+        "start": 10.076,
+        "end": 10.297
       },
       {
-        "text": "door",
-        "start": 8.918,
-        "end": 9.231
+        "text": "मकसद",
+        "start": 10.297,
+        "end": 10.847
       },
       {
-        "text": "ki",
-        "start": 9.231,
-        "end": 9.418
+        "text": "था",
+        "start": 10.847,
+        "end": 11.068
       },
       {
-        "text": "galaxies",
-        "start": 9.418,
-        "end": 9.982
+        "text": "दूर",
+        "start": 11.068,
+        "end": 11.398
       },
       {
-        "text": "ki",
-        "start": 9.982,
-        "end": 10.169
+        "text": "की",
+        "start": 11.398,
+        "end": 11.618
       },
       {
-        "text": "asli",
-        "start": 10.169,
-        "end": 10.482
+        "text": "गैलेक्सियों",
+        "start": 11.618,
+        "end": 12.279
       },
       {
-        "text": "tasveerein",
-        "start": 10.482,
-        "end": 11.171
+        "text": "की",
+        "start": 12.279,
+        "end": 12.499
       },
       {
-        "text": "lena.",
-        "start": 11.171,
-        "end": 11.64
+        "text": "असली",
+        "start": 12.499,
+        "end": 12.94
+      },
+      {
+        "text": "तस्वीरें",
+        "start": 12.94,
+        "end": 13.49
+      },
+      {
+        "text": "लेना.",
+        "start": 13.49,
+        "end": 14.096
       }
     ]
   },
   {
     "beat_id": 2,
-    "start": 11.94,
-    "end": 21.14,
+    "start": 14.396,
+    "end": 27.44,
     "estimated": true,
     "words": [
       {
-        "text": "Lekin",
-        "start": 11.94,
-        "end": 12.234
+        "text": "लेकिन",
+        "start": 14.396,
+        "end": 14.84
       },
       {
-        "text": "pehli",
-        "start": 12.234,
-        "end": 12.529
+        "text": "पहली",
+        "start": 14.84,
+        "end": 15.284
       },
       {
-        "text": "tasveerein",
-        "start": 12.529,
-        "end": 13.069
+        "text": "तस्वीरें",
+        "start": 15.284,
+        "end": 15.839
       },
       {
-        "text": "aane",
-        "start": 13.069,
-        "end": 13.314
+        "text": "आने",
+        "start": 15.839,
+        "end": 16.172
       },
       {
-        "text": "ke",
-        "start": 13.314,
-        "end": 13.461
+        "text": "के",
+        "start": 16.172,
+        "end": 16.394
       },
       {
-        "text": "baad",
-        "start": 13.461,
-        "end": 13.706
+        "text": "बाद",
+        "start": 16.394,
+        "end": 16.727
       },
       {
-        "text": "scientists",
-        "start": 13.706,
-        "end": 14.246
+        "text": "साइंटिस्ट्स",
+        "start": 16.727,
+        "end": 17.504
       },
       {
-        "text": "ke",
-        "start": 14.246,
-        "end": 14.393
+        "text": "के",
+        "start": 17.504,
+        "end": 17.726
       },
       {
-        "text": "saamne",
-        "start": 14.393,
-        "end": 14.737
+        "text": "सामने",
+        "start": 17.726,
+        "end": 18.171
       },
       {
-        "text": "ek",
-        "start": 14.737,
-        "end": 14.884
+        "text": "एक",
+        "start": 18.171,
+        "end": 18.504
       },
       {
-        "text": "aisi",
-        "start": 14.884,
-        "end": 15.129
+        "text": "ऐसी",
+        "start": 18.504,
+        "end": 18.837
       },
       {
-        "text": "dikkat",
-        "start": 15.129,
-        "end": 15.473
+        "text": "दिक्कत",
+        "start": 18.837,
+        "end": 19.392
       },
       {
-        "text": "thi,",
-        "start": 15.473,
-        "end": 15.743
+        "text": "थी,",
+        "start": 19.392,
+        "end": 19.78
       },
       {
-        "text": "jiski",
-        "start": 15.743,
-        "end": 16.037
+        "text": "जिसकी",
+        "start": 19.78,
+        "end": 20.224
       },
       {
-        "text": "ummeed",
-        "start": 16.037,
-        "end": 16.381
+        "text": "उम्मीद",
+        "start": 20.224,
+        "end": 20.779
       },
       {
-        "text": "kisi",
-        "start": 16.381,
-        "end": 16.626
+        "text": "किसी",
+        "start": 20.779,
+        "end": 21.112
       },
       {
-        "text": "ne",
-        "start": 16.626,
-        "end": 16.773
+        "text": "ने",
+        "start": 21.112,
+        "end": 21.334
       },
       {
-        "text": "nahi",
-        "start": 16.773,
-        "end": 17.018
+        "text": "नहीं",
+        "start": 21.334,
+        "end": 21.667
       },
       {
-        "text": "ki",
-        "start": 17.018,
-        "end": 17.166
+        "text": "की",
+        "start": 21.667,
+        "end": 21.889
       },
       {
-        "text": "thi.",
-        "start": 17.166,
-        "end": 17.485
+        "text": "थी.",
+        "start": 21.889,
+        "end": 22.389
       },
       {
-        "text": "Mission",
-        "start": 17.485,
-        "end": 17.877
+        "text": "मिशन",
+        "start": 22.389,
+        "end": 22.833
       },
       {
-        "text": "ko",
-        "start": 17.877,
-        "end": 18.024
+        "text": "को",
+        "start": 22.833,
+        "end": 23.055
       },
       {
-        "text": "bachane",
-        "start": 18.024,
-        "end": 18.417
+        "text": "बचाने",
+        "start": 23.055,
+        "end": 23.499
       },
       {
-        "text": "ke",
-        "start": 18.417,
-        "end": 18.564
+        "text": "के",
+        "start": 23.499,
+        "end": 23.721
       },
       {
-        "text": "liye",
-        "start": 18.564,
-        "end": 18.809
+        "text": "लिए",
+        "start": 23.721,
+        "end": 24.054
       },
       {
-        "text": "ek",
-        "start": 18.809,
-        "end": 18.957
+        "text": "एक",
+        "start": 24.054,
+        "end": 24.387
       },
       {
-        "text": "repair",
-        "start": 18.957,
-        "end": 19.3
+        "text": "रिपेयर",
+        "start": 24.387,
+        "end": 24.942
       },
       {
-        "text": "mission",
-        "start": 19.3,
-        "end": 19.693
+        "text": "मिशन",
+        "start": 24.942,
+        "end": 25.386
       },
       {
-        "text": "ki",
-        "start": 19.693,
-        "end": 19.84
+        "text": "की",
+        "start": 25.386,
+        "end": 25.608
       },
       {
-        "text": "zaroorat",
-        "start": 19.84,
-        "end": 20.281
+        "text": "ज़रूरत",
+        "start": 25.608,
+        "end": 26.164
       },
       {
-        "text": "padne",
-        "start": 20.281,
-        "end": 20.576
+        "text": "पड़ने",
+        "start": 26.164,
+        "end": 26.608
       },
       {
-        "text": "wali",
-        "start": 20.576,
-        "end": 20.821
+        "text": "वाली",
+        "start": 26.608,
+        "end": 26.941
       },
       {
-        "text": "thi.",
-        "start": 20.821,
-        "end": 21.14
+        "text": "थी.",
+        "start": 26.941,
+        "end": 27.44
       }
     ]
   },
   {
     "beat_id": 3,
-    "start": 21.44,
-    "end": 29.62,
+    "start": 27.74,
+    "end": 38.077,
     "estimated": true,
     "words": [
       {
-        "text": "Zameen",
-        "start": 21.44,
-        "end": 21.839
+        "text": "ज़मीन",
+        "start": 27.74,
+        "end": 28.192
       },
       {
-        "text": "se",
-        "start": 21.839,
-        "end": 22.01
+        "text": "से",
+        "start": 28.192,
+        "end": 28.418
       },
       {
-        "text": "upar",
-        "start": 22.01,
-        "end": 22.295
+        "text": "ऊपर",
+        "start": 28.418,
+        "end": 28.87
       },
       {
-        "text": "Hubble",
-        "start": 22.295,
-        "end": 22.694
+        "text": "हबल",
+        "start": 28.87,
+        "end": 29.322
       },
       {
-        "text": "ko",
-        "start": 22.694,
-        "end": 22.865
+        "text": "को",
+        "start": 29.322,
+        "end": 29.548
       },
       {
-        "text": "kya",
-        "start": 22.865,
-        "end": 23.093
+        "text": "क्या",
+        "start": 29.548,
+        "end": 29.887
       },
       {
-        "text": "faayda",
-        "start": 23.093,
-        "end": 23.492
+        "text": "फ़ायदा",
+        "start": 29.887,
+        "end": 30.338
       },
       {
-        "text": "mila?",
-        "start": 23.492,
-        "end": 23.92
+        "text": "मिला?",
+        "start": 30.338,
+        "end": 30.96
       },
       {
-        "text": "Iska",
-        "start": 23.92,
-        "end": 24.205
+        "text": "इसका",
+        "start": 30.96,
+        "end": 31.412
       },
       {
-        "text": "mirror",
-        "start": 24.205,
-        "end": 24.604
+        "text": "मिरर",
+        "start": 31.412,
+        "end": 31.863
       },
       {
-        "text": "roshni",
-        "start": 24.604,
-        "end": 25.003
+        "text": "रोशनी",
+        "start": 31.863,
+        "end": 32.315
       },
       {
-        "text": "ko",
-        "start": 25.003,
-        "end": 25.174
+        "text": "को",
+        "start": 32.315,
+        "end": 32.541
       },
       {
-        "text": "kaise",
-        "start": 25.174,
-        "end": 25.516
+        "text": "कैसे",
+        "start": 32.541,
+        "end": 32.88
       },
       {
-        "text": "tasveer",
-        "start": 25.516,
-        "end": 25.972
+        "text": "तस्वीर",
+        "start": 32.88,
+        "end": 33.445
       },
       {
-        "text": "banata",
-        "start": 25.972,
-        "end": 26.371
+        "text": "बनाता",
+        "start": 33.445,
+        "end": 33.897
       },
       {
-        "text": "hai?",
-        "start": 26.371,
-        "end": 26.741
+        "text": "है?",
+        "start": 33.897,
+        "end": 34.405
       },
       {
-        "text": "Aur",
-        "start": 26.741,
-        "end": 26.969
+        "text": "और",
+        "start": 34.405,
+        "end": 34.744
       },
       {
-        "text": "pehli",
-        "start": 26.969,
-        "end": 27.311
+        "text": "पहली",
+        "start": 34.744,
+        "end": 35.196
       },
       {
-        "text": "galti",
-        "start": 27.311,
-        "end": 27.653
+        "text": "गलती",
+        "start": 35.196,
+        "end": 35.648
       },
       {
-        "text": "ko",
-        "start": 27.653,
-        "end": 27.824
+        "text": "को",
+        "start": 35.648,
+        "end": 35.874
       },
       {
-        "text": "astronauts",
-        "start": 27.824,
-        "end": 28.451
+        "text": "ऐस्ट्रोनॉट्स",
+        "start": 35.874,
+        "end": 36.777
       },
       {
-        "text": "ne",
-        "start": 28.451,
-        "end": 28.622
+        "text": "ने",
+        "start": 36.777,
+        "end": 37.003
       },
       {
-        "text": "kaise",
-        "start": 28.622,
-        "end": 28.964
+        "text": "कैसे",
+        "start": 37.003,
+        "end": 37.342
       },
       {
-        "text": "sudhaara?",
-        "start": 28.964,
-        "end": 29.62
+        "text": "सुधारा?",
+        "start": 37.342,
+        "end": 38.077
       }
     ]
   },
   {
     "beat_id": 4,
-    "start": 29.92,
-    "end": 41.68,
+    "start": 38.377,
+    "end": 52.693,
     "estimated": true,
     "words": [
       {
-        "text": "Hubble",
-        "start": 29.92,
-        "end": 30.374
+        "text": "हबल",
+        "start": 38.377,
+        "end": 38.826
       },
       {
-        "text": "Space",
-        "start": 30.374,
-        "end": 30.762
+        "text": "स्पेस",
+        "start": 38.826,
+        "end": 39.275
       },
       {
-        "text": "Telescope",
-        "start": 30.762,
-        "end": 31.41
+        "text": "टेलीस्कोप",
+        "start": 39.275,
+        "end": 39.949
       },
       {
-        "text": "ko",
-        "start": 31.41,
-        "end": 31.605
+        "text": "को",
+        "start": 39.949,
+        "end": 40.173
       },
       {
-        "text": "24",
-        "start": 31.605,
-        "end": 31.799
+        "text": "चौबीस",
+        "start": 40.173,
+        "end": 40.622
       },
       {
-        "text": "April",
-        "start": 31.799,
-        "end": 32.188
+        "text": "अप्रैल",
+        "start": 40.622,
+        "end": 41.184
       },
       {
-        "text": "1990",
-        "start": 32.188,
-        "end": 32.512
+        "text": "उन्नीस",
+        "start": 41.184,
+        "end": 41.745
       },
       {
-        "text": "ko",
-        "start": 32.512,
-        "end": 32.706
+        "text": "सौ",
+        "start": 41.745,
+        "end": 41.97
       },
       {
-        "text": "Space",
-        "start": 32.706,
-        "end": 33.095
+        "text": "नब्बे",
+        "start": 41.97,
+        "end": 42.419
       },
       {
-        "text": "Shuttle",
-        "start": 33.095,
-        "end": 33.613
+        "text": "को",
+        "start": 42.419,
+        "end": 42.644
       },
       {
-        "text": "Discovery",
-        "start": 33.613,
-        "end": 34.261
+        "text": "स्पेस",
+        "start": 42.644,
+        "end": 43.093
       },
       {
-        "text": "se",
-        "start": 34.261,
-        "end": 34.456
+        "text": "शटल",
+        "start": 43.093,
+        "end": 43.542
       },
       {
-        "text": "launch",
-        "start": 34.456,
-        "end": 34.909
+        "text": "डिस्कवरी",
+        "start": 43.542,
+        "end": 44.216
       },
       {
-        "text": "kiya",
-        "start": 34.909,
-        "end": 35.233
+        "text": "से",
+        "start": 44.216,
+        "end": 44.44
       },
       {
-        "text": "gaya.",
-        "start": 35.233,
-        "end": 35.719
+        "text": "लॉन्च",
+        "start": 44.44,
+        "end": 44.889
       },
       {
-        "text": "Ye",
-        "start": 35.719,
-        "end": 35.913
+        "text": "किया",
+        "start": 44.889,
+        "end": 45.226
       },
       {
-        "text": "Earth",
-        "start": 35.913,
-        "end": 36.302
+        "text": "गया.",
+        "start": 45.226,
+        "end": 45.844
       },
       {
-        "text": "ke",
-        "start": 36.302,
-        "end": 36.497
+        "text": "ये",
+        "start": 45.844,
+        "end": 46.068
       },
       {
-        "text": "ird-gird",
-        "start": 36.497,
-        "end": 37.015
+        "text": "अर्थ",
+        "start": 46.068,
+        "end": 46.517
       },
       {
-        "text": "orbit",
-        "start": 37.015,
-        "end": 37.404
+        "text": "के",
+        "start": 46.517,
+        "end": 46.742
       },
       {
-        "text": "mein",
-        "start": 37.404,
-        "end": 37.728
+        "text": "इर्द-गिर्द",
+        "start": 46.742,
+        "end": 47.528
       },
       {
-        "text": "gaya,",
-        "start": 37.728,
-        "end": 38.149
+        "text": "ऑर्बिट",
+        "start": 47.528,
+        "end": 48.09
       },
       {
-        "text": "yaani",
-        "start": 38.149,
-        "end": 38.538
+        "text": "में",
+        "start": 48.09,
+        "end": 48.314
       },
       {
-        "text": "ek",
-        "start": 38.538,
-        "end": 38.732
+        "text": "गया,",
+        "start": 48.314,
+        "end": 48.819
       },
       {
-        "text": "tay",
-        "start": 38.732,
-        "end": 38.991
+        "text": "यानी",
+        "start": 48.819,
+        "end": 49.156
       },
       {
-        "text": "raaste",
-        "start": 38.991,
-        "end": 39.445
+        "text": "एक",
+        "start": 49.156,
+        "end": 49.493
       },
       {
-        "text": "par",
-        "start": 39.445,
-        "end": 39.704
+        "text": "तय",
+        "start": 49.493,
+        "end": 49.83
       },
       {
-        "text": "lagataar",
-        "start": 39.704,
-        "end": 40.287
+        "text": "रास्ते",
+        "start": 49.83,
+        "end": 50.279
       },
       {
-        "text": "chakkar",
-        "start": 40.287,
-        "end": 40.805
+        "text": "पर",
+        "start": 50.279,
+        "end": 50.616
       },
       {
-        "text": "lagata",
-        "start": 40.805,
-        "end": 41.259
+        "text": "लगातार",
+        "start": 50.616,
+        "end": 51.177
       },
       {
-        "text": "hai.",
-        "start": 41.259,
-        "end": 41.68
+        "text": "चक्कर",
+        "start": 51.177,
+        "end": 51.739
+      },
+      {
+        "text": "लगाता",
+        "start": 51.739,
+        "end": 52.188
+      },
+      {
+        "text": "है.",
+        "start": 52.188,
+        "end": 52.693
       }
     ]
   },
   {
     "beat_id": 5,
-    "start": 41.98,
-    "end": 52.5,
+    "start": 52.993,
+    "end": 66.397,
     "estimated": true,
     "words": [
       {
-        "text": "Earth",
-        "start": 41.98,
-        "end": 42.32
+        "text": "अर्थ",
+        "start": 52.993,
+        "end": 53.442
       },
       {
-        "text": "ka",
-        "start": 42.32,
-        "end": 42.49
+        "text": "का",
+        "start": 53.442,
+        "end": 53.666
       },
       {
-        "text": "atmosphere",
-        "start": 42.49,
-        "end": 43.114
+        "text": "एटमॉस्फियर",
+        "start": 53.666,
+        "end": 54.564
       },
       {
-        "text": "sitaaron",
-        "start": 43.114,
-        "end": 43.625
+        "text": "सितारों",
+        "start": 54.564,
+        "end": 55.012
       },
       {
-        "text": "ki",
-        "start": 43.625,
-        "end": 43.795
+        "text": "की",
+        "start": 55.012,
+        "end": 55.237
       },
       {
-        "text": "roshni",
-        "start": 43.795,
-        "end": 44.192
+        "text": "रोशनी",
+        "start": 55.237,
+        "end": 55.685
       },
       {
-        "text": "ko",
-        "start": 44.192,
-        "end": 44.362
+        "text": "को",
+        "start": 55.685,
+        "end": 55.91
       },
       {
-        "text": "hilata",
-        "start": 44.362,
-        "end": 44.759
+        "text": "हिलाता",
+        "start": 55.91,
+        "end": 56.358
       },
       {
-        "text": "aur",
-        "start": 44.759,
-        "end": 44.986
+        "text": "और",
+        "start": 56.358,
+        "end": 56.695
       },
       {
-        "text": "kuch",
-        "start": 44.986,
-        "end": 45.269
+        "text": "कुछ",
+        "start": 56.695,
+        "end": 57.031
       },
       {
-        "text": "roshni",
-        "start": 45.269,
-        "end": 45.666
+        "text": "रोशनी",
+        "start": 57.031,
+        "end": 57.48
       },
       {
-        "text": "ko",
-        "start": 45.666,
-        "end": 45.836
+        "text": "को",
+        "start": 57.48,
+        "end": 57.704
       },
       {
-        "text": "rokta",
-        "start": 45.836,
-        "end": 46.177
+        "text": "रोकता",
+        "start": 57.704,
+        "end": 58.153
       },
       {
-        "text": "hai.",
-        "start": 46.177,
-        "end": 46.545
+        "text": "है.",
+        "start": 58.153,
+        "end": 58.658
       },
       {
-        "text": "Hubble",
-        "start": 46.545,
-        "end": 46.942
+        "text": "हबल",
+        "start": 58.658,
+        "end": 59.106
       },
       {
-        "text": "iske",
-        "start": 46.942,
-        "end": 47.226
+        "text": "इसके",
+        "start": 59.106,
+        "end": 59.555
       },
       {
-        "text": "upar",
-        "start": 47.226,
-        "end": 47.509
+        "text": "ऊपर",
+        "start": 59.555,
+        "end": 60.003
       },
       {
-        "text": "kaam",
-        "start": 47.509,
-        "end": 47.793
+        "text": "काम",
+        "start": 60.003,
+        "end": 60.34
       },
       {
-        "text": "karta",
-        "start": 47.793,
-        "end": 48.133
+        "text": "करता",
+        "start": 60.34,
+        "end": 60.789
       },
       {
-        "text": "hai,",
-        "start": 48.133,
-        "end": 48.445
+        "text": "है,",
+        "start": 60.789,
+        "end": 61.181
       },
       {
-        "text": "isliye",
-        "start": 48.445,
-        "end": 48.842
+        "text": "इसलिए",
+        "start": 61.181,
+        "end": 61.742
       },
       {
-        "text": "use",
-        "start": 48.842,
-        "end": 49.069
+        "text": "उसे",
+        "start": 61.742,
+        "end": 62.078
       },
       {
-        "text": "zameen",
-        "start": 49.069,
-        "end": 49.466
+        "text": "ज़मीन",
+        "start": 62.078,
+        "end": 62.527
       },
       {
-        "text": "ke",
-        "start": 49.466,
-        "end": 49.636
+        "text": "के",
+        "start": 62.527,
+        "end": 62.751
       },
       {
-        "text": "telescope",
-        "start": 49.636,
-        "end": 50.203
+        "text": "टेलीस्कोप",
+        "start": 62.751,
+        "end": 63.424
       },
       {
-        "text": "se",
-        "start": 50.203,
-        "end": 50.373
+        "text": "से",
+        "start": 63.424,
+        "end": 63.649
       },
       {
-        "text": "kai",
-        "start": 50.373,
-        "end": 50.6
+        "text": "कई",
+        "start": 63.649,
+        "end": 63.985
       },
       {
-        "text": "baar",
-        "start": 50.6,
-        "end": 50.884
+        "text": "बार",
+        "start": 63.985,
+        "end": 64.322
       },
       {
-        "text": "zyada",
-        "start": 50.884,
-        "end": 51.224
+        "text": "ज़्यादा",
+        "start": 64.322,
+        "end": 64.77
       },
       {
-        "text": "saaf",
-        "start": 51.224,
-        "end": 51.508
+        "text": "साफ़",
+        "start": 64.77,
+        "end": 65.107
       },
       {
-        "text": "view",
-        "start": 51.508,
-        "end": 51.791
+        "text": "व्यू",
+        "start": 65.107,
+        "end": 65.443
       },
       {
-        "text": "milta",
-        "start": 51.791,
-        "end": 52.131
+        "text": "मिलता",
+        "start": 65.443,
+        "end": 65.892
       },
       {
-        "text": "hai.",
-        "start": 52.131,
-        "end": 52.5
+        "text": "है.",
+        "start": 65.892,
+        "end": 66.397
       }
     ]
   },
   {
     "beat_id": 6,
-    "start": 52.8,
-    "end": 62.97,
+    "start": 66.697,
+    "end": 79.598,
     "estimated": true,
     "words": [
       {
-        "text": "NASA",
-        "start": 52.8,
-        "end": 53.099
+        "text": "नासा",
+        "start": 66.697,
+        "end": 67.052
       },
       {
-        "text": "ke",
-        "start": 53.099,
-        "end": 53.279
+        "text": "के",
+        "start": 67.052,
+        "end": 67.288
       },
       {
-        "text": "mutabik",
-        "start": 53.279,
-        "end": 53.757
+        "text": "मुताबिक",
+        "start": 67.288,
+        "end": 67.88
       },
       {
-        "text": "Hubble",
-        "start": 53.757,
-        "end": 54.176
+        "text": "हबल",
+        "start": 67.88,
+        "end": 68.354
       },
       {
-        "text": "lagbhag",
-        "start": 54.176,
-        "end": 54.655
+        "text": "लगभग",
+        "start": 68.354,
+        "end": 68.945
       },
       {
-        "text": "har",
-        "start": 54.655,
-        "end": 54.894
+        "text": "हर",
+        "start": 68.945,
+        "end": 69.301
       },
       {
-        "text": "95",
-        "start": 54.894,
-        "end": 55.073
+        "text": "पंचानवे",
+        "start": 69.301,
+        "end": 69.892
       },
       {
-        "text": "minute",
-        "start": 55.073,
-        "end": 55.492
+        "text": "मिनट",
+        "start": 69.892,
+        "end": 70.366
       },
       {
-        "text": "mein",
-        "start": 55.492,
-        "end": 55.791
+        "text": "में",
+        "start": 70.366,
+        "end": 70.603
       },
       {
-        "text": "Earth",
-        "start": 55.791,
-        "end": 56.15
+        "text": "अर्थ",
+        "start": 70.603,
+        "end": 71.076
       },
       {
-        "text": "ka",
-        "start": 56.15,
-        "end": 56.33
+        "text": "का",
+        "start": 71.076,
+        "end": 71.313
       },
       {
-        "text": "ek",
-        "start": 56.33,
-        "end": 56.509
+        "text": "एक",
+        "start": 71.313,
+        "end": 71.668
       },
       {
-        "text": "chakkar",
-        "start": 56.509,
-        "end": 56.988
+        "text": "चक्कर",
+        "start": 71.668,
+        "end": 72.26
       },
       {
-        "text": "poora",
-        "start": 56.988,
-        "end": 57.347
+        "text": "पूरा",
+        "start": 72.26,
+        "end": 72.615
       },
       {
-        "text": "karta",
-        "start": 57.347,
-        "end": 57.706
+        "text": "करता",
+        "start": 72.615,
+        "end": 73.088
       },
       {
-        "text": "hai.",
-        "start": 57.706,
-        "end": 58.094
+        "text": "है.",
+        "start": 73.088,
+        "end": 73.621
       },
       {
-        "text": "Ye",
-        "start": 58.094,
-        "end": 58.274
+        "text": "ये",
+        "start": 73.621,
+        "end": 73.857
       },
       {
-        "text": "ultraviolet",
-        "start": 58.274,
-        "end": 58.992
+        "text": "अल्ट्रावायलेट",
+        "start": 73.857,
+        "end": 74.923
       },
       {
-        "text": "yaani",
-        "start": 58.992,
-        "end": 59.351
+        "text": "यानी",
+        "start": 74.923,
+        "end": 75.278
       },
       {
-        "text": "aankhon",
-        "start": 59.351,
-        "end": 59.829
+        "text": "आँखों",
+        "start": 75.278,
+        "end": 75.633
       },
       {
-        "text": "se",
-        "start": 59.829,
-        "end": 60.009
+        "text": "से",
+        "start": 75.633,
+        "end": 75.869
       },
       {
-        "text": "na",
-        "start": 60.009,
-        "end": 60.188
+        "text": "न",
+        "start": 75.869,
+        "end": 76.106
       },
       {
-        "text": "dikhne",
-        "start": 60.188,
-        "end": 60.607
+        "text": "दिखने",
+        "start": 76.106,
+        "end": 76.58
       },
       {
-        "text": "wali",
-        "start": 60.607,
-        "end": 60.906
+        "text": "वाली",
+        "start": 76.58,
+        "end": 76.935
       },
       {
-        "text": "roshni",
-        "start": 60.906,
-        "end": 61.325
+        "text": "रोशनी",
+        "start": 76.935,
+        "end": 77.408
       },
       {
-        "text": "bhi",
-        "start": 61.325,
-        "end": 61.564
+        "text": "भी",
+        "start": 77.408,
+        "end": 77.645
       },
       {
-        "text": "record",
-        "start": 61.564,
-        "end": 61.983
+        "text": "रिकॉर्ड",
+        "start": 77.645,
+        "end": 78.237
       },
       {
-        "text": "kar",
-        "start": 61.983,
-        "end": 62.222
+        "text": "कर",
+        "start": 78.237,
+        "end": 78.592
       },
       {
-        "text": "sakta",
-        "start": 62.222,
-        "end": 62.581
+        "text": "सकता",
+        "start": 78.592,
+        "end": 79.065
       },
       {
-        "text": "hai.",
-        "start": 62.581,
-        "end": 62.97
+        "text": "है.",
+        "start": 79.065,
+        "end": 79.598
       }
     ]
   },
   {
     "beat_id": 7,
-    "start": 63.27,
-    "end": 74.68,
+    "start": 79.898,
+    "end": 94.73,
     "estimated": true,
     "words": [
       {
-        "text": "Ab",
-        "start": 63.27,
-        "end": 63.443
+        "text": "अब",
+        "start": 79.898,
+        "end": 80.234
       },
       {
-        "text": "telescope",
-        "start": 63.443,
-        "end": 64.021
+        "text": "टेलीस्कोप",
+        "start": 80.234,
+        "end": 80.905
       },
       {
-        "text": "ke",
-        "start": 64.021,
-        "end": 64.194
+        "text": "के",
+        "start": 80.905,
+        "end": 81.129
       },
       {
-        "text": "andar",
-        "start": 64.194,
-        "end": 64.541
+        "text": "अंदर",
+        "start": 81.129,
+        "end": 81.577
       },
       {
-        "text": "dekho.",
-        "start": 64.541,
-        "end": 65.032
+        "text": "देखो.",
+        "start": 81.577,
+        "end": 82.193
       },
       {
-        "text": "Hubble",
-        "start": 65.032,
-        "end": 65.436
+        "text": "हबल",
+        "start": 82.193,
+        "end": 82.64
       },
       {
-        "text": "ka",
-        "start": 65.436,
-        "end": 65.61
+        "text": "का",
+        "start": 82.64,
+        "end": 82.864
       },
       {
-        "text": "2.4",
-        "start": 65.61,
-        "end": 65.783
+        "text": "दो",
+        "start": 82.864,
+        "end": 83.088
       },
       {
-        "text": "meter",
-        "start": 65.783,
-        "end": 66.13
+        "text": "दशमलव",
+        "start": 83.088,
+        "end": 83.76
       },
       {
-        "text": "ka",
-        "start": 66.13,
-        "end": 66.303
+        "text": "चार",
+        "start": 83.76,
+        "end": 84.096
       },
       {
-        "text": "primary",
-        "start": 66.303,
-        "end": 66.765
+        "text": "मीटर",
+        "start": 84.096,
+        "end": 84.543
       },
       {
-        "text": "mirror,",
-        "start": 66.765,
-        "end": 67.256
+        "text": "का",
+        "start": 84.543,
+        "end": 84.767
       },
       {
-        "text": "yaani",
-        "start": 67.256,
-        "end": 67.603
+        "text": "प्राइमरी",
+        "start": 84.767,
+        "end": 85.439
       },
       {
-        "text": "bada",
-        "start": 67.603,
-        "end": 67.892
+        "text": "मिरर,",
+        "start": 85.439,
+        "end": 86.055
       },
       {
-        "text": "aaina,",
-        "start": 67.892,
-        "end": 68.325
+        "text": "यानी",
+        "start": 86.055,
+        "end": 86.39
       },
       {
-        "text": "aane",
-        "start": 68.325,
-        "end": 68.614
+        "text": "बड़ा",
+        "start": 86.39,
+        "end": 86.726
       },
       {
-        "text": "wali",
-        "start": 68.614,
-        "end": 68.903
+        "text": "आइना,",
+        "start": 86.726,
+        "end": 87.342
       },
       {
-        "text": "roshni",
-        "start": 68.903,
-        "end": 69.307
+        "text": "आने",
+        "start": 87.342,
+        "end": 87.678
       },
       {
-        "text": "jama",
-        "start": 69.307,
-        "end": 69.596
+        "text": "वाली",
+        "start": 87.678,
+        "end": 88.014
       },
       {
-        "text": "karta",
-        "start": 69.596,
-        "end": 69.943
+        "text": "रोशनी",
+        "start": 88.014,
+        "end": 88.461
       },
       {
-        "text": "hai.",
-        "start": 69.943,
-        "end": 70.318
+        "text": "जमा",
+        "start": 88.461,
+        "end": 88.797
       },
       {
-        "text": "Phir",
-        "start": 70.318,
-        "end": 70.607
+        "text": "करता",
+        "start": 88.797,
+        "end": 89.245
       },
       {
-        "text": "roshni",
-        "start": 70.607,
-        "end": 71.011
+        "text": "है.",
+        "start": 89.245,
+        "end": 89.749
       },
       {
-        "text": "chhote",
-        "start": 71.011,
-        "end": 71.416
+        "text": "फिर",
+        "start": 89.749,
+        "end": 90.085
       },
       {
-        "text": "secondary",
-        "start": 71.416,
-        "end": 71.994
+        "text": "रोशनी",
+        "start": 90.085,
+        "end": 90.532
       },
       {
-        "text": "mirror,",
-        "start": 71.994,
-        "end": 72.485
+        "text": "छोटे",
+        "start": 90.532,
+        "end": 90.868
       },
       {
-        "text": "yaani",
-        "start": 72.485,
-        "end": 72.831
+        "text": "सेकेंडरी",
+        "start": 90.868,
+        "end": 91.428
       },
       {
-        "text": "doosre",
-        "start": 72.831,
-        "end": 73.236
+        "text": "मिरर,",
+        "start": 91.428,
+        "end": 92.044
       },
       {
-        "text": "aaine,",
-        "start": 73.236,
-        "end": 73.669
+        "text": "यानी",
+        "start": 92.044,
+        "end": 92.38
       },
       {
-        "text": "se",
-        "start": 73.669,
-        "end": 73.842
+        "text": "दूसरे",
+        "start": 92.38,
+        "end": 92.827
       },
       {
-        "text": "takrati",
-        "start": 73.842,
-        "end": 74.304
+        "text": "आइने,",
+        "start": 92.827,
+        "end": 93.443
       },
       {
-        "text": "hai.",
-        "start": 74.304,
-        "end": 74.68
+        "text": "से",
+        "start": 93.443,
+        "end": 93.667
+      },
+      {
+        "text": "टकराती",
+        "start": 93.667,
+        "end": 94.227
+      },
+      {
+        "text": "है.",
+        "start": 94.227,
+        "end": 94.73
       }
     ]
   },
   {
     "beat_id": 8,
-    "start": 74.98,
-    "end": 87.11,
+    "start": 95.03,
+    "end": 110.32,
     "estimated": true,
     "words": [
       {
-        "text": "Is",
-        "start": 74.98,
-        "end": 75.146
+        "text": "इस",
+        "start": 95.03,
+        "end": 95.362
       },
       {
-        "text": "3D",
-        "start": 75.146,
-        "end": 75.312
+        "text": "थ्री-डी",
+        "start": 95.362,
+        "end": 95.803
       },
       {
-        "text": "diagram",
-        "start": 75.312,
-        "end": 75.754
+        "text": "डायग्राम",
+        "start": 95.803,
+        "end": 96.466
       },
       {
-        "text": "mein",
-        "start": 75.754,
-        "end": 76.03
+        "text": "में",
+        "start": 96.466,
+        "end": 96.686
       },
       {
-        "text": "roshni",
-        "start": 76.03,
-        "end": 76.417
+        "text": "रोशनी",
+        "start": 96.686,
+        "end": 97.128
       },
       {
-        "text": "ka",
-        "start": 76.417,
-        "end": 76.583
+        "text": "का",
+        "start": 97.128,
+        "end": 97.349
       },
       {
-        "text": "raasta",
-        "start": 76.583,
-        "end": 76.969
+        "text": "रास्ता",
+        "start": 97.349,
+        "end": 97.79
       },
       {
-        "text": "dekho:",
-        "start": 76.969,
-        "end": 77.384
+        "text": "देखो:",
+        "start": 97.79,
+        "end": 98.287
       },
       {
-        "text": "primary",
-        "start": 77.384,
-        "end": 77.826
+        "text": "प्राइमरी",
+        "start": 98.287,
+        "end": 98.949
       },
       {
-        "text": "mirror",
-        "start": 77.826,
-        "end": 78.213
+        "text": "मिरर",
+        "start": 98.949,
+        "end": 99.391
       },
       {
-        "text": "se",
-        "start": 78.213,
-        "end": 78.379
+        "text": "से",
+        "start": 99.391,
+        "end": 99.612
       },
       {
-        "text": "secondary",
-        "start": 78.379,
-        "end": 78.931
+        "text": "सेकेंडरी",
+        "start": 99.612,
+        "end": 100.164
       },
       {
-        "text": "mirror,",
-        "start": 78.931,
-        "end": 79.401
+        "text": "मिरर,",
+        "start": 100.164,
+        "end": 100.771
       },
       {
-        "text": "phir",
-        "start": 79.401,
-        "end": 79.677
+        "text": "फिर",
+        "start": 100.771,
+        "end": 101.102
       },
       {
-        "text": "science",
-        "start": 79.677,
-        "end": 80.119
+        "text": "साइंस",
+        "start": 101.102,
+        "end": 101.544
       },
       {
-        "text": "instruments",
-        "start": 80.119,
-        "end": 80.783
+        "text": "इंस्ट्रूमेंट्स",
+        "start": 101.544,
+        "end": 102.427
       },
       {
-        "text": "tak.",
-        "start": 80.783,
-        "end": 81.142
+        "text": "तक.",
+        "start": 102.427,
+        "end": 103.034
       },
       {
-        "text": "Camera",
-        "start": 81.142,
-        "end": 81.529
+        "text": "कैमरा",
+        "start": 103.034,
+        "end": 103.476
       },
       {
-        "text": "roshni",
-        "start": 81.529,
-        "end": 81.915
+        "text": "रोशनी",
+        "start": 103.476,
+        "end": 103.917
       },
       {
-        "text": "ko",
-        "start": 81.915,
-        "end": 82.081
+        "text": "को",
+        "start": 103.917,
+        "end": 104.138
       },
       {
-        "text": "digital",
-        "start": 82.081,
-        "end": 82.523
+        "text": "डिजिटल",
+        "start": 104.138,
+        "end": 104.69
       },
       {
-        "text": "data",
-        "start": 82.523,
-        "end": 82.8
+        "text": "डेटा",
+        "start": 104.69,
+        "end": 105.021
       },
       {
-        "text": "mein",
-        "start": 82.8,
-        "end": 83.076
+        "text": "में",
+        "start": 105.021,
+        "end": 105.242
       },
       {
-        "text": "badalta",
-        "start": 83.076,
-        "end": 83.518
+        "text": "बदलता",
+        "start": 105.242,
+        "end": 105.794
       },
       {
-        "text": "hai,",
-        "start": 83.518,
-        "end": 83.822
+        "text": "है,",
+        "start": 105.794,
+        "end": 106.18
       },
       {
-        "text": "jise",
-        "start": 83.822,
-        "end": 84.098
+        "text": "जिसे",
+        "start": 106.18,
+        "end": 106.512
       },
       {
-        "text": "computer",
-        "start": 84.098,
-        "end": 84.596
+        "text": "कंप्यूटर",
+        "start": 106.512,
+        "end": 107.174
       },
       {
-        "text": "Earth",
-        "start": 84.596,
-        "end": 84.927
+        "text": "अर्थ",
+        "start": 107.174,
+        "end": 107.616
       },
       {
-        "text": "par",
-        "start": 84.927,
-        "end": 85.148
+        "text": "पर",
+        "start": 107.616,
+        "end": 107.947
       },
       {
-        "text": "bhejne",
-        "start": 85.148,
-        "end": 85.535
+        "text": "भेजने",
+        "start": 107.947,
+        "end": 108.388
       },
       {
-        "text": "ke",
-        "start": 85.535,
-        "end": 85.701
+        "text": "के",
+        "start": 108.388,
+        "end": 108.609
       },
       {
-        "text": "liye",
-        "start": 85.701,
-        "end": 85.977
+        "text": "लिए",
+        "start": 108.609,
+        "end": 108.94
       },
       {
-        "text": "taiyaar",
-        "start": 85.977,
-        "end": 86.419
+        "text": "तैयार",
+        "start": 108.94,
+        "end": 109.382
       },
       {
-        "text": "karta",
-        "start": 86.419,
-        "end": 86.751
+        "text": "करता",
+        "start": 109.382,
+        "end": 109.824
       },
       {
-        "text": "hai.",
-        "start": 86.751,
-        "end": 87.11
+        "text": "है.",
+        "start": 109.824,
+        "end": 110.32
       }
     ]
   },
   {
     "beat_id": 9,
-    "start": 87.41,
-    "end": 99.89,
+    "start": 110.62,
+    "end": 126.739,
     "estimated": true,
     "words": [
       {
-        "text": "Alag",
-        "start": 87.41,
-        "end": 87.687
+        "text": "अलग",
+        "start": 110.62,
+        "end": 111.063
       },
       {
-        "text": "instruments",
-        "start": 87.687,
-        "end": 88.351
+        "text": "इंस्ट्रूमेंट्स",
+        "start": 111.063,
+        "end": 111.95
       },
       {
-        "text": "alag",
-        "start": 88.351,
-        "end": 88.628
+        "text": "अलग",
+        "start": 111.95,
+        "end": 112.393
       },
       {
-        "text": "tarah",
-        "start": 88.628,
-        "end": 88.96
+        "text": "तरह",
+        "start": 112.393,
+        "end": 112.836
       },
       {
-        "text": "ki",
-        "start": 88.96,
-        "end": 89.126
+        "text": "की",
+        "start": 112.836,
+        "end": 113.058
       },
       {
-        "text": "roshni",
-        "start": 89.126,
-        "end": 89.513
+        "text": "रोशनी",
+        "start": 113.058,
+        "end": 113.501
       },
       {
-        "text": "record",
-        "start": 89.513,
-        "end": 89.9
+        "text": "रिकॉर्ड",
+        "start": 113.501,
+        "end": 114.055
       },
       {
-        "text": "karte",
-        "start": 89.9,
-        "end": 90.233
+        "text": "करते",
+        "start": 114.055,
+        "end": 114.498
       },
       {
-        "text": "hain.",
-        "start": 90.233,
-        "end": 90.648
+        "text": "हैं.",
+        "start": 114.498,
+        "end": 114.996
       },
       {
-        "text": "Hubble",
-        "start": 90.648,
-        "end": 91.035
+        "text": "हबल",
+        "start": 114.996,
+        "end": 115.439
       },
       {
-        "text": "near-infrared",
-        "start": 91.035,
-        "end": 91.754
+        "text": "नियर-इन्फ्रारेड",
+        "start": 115.439,
+        "end": 116.547
       },
       {
-        "text": "yaani",
-        "start": 91.754,
-        "end": 92.087
+        "text": "यानी",
+        "start": 116.547,
+        "end": 116.88
       },
       {
-        "text": "aankhon",
-        "start": 92.087,
-        "end": 92.529
+        "text": "आँखों",
+        "start": 116.88,
+        "end": 117.212
       },
       {
-        "text": "se",
-        "start": 92.529,
-        "end": 92.695
+        "text": "से",
+        "start": 117.212,
+        "end": 117.433
       },
       {
-        "text": "na",
-        "start": 92.695,
-        "end": 92.861
+        "text": "न",
+        "start": 117.433,
+        "end": 117.655
       },
       {
-        "text": "dikhne",
-        "start": 92.861,
-        "end": 93.249
+        "text": "दिखने",
+        "start": 117.655,
+        "end": 118.098
       },
       {
-        "text": "wali",
-        "start": 93.249,
-        "end": 93.525
+        "text": "वाली",
+        "start": 118.098,
+        "end": 118.43
       },
       {
-        "text": "infrared",
-        "start": 93.525,
-        "end": 94.024
+        "text": "इन्फ्रारेड",
+        "start": 118.43,
+        "end": 119.206
       },
       {
-        "text": "roshni",
-        "start": 94.024,
-        "end": 94.411
+        "text": "रोशनी",
+        "start": 119.206,
+        "end": 119.649
       },
       {
-        "text": "ke",
-        "start": 94.411,
-        "end": 94.577
+        "text": "के",
+        "start": 119.649,
+        "end": 119.871
       },
       {
-        "text": "saath",
-        "start": 94.577,
-        "end": 94.909
+        "text": "साथ",
+        "start": 119.871,
+        "end": 120.203
       },
       {
-        "text": "visible",
-        "start": 94.909,
-        "end": 95.352
+        "text": "विज़िबल",
+        "start": 120.203,
+        "end": 120.757
       },
       {
-        "text": "light",
-        "start": 95.352,
-        "end": 95.684
+        "text": "लाइट",
+        "start": 120.757,
+        "end": 121.2
       },
       {
-        "text": "bhi",
-        "start": 95.684,
-        "end": 95.905
+        "text": "भी",
+        "start": 121.2,
+        "end": 121.422
       },
       {
-        "text": "observe",
-        "start": 95.905,
-        "end": 96.348
+        "text": "ऑब्ज़र्व",
+        "start": 121.422,
+        "end": 122.086
       },
       {
-        "text": "karta",
-        "start": 96.348,
-        "end": 96.68
+        "text": "करता",
+        "start": 122.086,
+        "end": 122.529
       },
       {
-        "text": "hai.",
-        "start": 96.68,
-        "end": 97.04
+        "text": "है.",
+        "start": 122.529,
+        "end": 123.028
       },
       {
-        "text": "Isi",
-        "start": 97.04,
-        "end": 97.261
+        "text": "इसी",
+        "start": 123.028,
+        "end": 123.36
       },
       {
-        "text": "se",
-        "start": 97.261,
-        "end": 97.427
+        "text": "से",
+        "start": 123.36,
+        "end": 123.582
       },
       {
-        "text": "door",
-        "start": 97.427,
-        "end": 97.704
+        "text": "दूर",
+        "start": 123.582,
+        "end": 123.914
       },
       {
-        "text": "ki",
-        "start": 97.704,
-        "end": 97.87
+        "text": "की",
+        "start": 123.914,
+        "end": 124.136
       },
       {
-        "text": "galaxies",
-        "start": 97.87,
-        "end": 98.368
+        "text": "गैलेक्सियों",
+        "start": 124.136,
+        "end": 124.8
       },
       {
-        "text": "ki",
-        "start": 98.368,
-        "end": 98.534
+        "text": "की",
+        "start": 124.8,
+        "end": 125.022
       },
       {
-        "text": "tasveerein",
-        "start": 98.534,
-        "end": 99.143
+        "text": "तस्वीरें",
+        "start": 125.022,
+        "end": 125.576
       },
       {
-        "text": "mumkin",
-        "start": 99.143,
-        "end": 99.53
+        "text": "मुमकिन",
+        "start": 125.576,
+        "end": 126.13
       },
       {
-        "text": "hui.",
-        "start": 99.53,
-        "end": 99.89
+        "text": "हुईं.",
+        "start": 126.13,
+        "end": 126.739
       }
     ]
   },
   {
     "beat_id": 10,
-    "start": 100.19,
-    "end": 111.22,
+    "start": 127.039,
+    "end": 140.76,
     "estimated": true,
     "words": [
       {
-        "text": "Launch",
-        "start": 100.19,
-        "end": 100.568
+        "text": "लॉन्च",
+        "start": 127.039,
+        "end": 127.465
       },
       {
-        "text": "ke",
-        "start": 100.568,
-        "end": 100.731
+        "text": "के",
+        "start": 127.465,
+        "end": 127.677
       },
       {
-        "text": "baad",
-        "start": 100.731,
-        "end": 101.001
+        "text": "बाद",
+        "start": 127.677,
+        "end": 127.996
       },
       {
-        "text": "pata",
-        "start": 101.001,
-        "end": 101.271
+        "text": "पता",
+        "start": 127.996,
+        "end": 128.315
       },
       {
-        "text": "chala",
-        "start": 101.271,
-        "end": 101.596
+        "text": "चला",
+        "start": 128.315,
+        "end": 128.635
       },
       {
-        "text": "ki",
-        "start": 101.596,
-        "end": 101.758
+        "text": "कि",
+        "start": 128.635,
+        "end": 128.847
       },
       {
-        "text": "primary",
-        "start": 101.758,
-        "end": 102.191
+        "text": "प्राइमरी",
+        "start": 128.847,
+        "end": 129.486
       },
       {
-        "text": "mirror",
-        "start": 102.191,
-        "end": 102.569
+        "text": "मिरर",
+        "start": 129.486,
+        "end": 129.911
       },
       {
-        "text": "mein",
-        "start": 102.569,
-        "end": 102.839
+        "text": "में",
+        "start": 129.911,
+        "end": 130.124
       },
       {
-        "text": "ek",
-        "start": 102.839,
-        "end": 103.002
+        "text": "एक",
+        "start": 130.124,
+        "end": 130.443
       },
       {
-        "text": "optical",
-        "start": 103.002,
-        "end": 103.434
+        "text": "ऑप्टिकल",
+        "start": 130.443,
+        "end": 131.081
       },
       {
-        "text": "flaw",
-        "start": 103.434,
-        "end": 103.704
+        "text": "फ़्लॉ",
+        "start": 131.081,
+        "end": 131.4
       },
       {
-        "text": "tha.",
-        "start": 103.704,
-        "end": 104.056
+        "text": "था.",
+        "start": 131.4,
+        "end": 131.879
       },
       {
-        "text": "Roshni",
-        "start": 104.056,
-        "end": 104.434
+        "text": "रोशनी",
+        "start": 131.879,
+        "end": 132.304
       },
       {
-        "text": "sahi",
-        "start": 104.434,
-        "end": 104.705
+        "text": "सही",
+        "start": 132.304,
+        "end": 132.623
       },
       {
-        "text": "jagah",
-        "start": 104.705,
-        "end": 105.029
+        "text": "जगह",
+        "start": 132.623,
+        "end": 133.049
       },
       {
-        "text": "focus",
-        "start": 105.029,
-        "end": 105.354
+        "text": "फ़ोकस",
+        "start": 133.049,
+        "end": 133.474
       },
       {
-        "text": "nahi",
-        "start": 105.354,
-        "end": 105.624
+        "text": "नहीं",
+        "start": 133.474,
+        "end": 133.793
       },
       {
-        "text": "ho",
-        "start": 105.624,
-        "end": 105.786
+        "text": "हो",
+        "start": 133.793,
+        "end": 134.006
       },
       {
-        "text": "rahi",
-        "start": 105.786,
-        "end": 106.056
+        "text": "रही",
+        "start": 134.006,
+        "end": 134.325
       },
       {
-        "text": "thi,",
-        "start": 106.056,
-        "end": 106.354
+        "text": "थी,",
+        "start": 134.325,
+        "end": 134.697
       },
       {
-        "text": "isliye",
-        "start": 106.354,
-        "end": 106.732
+        "text": "इसलिए",
+        "start": 134.697,
+        "end": 135.229
       },
       {
-        "text": "Hubble",
-        "start": 106.732,
-        "end": 107.111
+        "text": "हबल",
+        "start": 135.229,
+        "end": 135.655
       },
       {
-        "text": "ki",
-        "start": 107.111,
-        "end": 107.273
+        "text": "की",
+        "start": 135.655,
+        "end": 135.867
       },
       {
-        "text": "shuruati",
-        "start": 107.273,
-        "end": 107.76
+        "text": "शुरुआती",
+        "start": 135.867,
+        "end": 136.399
       },
       {
-        "text": "images",
-        "start": 107.76,
-        "end": 108.138
+        "text": "इमेजेज़",
+        "start": 136.399,
+        "end": 136.931
       },
       {
-        "text": "dhundhli",
-        "start": 108.138,
-        "end": 108.625
+        "text": "धुँधली",
+        "start": 136.931,
+        "end": 137.356
       },
       {
-        "text": "aayi.",
-        "start": 108.625,
-        "end": 109.03
+        "text": "आईं.",
+        "start": 137.356,
+        "end": 137.941
       },
       {
-        "text": "Ye",
-        "start": 109.03,
-        "end": 109.192
+        "text": "ये",
+        "start": 137.941,
+        "end": 138.154
       },
       {
-        "text": "ek",
-        "start": 109.192,
-        "end": 109.355
+        "text": "एक",
+        "start": 138.154,
+        "end": 138.473
       },
       {
-        "text": "serious",
-        "start": 109.355,
-        "end": 109.787
+        "text": "सीरियस",
+        "start": 138.473,
+        "end": 139.005
       },
       {
-        "text": "engineering",
-        "start": 109.787,
-        "end": 110.436
+        "text": "इंजीनियरिंग",
+        "start": 139.005,
+        "end": 139.75
       },
       {
-        "text": "failure",
-        "start": 110.436,
-        "end": 110.869
+        "text": "फ़ेल्योर",
+        "start": 139.75,
+        "end": 140.281
       },
       {
-        "text": "tha.",
-        "start": 110.869,
-        "end": 111.22
+        "text": "था.",
+        "start": 140.281,
+        "end": 140.76
       }
     ]
   },
   {
     "beat_id": 11,
-    "start": 111.52,
-    "end": 122.84,
+    "start": 141.06,
+    "end": 155.207,
     "estimated": true,
     "words": [
       {
-        "text": "NASA",
-        "start": 111.52,
-        "end": 111.817
+        "text": "नासा",
+        "start": 141.06,
+        "end": 141.409
       },
       {
-        "text": "ke",
-        "start": 111.817,
-        "end": 111.995
+        "text": "के",
+        "start": 141.409,
+        "end": 141.642
       },
       {
-        "text": "engineers",
-        "start": 111.995,
-        "end": 112.59
+        "text": "इंजीनियर्स",
+        "start": 141.642,
+        "end": 142.457
       },
       {
-        "text": "ne",
-        "start": 112.59,
-        "end": 112.768
+        "text": "ने",
+        "start": 142.457,
+        "end": 142.69
       },
       {
-        "text": "camera",
-        "start": 112.768,
-        "end": 113.184
+        "text": "कैमरा",
+        "start": 142.69,
+        "end": 143.156
       },
       {
-        "text": "mein",
-        "start": 113.184,
-        "end": 113.481
+        "text": "में",
+        "start": 143.156,
+        "end": 143.389
       },
       {
-        "text": "corrective",
-        "start": 113.481,
-        "end": 114.135
+        "text": "करेक्टिव",
+        "start": 143.389,
+        "end": 144.087
       },
       {
-        "text": "optics",
-        "start": 114.135,
-        "end": 114.551
+        "text": "ऑप्टिक्स",
+        "start": 144.087,
+        "end": 144.786
       },
       {
-        "text": "jode,",
-        "start": 114.551,
-        "end": 114.937
+        "text": "जोड़े,",
+        "start": 144.786,
+        "end": 145.31
       },
       {
-        "text": "yaani",
-        "start": 114.937,
-        "end": 115.293
+        "text": "यानी",
+        "start": 145.31,
+        "end": 145.659
       },
       {
-        "text": "extra",
-        "start": 115.293,
-        "end": 115.65
+        "text": "एक्स्ट्रा",
+        "start": 145.659,
+        "end": 146.358
       },
       {
-        "text": "aaine",
-        "start": 115.65,
-        "end": 116.006
+        "text": "आइने",
+        "start": 146.358,
+        "end": 146.824
       },
       {
-        "text": "jo",
-        "start": 116.006,
-        "end": 116.185
+        "text": "जो",
+        "start": 146.824,
+        "end": 147.056
       },
       {
-        "text": "mirror",
-        "start": 116.185,
-        "end": 116.601
+        "text": "मिरर",
+        "start": 147.056,
+        "end": 147.522
       },
       {
-        "text": "ki",
-        "start": 116.601,
-        "end": 116.779
+        "text": "की",
+        "start": 147.522,
+        "end": 147.755
       },
       {
-        "text": "galti",
-        "start": 116.779,
-        "end": 117.135
+        "text": "गलती",
+        "start": 147.755,
+        "end": 148.221
       },
       {
-        "text": "ke",
-        "start": 117.135,
-        "end": 117.314
+        "text": "के",
+        "start": 148.221,
+        "end": 148.454
       },
       {
-        "text": "bawajood",
-        "start": 117.314,
-        "end": 117.849
+        "text": "बावजूद",
+        "start": 148.454,
+        "end": 149.036
       },
       {
-        "text": "roshni",
-        "start": 117.849,
-        "end": 118.264
+        "text": "रोशनी",
+        "start": 149.036,
+        "end": 149.501
       },
       {
-        "text": "ko",
-        "start": 118.264,
-        "end": 118.443
+        "text": "को",
+        "start": 149.501,
+        "end": 149.734
       },
       {
-        "text": "focus",
-        "start": 118.443,
-        "end": 118.799
+        "text": "फ़ोकस",
+        "start": 149.734,
+        "end": 150.2
       },
       {
-        "text": "kar",
-        "start": 118.799,
-        "end": 119.037
+        "text": "कर",
+        "start": 150.2,
+        "end": 150.549
       },
       {
-        "text": "sakein.",
-        "start": 119.037,
-        "end": 119.601
+        "text": "सकें.",
+        "start": 150.549,
+        "end": 151.19
       },
       {
-        "text": "Naya",
-        "start": 119.601,
-        "end": 119.899
+        "text": "नया",
+        "start": 151.19,
+        "end": 151.539
       },
       {
-        "text": "camera",
-        "start": 119.899,
-        "end": 120.315
+        "text": "कैमरा",
+        "start": 151.539,
+        "end": 152.005
       },
       {
-        "text": "Wide",
-        "start": 120.315,
-        "end": 120.612
+        "text": "वाइड",
+        "start": 152.005,
+        "end": 152.47
       },
       {
-        "text": "Field",
-        "start": 120.612,
-        "end": 120.968
+        "text": "फ़ील्ड",
+        "start": 152.47,
+        "end": 152.936
       },
       {
-        "text": "and",
-        "start": 120.968,
-        "end": 121.206
+        "text": "एंड",
+        "start": 152.936,
+        "end": 153.285
       },
       {
-        "text": "Planetary",
-        "start": 121.206,
-        "end": 121.8
+        "text": "प्लैनेटरी",
+        "start": 153.285,
+        "end": 153.984
       },
       {
-        "text": "Camera",
-        "start": 121.8,
-        "end": 122.216
+        "text": "कैमरा",
+        "start": 153.984,
+        "end": 154.45
       },
       {
-        "text": "Two",
-        "start": 122.216,
-        "end": 122.454
+        "text": "टू",
+        "start": 154.45,
+        "end": 154.683
       },
       {
-        "text": "tha.",
-        "start": 122.454,
-        "end": 122.84
+        "text": "था.",
+        "start": 154.683,
+        "end": 155.207
       }
     ]
   },
   {
     "beat_id": 12,
-    "start": 123.14,
-    "end": 137.62,
+    "start": 155.507,
+    "end": 172.583,
     "estimated": true,
     "words": [
       {
-        "text": "December",
-        "start": 123.14,
-        "end": 123.699
+        "text": "दिसंबर",
+        "start": 155.507,
+        "end": 156.05
       },
       {
-        "text": "1993",
-        "start": 123.699,
-        "end": 124.01
+        "text": "उन्नीस",
+        "start": 156.05,
+        "end": 156.594
       },
       {
-        "text": "mein",
-        "start": 124.01,
-        "end": 124.321
+        "text": "सौ",
+        "start": 156.594,
+        "end": 156.812
       },
       {
-        "text": "pehli",
-        "start": 124.321,
-        "end": 124.694
+        "text": "तिरानवे",
+        "start": 156.812,
+        "end": 157.356
       },
       {
-        "text": "servicing",
-        "start": 124.694,
-        "end": 125.315
+        "text": "में",
+        "start": 157.356,
+        "end": 157.573
       },
       {
-        "text": "mission,",
-        "start": 125.315,
-        "end": 125.905
+        "text": "पहली",
+        "start": 157.573,
+        "end": 158.008
       },
       {
-        "text": "yaani",
-        "start": 125.905,
-        "end": 126.278
+        "text": "सर्विसिंग",
+        "start": 158.008,
+        "end": 158.661
       },
       {
-        "text": "astronauts",
-        "start": 126.278,
-        "end": 126.962
+        "text": "मिशन,",
+        "start": 158.661,
+        "end": 159.259
       },
       {
-        "text": "ka",
-        "start": 126.962,
-        "end": 127.148
+        "text": "यानी",
+        "start": 159.259,
+        "end": 159.585
       },
       {
-        "text": "orbit",
-        "start": 127.148,
-        "end": 127.521
+        "text": "ऐस्ट्रोनॉट्स",
+        "start": 159.585,
+        "end": 160.455
       },
       {
-        "text": "mein",
-        "start": 127.521,
-        "end": 127.832
+        "text": "का",
+        "start": 160.455,
+        "end": 160.673
       },
       {
-        "text": "jaakar",
-        "start": 127.832,
-        "end": 128.267
+        "text": "ऑर्बिट",
+        "start": 160.673,
+        "end": 161.217
       },
       {
-        "text": "repair,",
-        "start": 128.267,
-        "end": 128.795
+        "text": "में",
+        "start": 161.217,
+        "end": 161.434
       },
       {
-        "text": "hui.",
-        "start": 128.795,
-        "end": 129.199
+        "text": "जाकर",
+        "start": 161.434,
+        "end": 161.869
       },
       {
-        "text": "Astronauts",
-        "start": 129.199,
-        "end": 129.883
+        "text": "रिपेयर,",
+        "start": 161.869,
+        "end": 162.576
       },
       {
-        "text": "ne",
-        "start": 129.883,
-        "end": 130.069
+        "text": "हुई.",
+        "start": 162.576,
+        "end": 163.175
       },
       {
-        "text": "paanch",
-        "start": 130.069,
-        "end": 130.504
+        "text": "ऐस्ट्रोनॉट्स",
+        "start": 163.175,
+        "end": 164.045
       },
       {
-        "text": "spacewalks,",
-        "start": 130.504,
-        "end": 131.281
+        "text": "ने",
+        "start": 164.045,
+        "end": 164.262
       },
       {
-        "text": "yaani",
-        "start": 131.281,
-        "end": 131.654
+        "text": "पाँच",
+        "start": 164.262,
+        "end": 164.589
       },
       {
-        "text": "spacecraft",
-        "start": 131.654,
-        "end": 132.338
+        "text": "स्पेसवॉक्स,",
+        "start": 164.589,
+        "end": 165.513
       },
       {
-        "text": "ke",
-        "start": 132.338,
-        "end": 132.524
+        "text": "यानी",
+        "start": 165.513,
+        "end": 165.839
       },
       {
-        "text": "bahar",
-        "start": 132.524,
-        "end": 132.897
+        "text": "स्पेसक्राफ़्ट",
+        "start": 165.839,
+        "end": 166.71
       },
       {
-        "text": "kiye",
-        "start": 132.897,
-        "end": 133.208
+        "text": "के",
+        "start": 166.71,
+        "end": 166.927
       },
       {
-        "text": "gaye",
-        "start": 133.208,
-        "end": 133.518
+        "text": "बाहर",
+        "start": 166.927,
+        "end": 167.362
       },
       {
-        "text": "kaam,",
-        "start": 133.518,
-        "end": 133.922
+        "text": "किए",
+        "start": 167.362,
+        "end": 167.688
       },
       {
-        "text": "ke",
-        "start": 133.922,
-        "end": 134.109
+        "text": "गए",
+        "start": 167.688,
+        "end": 168.015
       },
       {
-        "text": "dauran",
-        "start": 134.109,
-        "end": 134.544
+        "text": "काम,",
+        "start": 168.015,
+        "end": 168.504
       },
       {
-        "text": "naya",
-        "start": 134.544,
-        "end": 134.855
+        "text": "के",
+        "start": 168.504,
+        "end": 168.722
       },
       {
-        "text": "camera",
-        "start": 134.855,
-        "end": 135.29
+        "text": "दौरान",
+        "start": 168.722,
+        "end": 169.157
       },
       {
-        "text": "aur",
-        "start": 135.29,
-        "end": 135.538
+        "text": "नया",
+        "start": 169.157,
+        "end": 169.483
       },
       {
-        "text": "corrective",
-        "start": 135.538,
-        "end": 136.222
+        "text": "कैमरा",
+        "start": 169.483,
+        "end": 169.918
       },
       {
-        "text": "system",
-        "start": 136.222,
-        "end": 136.657
+        "text": "और",
+        "start": 169.918,
+        "end": 170.244
       },
       {
-        "text": "install",
-        "start": 136.657,
-        "end": 137.154
+        "text": "करेक्टिव",
+        "start": 170.244,
+        "end": 170.897
       },
       {
-        "text": "kiya.",
-        "start": 137.154,
-        "end": 137.62
+        "text": "सिस्टम",
+        "start": 170.897,
+        "end": 171.441
+      },
+      {
+        "text": "इंस्टॉल",
+        "start": 171.441,
+        "end": 171.985
+      },
+      {
+        "text": "किया.",
+        "start": 171.985,
+        "end": 172.583
       }
     ]
   },
   {
     "beat_id": 13,
-    "start": 137.92,
-    "end": 149.95,
+    "start": 172.883,
+    "end": 189.181,
     "estimated": true,
     "words": [
       {
-        "text": "Baad",
-        "start": 137.92,
-        "end": 138.197
+        "text": "बाद",
+        "start": 172.883,
+        "end": 173.209
       },
       {
-        "text": "ke",
-        "start": 138.197,
-        "end": 138.364
+        "text": "के",
+        "start": 173.209,
+        "end": 173.426
       },
       {
-        "text": "chaar",
-        "start": 138.364,
-        "end": 138.696
+        "text": "चार",
+        "start": 173.426,
+        "end": 173.752
       },
       {
-        "text": "servicing",
-        "start": 138.696,
-        "end": 139.251
+        "text": "सर्विसिंग",
+        "start": 173.752,
+        "end": 174.404
       },
       {
-        "text": "missions",
-        "start": 139.251,
-        "end": 139.749
+        "text": "मिशन्स",
+        "start": 174.404,
+        "end": 174.947
       },
       {
-        "text": "mein",
-        "start": 139.749,
-        "end": 140.027
+        "text": "में",
+        "start": 174.947,
+        "end": 175.165
       },
       {
-        "text": "instruments",
-        "start": 140.027,
-        "end": 140.692
+        "text": "इंस्ट्रूमेंट्स",
+        "start": 175.165,
+        "end": 176.034
       },
       {
-        "text": "aur",
-        "start": 140.692,
-        "end": 140.914
+        "text": "और",
+        "start": 176.034,
+        "end": 176.36
       },
       {
-        "text": "purze",
-        "start": 140.914,
-        "end": 141.246
+        "text": "पुरज़े",
+        "start": 176.36,
+        "end": 176.795
       },
       {
-        "text": "upgrade",
-        "start": 141.246,
-        "end": 141.69
+        "text": "अपग्रेड",
+        "start": 176.795,
+        "end": 177.446
       },
       {
-        "text": "hue.",
-        "start": 141.69,
-        "end": 142.05
+        "text": "हुए.",
+        "start": 177.446,
+        "end": 178.044
       },
       {
-        "text": "Ab",
-        "start": 142.05,
-        "end": 142.216
+        "text": "अब",
+        "start": 178.044,
+        "end": 178.37
       },
       {
-        "text": "tak",
-        "start": 142.216,
-        "end": 142.438
+        "text": "तक",
+        "start": 178.37,
+        "end": 178.696
       },
       {
-        "text": "jaankari",
-        "start": 142.438,
-        "end": 142.937
+        "text": "जानकारी",
+        "start": 178.696,
+        "end": 179.239
       },
       {
-        "text": "ke",
-        "start": 142.937,
-        "end": 143.103
+        "text": "के",
+        "start": 179.239,
+        "end": 179.457
       },
       {
-        "text": "mutabik,",
-        "start": 143.103,
-        "end": 143.63
+        "text": "मुताबिक,",
+        "start": 179.457,
+        "end": 180.163
       },
       {
-        "text": "Hubble",
-        "start": 143.63,
-        "end": 144.018
+        "text": "हबल",
+        "start": 180.163,
+        "end": 180.598
       },
       {
-        "text": "ne",
-        "start": 144.018,
-        "end": 144.184
+        "text": "ने",
+        "start": 180.598,
+        "end": 180.815
       },
       {
-        "text": "1.7",
-        "start": 144.184,
-        "end": 144.351
+        "text": "एक",
+        "start": 180.815,
+        "end": 181.141
       },
       {
-        "text": "million",
-        "start": 144.351,
-        "end": 144.794
+        "text": "दशमलव",
+        "start": 181.141,
+        "end": 181.793
       },
       {
-        "text": "se",
-        "start": 144.794,
-        "end": 144.961
+        "text": "सात",
+        "start": 181.793,
+        "end": 182.119
       },
       {
-        "text": "zyada",
-        "start": 144.961,
-        "end": 145.293
+        "text": "मिलियन",
+        "start": 182.119,
+        "end": 182.662
       },
       {
-        "text": "observations",
-        "start": 145.293,
-        "end": 146.014
+        "text": "से",
+        "start": 182.662,
+        "end": 182.879
       },
       {
-        "text": "kiye",
-        "start": 146.014,
-        "end": 146.291
+        "text": "ज़्यादा",
+        "start": 182.879,
+        "end": 183.314
       },
       {
-        "text": "hain.",
-        "start": 146.291,
-        "end": 146.707
+        "text": "ऑब्ज़र्वेशन्स",
+        "start": 183.314,
+        "end": 184.292
       },
       {
-        "text": "Inse",
-        "start": 146.707,
-        "end": 146.984
+        "text": "किए",
+        "start": 184.292,
+        "end": 184.618
       },
       {
-        "text": "scientists",
-        "start": 146.984,
-        "end": 147.594
+        "text": "हैं.",
+        "start": 184.618,
+        "end": 185.107
       },
       {
-        "text": "ko",
-        "start": 147.594,
-        "end": 147.76
+        "text": "इनसे",
+        "start": 185.107,
+        "end": 185.541
       },
       {
-        "text": "universe",
-        "start": 147.76,
-        "end": 148.259
+        "text": "साइंटिस्ट्स",
+        "start": 185.541,
+        "end": 186.302
       },
       {
-        "text": "ko",
-        "start": 148.259,
-        "end": 148.425
+        "text": "को",
+        "start": 186.302,
+        "end": 186.519
       },
       {
-        "text": "samajhne",
-        "start": 148.425,
-        "end": 148.924
+        "text": "यूनिवर्स",
+        "start": 186.519,
+        "end": 187.171
       },
       {
-        "text": "mein",
-        "start": 148.924,
-        "end": 149.202
+        "text": "को",
+        "start": 187.171,
+        "end": 187.389
       },
       {
-        "text": "madad",
-        "start": 149.202,
-        "end": 149.534
+        "text": "समझने",
+        "start": 187.389,
+        "end": 187.932
       },
       {
-        "text": "mili.",
-        "start": 149.534,
-        "end": 149.95
+        "text": "में",
+        "start": 187.932,
+        "end": 188.149
+      },
+      {
+        "text": "मदद",
+        "start": 188.149,
+        "end": 188.584
+      },
+      {
+        "text": "मिली.",
+        "start": 188.584,
+        "end": 189.181
       }
     ]
   },
   {
     "beat_id": 14,
-    "start": 150.25,
-    "end": 161.21,
+    "start": 189.481,
+    "end": 203.65,
     "estimated": true,
     "words": [
       {
-        "text": "Hubble",
-        "start": 150.25,
-        "end": 150.624
+        "text": "हबल",
+        "start": 189.481,
+        "end": 189.921
       },
       {
-        "text": "ne",
-        "start": 150.624,
-        "end": 150.785
+        "text": "ने",
+        "start": 189.921,
+        "end": 190.14
       },
       {
-        "text": "universe",
-        "start": 150.785,
-        "end": 151.266
+        "text": "यूनिवर्स",
+        "start": 190.14,
+        "end": 190.799
       },
       {
-        "text": "mein",
-        "start": 151.266,
-        "end": 151.533
+        "text": "में",
+        "start": 190.799,
+        "end": 191.019
       },
       {
-        "text": "bahut",
-        "start": 151.533,
-        "end": 151.854
+        "text": "बहुत",
+        "start": 191.019,
+        "end": 191.458
       },
       {
-        "text": "door",
-        "start": 151.854,
-        "end": 152.121
+        "text": "दूर",
+        "start": 191.458,
+        "end": 191.788
       },
       {
-        "text": "tak",
-        "start": 152.121,
-        "end": 152.335
+        "text": "तक",
+        "start": 191.788,
+        "end": 192.117
       },
       {
-        "text": "dekha",
-        "start": 152.335,
-        "end": 152.656
+        "text": "देखा",
+        "start": 192.117,
+        "end": 192.447
       },
       {
-        "text": "hai.",
-        "start": 152.656,
-        "end": 153.003
+        "text": "है.",
+        "start": 192.447,
+        "end": 192.941
       },
       {
-        "text": "Kuch",
-        "start": 153.003,
-        "end": 153.271
+        "text": "कुछ",
+        "start": 192.941,
+        "end": 193.271
       },
       {
-        "text": "galaxies",
-        "start": 153.271,
-        "end": 153.752
+        "text": "गैलेक्सियों",
+        "start": 193.271,
+        "end": 193.93
       },
       {
-        "text": "ki",
-        "start": 153.752,
-        "end": 153.912
+        "text": "की",
+        "start": 193.93,
+        "end": 194.149
       },
       {
-        "text": "roshni",
-        "start": 153.912,
-        "end": 154.286
+        "text": "रोशनी",
+        "start": 194.149,
+        "end": 194.589
       },
       {
-        "text": "lagbhag",
-        "start": 154.286,
-        "end": 154.714
+        "text": "लगभग",
+        "start": 194.589,
+        "end": 195.138
       },
       {
-        "text": "13",
-        "start": 154.714,
-        "end": 154.875
+        "text": "तेरह",
+        "start": 195.138,
+        "end": 195.577
       },
       {
-        "text": "billion",
-        "start": 154.875,
-        "end": 155.302
+        "text": "बिलियन",
+        "start": 195.577,
+        "end": 196.126
       },
       {
-        "text": "saal",
-        "start": 155.302,
-        "end": 155.57
+        "text": "साल",
+        "start": 196.126,
+        "end": 196.456
       },
       {
-        "text": "purani",
-        "start": 155.57,
-        "end": 155.944
+        "text": "पुरानी",
+        "start": 196.456,
+        "end": 196.895
       },
       {
-        "text": "hai.",
-        "start": 155.944,
-        "end": 156.291
+        "text": "है.",
+        "start": 196.895,
+        "end": 197.389
       },
       {
-        "text": "Yaani",
-        "start": 156.291,
-        "end": 156.612
+        "text": "यानी",
+        "start": 197.389,
+        "end": 197.719
       },
       {
-        "text": "hum",
-        "start": 156.612,
-        "end": 156.826
+        "text": "हम",
+        "start": 197.719,
+        "end": 198.048
       },
       {
-        "text": "unhe",
-        "start": 156.826,
-        "end": 157.093
+        "text": "उन्हें",
+        "start": 198.048,
+        "end": 198.488
       },
       {
-        "text": "us",
-        "start": 157.093,
-        "end": 157.254
+        "text": "उस",
+        "start": 198.488,
+        "end": 198.817
       },
       {
-        "text": "daur",
-        "start": 157.254,
-        "end": 157.521
+        "text": "दौर",
+        "start": 198.817,
+        "end": 199.147
       },
       {
-        "text": "mein",
-        "start": 157.521,
-        "end": 157.788
+        "text": "में",
+        "start": 199.147,
+        "end": 199.366
       },
       {
-        "text": "dekh",
-        "start": 157.788,
-        "end": 158.056
+        "text": "देख",
+        "start": 199.366,
+        "end": 199.696
       },
       {
-        "text": "rahe",
-        "start": 158.056,
-        "end": 158.323
+        "text": "रहे",
+        "start": 199.696,
+        "end": 200.025
       },
       {
-        "text": "hain,",
-        "start": 158.323,
-        "end": 158.67
+        "text": "हैं,",
+        "start": 200.025,
+        "end": 200.41
       },
       {
-        "text": "jab",
-        "start": 158.67,
-        "end": 158.884
+        "text": "जब",
+        "start": 200.41,
+        "end": 200.739
       },
       {
-        "text": "universe",
-        "start": 158.884,
-        "end": 159.366
+        "text": "यूनिवर्स",
+        "start": 200.739,
+        "end": 201.398
       },
       {
-        "text": "bilkul",
-        "start": 159.366,
-        "end": 159.74
+        "text": "बिल्कुल",
+        "start": 201.398,
+        "end": 201.948
       },
       {
-        "text": "shuruaati",
-        "start": 159.74,
-        "end": 160.274
+        "text": "शुरुआती",
+        "start": 201.948,
+        "end": 202.497
       },
       {
-        "text": "halat",
-        "start": 160.274,
-        "end": 160.595
+        "text": "हालत",
+        "start": 202.497,
+        "end": 202.936
       },
       {
-        "text": "mein",
-        "start": 160.595,
-        "end": 160.862
+        "text": "में",
+        "start": 202.936,
+        "end": 203.156
       },
       {
-        "text": "tha.",
-        "start": 160.862,
-        "end": 161.21
+        "text": "था.",
+        "start": 203.156,
+        "end": 203.65
       }
     ]
   },
   {
     "beat_id": 15,
-    "start": 161.51,
-    "end": 173.03,
+    "start": 203.95,
+    "end": 219.622,
     "estimated": true,
     "words": [
       {
-        "text": "Shuruat",
-        "start": 161.51,
-        "end": 161.93
+        "text": "शुरुआत",
+        "start": 203.95,
+        "end": 204.516
       },
       {
-        "text": "mein",
-        "start": 161.93,
-        "end": 162.192
+        "text": "में",
+        "start": 204.516,
+        "end": 204.742
       },
       {
-        "text": "ek",
-        "start": 162.192,
-        "end": 162.35
+        "text": "एक",
+        "start": 204.742,
+        "end": 205.081
       },
       {
-        "text": "galat",
-        "start": 162.35,
-        "end": 162.665
+        "text": "गलत",
+        "start": 205.081,
+        "end": 205.534
       },
       {
-        "text": "mirror",
-        "start": 162.665,
-        "end": 163.032
+        "text": "मिरर",
+        "start": 205.534,
+        "end": 205.987
       },
       {
-        "text": "ne",
-        "start": 163.032,
-        "end": 163.189
+        "text": "ने",
+        "start": 205.987,
+        "end": 206.213
       },
       {
-        "text": "mission",
-        "start": 163.189,
-        "end": 163.609
+        "text": "मिशन",
+        "start": 206.213,
+        "end": 206.666
       },
       {
-        "text": "ko",
-        "start": 163.609,
-        "end": 163.767
+        "text": "को",
+        "start": 206.666,
+        "end": 206.892
       },
       {
-        "text": "rokne",
-        "start": 163.767,
-        "end": 164.082
+        "text": "रोकने",
+        "start": 206.892,
+        "end": 207.345
       },
       {
-        "text": "ki",
-        "start": 164.082,
-        "end": 164.239
+        "text": "की",
+        "start": 207.345,
+        "end": 207.571
       },
       {
-        "text": "dhamki",
-        "start": 164.239,
-        "end": 164.606
+        "text": "धमकी",
+        "start": 207.571,
+        "end": 208.023
       },
       {
-        "text": "di",
-        "start": 164.606,
-        "end": 164.764
+        "text": "दी",
+        "start": 208.023,
+        "end": 208.25
       },
       {
-        "text": "thi.",
-        "start": 164.764,
-        "end": 165.105
+        "text": "थी.",
+        "start": 208.25,
+        "end": 208.759
       },
       {
-        "text": "Lekin",
-        "start": 165.105,
-        "end": 165.42
+        "text": "लेकिन",
+        "start": 208.759,
+        "end": 209.212
       },
       {
-        "text": "repair",
-        "start": 165.42,
-        "end": 165.787
+        "text": "रिपेयर",
+        "start": 209.212,
+        "end": 209.777
       },
       {
-        "text": "aur",
-        "start": 165.787,
-        "end": 165.997
+        "text": "और",
+        "start": 209.777,
+        "end": 210.117
       },
       {
-        "text": "upgrades",
-        "start": 165.997,
-        "end": 166.47
+        "text": "अपग्रेड्स",
+        "start": 210.117,
+        "end": 210.909
       },
       {
-        "text": "ke",
-        "start": 166.47,
-        "end": 166.627
+        "text": "के",
+        "start": 210.909,
+        "end": 211.135
       },
       {
-        "text": "baad",
-        "start": 166.627,
-        "end": 166.889
+        "text": "बाद",
+        "start": 211.135,
+        "end": 211.475
       },
       {
-        "text": "wahi",
-        "start": 166.889,
-        "end": 167.152
+        "text": "वही",
+        "start": 211.475,
+        "end": 211.814
       },
       {
-        "text": "telescope",
-        "start": 167.152,
-        "end": 167.677
+        "text": "टेलीस्कोप",
+        "start": 211.814,
+        "end": 212.493
       },
       {
-        "text": "universe",
-        "start": 167.677,
-        "end": 168.149
+        "text": "यूनिवर्स",
+        "start": 212.493,
+        "end": 213.172
       },
       {
-        "text": "ki",
-        "start": 168.149,
-        "end": 168.307
+        "text": "की",
+        "start": 213.172,
+        "end": 213.398
       },
       {
-        "text": "samajh",
-        "start": 168.307,
-        "end": 168.674
+        "text": "समझ",
+        "start": 213.398,
+        "end": 213.851
       },
       {
-        "text": "badhata",
-        "start": 168.674,
-        "end": 169.094
+        "text": "बढ़ाता",
+        "start": 213.851,
+        "end": 214.303
       },
       {
-        "text": "raha.",
-        "start": 169.094,
-        "end": 169.487
+        "text": "रहा.",
+        "start": 214.303,
+        "end": 214.926
       },
       {
-        "text": "Uski",
-        "start": 169.487,
-        "end": 169.75
+        "text": "उसकी",
+        "start": 214.926,
+        "end": 215.378
       },
       {
-        "text": "kahani",
-        "start": 169.75,
-        "end": 170.117
+        "text": "कहानी",
+        "start": 215.378,
+        "end": 215.831
       },
       {
-        "text": "engineering",
-        "start": 170.117,
-        "end": 170.747
+        "text": "इंजीनियरिंग",
+        "start": 215.831,
+        "end": 216.623
       },
       {
-        "text": "mein",
-        "start": 170.747,
-        "end": 171.009
+        "text": "में",
+        "start": 216.623,
+        "end": 216.849
       },
       {
-        "text": "chhupe",
-        "start": 171.009,
-        "end": 171.377
+        "text": "छुपे",
+        "start": 216.849,
+        "end": 217.189
       },
       {
-        "text": "ek",
-        "start": 171.377,
-        "end": 171.534
+        "text": "एक",
+        "start": 217.189,
+        "end": 217.528
       },
       {
-        "text": "sabak",
-        "start": 171.534,
-        "end": 171.849
+        "text": "सबक",
+        "start": 217.528,
+        "end": 217.981
       },
       {
-        "text": "par",
-        "start": 171.849,
-        "end": 172.059
+        "text": "पर",
+        "start": 217.981,
+        "end": 218.32
       },
       {
-        "text": "khatam",
-        "start": 172.059,
-        "end": 172.426
+        "text": "ख़त्म",
+        "start": 218.32,
+        "end": 218.773
       },
       {
-        "text": "hoti",
-        "start": 172.426,
-        "end": 172.689
+        "text": "होती",
+        "start": 218.773,
+        "end": 219.112
       },
       {
-        "text": "hai.",
-        "start": 172.689,
-        "end": 173.03
+        "text": "है.",
+        "start": 219.112,
+        "end": 219.622
       }
     ]
   }
