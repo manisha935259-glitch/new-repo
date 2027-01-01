@@ -1,7 +1,7 @@
 # Voice: Gemini TTS → Kokoro-82M Hindi (offline)
 
 Date: 2026-12-31 · Branch `arena/76fae8ec-new-repo` · PR #11 (**merge nahi**)
-Status: **sample stage — voice ka intezaar** (regenerate nahi kiya, purani wav files waisi hain)
+Status: **hm_omega se regenerate ho gaya** — 15 beats, Devanagari→Roman alignment, half-res preview
 
 ## 0. Branch
 
@@ -103,3 +103,54 @@ tha); English term Roman mein zyada English lagta hai. Filhaal `tts_text.json` =
 4. `reports/design/batch3.md` + PR #11 body mein naye numbers.
 
 Jab tak aap voice nahi batate, `voice.py` kuch nahi karta (purani wav files jaisi hain).
+
+## 6. Result — hm_omega se poora regenerate (2027-01-01)
+
+Voice: **`hm_omega`** (Hindi male) · speed **1.0** · har beat ke dono sire par **0.15 s** khamoshi
+(naapa: lead 0.15 s, tail 0.15 s, beat_01..05 aur voice_full par same).
+
+| kya | pehle (Gemini) | ab (Kokoro hm_omega) |
+| --- | --- | --- |
+| voice_full.wav | 173.03 s | **219.62 s** |
+| video (spec) | 180.53 s | **227.13 s** (+46.6 s), 43 shots |
+| word timing | 173/173 andaza (`estimated`) | **486/490 Roman shabd whisper se (99.2%)** |
+
+### Alignment (Devanagari → Roman)
+
+`faster-whisper small` ab Devanagari audio par chalta hai (prompt bhi Devanagari), phir
+`pipeline/voice/tts_map.py` ke naksha se har Devanagari shabd apne Roman caption shabd par
+jaata hai (`tts_text.json` ka `map`; `"1990"` = "उन्नीस सौ नब्बे" = 3 shabd).
+
+- Devanagari level: **493/500** shabd aligned
+- Roman (caption) level: **486/490** (99.2%), **unaligned 4**:
+  `beat 1: 24`, `beat 1: April`, `beat 1: 1990.`, `beat 12: gaye`
+  (beat 1 mein whisper ne date ko digit mein likha — "चौबीस" vs "24" tulna nahi hui, isliye
+  inka waqt bagal ke shabdon se andaza laga; baaki 99% asli waqt hai.)
+- Poori table: `reports/align-hubble-telescope.md`
+
+### Gates
+
+```
+python pipeline/check_sync.py hubble-telescope                     → SYNC CHECK PASS (9 overlays, source: whisper)
+python pipeline/design_lint.py --spec src/videos/hubble-telescope/spec.json
+                                                                  → DESIGN PASS (3 warn, purane wahi warn)
+```
+
+### CI
+
+| run | commit | natija |
+| --- | --- | --- |
+| `53088656261` (run 45) | `db53742` | ✅ pipeline + ✅ design — voice, align, director, sync, half-res preview, stills |
+| `53090213465` (run 46) | `04e9526` | ✅ pipeline + ✅ design — dobara (design job ka hubble sync hard gate naye data par) |
+
+**Artifact:** `pipeline-previews-46` (105,457,432 bytes = 100.6 MB) — half-resolution
+(960×540) `video-hubble-telescope.mp4`. Pehle run ka `pipeline-previews-45` bhi pada hai.
+Reports artifact: `pipeline-reports-46`.
+
+### Ek chhoti baat (jaan lena)
+
+Kokoro CPU par bit-identical nahi hai — do runs ke wavs mein kuch samples ka farak aata hai
+(audio sunne mein same, par md5 alag). Isliye har pipeline run 16 wav files dobara commit
+karta hai aur ASR dobara chalta hai (~2-3 min extra). Resume/cache jaan-boojh kar nahi
+rakha (aapne hataya tha) — agar chaho to "wav ka md5 same ho to ASR skip" wapas add kar
+sakta hoon.
