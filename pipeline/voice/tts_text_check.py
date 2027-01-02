@@ -77,6 +77,15 @@ def main(video_id):
     if extra:
         warns.append(f"script mein nahi hain par tts mein hain: {', '.join(sorted(extra))}")
 
+    voice = str(doc.get("voice") or "")
+    if voice and not voice.lower().endswith("neural") and "-" in voice:
+        fails.append(f"voice '{voice}' edge-tts ka naam nahi lagta (jaise hi-IN-MadhurNeural)")
+    if voice and voice in ("hf_alpha", "hf_beta", "hm_omega", "hm_psi"):
+        fails.append(f"voice '{voice}' Kokoro ka naam hai — ab edge-tts chalta hai")
+    rate = str(doc.get("rate") or "")
+    if rate and not re.match(r"^[+-]\d+%$", rate):
+        warns.append(f"rate '{rate}' ka format +0% / -4% jaisa hona chahiye")
+
     for f in fails:
         print("FAIL:", f)
     for w in warns:

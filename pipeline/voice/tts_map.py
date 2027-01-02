@@ -1,7 +1,7 @@
 """Devanagari (TTS) shabdon ka Roman (caption) shabdon se naksha.
 
-Kokoro Hindi ko Devanagari chahiye, captions Roman hain. Alignment whisper se
-Devanagari audio par hota hai, isliye har Devanagari shabd ko uske Roman shabd se
+TTS (edge-tts) Devanagari text se bolta hai, captions Roman hain. Word stamps
+Devanagari shabdon ke aate hain, isliye har Devanagari shabd ko uske Roman shabd se
 jodna padta hai — bas isi kaam ke liye yeh module.
 
 - `derive()`: dono text se naksha khud nikalta hai (DP + gap pairing).

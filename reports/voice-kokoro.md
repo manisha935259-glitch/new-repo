@@ -1,3 +1,7 @@
+> **SUPERSEDED.** Kokoro hata diya gaya (voice + dependencies + CI steps).
+> Ab **edge-tts** chalta hai — voice `hi-IN-MadhurNeural`, report `reports/voice-edge.md`.
+> Yeh file sirf history ke liye rakhi hai (Kokoro ke numbers, run 45/46).
+
 # Voice: Gemini TTS → Kokoro-82M Hindi (offline)
 
 Date: 2026-12-31 · Branch `arena/76fae8ec-new-repo` · PR #11 (**merge nahi**)

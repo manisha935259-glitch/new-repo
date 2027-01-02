@@ -1,7 +1,7 @@
 {
   "video": "hubble-telescope",
-  "voice": "hm_omega",
-  "note": "Kokoro Hindi ko Devanagari chahiye. Yahan script.json ke wahi shabd hain, bas Devanagari mein (number shabdon mein, English term Devanagari phonetics mein). script.json (captions) Roman hi rehta hai.",
+  "voice": "hi-IN-MadhurNeural",
+  "note": "edge-tts (free) ke liye Devanagari text. Voice hi-IN-MadhurNeural, rate +0% (koi speed-up nahi). script.json (captions) Roman hi rehta hai.",
   "sample_numbers": "चौबीस अप्रैल उन्नीस सौ नब्बे. दो दशमलव चार मीटर. पंचानवे मिनट. एक दशमलव सात मिलियन. तेरह बिलियन साल. नासा. हबल स्पेस टेलीस्कोप. स्पेस शटल डिस्कवरी. नियर-इन्फ्रारेड. वाइड फ़ील्ड एंड प्लैनेटरी कैमरा टू.",
   "checks": [
     {
@@ -626,5 +626,6 @@
         36
       ]
     }
-  }
+  },
+  "rate": "+0%"
 }

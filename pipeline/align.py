@@ -32,6 +32,7 @@ MODEL_NAME = os.environ.get("ALIGN_MODEL", "small")
 MATCH_MIN = 0.5     # isse kam milan = alag shabd
 SKIP = 0.25         # beech ka shabd chhodne ki keemat
 RETRY_BELOW = 0.55  # beat ka match isse kam ho to language="en" se dobara
+EDGE_MIN = 0.6      # edge ke word stamps isse kam cover karein to whisper se dobara
 
 
 def md5(path):
@@ -45,6 +46,15 @@ def md5(path):
 def wav_sec(path):
     with wave.open(str(path), "rb") as w:
         return w.getnframes() / w.getframerate()
+
+
+def load_edge(video_id):
+    """edge-tts ke WordBoundary timestamps (voice.py likhta hai)."""
+    path = ROOT / "src/videos" / video_id / "edge_words.json"
+    if not path.exists():
+        return {}, {}
+    doc = json.loads(path.read_text("utf-8"))
+    return doc, (doc.get("beats") or {})
 
 
 def beat_paths(video_id, beats):
@@ -241,17 +251,26 @@ def main(video_id, force=False):
         return
 
     tts = M.load_maps(video_id)
-    model = load_model()
+    edge_doc, edge_beats = load_edge(video_id)
+    model = None
+
+    def whisper():
+        nonlocal model
+        if model is None:
+            model = load_model()
+        return model
+
     report, unaligned, matched, total = [], [], 0, 0
     beats_out = []
     dev_matched, dev_total = 0, 0
+    sources = []
     for i, beat in enumerate(beats):
         text = known_text(beat.get("text", ""))
         toks = T.tokens(beat.get("text", ""))
         dur = wav_sec(wavs[i])
         bid = str(beat["id"]).lstrip("b")
         dev_text, mapping = tts.get(bid, ("", None))
-        dev_toks = []
+        dev_toks, dev_hit, src = [], 0, "whisper"
         if dev_text:
             dev_toks = [(w, None) for w in M.dev_tokens(dev_text)]
             if not mapping:
@@ -259,26 +278,42 @@ def main(video_id, force=False):
             ok, bad = M.check(beat.get("text", ""), dev_text, mapping)
             if not ok:
                 sys.exit(f"beat {bid}: tts_map galat — {bad}")
-            asr, lang, prob = transcribe(model, wavs[i], dev_text)
-            words, dev_words = build_times_tts(toks, dev_toks, mapping, asr, dur)
-            dev_hit = sum(1 for w in dev_words if w["aligned"])
+            edge_words = (edge_beats.get(bid) or {}).get("words") or []
+            if edge_words:
+                # 1) edge-tts ke shabd (Devanagari) — koi ASR nahi
+                asr = edge_words
+                words, dev_words = build_times_tts(toks, dev_toks, mapping, asr, dur)
+                hit = sum(1 for w in words if w["aligned"])
+                if toks and hit / len(toks) >= EDGE_MIN:
+                    src, lang, prob = "edge", "edge-hi", 1.0
+                    dev_hit = sum(1 for w in dev_words if w["aligned"])
+                else:
+                    edge_words = []          # neeche whisper se dobara
+            if not edge_words:
+                # 2) fallback: whisper Devanagari audio par
+                asr, lang, prob = transcribe(whisper(), wavs[i], dev_text)
+                words, dev_words = build_times_tts(toks, dev_toks, mapping, asr, dur)
+                hit = sum(1 for w in words if w["aligned"])
+                dev_hit = sum(1 for w in dev_words if w["aligned"])
+                src = "whisper"
             dev_matched += dev_hit
             dev_total += len(dev_words)
         else:
-            asr, lang, prob = transcribe(model, wavs[i], text)
+            asr, lang, prob = transcribe(whisper(), wavs[i], text)
             words, dev_hit = build_times(toks, asr, dur), 0
-        hit = sum(1 for w in words if w["aligned"])
-        if not dev_text and toks and hit / len(toks) < RETRY_BELOW:
-            asr2, lang2, prob2 = transcribe(model, wavs[i], text, language="en")
-            if asr2:
-                words2 = build_times(toks, asr2, dur)
-                if sum(1 for w in words2 if w["aligned"]) > hit:
-                    asr, words, lang, prob = asr2, words2, lang2 or "en", prob2
-                    hit = sum(1 for w in words if w["aligned"])
+            hit = sum(1 for w in words if w["aligned"])
+            if toks and hit / len(toks) < RETRY_BELOW:
+                asr2, lang2, prob2 = transcribe(whisper(), wavs[i], text, language="en")
+                if asr2:
+                    words2 = build_times(toks, asr2, dur)
+                    if sum(1 for w in words2 if w["aligned"]) > hit:
+                        asr, words, lang, prob = asr2, words2, lang2 or "en", prob2
+                        hit = sum(1 for w in words if w["aligned"])
+        sources.append(src)
         total += len(words)
         matched += hit
         beats_out.append({"id": beat["id"], "dur": round(dur, 3), "words": words,
-                          "matched": hit, "total": len(words),
+                          "matched": hit, "total": len(words), "source": src,
                           "dev_matched": dev_hit, "dev_total": len(dev_toks),
                           "language": lang or "?", "confidence": round(prob, 2),
                           "asr": [w["text"] for w in asr]})
@@ -286,20 +321,26 @@ def main(video_id, force=False):
             if not w["aligned"]:
                 unaligned.append({"beat": beat["id"], "text": w["text"]})
         pct = 100.0 * hit / max(1, len(words))
-        print(f"beat {beat['id']}: {hit}/{len(words)} aligned ({pct:.0f}%) lang={lang}")
-        report.append(f"| {beat['id']} | {len(words)} | {hit} | {pct:.0f}% | {lang or '?'} "
-                      f"{round(prob, 2)} | {round(dur, 2)} |")
+        print(f"beat {beat['id']}: {hit}/{len(words)} aligned ({pct:.0f}%) via {src}")
+        report.append(f"| {beat['id']} | {len(words)} | {hit} | {pct:.0f}% | {src} "
+                      f"{round(prob or 0, 2)} | {round(dur, 2)} |")
 
     pct = 100.0 * matched / max(1, total)
+    timing_source = ("edge" if sources and all(s == "edge" for s in sources) else
+                     "whisper" if sources and all(s == "whisper" for s in sources) else "mixed")
     data = {"video_id": video_id, "model": MODEL_NAME, "wav": signature,
             "mode": "devanagari" if tts else "script",
+            "timing_source": timing_source,
+            "edge_tool": edge_doc.get("tool"), "edge_voice": edge_doc.get("voice"),
+            "edge_rate": edge_doc.get("rate"),
             "matched": matched, "total": total, "percent": round(pct, 1),
             "dev_matched": dev_matched, "dev_total": dev_total,
             "beats": beats_out, "unaligned": unaligned}
     out_path.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
 
-    mode_line = (f"Devanagari → Roman mode: Devanagari shabd **{dev_matched}/{dev_total}** aligned, "
-                 f"phir Roman captions par mapped."
+    mode_line = (f"Devanagari → Roman mode · Devanagari shabd **{dev_matched}/{dev_total}** aligned · "
+                 f"waqt ka source: **{timing_source}** (edge = edge-tts ke WordBoundary stamps, "
+                 f"whisper sirf wahan jahan edge kam pada)"
                  if tts else "Script (Roman) mode.")
     lines = [f"# Word timing (faster-whisper `{MODEL_NAME}`)", "",
              mode_line, "",
@@ -318,7 +359,7 @@ def main(video_id, force=False):
     (reports / f"align-{video_id}.md").write_text("\n".join(lines) + "\n", "utf-8")
 
     print(f"Aligned {matched}/{total} ({pct:.1f}%), unaligned {len(unaligned)}"
-          + (f" | Devanagari {dev_matched}/{dev_total}" if tts else ""))
+          + (f" | Devanagari {dev_matched}/{dev_total} | source {timing_source}" if tts else ""))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write(f"\n### Word timing ({MODEL_NAME})\nAligned {matched}/{total} "

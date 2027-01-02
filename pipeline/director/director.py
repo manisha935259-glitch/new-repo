@@ -2,7 +2,7 @@
 
 Ab teen cheezein asli hain:
 - Chapter card se pehle 2.5 sec ki chuppi (screen par card, koi awaaz/caption nahi).
-- Word timing word_times.json se (faster-whisper), andaza sirf fallback.
+- Word timing word_times.json se (edge-tts stamps, warna faster-whisper), andaza sirf fallback.
 - Overlay apne bole gaye shabd se 0-0.2 sec pehle aata hai, 3 sec se kam nahi.
 Voice wav ko chhua nahi jaata: render ke waqt hi tukdon mein tooti hai.
 """
@@ -19,6 +19,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
+TIMING_SRC = "whisper"   # word_times.json se: "edge" (edge-tts stamps) ya "whisper"
 sys.path.insert(0, str(ROOT / "pipeline"))
 from lib import text as T  # noqa: E402
 import design_frame as FRAME  # noqa: E402
@@ -100,8 +101,11 @@ def load_word_times(base):
     except ValueError:
         NOTES.append("word_times.json kharab hai: timing andaza hai")
         return {}
+    global TIMING_SRC
+    TIMING_SRC = data.get("timing_source") or "whisper"
     if data.get("total") and data.get("matched") is not None:
-        NOTES.append(f"word timing: {data['matched']}/{data['total']} shabd whisper se aligned")
+        NOTES.append(f"word timing: {data['matched']}/{data['total']} shabd "
+                     f"{TIMING_SRC} se aligned")
     return {str(b["id"]): b for b in data.get("beats", [])}
 
 
@@ -480,7 +484,7 @@ def main(video_id, limit=0):
                                            "label": label},
                                  "sync": {"beat": beats[j]["id"], "word": w["text"],
                                           "spoken": round(speech_start[j] + w["start"], 3),
-                                          "source": "whisper" if w["aligned"] else "interp"}})
+                                          "source": TIMING_SRC if w["aligned"] else "interp"}})
                 if j != i:
                     NOTES.append(f"Beat {beats[i]['id']}: number {n} beat {beats[j]['id']} mein bola "
                                  f"gaya, overlay wahin laga")
@@ -498,7 +502,7 @@ def main(video_id, limit=0):
                 overlays.append({"t_from": t_from, "t_to": t_to, "type": found, "props": f[1],
                                  "sync": {"beat": beat["id"], "word": w["text"],
                                           "spoken": round(s + w["start"], 3),
-                                          "source": "whisper" if w["aligned"] else "interp"}})
+                                          "source": TIMING_SRC if w["aligned"] else "interp"}})
         elif kind == "text":
             text = show.get("data") or show.get("title") or ""
             text = short_label(T.clean(str(text)))
@@ -513,7 +517,7 @@ def main(video_id, limit=0):
                                  "props": {"text": text},
                                  "sync": {"beat": beat["id"], "word": w["text"],
                                           "spoken": round(s + w["start"], 3),
-                                          "source": "whisper" if w["aligned"] else "interp"}})
+                                          "source": TIMING_SRC if w["aligned"] else "interp"}})
         elif kind in ("diagram", "model3d"):
             NOTES.append(f"Beat {beat['id']}: {kind} baad mein ({show.get('scene', '')})")
         if not found and kind in ("number", "scale", "text"):
@@ -537,7 +541,7 @@ def main(video_id, limit=0):
                 return None
         ov = {"t_from": t_from, "t_to": t_to, "type": kind, "props": props,
               "sync": {"beat": beats[beat_i]["id"], "word": w["text"], "spoken": round(spoken, 3),
-                       "source": "whisper" if w.get("aligned") else "interp"}}
+                       "source": TIMING_SRC if w.get("aligned") else "interp"}}
         overlays.append(ov)
         NOTES.append(f"Batch2 {kind} (beat {beats[beat_i]['id']}): {t_from:.2f}s — {why}")
         return ov

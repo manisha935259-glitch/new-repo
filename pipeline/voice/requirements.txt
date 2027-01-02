@@ -1,10 +1,11 @@
-# Kokoro Hindi TTS — pinned (offline in GitHub Actions, koi API key nahi)
+# edge-tts — free, koi API key nahi (Microsoft Edge ka public endpoint)
 # CI mein: pip install -r pipeline/voice/requirements.txt
-kokoro==0.9.4
-misaki[en]==0.9.4
-# espeak-ng wheel ke saath aata hai (espeakng-loader), alag apt install nahi chahiye
-phonemizer-fork==3.3.2
-espeakng-loader==0.2.4
-numpy==1.26.4
-torch==2.5.1
-transformers==4.46.3
+edge-tts==7.4.3
+numpy==2.1.3
+# edge-tts ke apne pins (taaki version drift na ho)
+aiohttp==3.11.11
+certifi==2024.12.14
+tabulate==0.9.0
+typing-extensions==4.12.2
+# note: torch / kokoro / misaki / transformers sab hata diye — whisper (align fallback)
+# ctranslate2 par chalta hai, torch ki zaroorat nahi

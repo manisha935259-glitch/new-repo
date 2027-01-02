@@ -1,9 +1,7 @@
-name: Voice samples (Kokoro Hindi)
+name: Voice samples (edge-tts)
 
-# Kokoro-82M Hindi ke saare voices ka 20 s sample (beat 1) + numbers/English test.
-# Offline: koi API key nahi, koi quota nahi. Sab pinned (pipeline/voice/requirements.txt
-# + pipeline/voice/kokoro_lock.json ke sha256).
-# Output reports/voice-samples/ mein jaata hai aur commit ho jaata hai — browser mein sun lo.
+# Beat 1 ke samples, teen rate par (-8%, -4%, +0%) — edge-tts, free, koi API key nahi.
+# Output reports/voice-samples/ mein commit hota hai, browser mein sun lo.
 
 on:
   workflow_dispatch:
@@ -14,8 +12,8 @@ on:
         default: "hubble-telescope"
   push:
     paths:
-      - "pipeline/voice/kokoro_tts.py"
-      - "pipeline/voice/sample_voices.py"
+      - "pipeline/voice/edge_tts_voice.py"
+      - "pipeline/voice/samples.py"
       - "pipeline/voice/requirements.txt"
       - "src/videos/*/tts_text.json"
 
@@ -29,12 +27,9 @@ concurrency:
 jobs:
   samples:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     env:
       VIDEO_ID: ${{ github.event.inputs.video_id || 'hubble-telescope' }}
-      # HF cache repo ke andar — taaki pip/step ke beech model dobara download na ho
-      HF_HOME: ${{ github.workspace }}/.cache/huggingface
-      HF_HUB_DISABLE_TELEMETRY: "1"
     steps:
       - uses: actions/checkout@v4
 
@@ -42,39 +37,26 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: HF cache
-        uses: actions/cache@v4
-        with:
-          path: .cache/huggingface
-          key: kokoro-82m-v1_0-${{ hashFiles('pipeline/voice/kokoro_lock.json') }}
-
-      - name: Tools (ffmpeg for mp3)
+      - name: Tools (ffmpeg + edge-tts)
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-          # CPU-only torch: CUDA wheel ki zaroorat nahi (ghost 2 GB bachta hai)
-          pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.5.1"
           pip install -r pipeline/voice/requirements.txt
+          python -c "import importlib.metadata as md; print('edge-tts', md.version('edge-tts'))"
 
-      - name: Pinned versions
-        run: |
-          python - <<'PY'
-          import importlib.metadata as md
-          for p in ("kokoro", "misaki", "torch", "transformers", "numpy",
-                    "phonemizer-fork", "espeakng-loader"):
-              try:
-                  print(f"{p}=={md.version(p)}")
-              except md.PackageNotFoundError:
-                  print(f"{p}: NAHI MILA")
-          PY
+      - name: Edge cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/edge-tts
+          key: edge-tts-v1-${{ hashFiles('pipeline/voice/requirements.txt', 'pipeline/voice/edge_tts_voice.py') }}
 
       - name: Input check
         run: |
           [[ "$VIDEO_ID" =~ ^[a-z0-9_-]+$ ]] || { echo "galat video_id"; exit 1; }
           python pipeline/voice/tts_text_check.py "$VIDEO_ID"
 
-      - name: Samples
-        run: python pipeline/voice/sample_voices.py "$VIDEO_ID"
+      - name: Samples (rate -8%, -4%, +0%)
+        run: python pipeline/voice/samples.py "$VIDEO_ID"
 
       - name: Upload (artifact)
         uses: actions/upload-artifact@v4
@@ -86,9 +68,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A reports/voice-samples pipeline/voice/kokoro_lock.json
+          git add -A reports/voice-samples
           git diff --cached --quiet && echo "kuch naya nahi" && exit 0
-          git commit -m "voice: Kokoro Hindi samples ($VIDEO_ID)"
+          git commit -m "voice: edge-tts samples ($VIDEO_ID)"
           for i in 1 2 3; do
             if git pull --rebase --autostash && git push; then exit 0; fi
             echo "push try $i fail hua, phir se"; sleep 5

@@ -5,7 +5,7 @@ Rules (task ke hisaab se):
 - Screen par kam se kam 3 sec rahe.
 - Chapter card ke 2.5 sec chuppi mein na awaaz ho, na caption.
 - Big number ka label neeche, number dohra na ho.
-- Overlay ka waqt whisper se aaya ho (andaza ho to fail).
+- Overlay ka waqt align se aaya ho (edge-tts stamps ya whisper; andaza ho to fail).
 
 Usage:
   python pipeline/check_sync.py <video_id>
@@ -145,7 +145,7 @@ def check(video_id):
             if onscreen < MIN_ONSCREEN - TOL:
                 verdict = f"FAIL: sirf {onscreen:.2f}s screen par (3s se kam)"
             if source == "interp":
-                verdict = "FAIL: shabd whisper se align nahi (andaza)"
+                verdict = "FAIL: shabd ka waqt andaza hai (align nahi hua)"
             if gone > end + TOL:
                 verdict = f"FAIL: video {end:.2f}s par khatam, overlay {gone:.2f}s tak"
         if verdict != "OK":

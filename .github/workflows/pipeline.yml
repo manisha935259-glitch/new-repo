@@ -2,7 +2,7 @@ name: Pipeline
 
 # Ek hi workflow: script.json add/change hone par checks -> voice -> media ->
 # director -> preview, saare beats ke liye.
-# Voice: Kokoro-82M Hindi, offline (koi API key, koi daily quota, koi resume nahi).
+# Voice: edge-tts (free, koi API key/quota nahi) - hi-IN-MadhurNeural.
 # Gemini sirf ek jagah bacha hai - media ki vision relevance (GEMINI_KEY).
 # Preview default aadhe size (960x540) par. Poora 1080p sirf manual input se.
 
@@ -55,8 +55,10 @@ jobs:
       VISION_MAX: "6"
       VISION_WAIT: "7"
       VISION_RETRY_DAYS: "3"
-      # word timing ke liye whisper model (small = theek, base = tez)
+      # word timing: edge-tts ke stamps pehle; whisper sirf fallback (small = theek, base = tez)
       ALIGN_MODEL: ${{ vars.ALIGN_MODEL || 'small' }}
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+      HF_HUB_DISABLE_TELEMETRY: "1"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -75,9 +77,17 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg tesseract-ocr
           pip install requests pillow pytesseract faster-whisper
-          # voice: Kokoro-82M Hindi (offline, pinned) — koi API key nahi
+          # voice: edge-tts (free, koi API key nahi)
           pip install -r pipeline/voice/requirements.txt
           npm install
+
+      - name: Cache (edge-tts beats + whisper model)
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/edge-tts
+            .cache/huggingface
+          key: voice-v1-${{ hashFiles('pipeline/voice/requirements.txt', 'pipeline/voice/edge_tts_voice.py') }}
 
       - name: Kaun se video
         id: ids
@@ -121,7 +131,7 @@ jobs:
             echo "--- checks"
             python pipeline/script/check_script.py "$ID"
 
-            echo "--- voice (Kokoro Hindi; voice chuni na ho to kuch nahi badalta)"
+            echo "--- voice (edge-tts; cache se wahi beats dobara nahi bante)"
             python pipeline/voice/tts_text_check.py "$ID"
             python pipeline/voice/voice.py "$ID"
             # voice files na hon to aage ke steps (align/director/preview) nahi chal sakte
