@@ -58,10 +58,13 @@ def run(video_id):
         rows.append({"rate": rate, "wav": str(wav.relative_to(ROOT)),
                      "mp3": str(mp3.relative_to(ROOT)) if made else None,
                      "sec": round(got["dur"], 2), "raw_sec": round(got["raw_dur"], 2),
-                     "words": len(got["words"]), "cached": got["cached"],
+                     "words": len(got["words"]), "word_stamps": got["words"],
+                     "lufs": got.get("lufs"), "cached": got["cached"],
                      "gen_sec": round(time.time() - t0, 1)})
+        first = " ".join(w["text"] for w in got["words"][:3])
         print(f"  {rate}: {got['dur']:.2f} s (bina trim {got['raw_dur']:.2f} s), "
-              f"{len(got['words'])} word stamps, {time.time() - t0:.1f} s")
+              f"{len(got['words'])} word stamps [{first} …] LUFS {got.get('lufs')}, "
+              f"{time.time() - t0:.1f} s")
 
     data = {"video": video_id, "voice": voice, "tool": E.version_note(),
             "sentence_pause": E.SENTENCE_PAUSE, "trim": E.TRIM, "loudnorm": E.LOUDNORM,
