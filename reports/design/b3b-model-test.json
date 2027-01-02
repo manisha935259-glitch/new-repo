@@ -1,0 +1,46 @@
+{
+  "model": "public/models/hubble/model.glb",
+  "triangles": 7672,
+  "vertices": 23016,
+  "views": [
+    {
+      "view": "0deg",
+      "file": "reports/design/b3b-model-test-az000.png",
+      "widthFrac": 0.809,
+      "heightFrac": 0.742,
+      "aspect": 1.09,
+      "px": {
+        "x0": 46,
+        "x1": 434,
+        "y0": 61,
+        "y1": 417
+      }
+    },
+    {
+      "view": "45deg",
+      "file": "reports/design/b3b-model-test-az045.png",
+      "widthFrac": 0.922,
+      "heightFrac": 0.746,
+      "aspect": 1.24,
+      "px": {
+        "x0": 16,
+        "x1": 459,
+        "y0": 59,
+        "y1": 417
+      }
+    },
+    {
+      "view": "90deg",
+      "file": "reports/design/b3b-model-test-az090.png",
+      "widthFrac": 0.753,
+      "heightFrac": 0.742,
+      "aspect": 1.02,
+      "px": {
+        "x0": 59,
+        "x1": 421,
+        "y0": 61,
+        "y1": 417
+      }
+    }
+  ]
+}

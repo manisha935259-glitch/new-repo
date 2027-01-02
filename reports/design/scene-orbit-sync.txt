@@ -1,0 +1,9 @@
+# Screen text vs awaaz — `scene-orbit`
+
+Video 13.10 s · overlays 1 · **PASS**
+
+| # | overlay | screen text | appear (s) | spoken (s) | diff (s) | on screen (s) | source | verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | scene:orbit-period | 95 MINUTE ORBIT | 2.08 | 2.23 | 0.15 | 11.01 | scene-json | OK |
+
+SYNC CHECK PASS: har screen text apne shabd ke saath, card ke waqt chuppi

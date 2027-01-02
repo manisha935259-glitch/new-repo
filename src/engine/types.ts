@@ -27,6 +27,8 @@ export type Shot = {
   startFrom?: number; // video clip kahan se shuru (seconds)
   // crop: 0 = image ka upar ka hissa dikhao, 0.5 = center (default)
   crop?: number;
+  // Batch 3: 3D scene. file = 'scene:<kind>', poora JSON block yahan.
+  scene?: unknown;
 };
 
 // type = text/sequence style ki ID (lowerthird, bignumber, ...) ya 'custom:<id>'

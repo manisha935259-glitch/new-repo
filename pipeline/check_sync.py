@@ -5,7 +5,7 @@ Rules (task ke hisaab se):
 - Screen par kam se kam 3 sec rahe.
 - Chapter card ke 2.5 sec chuppi mein na awaaz ho, na caption.
 - Big number ka label neeche, number dohra na ho.
-- Overlay ka waqt whisper se aaya ho (andaza ho to fail).
+- Overlay ka waqt align se aaya ho (edge-tts stamps ya whisper; andaza ho to fail).
 
 Usage:
   python pipeline/check_sync.py <video_id>
@@ -86,8 +86,40 @@ def check(video_id):
     rows, fails = [], []
 
     cards = [o for o in overlays if o.get("type") == "chaptercard"]
-    if not cards:
+    scenes = [sh for sh in (spec.get("shots") or [])
+              if str(sh.get("file", "")).startswith("scene:") and sh.get("scene")]
+    if not cards and not scenes:
         fails.append("koi chapter card nahi mila (spec mein chaptercard overlay nahi)")
+
+    # 0) Batch 3 scene labels: har label apne bole gaye shabd se 0.15 s pehle
+    cap_words = (spec.get("captions") or {}).get("words") or []
+    cap_norm = {T.norm_word(w["text"]) for w in cap_words}
+    for sh in scenes:
+        sc = sh["scene"]
+        labs = sc.get("labels") or []
+        if len(labs) > 4:
+            fails.append(f"scene {sc.get('kind')}: {len(labs)} labels (max 4)")
+        for lab in labs:
+            spoken = lab.get("spoken")
+            appear = lab.get("at")
+            if spoken is None or appear is None:
+                fails.append(f"scene label '{lab.get('id')}': JSON mein at/spoken nahi")
+                continue
+            diff = float(spoken) - float(appear)
+            verdict = "OK"
+            if diff < -TOL:
+                verdict = f"FAIL: shabd se {-diff:.2f}s PEHLE"
+            elif abs(diff - 0.15) > 0.011:
+                verdict = f"FAIL: {diff:.3f}s lead (0.15 hona chahiye)"
+            if T.norm_word(lab.get("word", "")) not in cap_norm:
+                verdict = f"FAIL: word '{lab.get('word')}' captions mein bola nahi gaya"
+            if verdict != "OK":
+                fails.append(f"scene label '{lab.get('id')}': {verdict}")
+            rows.append({"n": len(rows) + 1, "kind": f"scene:{lab.get('id')}",
+                         "text": lab.get("text", ""), "appear": float(appear),
+                         "spoken": float(spoken), "diff": diff,
+                         "onscreen": float(sc.get("dur", 0)) - float(appear),
+                         "source": "scene-json", "verdict": verdict})
 
     # 1) har overlay ka waqt + screen time
     for n, o in enumerate(overlays, 1):
@@ -113,7 +145,7 @@ def check(video_id):
             if onscreen < MIN_ONSCREEN - TOL:
                 verdict = f"FAIL: sirf {onscreen:.2f}s screen par (3s se kam)"
             if source == "interp":
-                verdict = "FAIL: shabd whisper se align nahi (andaza)"
+                verdict = "FAIL: shabd ka waqt andaza hai (align nahi hua)"
             if gone > end + TOL:
                 verdict = f"FAIL: video {end:.2f}s par khatam, overlay {gone:.2f}s tak"
         if verdict != "OK":

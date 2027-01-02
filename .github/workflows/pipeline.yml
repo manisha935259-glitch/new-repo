@@ -1,10 +1,9 @@
 name: Pipeline
 
 # Ek hi workflow: script.json add/change hone par checks -> voice -> media ->
-# director -> preview, saare beats ke liye. Voice pehle chalta hai, taaki media
-# ki vision usi Gemini quota ko na kha jaye.
-# Voice ki daily limit ho to bacche beats agle scheduled run (cron) mein
-# apne aap poore hote hain - bane hue wav dobara nahi bante.
+# director -> preview, saare beats ke liye.
+# Voice: edge-tts (free, koi API key/quota nahi) - hi-IN-MadhurNeural.
+# Gemini sirf ek jagah bacha hai - media ki vision relevance (GEMINI_KEY).
 # Preview default aadhe size (960x540) par. Poora 1080p sirf manual input se.
 
 on:
@@ -49,7 +48,6 @@ jobs:
     env:
       GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
       PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
-      MAX_CALLS: ${{ github.event.inputs.max_calls || '5' }}
       RESOLUTION: ${{ github.event.inputs.resolution || 'half' }}
       VIDEO_ID_IN: ${{ github.event.inputs.video_id || '' }}
       STILLS_FRAMES: ${{ github.event.inputs.stills_frames || '300,940,1620' }}
@@ -57,8 +55,10 @@ jobs:
       VISION_MAX: "6"
       VISION_WAIT: "7"
       VISION_RETRY_DAYS: "3"
-      # word timing ke liye whisper model (small = theek, base = tez)
+      # word timing: edge-tts ke stamps pehle; whisper sirf fallback (small = theek, base = tez)
       ALIGN_MODEL: ${{ vars.ALIGN_MODEL || 'small' }}
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+      HF_HUB_DISABLE_TELEMETRY: "1"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -77,7 +77,17 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg tesseract-ocr
           pip install requests pillow pytesseract faster-whisper
+          # voice: edge-tts (free, koi API key nahi)
+          pip install -r pipeline/voice/requirements.txt
           npm install
+
+      - name: Cache (edge-tts beats + whisper model)
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/edge-tts
+            .cache/huggingface
+          key: voice-v1-${{ hashFiles('pipeline/voice/requirements.txt', 'pipeline/voice/edge_tts_voice.py') }}
 
       - name: Kaun se video
         id: ids
@@ -91,6 +101,17 @@ jobs:
           else
             IDS=$(ls src/videos/*/script.json 2>/dev/null \
                   | sed 's#src/videos/\([^/]*\)/script.json#\1#' | tr '\n' ' ')
+          fi
+          # Voyager wale do scripts legacy drafts hain (chhote, SCRIPT_RULES ke baad ke
+          # nahi likhe gaye). Auto run (bina video_id) unhe chhod deta hai, warna
+          # check_script ka ERROR poora pipeline rok deta hai — yahi 17:4x ke red runs
+          # ka kaaran tha. Manual run mein video_id=voyager-1 dekar chalaye ja sakte hain.
+          LEGACY="voyager-1 voyager-test"
+          if [ -z "$VIDEO_ID_IN" ]; then
+            for L in $LEGACY; do
+              IDS=$(printf '%s\n' $IDS | grep -v -x "$L" | tr '\n' ' ')
+            done
+            echo "Legacy (auto run mein skip): $LEGACY"
           fi
           echo "ids=$IDS" >> "$GITHUB_OUTPUT"
           echo "Video: $IDS"
@@ -110,13 +131,15 @@ jobs:
             echo "--- checks"
             python pipeline/script/check_script.py "$ID"
 
-            echo "--- voice (pehle: media ki vision iska quota na khaye)"
+            echo "--- voice (edge-tts; cache se wahi beats dobara nahi bante)"
+            python pipeline/voice/tts_text_check.py "$ID"
             python pipeline/voice/voice.py "$ID"
+            # voice files na hon to aage ke steps (align/director/preview) nahi chal sakte
             BEATS=$(python -c "import json;print(len(json.load(open('src/videos/$ID/script.json'))['beats']))")
             WAVS=$(ls public/videos/$ID/voice/beat_*.wav 2>/dev/null | wc -l || true)
             if [ "$WAVS" -ne "$BEATS" ] || [ ! -f "public/videos/$ID/voice/voice_full.wav" ]; then
-              echo "Voice adhoori ($WAVS/$BEATS). Agle scheduled run mein aage badhegi."
-              python pipeline/report.py "$ID" "Voice adhoori: $WAVS/$BEATS beats, director/preview baaki"
+              echo "voice files nahi hain ($WAVS/$BEATS) — is video ko chhod rahe hain"
+              python pipeline/report.py "$ID" "Voice nahi: $WAVS/$BEATS beats, director/preview baaki"
               continue
             fi
 
@@ -206,16 +229,20 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git status --short | head -20
-          git add -A src/videos public/videos reports STATUS.md
-          git diff --cached --quiet && echo "kuch naya nahi" && exit 0
-          git commit -m "pipeline: media/voice/spec/report update"
-          # Design job saath hi push karta hai — 3 baar try, autostash se unstaged bhi sambhalta hai
-          for i in 1 2 3; do
-            if git pull --rebase --autostash && git push; then exit 0; fi
-            echo "push try $i fail hua, phir se"
-            sleep 5
+          BRANCH="${{ github.ref_name }}"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "$BRANCH"
+            # remote ke tip par apni files chadhao — rebase conflict nahi hota
+            git reset -q --soft "origin/$BRANCH"
+            git reset -q                       # index saaf, worktree wahi
+            git add -A src/videos public/videos reports STATUS.md
+            if git diff --cached --quiet; then echo "pehle se yahi hai"; exit 0; fi
+            git commit -q -m "pipeline: media/voice/spec/report update"
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
+            echo "push try $i fail hua, phir se"; sleep 5
           done
-          echo "::error::commit push 3 baar fail — dekho git output"
+          echo "::error::commit push 5 baar fail — dekho git output"
+          exit 1
           exit 1
 
   # DESIGN.md Batch 1 ka proof: demo render + stills. Ye job hard gate hai (design fail = red CI).
@@ -258,8 +285,65 @@ jobs:
           python pipeline/check_sync.py design-demo | tee reports/design/design-demo-sync.txt
           python pipeline/check_sync.py hubble-telescope | tee reports/design/hubble-telescope-sync.txt
 
-      - name: "Design lint (report: hubble)"
-        run: python pipeline/design_lint.py hubble-telescope | tee reports/design/hubble-telescope-lint.txt || true
+      - name: "Design lint (hard gate: hubble — media 7.5 s, scene 14 s, koi repeat nahi)"
+        run: python pipeline/design_lint.py hubble-telescope | tee reports/design/hubble-telescope-lint.txt
+
+      - name: "Scene specs (Batch 3: asli voice timing se)"
+        run: |
+          set -e
+          python pipeline/scene_spec.py scene-lightpath
+          python pipeline/scene_spec.py scene-orbit
+
+      - name: "Scene lint + sync (hard gate)"
+        run: |
+          set -e
+          python pipeline/design_lint.py --spec src/videos/scene-lightpath/spec.json | tee reports/design/scene-lightpath-lint.txt
+          python pipeline/design_lint.py --spec src/videos/scene-orbit/spec.json | tee reports/design/scene-orbit-lint.txt
+          python pipeline/check_sync.py scene-lightpath | tee reports/design/scene-lightpath-sync.txt
+          python pipeline/check_sync.py scene-orbit | tee reports/design/scene-orbit-sync.txt
+
+      - name: "Model test-render (NASA model: reject low-poly / untextured / galat object)"
+        run: |
+          set -e
+          node pipeline/models/silhouette.mjs public/models/hubble/model.glb --manifest public/models/hubble/manifest.json
+          node pipeline/models/preview.mjs public/models/hubble/model.glb --views 0,45,90 --size 480 \
+            --out reports/design/b3b-model-test | tee reports/design/b3b-model-test.json
+
+      - name: "Render scenes (half res, asli awaaz ke saath)"
+        run: |
+          set -e
+          START=$(date +%s)
+          npx remotion render src/index.ts video-scene-lightpath reports/design/b3b-lightpath.mp4 --scale=0.5 --concurrency=2
+          MID=$(date +%s)
+          npx remotion render src/index.ts video-scene-orbit reports/design/b3b-orbit.mp4 --scale=0.5 --concurrency=2
+          END=$(date +%s)
+          echo "render time: lightpath $((MID-START)) s, orbit $((END-MID)) s" | tee reports/design/b3b-scene-render-time.txt
+
+      - name: "Scene stills (6 per scene, full res — purane b3-* stills ke saath)"
+        run: |
+          set -e
+          while IFS=":" read -r F NAME; do
+            [ -z "$F" ] && continue
+            npx remotion still src/index.ts video-scene-lightpath "reports/design/b3b-lightpath-$NAME.png" --frame="$F"
+          done <<'FRAMES'
+          18:01-exterior-model
+          50:02-crossfade
+          100:03-primary
+          150:04-secondary
+          210:05-hole
+          360:06-end
+          FRAMES
+          while IFS=":" read -r F NAME; do
+            [ -z "$F" ] && continue
+            npx remotion still src/index.ts video-scene-orbit "reports/design/b3b-orbit-$NAME.png" --frame="$F"
+          done <<'FRAMES'
+          15:01-start
+          70:02-label
+          120:03-ring
+          180:04-mid
+          240:05-late
+          305:06-end
+          FRAMES
 
       - name: "Render demo (half res 960x540)"
         run: |
@@ -293,7 +377,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: design-batch2-1-${{ github.run_number }}
+          name: design-batch3-${{ github.run_number }}
           path: reports/design
           if-no-files-found: warn
 
@@ -302,14 +386,19 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A reports/design
-          git diff --cached --quiet && echo "kuch naya nahi" && exit 0
-          git commit -m "design: batch 2.1 proof (card side + lumaFade + stills)"
-          # Pipeline job bhi saath hi push karta hai — 3 baar try
-          for i in 1 2 3; do
-            if git pull --rebase --autostash && git push; then exit 0; fi
-            echo "push try $i fail hua, phir se"
-            sleep 5
+          BRANCH="${{ github.ref_name }}"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "$BRANCH"
+            # remote ke tip par apni files chadhao — rebase conflict nahi hota
+            git reset -q --soft "origin/$BRANCH"
+            git reset -q                       # index saaf, worktree wahi
+            git add -A reports/design
+            git add -A src/videos/scene-lightpath/spec.json src/videos/scene-orbit/spec.json
+            if git diff --cached --quiet; then echo "pehle se yahi hai"; exit 0; fi
+            git commit -q -m "design: batch 3 proof (2 scenes, stills, render time)"
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
+            echo "push try $i fail hua, phir se"; sleep 5
           done
-          echo "::error::proof push 3 baar fail"
+          echo "::error::commit push 5 baar fail — dekho git output"
+          exit 1
           exit 1

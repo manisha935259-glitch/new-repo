@@ -1,0 +1,84 @@
+name: Voice samples (edge-tts)
+
+# Beat 1 ke samples, teen rate par (-8%, -4%, +0%) — edge-tts, free, koi API key nahi.
+# Output reports/voice-samples/ mein commit hota hai, browser mein sun lo.
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "Video folder (src/videos/<id>)"
+        required: false
+        default: "hubble-telescope"
+  push:
+    paths:
+      - "pipeline/voice/edge_tts_voice.py"
+      - "pipeline/voice/samples.py"
+      - "pipeline/voice/requirements.txt"
+      - "src/videos/*/tts_text.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voice-samples
+  cancel-in-progress: false
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VIDEO_ID: ${{ github.event.inputs.video_id || 'hubble-telescope' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tools (ffmpeg + edge-tts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -r pipeline/voice/requirements.txt
+          python -c "import importlib.metadata as md; print('edge-tts', md.version('edge-tts'))"
+
+      - name: Edge cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/edge-tts
+          key: edge-tts-v1-${{ hashFiles('pipeline/voice/requirements.txt', 'pipeline/voice/edge_tts_voice.py') }}
+
+      - name: Input check
+        run: |
+          [[ "$VIDEO_ID" =~ ^[a-z0-9_-]+$ ]] || { echo "galat video_id"; exit 1; }
+          python pipeline/voice/tts_text_check.py "$VIDEO_ID"
+
+      - name: Samples (rate -8%, -4%, +0%)
+        run: python pipeline/voice/samples.py "$VIDEO_ID"
+
+      - name: Upload (artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-samples-${{ github.run_number }}
+          path: reports/voice-samples
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="${{ github.ref_name }}"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "$BRANCH"
+            # remote ke tip par apni files chadhao — rebase conflict nahi hota
+            git reset -q --soft "origin/$BRANCH"
+            git reset -q                       # index saaf, worktree wahi
+            git add -A reports/voice-samples
+            if git diff --cached --quiet; then echo "pehle se yahi hai"; exit 0; fi
+            git commit -q -m "voice: edge-tts samples ($VIDEO_ID)"
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
+            echo "push try $i fail hua, phir se"; sleep 5
+          done
+          echo "::error::commit push 5 baar fail — dekho git output"
+          exit 1

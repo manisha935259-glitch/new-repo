@@ -68,6 +68,7 @@ Voice (TTS) digit wale NAAM galat padhti hai ("Voyager 1" ko "Voyager eek"). Isl
 - `*shabd*` = key shabd (bold). Har beat mein 0-2, zyada nahi.
 - Digit wale shabd apne aap number mark hote hain, unhe mark mat karo.
 - Text Roman Hinglish, koi Devanagari nahi, koi emoji nahi.
+  (Devanagari sirf `tts_text.json` mein jaati hai — section 14 dekho.)
 
 ## 9. show / visual choice
 - Real jagah, spacecraft, planet, launch, team: footage, mood false.
@@ -114,3 +115,45 @@ Voice (TTS) digit wale NAAM galat padhti hai ("Voyager 1" ko "Voyager eek"). Isl
 8. Aakhir mein hook se jodkar khatam hua?
 9. Sirf valid JSON, upar-neeche koi text nahi.
 10. Har chapter ke pehle beat mein chapter ka title (roadmap ka sawal) shabdon mein aaya?
+
+## 14. `tts_text.json` — TTS ke liye Devanagari (naya, lazmi)
+
+Voice ab **edge-tts** hai (free, koi API key nahi; GitHub Actions mein chalta hai).
+Voice: **`hi-IN-MadhurNeural`** (wahi jo Remotion project ke `director.py` mein hai).
+edge-tts Hindi ko **Devanagari** chahiye — Roman Hinglish use karne par uchcharan kharab
+aata hai.
+
+- `script.json` **nahi badalta**: captions Roman Hinglish hi rehte hain.
+- Har video ke saath `src/videos/<id>/tts_text.json` banao: har beat ka wahi text,
+  **Devanagari mein**, wahi shabd, wahi order.
+
+```json
+{
+  "video": "hubble-telescope",
+  "voice": "hi-IN-MadhurNeural",
+  "rate": "+0%",
+  "beats": {
+    "1": {"text": "चौबीस अप्रैल उन्नीस सौ नब्बे. स्पेस शटल डिस्कवरी से एक टेलीस्कोप ...",
+          "map": [0, 1, 2, 2, 2, 3]},
+    "2": {"text": "..."}
+  }
+}
+```
+
+Niyam:
+- **Number shabdon mein likho:** `1990` → "उन्नीस सौ नब्बे", `2.4` → "दो दशमलव चार",
+  `95` → "पंचानवे", `1.7 million` → "एक दशमलव सात मिलियन", `13 billion` → "तेरह बिलियन".
+  Latin digit mat likho — checker fail karta hai.
+- **English term Devanagari phonetics mein:** Hubble → "हबल", NASA → "नासा",
+  space → "स्पेस", Earth → "अर्थ", orbit → "ऑर्बिट", near-infrared → "नियर-इन्फ्रारेड".
+  Hinglish wala hi uchcharan rakhna hai, kitabi Hindi anuvaad nahi.
+- **Vaakya ke baad `.`** (ya `?`). edge-tts har vaakya alag bolta hai, beech mein 0.25 s
+  chuppi daali jaati hai — isliye chhote vaakya = zyada natural pause.
+- `[Naam]` ke bracket hata do (`[Hubble Space Telescope]` → "हबल स्पेस टेलीस्कोप").
+- `"voice"` = edge-tts ka voice naam (jaise `hi-IN-MadhurNeural`); `"rate"` = `+0%`
+  (koi speed-up nahi). Rate badalna ho to `-4%` jaisa.
+- `"map"` (optional): `python pipeline/voice/tts_map.py <id> --write` se ban jata hai —
+  Devanagari shabd → Roman caption shabd.
+
+Check (bhejne se pehle): `python pipeline/voice/tts_text_check.py <video_id>`
+(Samples: workflow "Voice samples (edge-tts)" → `reports/voice-samples/`.)

@@ -1,0 +1,408 @@
+{
+  "id": "scene-orbit",
+  "shots": [
+    {
+      "id": "s1",
+      "dur": 13.092,
+      "file": "scene:orbit",
+      "motion": {
+        "type": "static"
+      },
+      "credit": "Earth: NASA Blue Marble + Black Marble · 3D Hubble: NASA 3D Resources (A.glb, NASA) · orbit: NASA",
+      "scene": {
+        "kind": "orbit",
+        "background": "#05070D",
+        "toneMapping": "ACESFilmic",
+        "exposure": 1.0,
+        "env_intensity": 0.15,
+        "label_size": 40,
+        "leader_max": 255,
+        "credits": "Earth: NASA Blue Marble + Black Marble · Hubble 3D: NASA 3D Resources · orbit: NASA facts",
+        "lights": [
+          {
+            "kind": "key",
+            "dir": [
+              -0.72,
+              0.34,
+              0.6
+            ],
+            "temp": "warm-white",
+            "intensity": 2.4
+          },
+          {
+            "kind": "fill",
+            "dir": [
+              0.68,
+              -0.18,
+              -0.7
+            ],
+            "temp": "warm-white",
+            "intensity": 0.36
+          },
+          {
+            "kind": "rim",
+            "dir": [
+              0.5,
+              0.7,
+              -0.5
+            ],
+            "temp": "warm-white",
+            "intensity": 0.9
+          }
+        ],
+        "camera": {
+          "from": {
+            "pos": [
+              0.6,
+              1.1,
+              23.6
+            ],
+            "target": [
+              0,
+              -5.2,
+              0
+            ],
+            "fov": 30
+          },
+          "to": {
+            "pos": [
+              1.3,
+              1.45,
+              23.2
+            ],
+            "target": [
+              0,
+              -5.15,
+              0
+            ],
+            "fov": 30
+          },
+          "ease": "inOut"
+        },
+        "earth": {
+          "radius": 6.371,
+          "day_texture": "scenes/blue-marble.jpg",
+          "night_texture": "scenes/earth-night.jpg",
+          "rim": 0.012,
+          "rotation_deg": 286,
+          "rotation_per_sec": 0.55,
+          "source": "NASA Blue Marble (Reto Stöckli, NASA Earth Observatory, 4096×2048) + NASA Black Marble raat ki roshni (4096×2048) — dono NASA ke asli assets, teen-globe/three.js ke example folders se mirror kiye gaye (NASA host is sandbox se reachable nahi)",
+          "atmosphere": {
+            "inner": {
+              "scale": 1.008,
+              "power": 6.0,
+              "strength": 0.5
+            },
+            "outer": {
+              "scale": 1.03,
+              "power": 3.5,
+              "strength": 0.16
+            }
+          },
+          "night_gain": 2.6
+        },
+        "orbit": {
+          "altitude": 483,
+          "radius_ratio": 1.0758,
+          "inclination_deg": 28.5,
+          "width": 3,
+          "opacity": 0.8,
+          "source": "NASA: altitude ~483 km (300 miles), inclination 28.5°, period ~95 min — https://science.nasa.gov/mission/hubble/overview/about-hubble/"
+        },
+        "model": {
+          "url": "/models/hubble/model.glb",
+          "fit_size": 0.55,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation_deg": 0,
+          "tilt_deg": [
+            0,
+            0,
+            0
+          ],
+          "position_on": "marker",
+          "licence": "NASA",
+          "author": "NASA",
+          "source": "https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Hubble%20Space%20Telescope%20%28A%29/Hubble%20Space%20Telescope%20%28A%29.glb",
+          "credit": "NASA 3D Resources · Hubble Space Telescope (A).glb"
+        },
+        "marker": {
+          "size": 0.06,
+          "deg_per_sec": 1.1,
+          "start_deg": 270,
+          "trail_deg": 9.0,
+          "trail_steps": 14,
+          "source": "marker bada kiya gaya hai (asli 13.2 m is scale par sub-pixel) — screen par 'NOT TO SCALE'"
+        },
+        "disclosure": {
+          "text": "NOT TO SCALE",
+          "size": 20
+        },
+        "labels": [
+          {
+            "id": "orbit-period",
+            "text": "95 MINUTE ORBIT",
+            "anchor": "marker",
+            "dx": 24,
+            "dy": 184,
+            "side": "left",
+            "word": "95",
+            "lead": 0.15,
+            "source": "nasa",
+            "at": 2.085,
+            "until": 12.992,
+            "spoken": 2.235
+          }
+        ],
+        "notes": [
+          {
+            "id": "not-to-scale",
+            "text": "NOT TO SCALE",
+            "size": 20,
+            "x": 1800,
+            "y": 978,
+            "align": "right",
+            "at": 0.6,
+            "until": 12.992
+          }
+        ],
+        "subject": [
+          {
+            "id": "earth",
+            "from": 0.0,
+            "to": 99,
+            "what": "Earth (Blue Marble)",
+            "points": "earth",
+            "width_frac": [
+              0.58,
+              0.62
+            ],
+            "bottom_max": 820
+          }
+        ],
+        "camera_ticks": 2.5,
+        "sentence_end": 12.792,
+        "dur": 13.092,
+        "cam_dur": 13.092,
+        "events": [
+          {
+            "at": 0.0,
+            "what": "camera move shuru"
+          },
+          {
+            "at": 0.0,
+            "what": "marker ring par chalta hai (har frame)"
+          },
+          {
+            "at": 0.6,
+            "what": "note not-to-scale"
+          },
+          {
+            "at": 0.6,
+            "what": "note not-to-scale"
+          },
+          {
+            "at": 2.085,
+            "what": "label orbit-period"
+          },
+          {
+            "at": 2.5,
+            "what": "camera move jaari (ek hi continuous move)"
+          },
+          {
+            "at": 5.0,
+            "what": "camera move jaari (ek hi continuous move)"
+          },
+          {
+            "at": 7.5,
+            "what": "camera move jaari (ek hi continuous move)"
+          },
+          {
+            "at": 10.0,
+            "what": "camera move jaari (ek hi continuous move)"
+          },
+          {
+            "at": 12.5,
+            "what": "camera move jaari (ek hi continuous move)"
+          }
+        ]
+      }
+    }
+  ],
+  "overlays": [],
+  "captions": {
+    "style": "clean",
+    "tone": "light",
+    "scrim": 1,
+    "maxWords": 7,
+    "words": [
+      {
+        "text": "NASA",
+        "start": 0.047,
+        "end": 0.484
+      },
+      {
+        "text": "ke",
+        "start": 0.484,
+        "end": 0.659
+      },
+      {
+        "text": "mutabik",
+        "start": 0.66,
+        "end": 1.185
+      },
+      {
+        "text": "Hubble",
+        "start": 1.185,
+        "end": 1.522
+      },
+      {
+        "text": "lagbhag",
+        "start": 1.522,
+        "end": 1.972
+      },
+      {
+        "text": "har",
+        "start": 1.972,
+        "end": 2.222
+      },
+      {
+        "text": "95",
+        "start": 2.235,
+        "end": 2.934
+      },
+      {
+        "text": "minute",
+        "start": 2.934,
+        "end": 3.272
+      },
+      {
+        "text": "mein",
+        "start": 3.272,
+        "end": 3.485
+      },
+      {
+        "text": "Earth",
+        "start": 3.572,
+        "end": 3.784
+      },
+      {
+        "text": "ka",
+        "start": 3.835,
+        "end": 4.059
+      },
+      {
+        "text": "ek",
+        "start": 4.147,
+        "end": 4.36
+      },
+      {
+        "text": "chakkar",
+        "start": 4.385,
+        "end": 4.797
+      },
+      {
+        "text": "poora",
+        "start": 4.809,
+        "end": 5.147
+      },
+      {
+        "text": "karta",
+        "start": 5.147,
+        "end": 5.572
+      },
+      {
+        "text": "hai.",
+        "start": 5.572,
+        "end": 5.885
+      },
+      {
+        "text": "Ye",
+        "start": 7.617,
+        "end": 7.867
+      },
+      {
+        "text": "ultraviolet",
+        "start": 7.88,
+        "end": 8.755
+      },
+      {
+        "text": "yaani",
+        "start": 8.767,
+        "end": 9.142
+      },
+      {
+        "text": "aankhon",
+        "start": 9.205,
+        "end": 9.605
+      },
+      {
+        "text": "se",
+        "start": 9.605,
+        "end": 9.83
+      },
+      {
+        "text": "na",
+        "start": 9.83,
+        "end": 10.042
+      },
+      {
+        "text": "dikhne",
+        "start": 10.042,
+        "end": 10.429
+      },
+      {
+        "text": "wali",
+        "start": 10.429,
+        "end": 10.755
+      },
+      {
+        "text": "roshni",
+        "start": 10.755,
+        "end": 11.23
+      },
+      {
+        "text": "bhi",
+        "start": 11.242,
+        "end": 11.404
+      },
+      {
+        "text": "record",
+        "start": 11.417,
+        "end": 11.855
+      },
+      {
+        "text": "kar",
+        "start": 11.867,
+        "end": 12.054
+      },
+      {
+        "text": "sakta",
+        "start": 12.054,
+        "end": 12.492
+      },
+      {
+        "text": "hai.",
+        "start": 12.492,
+        "end": 12.792
+      }
+    ]
+  },
+  "look": {},
+  "audio": {
+    "voice": "videos/hubble-telescope/voice/beat_06.wav",
+    "voiceVolume": 1,
+    "fadeIn": 0.2,
+    "fadeOut": 0.6,
+    "voiceParts": [
+      {
+        "at": 0.0,
+        "start": 0.0,
+        "dur": 13.092
+      }
+    ]
+  }
+}

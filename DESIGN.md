@@ -114,6 +114,20 @@ Batch 2 add karte waqt transition budget wahi rahega (cut 70 / dissolve 20 / dip
 - Tools allowed: three.js, GSAP (seek-driven), MapLibre, Manim, `ffmpeg loudnorm`. Iske alawa kuch nahi.
 - Koi paid service nahi. No API key beyond jo pehle se hain.
 
+### 3C. Scene integration (Batch 4 task)
+
+- Scene `src/videos/<id>/scenes.json` se aati hai: `beat`, `sentences` (wahi vaakya jo use
+  samjhata hai), `min_sec`, NASA `sources`, aur authored `scene` block. Koi scene code mein
+  hardcode nahi.
+- Scene **sirf apne vaakya par** chalti hai: pehle shabd se 0.2 s pehle shuru, aakhri shabd ke
+  0.3 s baad khatam (`sentence_end`), **max 14 s**. Baaki beat media shots hi rehta hai.
+- `cam_dur` = poore beat ki lambai — camera ki raftaar demo render jaisi rehti hai, window
+  chhoti hone par camera tez nahi hota.
+- Media shot **7.5 s** se lamba nahi; wahi file back-to-back do baar nahi. Media kam pade to
+  director list deta hai ("media kam — beat N: X shot chahiye, Y file").
+- Scene ke har label ka waqt asli bole gaye shabd se (0.15 s pehle) aata hai, aur
+  `check_sync.py` unhe bhi tolta hai.
+
 ---
 
 ## 4. Batch 4 — AUDIO (pending approval)
@@ -171,3 +185,17 @@ Batch 2 add karte waqt transition budget wahi rahega (cut 70 / dissolve 20 / dip
 Note: `design_lint.py` camera/transition/caption checks spec se padhta hai, isliye director ka
 output hi asli source hai. Engine bhi wahi clamp lagata hai (`CAM_MAX_SCALE`, `ALLOWED_TRANSITIONS`),
 taaki galat spec render hi na ho.
+
+### 3.1 Batch 3 — kya implement hua (2026-12-31)
+
+- Scene system JSON-driven hai: har scene ka poora block `src/videos/<scene>/spec.json` ke
+  `shots[].scene` mein rehta hai (geometry numbers, camera points, labels, notes, timings, events).
+  Component code mein koi number/label/timing hardcode nahi.
+- Do scene types bane: **`lightpath`** (Hubble ka cutaway + light path) aur **`orbit`**
+  (Earth + true-scale orbit ring + marker). Baaki 4 types (`scale comparison`, `object cutaway`,
+  `timeline`, `map`) is batch mein nahi bane.
+- Gates: `pipeline/design_lint.py` (§6 scene checks) aur `pipeline/check_sync.py` (scene labels ka
+  0.15 s lead + word captions mein hona) — dono hard gate hain CI mein.
+- **Official NASA 3D Hubble model use nahi hua:** `nasa3d.arc.nasa.gov` is sandbox se reachable nahi,
+  aur GitHub ke mirrors re-authored PBR models hain (provenance verify nahi hui). Model ki jagah
+  `orbit` scene mein ek bada kiya gaya marker hai + "NOT TO SCALE". Details: `public/scenes/LICENSES.md`.

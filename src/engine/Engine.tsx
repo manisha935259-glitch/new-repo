@@ -37,6 +37,8 @@ import {
   DateLocation,
 } from '../styles/text/TextStyles';
 import {ProgressRing, RouteDraw, TimelineBar, VList} from '../styles/sequences/SequenceStyles';
+import {SceneLayer} from '../scenes/SceneLayer';
+import type {Scene} from '../scenes/types';
 import type {Shot, VideoSpec} from './types';
 
 const DEFAULT_T = 0.8;
@@ -251,6 +253,10 @@ const cover: React.CSSProperties = {width: '100%', height: '100%', objectFit: 'c
 
 const Media: React.FC<{shot: Shot}> = ({shot}) => {
   const f = shot.file;
+  // Batch 3: 3D scene (JSON block shot.scene mein hi rehta hai)
+  if (f.startsWith('scene:')) {
+    return <SceneLayer scene={shot.scene as Scene} dur={shot.dur} />;
+  }
   if (f.startsWith('placeholder:')) {
     return <Placeholder n={Number(f.slice(12)) || 0} label={shot.id} />;
   }
@@ -387,9 +393,16 @@ export const VideoComposition: React.FC<{spec: VideoSpec}> = ({spec}) => {
   const Cap = spec.captions ? CAPTIONS[spec.captions.style] : null;
   const voice = spec.audio?.voice;
   const parts = spec.audio?.voiceParts ?? [];
-  const accentWindows = (spec.overlays ?? [])
-    .filter((o) => ACCENT_OVERLAYS.has(o.type))
-    .map((o) => [sec(o.t_from), sec(o.t_to)] as [number, number]);
+  // Batch 3: 3D scene ka accent (ray/marker) chalta ho to caption quiet
+  const sceneWindows = slots
+    .filter((s) => s.shot.file.startsWith('scene:'))
+    .map((s) => [s.start, s.start + s.len] as [number, number]);
+  const accentWindows = [
+    ...(spec.overlays ?? [])
+      .filter((o) => ACCENT_OVERLAYS.has(o.type))
+      .map((o) => [sec(o.t_from), sec(o.t_to)] as [number, number]),
+    ...sceneWindows,
+  ];
   const chapterWindows = (spec.overlays ?? [])
     .filter((o) => o.type === 'chaptercard')
     .map((o) => [sec(o.t_from), sec(o.t_to)] as [number, number]);

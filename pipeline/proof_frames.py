@@ -1,4 +1,4 @@
-"""Proof frames: har chapter card aur har number overlay ka frame.
+"""Proof frames: har chapter card, har number overlay, aur har 3D scene ka frame.
 
 Usage: python pipeline/proof_frames.py <video_id>
 Output: har line "frame<TAB>naam" (bash loop isse stills banata hai).
@@ -32,6 +32,20 @@ def main(video_id):
             out.append((frame_of(at), f"number-{value}".replace(".", "-")))
         elif kind in ("kicker", "datestamp", "lowerthird", "statcompare"):
             out.append((frame_of(start + (end - start) * 0.6), f"{kind}-{frame_of(start)}"))
+    # 3D scene (Batch 3C): scene ke beech ka frame — proof ki scene video mein hai
+    try:
+        sys.path.insert(0, str(ROOT / "pipeline"))
+        import design_lint as DL
+        times, _total = DL.shot_times(spec)
+        for shot, (t0, t1, _tin) in zip(spec["shots"], times):
+            if not str(shot.get("file", "")).startswith("scene:"):
+                continue
+            kind = (shot.get("scene") or {}).get("kind", "scene")
+            at = min(t0 + (t1 - t0) * 0.55, t1 - 0.4)
+            out.append((frame_of(at), f"scene-{kind}"))
+    except Exception as err:   # noqa: BLE001
+        print(f"# scene frames nahi: {err}", file=sys.stderr)
+
     for f, name in out:
         print(f"{f}\t{name}")
     print(f"# {len(out)} proof frames", file=sys.stderr)

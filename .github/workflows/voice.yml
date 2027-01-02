@@ -1,27 +1,37 @@
 name: Voice
 
+# edge-tts se saare beats (free, koi API key/quota nahi). Voice: hi-IN-MadhurNeural.
+# Sentence-wise synth, 0.25 s sentence pause, 0.6 s beat gap, 0.15 s edge trim,
+# loudnorm -16 LUFS, rate default +0%. Jo beat na badla ho wo cache se aata hai.
+
 on:
   workflow_dispatch:
     inputs:
       video_id:
         description: "Video folder (src/videos/<id>)"
         required: true
-        default: voyager-test
-      max_calls:
-        description: "Is run mein kitne beats banane hain (free limit 10 per day)"
-        required: true
-        default: "5"
+        default: hubble-telescope
+      voice:
+        description: "edge-tts voice (khali = tts_text.json wali, default hi-IN-MadhurNeural)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
 
+concurrency:
+  group: voice
+  cancel-in-progress: false
+
 jobs:
   voice:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     env:
       VIDEO_ID: ${{ inputs.video_id }}
-      MAX_CALLS: ${{ inputs.max_calls }}
-      GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+      EDGE_VOICE: ${{ inputs.voice }}
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+      HF_HUB_DISABLE_TELEMETRY: "1"
     steps:
       - uses: actions/checkout@v4
 
@@ -29,31 +39,55 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Cache (edge-tts beats + whisper model)
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/edge-tts
+            .cache/huggingface
+          key: voice-v1-${{ hashFiles('pipeline/voice/requirements.txt', 'pipeline/voice/edge_tts_voice.py') }}
+
       - name: Input check
         run: |
           [[ "$VIDEO_ID" =~ ^[a-z0-9_-]+$ ]] || { echo "Galat video_id"; exit 1; }
-          [[ "$MAX_CALLS" =~ ^([1-9]|10)$ ]] || { echo "max_calls 1 se 10"; exit 1; }
           test -f "src/videos/$VIDEO_ID/script.json" || { echo "script.json nahi mila"; exit 1; }
+          python pipeline/voice/tts_text_check.py "$VIDEO_ID"
 
-      - name: Tools
-        run: pip install requests
+      - name: Tools (ffmpeg + edge-tts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -r pipeline/voice/requirements.txt
 
-      - name: Voice
+      - name: Voice (edge-tts)
         run: python pipeline/voice/voice.py "$VIDEO_ID"
 
       - name: Voice files
         uses: actions/upload-artifact@v4
         with:
           name: voice-${{ inputs.video_id }}
-          path: public/videos/${{ inputs.video_id }}/voice
+          path: |
+            public/videos/${{ inputs.video_id }}/voice
+            src/videos/${{ inputs.video_id }}/voice_timing.json
+            src/videos/${{ inputs.video_id }}/edge_words.json
 
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A "public/videos/$VIDEO_ID/voice"
-          [ -f "src/videos/$VIDEO_ID/voice_timing.json" ] && git add "src/videos/$VIDEO_ID/voice_timing.json"
-          git diff --cached --quiet && exit 0
-          git commit -m "voice: $VIDEO_ID"
-          git pull --rebase
-          git push
+          BRANCH="${{ github.ref_name }}"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "$BRANCH"
+            # remote ke tip par apni files chadhao — rebase conflict nahi hota
+            git reset -q --soft "origin/$BRANCH"
+            git reset -q                       # index saaf, worktree wahi
+            git add -A "public/videos/$VIDEO_ID/voice"
+            [ -f "src/videos/$VIDEO_ID/voice_timing.json" ] && git add "src/videos/$VIDEO_ID/voice_timing.json"
+            [ -f "src/videos/$VIDEO_ID/edge_words.json" ] && git add "src/videos/$VIDEO_ID/edge_words.json"
+            if git diff --cached --quiet; then echo "pehle se yahi hai"; exit 0; fi
+            git commit -q -m "voice: $VIDEO_ID (edge-tts)"
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
+            echo "push try $i fail hua, phir se"; sleep 5
+          done
+          echo "::error::commit push 5 baar fail — dekho git output"
+          exit 1
