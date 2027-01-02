@@ -14,9 +14,9 @@
       "mp3": "reports/voice-samples/b01-ratem8.mp3",
       "sec": 18.58,
       "raw_sec": 19.61,
-      "words": 0,
+      "words": 32,
       "cached": false,
-      "gen_sec": 94.4
+      "gen_sec": 11.9
     },
     {
       "rate": "-4%",
@@ -24,9 +24,9 @@
       "mp3": "reports/voice-samples/b01-ratem4.mp3",
       "sec": 17.87,
       "raw_sec": 18.85,
-      "words": 0,
+      "words": 32,
       "cached": false,
-      "gen_sec": 50.2
+      "gen_sec": 125.8
     },
     {
       "rate": "+0%",
@@ -34,11 +34,11 @@
       "mp3": "reports/voice-samples/b01-ratep0.mp3",
       "sec": 17.2,
       "raw_sec": 18.13,
-      "words": 0,
+      "words": 32,
       "cached": false,
-      "gen_sec": 67.8
+      "gen_sec": 114.8
     }
   ],
   "problems": [],
-  "generated": "2027-01-02 08:30 UTC"
+  "generated": "2027-01-02 08:39 UTC"
 }
