@@ -15,8 +15,8 @@
       "sec": 18.58,
       "raw_sec": 19.61,
       "words": 32,
-      "cached": false,
-      "gen_sec": 11.9
+      "cached": true,
+      "gen_sec": 0.2
     },
     {
       "rate": "-4%",
@@ -25,8 +25,8 @@
       "sec": 17.87,
       "raw_sec": 18.85,
       "words": 32,
-      "cached": false,
-      "gen_sec": 125.8
+      "cached": true,
+      "gen_sec": 0.1
     },
     {
       "rate": "+0%",
@@ -35,10 +35,10 @@
       "sec": 17.2,
       "raw_sec": 18.13,
       "words": 32,
-      "cached": false,
-      "gen_sec": 114.8
+      "cached": true,
+      "gen_sec": 0.1
     }
   ],
   "problems": [],
-  "generated": "2027-01-02 08:39 UTC"
+  "generated": "2027-01-02 08:40 UTC"
 }

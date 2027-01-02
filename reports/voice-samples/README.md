@@ -2,7 +2,7 @@
 
 Voice **`hi-IN-MadhurNeural`** · edge-tts==7.4.3 · sentence pause 0.25 s · beat gap 0.6 s · trim 0.15 s · loudnorm `loudnorm=I=-16:TP=-1.5:LRA=11` · 24000 Hz
 
-Banaya: 2027-01-02 08:39 UTC
+Banaya: 2027-01-02 08:40 UTC
 
 | rate | beat 1 (trim ke baad) | bina trim | word stamps | file |
 | --- | --- | --- | --- | --- |
