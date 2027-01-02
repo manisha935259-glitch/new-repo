@@ -3,7 +3,7 @@
   "shots": [
     {
       "id": "s1",
-      "dur": 13.06,
+      "dur": 13.092,
       "file": "scene:orbit",
       "motion": {
         "type": "static"
@@ -152,9 +152,9 @@
             "word": "95",
             "lead": 0.15,
             "source": "nasa",
-            "at": 2.37,
-            "until": 12.96,
-            "spoken": 2.52
+            "at": 2.085,
+            "until": 12.992,
+            "spoken": 2.235
           }
         ],
         "notes": [
@@ -166,7 +166,7 @@
             "y": 978,
             "align": "right",
             "at": 0.6,
-            "until": 12.96
+            "until": 12.992
           }
         ],
         "subject": [
@@ -184,8 +184,9 @@
           }
         ],
         "camera_ticks": 2.5,
-        "sentence_end": 12.76,
-        "dur": 13.06,
+        "sentence_end": 12.792,
+        "dur": 13.092,
+        "cam_dur": 13.092,
         "events": [
           {
             "at": 0.0,
@@ -204,7 +205,7 @@
             "what": "note not-to-scale"
           },
           {
-            "at": 2.37,
+            "at": 2.085,
             "what": "label orbit-period"
           },
           {
@@ -240,153 +241,153 @@
     "words": [
       {
         "text": "NASA",
-        "start": 0.0,
-        "end": 0.58
+        "start": 0.047,
+        "end": 0.484
       },
       {
         "text": "ke",
-        "start": 0.58,
-        "end": 0.76
+        "start": 0.484,
+        "end": 0.659
       },
       {
         "text": "mutabik",
-        "start": 0.76,
-        "end": 1.42
+        "start": 0.66,
+        "end": 1.185
       },
       {
         "text": "Hubble",
-        "start": 1.42,
-        "end": 1.76
+        "start": 1.185,
+        "end": 1.522
       },
       {
         "text": "lagbhag",
-        "start": 1.76,
-        "end": 2.22
+        "start": 1.522,
+        "end": 1.972
       },
       {
         "text": "har",
-        "start": 2.22,
-        "end": 2.52
+        "start": 1.972,
+        "end": 2.222
       },
       {
         "text": "95",
-        "start": 2.52,
-        "end": 3.34
+        "start": 2.235,
+        "end": 2.934
       },
       {
         "text": "minute",
-        "start": 3.34,
-        "end": 3.68
+        "start": 2.934,
+        "end": 3.272
       },
       {
         "text": "mein",
-        "start": 3.68,
-        "end": 4.16
+        "start": 3.272,
+        "end": 3.485
       },
       {
         "text": "Earth",
-        "start": 4.16,
-        "end": 4.38
+        "start": 3.572,
+        "end": 3.784
       },
       {
         "text": "ka",
-        "start": 4.38,
-        "end": 4.9
+        "start": 3.835,
+        "end": 4.059
       },
       {
         "text": "ek",
-        "start": 4.9,
-        "end": 5.14
+        "start": 4.147,
+        "end": 4.36
       },
       {
         "text": "chakkar",
-        "start": 5.14,
-        "end": 5.56
+        "start": 4.385,
+        "end": 4.797
       },
       {
         "text": "poora",
-        "start": 5.56,
-        "end": 5.88
+        "start": 4.809,
+        "end": 5.147
       },
       {
         "text": "karta",
-        "start": 5.88,
-        "end": 6.26
+        "start": 5.147,
+        "end": 5.572
       },
       {
         "text": "hai.",
-        "start": 6.26,
-        "end": 6.46
+        "start": 5.572,
+        "end": 5.885
       },
       {
         "text": "Ye",
-        "start": 6.9,
-        "end": 7.12
+        "start": 7.617,
+        "end": 7.867
       },
       {
         "text": "ultraviolet",
-        "start": 7.12,
-        "end": 8.06
+        "start": 7.88,
+        "end": 8.755
       },
       {
         "text": "yaani",
-        "start": 8.06,
-        "end": 8.6
+        "start": 8.767,
+        "end": 9.142
       },
       {
         "text": "aankhon",
-        "start": 8.6,
-        "end": 9.24
+        "start": 9.205,
+        "end": 9.605
       },
       {
         "text": "se",
-        "start": 9.24,
-        "end": 9.54
+        "start": 9.605,
+        "end": 9.83
       },
       {
         "text": "na",
-        "start": 9.54,
-        "end": 9.66
+        "start": 9.83,
+        "end": 10.042
       },
       {
         "text": "dikhne",
-        "start": 9.66,
-        "end": 10.14
+        "start": 10.042,
+        "end": 10.429
       },
       {
         "text": "wali",
-        "start": 10.14,
-        "end": 10.56
+        "start": 10.429,
+        "end": 10.755
       },
       {
         "text": "roshni",
-        "start": 10.56,
-        "end": 11.16
+        "start": 10.755,
+        "end": 11.23
       },
       {
         "text": "bhi",
-        "start": 11.16,
-        "end": 11.56
+        "start": 11.242,
+        "end": 11.404
       },
       {
         "text": "record",
-        "start": 11.56,
-        "end": 12.02
+        "start": 11.417,
+        "end": 11.855
       },
       {
         "text": "kar",
-        "start": 12.02,
-        "end": 12.2
+        "start": 11.867,
+        "end": 12.054
       },
       {
         "text": "sakta",
-        "start": 12.2,
-        "end": 12.62
+        "start": 12.054,
+        "end": 12.492
       },
       {
         "text": "hai.",
-        "start": 12.62,
-        "end": 12.76
+        "start": 12.492,
+        "end": 12.792
       }
     ]
   },
@@ -400,7 +401,7 @@
       {
         "at": 0.0,
         "start": 0.0,
-        "dur": 13.06
+        "dur": 13.092
       }
     ]
   }

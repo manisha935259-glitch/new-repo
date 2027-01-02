@@ -1,10 +1,16 @@
 design_lint: src/videos/hubble-telescope/spec.json
-  .. video 227.13s, 43 shots
-  .. longest shot 7.37s
-  .. transitions: cut 69%, dissolve 19%, dipBlack 7%, special 2
-  .. termcard @90.11s side right — object saaf
+  .. video 248.30s, 45 shots
+  .. longest shot 8.00s
+  .. scene shots 2: s15 orbit 6.2s, s21 lightpath 7.5s
+  .. transitions: cut 70%, dissolve 20%, dipBlack 7%, special 1
   .. lumaFade pura kaala 0.056s (limit 0.10s)
   .. captions: 60 groups
+  .. subject 'earth': width 60.0–61.0%, bottom max 666px
+  .. model: model.glb (NASA)
+  .. subject 'exterior': width 37.1–37.1% (koi band nahi), bottom max 792px
+  .. subject 'cutaway': width 60.6–61.1%, bottom max 772px
+  .. scene lightpath: 3 labels, wall 0.12 m, hole 0.61 m, 2 rays x 4 legs
+  .. model: model.glb (NASA)
   !! 11 highlight strip honge (max 2/sentence)
   !! 1 caption group 2 rows mein nahi samayi (text 84 char se lamba)
   !! 1 caption row 42 chars se lambi
