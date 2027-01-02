@@ -133,11 +133,11 @@ Source URL har file ke liye `src/videos/hubble-telescope/media_index.json` mein 
 
 ## Problems
 
-- Repeat hui media: videos/hubble-telescope/media/b10_1.jpg, videos/hubble-telescope/media/b10_2.jpg, videos/hubble-telescope/media/b11_1.jpg, videos/hubble-telescope/media/b11_2.jpg, videos/hubble-telescope/media/b12_1.jpg, videos/hubble-telescope/media/b12_2.jpg, videos/hubble-telescope/media/b12_3.jpg, videos/hubble-telescope/media/b13_1.jpg, videos/hubble-telescope/media/b13_2.jpg, videos/hubble-telescope/media/b14_1.jpg, videos/hubble-telescope/media/b14_2.jpg, videos/hubble-telescope/media/b15_1.jpg, videos/hubble-telescope/media/b15_2.jpg, videos/hubble-telescope/media/b9_1.jpg
-- Bina approved media wale beats: 4
+- Repeat hui media: videos/hubble-telescope/media/b10_2.jpg, videos/hubble-telescope/media/b11_1.jpg, videos/hubble-telescope/media/b11_2.jpg, videos/hubble-telescope/media/b12_1.jpg, videos/hubble-telescope/media/b12_2.jpg, videos/hubble-telescope/media/b12_3.jpg, videos/hubble-telescope/media/b13_1.jpg, videos/hubble-telescope/media/b13_2.jpg, videos/hubble-telescope/media/b14_1.jpg, videos/hubble-telescope/media/b14_2.jpg, videos/hubble-telescope/media/b15_1.jpg, videos/hubble-telescope/media/b15_2.jpg
 - 31 files UNCHECKED (relevance PASS nahi hui)
 - media kam — beat 1: 3 media shot chahiye, sirf 2 distinct file (b1_1.jpg, b1_2.jpg) — repeat hoga
-- media kam — beat 3: 5 media shot chahiye, sirf 1 distinct file (b3_1.jpg) — repeat hoga
+- media kam — beat 3: 2 media shot chahiye, sirf 1 distinct file (b3_1.jpg) — repeat hoga
+- media kam — beat 4: 3 media shot chahiye, sirf 2 distinct file (b4_1.mp4, b4_2.mp4) — repeat hoga
 - media kam — beat 6: 2 media shot chahiye, sirf 1 distinct file (b6_1.jpg) — repeat hoga
 - media kam — beat 7: 3 media shot chahiye, sirf 2 distinct file (b7_1.jpg, b7_2.jpg) — repeat hoga
 - media kam — beat 9: 4 media shot chahiye, sirf 2 distinct file (b9_1.jpg, b9_2.jpg) — repeat hoga
@@ -148,3 +148,32 @@ Source URL har file ke liye `src/videos/hubble-telescope/media_index.json` mein 
 - media kam — beat 15: 3 media shot chahiye, sirf 2 distinct file (b15_1.jpg, b15_2.jpg) — repeat hoga
 
 Word timing: 490/490 shabd edge se (`word_times.json`, model small); voice_timing.json ke andaze ab sirf fallback hain.
+
+
+# Screen text vs awaaz — `hubble-telescope`
+
+Video 248.30 s · overlays 13 · **PASS**
+
+| # | overlay | screen text | appear (s) | spoken (s) | diff (s) | on screen (s) | source | verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | scene:orbit-period | 95 MINUTE ORBIT | 2.08 | 2.23 | 0.15 | 4.10 | scene-json | OK |
+| 2 | scene:primary | PRIMARY MIRROR | 3.24 | 3.39 | 0.15 | 4.26 | scene-json | OK |
+| 3 | scene:secondary | SECONDARY MIRROR | 4.21 | 4.36 | 0.15 | 3.30 | scene-json | OK |
+| 4 | scene:instruments | INSTRUMENTS | 6.04 | 6.19 | 0.15 | 1.46 | scene-json | OK |
+| 1 | chaptercard | CHAPTER 1: Hubble ko space mein kyun bheja gaya? | 44.60 | — | — | 2.50 | chuppi | OK |
+| 2 | chaptercard | CHAPTER 2: Hubble tasveerein kaise capture karta hai? | 90.23 | — | — | 2.50 | chuppi | OK |
+| 3 | chaptercard | CHAPTER 3: Pehli galti ko kaise theek kiya gaya? | 144.40 | — | — | 2.50 | chuppi | OK |
+| 4 | kicker | Hubble ko space mein kyun bheja gaya? | 32.98 | 33.13 | 0.15 | 4.00 | edge | OK |
+| 5 | bignumber | 95 — MINUTE PER ORBIT | 78.85 | 79.00 | 0.15 | 4.00 | edge | OK |
+| 6 | bignumber | 5 — SPACEWALKS | 187.59 | 187.74 | 0.15 | 4.00 | edge | OK |
+| 7 | bignumber | 1.7 — MILLION OBSERVATIONS | 205.00 | 205.15 | 0.15 | 4.00 | edge | OK |
+| 8 | bignumber | 13 — BILLION SAAL PURANI ROSHNI | 221.45 | 221.60 | 0.15 | 4.00 | edge | OK |
+| 9 | termcard | Secondary mirror — yaani doosre aaine; roshni takrati hai | 98.71 | 98.86 | 0.15 | 3.60 | edge | OK |
+
+## Chapter card ki chuppi (render ki awaaz se naapa)
+
+| card | chuppi (s) | awaaz level | limit | bolne ka level | 0.1s profile |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 44.60-47.10 | 0 | 463 | 3859 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
+| 2 | 90.23-92.73 | 0 | 463 | 3859 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
+| 3 | 144.40-146.90 | 0 | 463 | 3859 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |

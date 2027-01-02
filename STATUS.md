@@ -61,13 +61,15 @@ Date: 2026-12-30
 
 ## Pipeline status (auto, 2027-01-02)
 
+- Last pipeline run: 53278844846 (github.com/manisha935259-glitch/new-repo/actions/runs/53278844846)
+
 - hubble-telescope: spec 248.30 sec, voice_full 240.79 sec, problems: 13
 - Report: reports/hubble-telescope.md
-  - Repeat hui media: videos/hubble-telescope/media/b10_1.jpg, videos/hubble-telescope/media/b10_2.jpg, videos/hubble-telescope/media/b11_1.jpg, videos/hubble-telescope/media/b11_2.jpg, videos/hubble-telescope/media/b12_1.jpg, videos/hubble-telescope/media/b12_2.jpg, videos/hubble-telescope/media/b12_3.jpg, videos/hubble-telescope/media/b13_1.jpg, videos/hubble-telescope/media/b13_2.jpg, videos/hubble-telescope/media/b14_1.jpg, videos/hubble-telescope/media/b14_2.jpg, videos/hubble-telescope/media/b15_1.jpg, videos/hubble-telescope/media/b15_2.jpg, videos/hubble-telescope/media/b9_1.jpg
-  - Bina approved media wale beats: 4
+  - Repeat hui media: videos/hubble-telescope/media/b10_2.jpg, videos/hubble-telescope/media/b11_1.jpg, videos/hubble-telescope/media/b11_2.jpg, videos/hubble-telescope/media/b12_1.jpg, videos/hubble-telescope/media/b12_2.jpg, videos/hubble-telescope/media/b12_3.jpg, videos/hubble-telescope/media/b13_1.jpg, videos/hubble-telescope/media/b13_2.jpg, videos/hubble-telescope/media/b14_1.jpg, videos/hubble-telescope/media/b14_2.jpg, videos/hubble-telescope/media/b15_1.jpg, videos/hubble-telescope/media/b15_2.jpg
   - 31 files UNCHECKED (relevance PASS nahi hui)
   - media kam — beat 1: 3 media shot chahiye, sirf 2 distinct file (b1_1.jpg, b1_2.jpg) — repeat hoga
-  - media kam — beat 3: 5 media shot chahiye, sirf 1 distinct file (b3_1.jpg) — repeat hoga
+  - media kam — beat 3: 2 media shot chahiye, sirf 1 distinct file (b3_1.jpg) — repeat hoga
+  - media kam — beat 4: 3 media shot chahiye, sirf 2 distinct file (b4_1.mp4, b4_2.mp4) — repeat hoga
   - media kam — beat 6: 2 media shot chahiye, sirf 1 distinct file (b6_1.jpg) — repeat hoga
   - media kam — beat 7: 3 media shot chahiye, sirf 2 distinct file (b7_1.jpg, b7_2.jpg) — repeat hoga
   - media kam — beat 9: 4 media shot chahiye, sirf 2 distinct file (b9_1.jpg, b9_2.jpg) — repeat hoga
