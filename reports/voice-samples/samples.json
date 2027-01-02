@@ -179,7 +179,7 @@
       ],
       "lufs": -16.38,
       "cached": true,
-      "gen_sec": 0.4
+      "gen_sec": 0.2
     },
     {
       "rate": "-4%",
@@ -529,5 +529,5 @@
     }
   ],
   "problems": [],
-  "generated": "2027-01-02 08:41 UTC"
+  "generated": "2027-01-02 08:43 UTC"
 }
