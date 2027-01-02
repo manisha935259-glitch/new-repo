@@ -1,10 +1,11 @@
 design_lint: src/videos/design-demo/spec.json
   .. video 28.50s, 11 shots
   .. longest shot 4.20s
+  .. scene shots 0: 
   .. transitions: cut 60%, dissolve 10%, dipBlack 0%, special 3
   .. datelocation @0.00s side left — object saaf
   .. termcard @21.36s side right — object saaf
   .. lumaFade pura kaala 0.056s (limit 0.10s)
-  .. captions: 8 groups
+  .. captions: 7 groups
 
 DESIGN PASS (0 warn)

@@ -1,6 +1,7 @@
 design_lint: src/videos/scene-lightpath/spec.json
   .. video 15.47s, 1 shots
   .. longest shot 15.47s
+  .. scene shots 1: s1 lightpath 15.5s
   .. captions: 4 groups
   .. subject 'exterior': width 37.1–37.1% (koi band nahi), bottom max 792px
   .. subject 'cutaway': width 60.5–61.1%, bottom max 772px
