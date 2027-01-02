@@ -1,0 +1,44 @@
+{
+  "video": "hubble-telescope",
+  "voice": "hi-IN-MadhurNeural",
+  "tool": "edge-tts==7.4.3",
+  "sentence_pause": 0.25,
+  "trim": 0.15,
+  "loudnorm": "loudnorm=I=-16:TP=-1.5:LRA=11",
+  "rate_hz": 24000,
+  "beat1_text": "चौबीस अप्रैल उन्नीस सौ नब्बे. स्पेस शटल डिस्कवरी से एक टेलीस्कोप स्पेस में भेजा गया. उसका नाम था हबल स्पेस टेलीस्कोप. मिशन का मकसद था दूर की गैलेक्सियों की असली तस्वीरें लेना.",
+  "samples": [
+    {
+      "rate": "-8%",
+      "wav": "reports/voice-samples/wav/b01-ratem8.wav",
+      "mp3": "reports/voice-samples/b01-ratem8.mp3",
+      "sec": 18.58,
+      "raw_sec": 19.61,
+      "words": 0,
+      "cached": false,
+      "gen_sec": 94.4
+    },
+    {
+      "rate": "-4%",
+      "wav": "reports/voice-samples/wav/b01-ratem4.wav",
+      "mp3": "reports/voice-samples/b01-ratem4.mp3",
+      "sec": 17.87,
+      "raw_sec": 18.85,
+      "words": 0,
+      "cached": false,
+      "gen_sec": 50.2
+    },
+    {
+      "rate": "+0%",
+      "wav": "reports/voice-samples/wav/b01-ratep0.wav",
+      "mp3": "reports/voice-samples/b01-ratep0.mp3",
+      "sec": 17.2,
+      "raw_sec": 18.13,
+      "words": 0,
+      "cached": false,
+      "gen_sec": 67.8
+    }
+  ],
+  "problems": [],
+  "generated": "2027-01-02 08:30 UTC"
+}
