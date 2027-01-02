@@ -1,1 +1,1 @@
-render time: lightpath 109 s, orbit 96 s
+render time: lightpath 207 s, orbit 171 s

@@ -1,6 +1,6 @@
 # Screen text vs awaaz — `hubble-telescope`
 
-Video 248.30 s · overlays 12 · **PASS**
+Video 248.30 s · overlays 13 · **PASS**
 
 | # | overlay | screen text | appear (s) | spoken (s) | diff (s) | on screen (s) | source | verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -16,3 +16,12 @@ Video 248.30 s · overlays 12 · **PASS**
 | 6 | bignumber | 5 — SPACEWALKS | 187.59 | 187.74 | 0.15 | 4.00 | edge | OK |
 | 7 | bignumber | 1.7 — MILLION OBSERVATIONS | 205.00 | 205.15 | 0.15 | 4.00 | edge | OK |
 | 8 | bignumber | 13 — BILLION SAAL PURANI ROSHNI | 221.45 | 221.60 | 0.15 | 4.00 | edge | OK |
+| 9 | termcard | Secondary mirror — yaani doosre aaine; roshni takrati hai | 98.71 | 98.86 | 0.15 | 3.60 | edge | OK |
+
+## Chapter card ki chuppi (render ki awaaz se naapa)
+
+| card | chuppi (s) | awaaz level | limit | bolne ka level | 0.1s profile |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 44.60-47.10 | 0 | 463 | 3859 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
+| 2 | 90.23-92.73 | 0 | 463 | 3859 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |
+| 3 | 144.40-146.90 | 0 | 463 | 3859 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |

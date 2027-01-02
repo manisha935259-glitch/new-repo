@@ -3,6 +3,7 @@ design_lint: src/videos/hubble-telescope/spec.json
   .. longest shot 8.00s
   .. scene shots 2: s15 orbit 6.2s, s21 lightpath 7.5s
   .. transitions: cut 70%, dissolve 20%, dipBlack 7%, special 1
+  .. termcard @98.71s side right — object saaf
   .. lumaFade pura kaala 0.056s (limit 0.10s)
   .. captions: 60 groups
   .. subject 'earth': width 60.0–61.0%, bottom max 666px

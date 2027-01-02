@@ -1,7 +1,6 @@
 design_lint: src/videos/scene-orbit/spec.json
-  .. video 13.10s, 1 shots
-  .. longest shot 13.10s
-  .. scene shots 1: s1 orbit 13.1s
+  .. video 13.07s, 1 shots
+  .. longest shot 13.07s
   .. captions: 4 groups
   .. subject 'earth': width 60.0–61.0%, bottom max 666px
   .. model: model.glb (NASA)
