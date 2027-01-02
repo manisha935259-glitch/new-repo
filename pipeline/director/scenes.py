@@ -159,6 +159,8 @@ def block(plan, words, speech_start, notes):
     sc.pop("sentence_pad", None)
     sc["dur"] = dur
     sc["sentence_end"] = round(dur - PAD, 3)
+    sc["narration"] = " ".join(entry.get("sentences") or [entry.get("sentence", "")])
+    sc["sources"] = entry.get("sources") or []
     # camera ki raftaar demo jaisi: poora beat jitni der mein camera move likha gaya tha
     full = max(float(w["end"]) for w in words) + PAD
     sc["cam_dur"] = round(max(full, dur), 3)

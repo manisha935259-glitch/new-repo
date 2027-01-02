@@ -61,12 +61,20 @@ Date: 2026-12-30
 
 ## Pipeline status (auto, 2027-01-02)
 
-- Last pipeline run: 53277729445 (github.com/manisha935259-glitch/new-repo/actions/runs/53277729445)
-
-- hubble-telescope: spec 248.30 sec, voice_full 240.79 sec, problems: 3
+- hubble-telescope: spec 248.30 sec, voice_full 240.79 sec, problems: 13
 - Report: reports/hubble-telescope.md
-  - Shot 7.5 sec se lamba: s21
-  - Repeat hui media: videos/hubble-telescope/media/b10_2.jpg, videos/hubble-telescope/media/b11_1.jpg, videos/hubble-telescope/media/b11_2.jpg, videos/hubble-telescope/media/b12_1.jpg, videos/hubble-telescope/media/b12_2.jpg, videos/hubble-telescope/media/b12_3.jpg, videos/hubble-telescope/media/b13_1.jpg, videos/hubble-telescope/media/b13_2.jpg, videos/hubble-telescope/media/b14_1.jpg, videos/hubble-telescope/media/b14_2.jpg, videos/hubble-telescope/media/b15_1.jpg, videos/hubble-telescope/media/b15_2.jpg
+  - Repeat hui media: videos/hubble-telescope/media/b10_1.jpg, videos/hubble-telescope/media/b10_2.jpg, videos/hubble-telescope/media/b11_1.jpg, videos/hubble-telescope/media/b11_2.jpg, videos/hubble-telescope/media/b12_1.jpg, videos/hubble-telescope/media/b12_2.jpg, videos/hubble-telescope/media/b12_3.jpg, videos/hubble-telescope/media/b13_1.jpg, videos/hubble-telescope/media/b13_2.jpg, videos/hubble-telescope/media/b14_1.jpg, videos/hubble-telescope/media/b14_2.jpg, videos/hubble-telescope/media/b15_1.jpg, videos/hubble-telescope/media/b15_2.jpg, videos/hubble-telescope/media/b9_1.jpg
+  - Bina approved media wale beats: 4
   - 31 files UNCHECKED (relevance PASS nahi hui)
+  - media kam — beat 1: 3 media shot chahiye, sirf 2 distinct file (b1_1.jpg, b1_2.jpg) — repeat hoga
+  - media kam — beat 3: 5 media shot chahiye, sirf 1 distinct file (b3_1.jpg) — repeat hoga
+  - media kam — beat 6: 2 media shot chahiye, sirf 1 distinct file (b6_1.jpg) — repeat hoga
+  - media kam — beat 7: 3 media shot chahiye, sirf 2 distinct file (b7_1.jpg, b7_2.jpg) — repeat hoga
+  - media kam — beat 9: 4 media shot chahiye, sirf 2 distinct file (b9_1.jpg, b9_2.jpg) — repeat hoga
+  - media kam — beat 10: 3 media shot chahiye, sirf 2 distinct file (b10_1.jpg, b10_2.jpg) — repeat hoga
+  - media kam — beat 11: 3 media shot chahiye, sirf 2 distinct file (b11_1.jpg, b11_2.jpg) — repeat hoga
+  - media kam — beat 13: 3 media shot chahiye, sirf 2 distinct file (b13_1.jpg, b13_2.jpg) — repeat hoga
+  - media kam — beat 14: 3 media shot chahiye, sirf 2 distinct file (b14_1.jpg, b14_2.jpg) — repeat hoga
+  - media kam — beat 15: 3 media shot chahiye, sirf 2 distinct file (b15_1.jpg, b15_2.jpg) — repeat hoga
 
 <!-- pipeline:end -->

@@ -801,6 +801,7 @@ def main(video_id, limit=0):
     NOTES.append(f"longest shot: {longest[0]:.2f}s ({longest[1]}, {longest[2]}) — cap "
                  f"{MAX_SHOT}s media, {SC.MAX_SCENE:.0f}s scene")
 
+    (base / "director_notes.txt").write_text("\n".join(NOTES) + "\n", "utf-8")
     report = [f"Beats {count}/{len(beats)} | {end:.1f} sec | {len(shots)} shots | repeat {repeats} | "
               f"khali {empty} | scenes {len(scene_shots)} | media short {len(short)} | "
               f"overlays {len(overlays)} | cards {len(cards)} | "

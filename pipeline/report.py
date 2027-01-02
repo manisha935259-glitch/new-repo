@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FPS = 30
 MAX_SHOT = 7.5
+MAX_SCENE = 14.0   # 3D scene (Batch 3C) itni lambi ho sakti hai
 
 
 def load(path, default):
@@ -81,7 +82,17 @@ def build(video_id, run_note=""):
 
     files = [s.get("file") for s in shots]
     dup = sorted({f for f in files if f and files.count(f) > 1})
-    long_shots = [s.get("id") for s in shots if float(s.get("dur", 0)) > MAX_SHOT]
+    long_shots = []
+    for sh in shots:
+        cap = MAX_SCENE if str(sh.get("file", "")).startswith("scene:") else MAX_SHOT
+        if float(sh.get("dur", 0)) > cap:
+            long_shots.append(f"{sh.get('id')} ({sh.get('dur')}s)")
+    scenes = [sh for sh in shots if str(sh.get("file", "")).startswith("scene:")]
+    director_notes = []
+    notes_file = base / "director_notes.txt"
+    if notes_file.exists():
+        director_notes = [ln.strip("- ").strip() for ln in
+                          notes_file.read_text("utf-8").splitlines() if ln.strip()]
     no_label = [o for o in (spec.get("overlays") or [])
                 if o.get("type") == "bignumber" and not (o.get("props") or {}).get("label")]
     no_media = [str(b.get("id")) for b in beats if str(b.get("id")) not in per_beat]
@@ -103,8 +114,34 @@ def build(video_id, run_note=""):
               f"- Chapter card pauses: {len(cards)} × 2.5 sec = {pause_sec:.1f} sec chuppi "
               f"(no speech, no caption)",
               f"- Word timing: {word_times.get('matched', '?')}/{word_times.get('total', '?')} "
-              f"shabd whisper se aligned (model {word_times.get('model', '—')})",
-              ""]
+              f"shabd {word_times.get('timing_source') or 'whisper'} se aligned "
+              f"(model {word_times.get('model', '—')})",
+              ]
+    if scenes:
+        lines += ["## Scenes (3D)", "",
+                  "| Shot | Scene | Start (s) | Dur (s) | Sentence | NASA source |",
+                  "|---|---|---|---|---|---|"]
+        starts = {}
+        try:   # Engine ka layout: har shot ke shuru se transition ka overlap hatta hai
+            sys.path.insert(0, str(ROOT / "pipeline"))
+            import design_lint as DL
+            times, _total = DL.shot_times(spec)
+            starts = {sh.get("id"): t0 for sh, (t0, _t1, _tin) in zip(shots, times)}
+        except Exception:   # noqa: BLE001 — sahi waqt na mile to seedha jod
+            t = 0.0
+            for sh in shots:
+                starts[sh.get("id")] = t
+                t += float(sh.get("dur", 0))
+        scenes_json = load(base / "scenes.json", {})
+        src_by_kind = {e["kind"]: (e.get("sources") or [{}])[0].get("url", "")
+                       for e in scenes_json.get("scenes", [])}
+        for sh in scenes:
+            sc = sh.get("scene") or {}
+            lines.append("| {} | {} | {:.2f} | {:.2f} | {} | {} |".format(
+                sh.get("id"), sc.get("kind"), starts.get(sh.get("id"), 0), sc.get("dur", 0),
+                str(sc.get("narration") or "").replace("|", "/")[:60] or "—",
+                src_by_kind.get(sc.get("kind"), "")))
+        lines.append("")
     if run_note:
         lines += [run_note, ""]
 
@@ -133,7 +170,8 @@ def build(video_id, run_note=""):
     lines += ["## Problems", ""]
     problems = []
     if long_shots:
-        problems.append(f"Shot 7.5 sec se lamba: {', '.join(long_shots)}")
+        problems.append(f"Shot cap se lamba (media {MAX_SHOT}s / scene {MAX_SCENE}s): "
+                        f"{', '.join(long_shots)}")
     if dup:
         problems.append(f"Repeat hui media: {', '.join(dup)}")
     if no_media:
@@ -147,9 +185,12 @@ def build(video_id, run_note=""):
                         f"({vsec + pause_sec:.2f}s) mein farak")
     if gate.get("unchecked"):
         problems.append(f"{gate['unchecked']} files UNCHECKED (relevance PASS nahi hui)")
+    short_media = [n for n in director_notes if n.startswith("media kam")]
+    problems += short_media
     lines += [f"- {p}" for p in problems] if problems else ["- Koi nahi."]
     lines += ["", f"Word timing: {word_times.get('matched', '?')}/{word_times.get('total', '?')} "
-              f"shabd whisper se (`word_times.json`, model {word_times.get('model', '—')}); "
+              f"shabd {word_times.get('timing_source') or 'whisper'} se "
+              f"(`word_times.json`, model {word_times.get('model', '—')}); "
               f"voice_timing.json ke andaze ab sirf fallback hain.", ""]
 
     out = ROOT / "reports" / f"{video_id}.md"
