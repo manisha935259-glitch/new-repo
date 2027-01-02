@@ -195,7 +195,16 @@ def check(spec):
         cap = MAX_SCENE if str(shot.get("file", "")).startswith("scene:") else MAX_SHOT
         if t1 - t0 > cap:
             fails.append(f"shot {shot['id']}: {t1 - t0:.2f}s > {cap}s")
+        # Batch 4: wahi media do shot back-to-back nahi (scene shot beech mein aaye to chalta hai)
+        if k:
+            prev = str(spec["shots"][k - 1].get("file", ""))
+            cur_f = str(shot.get("file", ""))
+            if cur_f == prev and not cur_f.startswith(("scene:", "placeholder:")):
+                fails.append(f"shot {shot['id']}: wahi media back-to-back do baar ({cur_f.split('/')[-1]})")
     info.append(f"longest shot {longest:.2f}s")
+    scenes = [sh for sh in spec["shots"] if str(sh.get("file", "")).startswith("scene:")]
+    info.append(f"scene shots {len(scenes)}: " + ", ".join(
+        f"{sh['id']} {sh['scene']['kind']} {sh['scene']['dur']:.1f}s" for sh in scenes))
 
     # ---- 2. transitions ----
     cards = [float(o["t_from"]) for o in spec.get("overlays", []) if o["type"] == "chaptercard"]

@@ -23,6 +23,8 @@ TIMING_SRC = "whisper"   # word_times.json se: "edge" (edge-tts stamps) ya "whis
 sys.path.insert(0, str(ROOT / "pipeline"))
 from lib import text as T  # noqa: E402
 import design_frame as FRAME  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import scenes as SC  # noqa: E402  (scenes.json: narration wali 3D scenes)
 
 FADE = 0.5          # beat badalne par dissolve
 MAX_SHOT = 7.5      # isse lamba beat ho to do ya zyada shot
@@ -385,6 +387,21 @@ def main(video_id, limit=0):
     def stop_at(i):
         return span_start[i + 1] if i + 1 < count else end
 
+    timing = load_word_times(base)
+    words_by_beat = []
+    for i, beat in enumerate(beats[:count]):
+        words_by_beat.append(beat_words(beat, lengths[i], timing.get(str(beat["id"]))))
+
+    # Batch 4: 3D scenes (src/videos/<id>/scenes.json). Scene sirf usi vaakya par chalti
+    # hai jo usay samjhata hai — baaki beat media shots hi rehta hai.
+    scene_cfg = SC.load(base)
+    scene_notes = []
+    scene_plans = SC.plans(scene_cfg, beats, words_by_beat, speech_start, count, scene_notes)
+    NOTES.extend(scene_notes)
+    scene_by_beat = {p["i"]: p for p in scene_plans}
+    if scene_cfg.get("scenes"):
+        NOTES.append(f"scenes.json: {len(scene_plans)}/{len(scene_cfg['scenes'])} scene video mein")
+
     # Approved media wale beats ke "runs". Jis beat par koi approved file nahi,
     # uska time padosi approved shot mein chala jaata hai (khali shot nahi banta).
     runs = []
@@ -411,25 +428,30 @@ def main(video_id, limit=0):
     card_marks = sorted(round(speech_start[c["i"]] - CARD_PAUSE, 3)
                         for c in cards if c["i"] < count)
 
-    cuts = []
+    cuts = []   # (beat_i, at, naya_beat?, scene_id)
     for k, run in enumerate(runs):
         fade = FADE if k + 1 < len(runs) else 0.0
         usable_span = max(0.5, MAX_SHOT - fade)   # shot + fade kabhi 7.5 se bada nahi
         marks = [t for t in card_marks if run["s"] + 0.4 < t < run["stop"] - 0.4]
-        edges = [run["s"]] + marks
+        plan = scene_by_beat.get(run["i"])
+        scene_edges = []
+        if plan and run["s"] < plan["start"] and plan["end"] < run["stop"]:
+            scene_edges = [plan["start"], plan["end"]]
+        elif plan:
+            NOTES.append(f"scene {plan['id']}: beat {beats[run['i']]['id']} ke run mein poori "
+                         f"nahi aa rahi — media shot rahega")
+        edges = sorted([run["s"]] + marks + scene_edges)
         for e, e0 in enumerate(edges):
             e1 = edges[e + 1] if e + 1 < len(edges) else run["stop"]
             seg = e1 - e0
             if seg <= 0.05:
                 continue
+            if scene_edges and abs(e0 - scene_edges[0]) < 1e-6 and abs(e1 - scene_edges[1]) < 1e-6:
+                cuts.append((run["i"], e0, e == 0, plan["id"]))
+                continue
             n = max(1, math.ceil(seg / usable_span))
             for j in range(n):
-                cuts.append((run["i"], e0 + seg * j / n, j == 0 and e == 0))
-
-    timing = load_word_times(base)
-    words_by_beat = []
-    for i, beat in enumerate(beats[:count]):
-        words_by_beat.append(beat_words(beat, lengths[i], timing.get(str(beat["id"]))))
+                cuts.append((run["i"], e0 + seg * j / n, j == 0 and e == 0, None))
 
     overlays, words, segments = [], [], []
     # 1) Chapter cards apni chuppi ke andar
@@ -606,9 +628,22 @@ def main(video_id, limit=0):
     shots, used, last = [], {}, None
     motors = [{"type": "pushin"}, {"type": "pullout"}, {"type": "pan"}, {"type": "pushin"},
               {"type": "pullout"}, {"type": "pan"}]
-    for k, (i, at, new_beat) in enumerate(cuts):
+    scene_shots = {}
+    for k, (i, at, new_beat, scene_id) in enumerate(cuts):
         nxt = cuts[k + 1] if k + 1 < len(cuts) else None
         dur = (nxt[1] - at) if nxt else end - at
+        if scene_id:
+            plan = scene_by_beat[i]
+            blk = SC.block(plan, words_by_beat[i], speech_start, NOTES)
+            shot = {"id": f"s{k + 1}", "dur": round(dur, 3),
+                    "file": f"scene:{blk['kind']}", "motion": {"type": "static"},
+                    "credit": plan["entry"].get("credit", ""), "scene": blk}
+            scene_shots[plan["id"]] = {"id": shot["id"], "at": round(at, 2),
+                                       "dur": round(dur, 2), "kind": blk["kind"],
+                                       "sentence": " ".join(plan["entry"].get("sentences") or
+                                                            [plan["entry"].get("sentence", "")])[:60]}
+            shots.append(shot)
+            continue
         item = pick(pools, i, chapters, used, dur, last)
         shot = {"id": f"s{k + 1}", "dur": round(dur, 3),
                 "file": item["file"] if item else f"placeholder:{k % 4 + 1}"}
@@ -628,7 +663,7 @@ def main(video_id, limit=0):
 
     # 2) Boundary + transition plan (dipBlack chapter par, lumaFade dark-dark par)
     luma_cache = {}
-    dark = [mean_luma(sh["file"], luma_cache) < DARK_MAX
+    dark = [True if sh["file"].startswith("scene:") else mean_luma(sh["file"], luma_cache) < DARK_MAX
             for sh in shots if not sh["file"].startswith("placeholder:")]
     if len(dark) < len(shots):
         dark = [False] * len(shots)
@@ -737,8 +772,34 @@ def main(video_id, limit=0):
 
     repeats = sum(v - 1 for v in used.values())
     empty = sum(s["file"].startswith("placeholder") for s in shots)
+
+    # Batch 4: scene kahan chali, aur media kahan kam pad rahi hai
+    for sid, info in scene_shots.items():
+        NOTES.append(f"scene {sid}: shot {info['id']} {info['at']:.2f}-{info['at'] + info['dur']:.2f}s "
+                     f"({info['dur']:.2f}s) — '{info['sentence']}...'")
+    media_need = {}
+    for (i, at, new_beat, sid) in cuts:
+        if not sid:
+            media_need[i] = media_need.get(i, 0) + 1
+    short = []
+    for i, n in sorted(media_need.items()):
+        files = [m["file"] for m in pools[i]]
+        if len(set(files)) < n:
+            short.append((beats[i]["id"], len(set(files)), n, sorted({f.split("/")[-1] for f in files})))
+    for beat_id, have, want, files in short:
+        NOTES.append(f"media kam — beat {beat_id}: {want} media shot chahiye, sirf {have} distinct "
+                     f"file ({', '.join(files)}) — repeat hoga")
+    b2b = [shots[k]["id"] for k in range(1, len(shots))
+           if shots[k]["file"] == shots[k - 1]["file"] and not shots[k]["file"].startswith("scene:")]
+    if b2b:
+        NOTES.append(f"WARNING: back-to-back repeat {len(b2b)} ({', '.join(b2b)})")
+    longest = max((s["dur"], s["id"], s["file"].split("/")[-1]) for s in shots)
+    NOTES.append(f"longest shot: {longest[0]:.2f}s ({longest[1]}, {longest[2]}) — cap "
+                 f"{MAX_SHOT}s media, {SC.MAX_SCENE:.0f}s scene")
+
     report = [f"Beats {count}/{len(beats)} | {end:.1f} sec | {len(shots)} shots | repeat {repeats} | "
-              f"khali {empty} | overlays {len(overlays)} | cards {len(cards)} | "
+              f"khali {empty} | scenes {len(scene_shots)} | media short {len(short)} | "
+              f"overlays {len(overlays)} | cards {len(cards)} | "
               f"voice parts {len(audio['voiceParts'])} | music {'haan' if 'music' in audio else 'nahi'}"] + NOTES
     print("\n".join(report))
     if os.environ.get("GITHUB_STEP_SUMMARY"):

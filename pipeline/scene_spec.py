@@ -56,6 +56,7 @@ def build(scene_id):
     scene["sentence_end"] = sentence_end
     dur = round(sentence_end + pad, 3)
     scene["dur"] = dur
+    scene["cam_dur"] = dur   # camera ki raftaar isi lambai ke liye likhi gayi hai
     by_norm = {}
     for w in words:
         by_norm.setdefault(norm(w["text"]), []).append(w)

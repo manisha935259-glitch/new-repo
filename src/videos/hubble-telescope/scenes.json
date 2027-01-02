@@ -1,0 +1,500 @@
+{
+  "video_id": "hubble-telescope",
+  "why": "3D scene sirf wahan chalti hai jahan narration khud usay samjhata hai — orbit beat 6 ke pehle vaakya par, light path beat 8 ke pehle vaakya par. Scene usi vaakya par khatam hoti hai (+0.3 s), max 14 s.",
+  "max_sec": 14.0,
+  "lead": 0.2,
+  "pad": 0.3,
+  "scenes": [
+    {
+      "id": "orbit-95min",
+      "kind": "orbit",
+      "beat": 6,
+      "sentences": [
+        "NASA ke mutabik Hubble lagbhag har 95 minute mein Earth ka ek chakkar poora karta hai."
+      ],
+      "min_sec": 4.0,
+      "why": "Narration: 'NASA ke mutabik Hubble lagbhag har 95 minute mein Earth ka ek chakkar poora karta hai.' — orbit, altitude aur inclination isi mein. Scene beat ke poore vaakya par khatam (+0.3 s).",
+      "credit": "Earth: NASA Blue Marble + Black Marble · 3D Hubble: NASA 3D Resources (A.glb, NASA) · orbit: NASA",
+      "sources": [
+        {
+          "fact": "Hubble ek chakkar ~95 minute mein, altitude ~483 km (300 miles), inclination 28.5°",
+          "url": "https://science.nasa.gov/mission/hubble/overview/about-hubble/",
+          "publisher": "NASA"
+        },
+        {
+          "fact": "Earth texture: Blue Marble (din) + Black Marble (raat ki roshni)",
+          "url": "https://visibleearth.nasa.gov/collection/1484/blue-marble",
+          "publisher": "NASA Earth Observatory"
+        },
+        {
+          "fact": "Hubble 3D model (A.glb)",
+          "url": "https://github.com/nasa/NASA-3D-Resources",
+          "publisher": "NASA 3D Resources"
+        },
+        {
+          "fact": "Orbit ring aur marker schematic hain — screen par NOT TO SCALE",
+          "url": "https://science.nasa.gov/mission/hubble/observatory/",
+          "publisher": "NASA"
+        }
+      ],
+      "scene": {
+        "kind": "orbit",
+        "background": "#05070D",
+        "toneMapping": "ACESFilmic",
+        "exposure": 1.0,
+        "env_intensity": 0.15,
+        "label_size": 40,
+        "leader_max": 255,
+        "credits": "Earth: NASA Blue Marble + Black Marble · Hubble 3D: NASA 3D Resources · orbit: NASA facts",
+        "lights": [
+          {
+            "kind": "key",
+            "dir": [
+              -0.72,
+              0.34,
+              0.6
+            ],
+            "temp": "warm-white",
+            "intensity": 2.4
+          },
+          {
+            "kind": "fill",
+            "dir": [
+              0.68,
+              -0.18,
+              -0.7
+            ],
+            "temp": "warm-white",
+            "intensity": 0.36
+          },
+          {
+            "kind": "rim",
+            "dir": [
+              0.5,
+              0.7,
+              -0.5
+            ],
+            "temp": "warm-white",
+            "intensity": 0.9
+          }
+        ],
+        "camera": {
+          "from": {
+            "pos": [
+              0.6,
+              1.1,
+              23.6
+            ],
+            "target": [
+              0,
+              -5.2,
+              0
+            ],
+            "fov": 30
+          },
+          "to": {
+            "pos": [
+              1.3,
+              1.45,
+              23.2
+            ],
+            "target": [
+              0,
+              -5.15,
+              0
+            ],
+            "fov": 30
+          },
+          "ease": "inOut"
+        },
+        "earth": {
+          "radius": 6.371,
+          "day_texture": "scenes/blue-marble.jpg",
+          "night_texture": "scenes/earth-night.jpg",
+          "rim": 0.012,
+          "rotation_deg": 286,
+          "rotation_per_sec": 0.55,
+          "source": "NASA Blue Marble (Reto Stöckli, NASA Earth Observatory, 4096×2048) + NASA Black Marble raat ki roshni (4096×2048) — dono NASA ke asli assets, teen-globe/three.js ke example folders se mirror kiye gaye (NASA host is sandbox se reachable nahi)",
+          "atmosphere": {
+            "inner": {
+              "scale": 1.008,
+              "power": 6.0,
+              "strength": 0.5
+            },
+            "outer": {
+              "scale": 1.03,
+              "power": 3.5,
+              "strength": 0.16
+            }
+          },
+          "night_gain": 2.6
+        },
+        "orbit": {
+          "altitude": 483,
+          "radius_ratio": 1.0758,
+          "inclination_deg": 28.5,
+          "width": 3,
+          "opacity": 0.8,
+          "source": "NASA: altitude ~483 km (300 miles), inclination 28.5°, period ~95 min — https://science.nasa.gov/mission/hubble/overview/about-hubble/"
+        },
+        "model": {
+          "url": "/models/hubble/model.glb",
+          "fit_size": 0.55,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation_deg": 0,
+          "tilt_deg": [
+            0,
+            0,
+            0
+          ],
+          "position_on": "marker",
+          "licence": "NASA",
+          "author": "NASA",
+          "source": "https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Hubble%20Space%20Telescope%20%28A%29/Hubble%20Space%20Telescope%20%28A%29.glb",
+          "credit": "NASA 3D Resources · Hubble Space Telescope (A).glb"
+        },
+        "marker": {
+          "size": 0.06,
+          "deg_per_sec": 1.1,
+          "start_deg": 270,
+          "trail_deg": 9.0,
+          "trail_steps": 14,
+          "source": "marker bada kiya gaya hai (asli 13.2 m is scale par sub-pixel) — screen par 'NOT TO SCALE'"
+        },
+        "disclosure": {
+          "text": "NOT TO SCALE",
+          "size": 20
+        },
+        "labels": [
+          {
+            "id": "orbit-period",
+            "text": "95 MINUTE ORBIT",
+            "anchor": "marker",
+            "dx": 24,
+            "dy": 184,
+            "side": "left",
+            "word": "95",
+            "lead": 0.15,
+            "source": "nasa"
+          }
+        ],
+        "notes": [
+          {
+            "id": "not-to-scale",
+            "text": "NOT TO SCALE",
+            "size": 20,
+            "x": 1800,
+            "y": 978,
+            "align": "right",
+            "at": 0.6
+          }
+        ],
+        "subject": [
+          {
+            "id": "earth",
+            "from": 0.0,
+            "to": 99,
+            "what": "Earth (Blue Marble)",
+            "points": "earth",
+            "width_frac": [
+              0.58,
+              0.62
+            ],
+            "bottom_max": 820
+          }
+        ],
+        "camera_ticks": 2.5
+      }
+    },
+    {
+      "id": "lightpath",
+      "kind": "lightpath",
+      "beat": 8,
+      "sentences": [
+        "Is 3D diagram mein roshni ka raasta dekho: primary mirror se secondary mirror, phir science instruments tak."
+      ],
+      "min_sec": 6.8,
+      "why": "Narration khud kehti hai: 'Is 3D diagram mein roshni ka raasta dekho: primary mirror se secondary mirror, phir science instruments tak.' Scene beat ke poore vaakya par khatam hoti hai (+0.3 s).",
+      "credit": "3D: NASA 3D Resources (Hubble Space Telescope A.glb) · roshni ka raasta: NASA/STScI",
+      "sources": [
+        {
+          "fact": "Roshni ka raasta: primary mirror -> secondary mirror -> science instruments",
+          "url": "https://science.nasa.gov/mission/hubble/observatory/design/optics/",
+          "publisher": "NASA"
+        },
+        {
+          "fact": "Primary mirror 2.4 m, secondary 0.31 m; Cassegrain design",
+          "url": "https://science.nasa.gov/mission/hubble/observatory/design/",
+          "publisher": "NASA"
+        },
+        {
+          "fact": "Hubble 3D model (A.glb)",
+          "url": "https://github.com/nasa/NASA-3D-Resources",
+          "publisher": "NASA 3D Resources"
+        },
+        {
+          "fact": "Tube/baffles half-section schematic hai — screen par disclaim",
+          "url": "https://science.nasa.gov/mission/hubble/observatory/design/optics/",
+          "publisher": "NASA"
+        }
+      ],
+      "scene": {
+        "kind": "lightpath",
+        "background": "#05070D",
+        "toneMapping": "ACESFilmic",
+        "exposure": 1.15,
+        "env_intensity": 1.35,
+        "label_size": 40,
+        "leader_max": 255,
+        "credits": "3D: NASA 3D Resources · Hubble Space Telescope (A).glb · NASA media guidelines",
+        "lights": [
+          {
+            "kind": "key",
+            "dir": [
+              0.55,
+              0.72,
+              0.42
+            ],
+            "temp": "warm-white",
+            "intensity": 4.0
+          },
+          {
+            "kind": "fill",
+            "dir": [
+              -0.6,
+              -0.2,
+              -0.55
+            ],
+            "temp": "warm-white",
+            "intensity": 0.6
+          },
+          {
+            "kind": "rim",
+            "dir": [
+              -0.35,
+              0.55,
+              -0.75
+            ],
+            "temp": "warm-white",
+            "intensity": 2.0
+          }
+        ],
+        "camera": {
+          "from": {
+            "pos": [
+              58.51,
+              8.35,
+              10.32
+            ],
+            "target": [
+              0.3,
+              0.9,
+              -0.1
+            ],
+            "fov": 12
+          },
+          "to": {
+            "pos": [
+              57.92,
+              8.77,
+              9.29
+            ],
+            "target": [
+              0.1,
+              0.9,
+              -0.3
+            ],
+            "fov": 12
+          },
+          "ease": "inOut"
+        },
+        "units": "m",
+        "view_deg": 12.4,
+        "exterior": {
+          "from": 0.0,
+          "fade_from": 1.05,
+          "fade_to": 1.55,
+          "cut_in_from": 1.35,
+          "cut_in_to": 1.85
+        },
+        "model": {
+          "url": "/models/hubble/model.glb",
+          "fit_size": 7.6,
+          "position": [
+            0,
+            1.8,
+            0
+          ],
+          "rotation_deg": 0,
+          "spin_deg_per_sec": 0,
+          "tilt_deg": [
+            0,
+            0,
+            0
+          ],
+          "licence": "NASA",
+          "author": "NASA",
+          "source": "https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Hubble%20Space%20Telescope%20%28A%29/Hubble%20Space%20Telescope%20%28A%29.glb",
+          "credit": "NASA 3D Resources · Hubble Space Telescope (A).glb"
+        },
+        "optics": {
+          "primary": {
+            "dia": 2.4,
+            "hole": 0.61,
+            "sag": 0.09,
+            "z": -1.6,
+            "source": "NASA/GSFC HST optics: primary 2.4 m, 61 cm ka central hole — https://asd.gsfc.nasa.gov/archive/hubble/technology/optics.html"
+          },
+          "secondary": {
+            "dia": 0.3,
+            "z": 3.3,
+            "source": "NASA/GSFC HST optics: secondary 0.3 m — wahi URL; primary se doori (4.9 m) schematic hai, NASA source mein number nahi mila"
+          },
+          "tube": {
+            "len": 13.2,
+            "dia": 3.2,
+            "wall": 0.12,
+            "cut": 0.5,
+            "baffles": 6,
+            "source": "NASA: Hubble 13.2 m lamba — https://science.nasa.gov/mission/hubble/overview/about-hubble/ ; tube ka vyas (3.2 m) aur wall (0.12 m) schematic hain — asli maximum diameter 4.2 m aft shroud ka hai; baffles NASA light-path diagram se (schematic)"
+          },
+          "instruments": {
+            "z": -5.0,
+            "count": 4,
+            "size": [
+              0.85,
+              0.85,
+              2.4
+            ],
+            "source": "NASA: chaar axial instruments 'immediately behind the primary mirror' — https://science.nasa.gov/asset/hubble/hubble-space-telescopes-internal-components-light-path/"
+          },
+          "axes": {
+            "axisColor": "line",
+            "radius": 0.06
+          }
+        },
+        "rays": {
+          "radius": [
+            1.12,
+            1.12
+          ],
+          "azimuth_deg": [
+            -22,
+            22
+          ],
+          "width": 4,
+          "head": 0.05,
+          "steps": [
+            {
+              "at": 2.45,
+              "draw": 0.65,
+              "label": "aage se andar"
+            },
+            {
+              "at": 3.1,
+              "draw": 0.85,
+              "label": "primary se secondary"
+            },
+            {
+              "at": 3.95,
+              "draw": 0.95,
+              "label": "secondary se hole ke through"
+            },
+            {
+              "at": 4.9,
+              "draw": 0.75,
+              "label": "hole se instruments tak"
+            }
+          ]
+        },
+        "labels": [
+          {
+            "id": "primary",
+            "text": "PRIMARY MIRROR",
+            "anchor": [
+              0.75,
+              0.62,
+              -1.6
+            ],
+            "dx": 0,
+            "dy": -174,
+            "side": "left",
+            "word": "primary",
+            "lead": 0.15,
+            "source": "nasa"
+          },
+          {
+            "id": "secondary",
+            "text": "SECONDARY MIRROR",
+            "anchor": [
+              0,
+              0.16,
+              3.3
+            ],
+            "dx": 0,
+            "dy": -215,
+            "side": "left",
+            "word": "secondary",
+            "lead": 0.15,
+            "source": "nasa"
+          },
+          {
+            "id": "instruments",
+            "text": "INSTRUMENTS",
+            "anchor": [
+              0.6,
+              0.5,
+              -4.6
+            ],
+            "dx": 80,
+            "dy": -177,
+            "side": "left",
+            "word": "instruments",
+            "lead": 0.15,
+            "source": "nasa"
+          }
+        ],
+        "notes": [
+          {
+            "id": "schematic-parts",
+            "text": "TUBE & BAFFLES: SCHEMATIC",
+            "size": 20,
+            "x": 1800,
+            "y": 978,
+            "align": "right",
+            "at": 0.8
+          }
+        ],
+        "subject": [
+          {
+            "id": "exterior",
+            "from": 0.0,
+            "to": 1.05,
+            "what": "NASA model, bahar se — poora model frame mein (width rule is shot par lagu nahi)",
+            "points": "model",
+            "width_frac": null,
+            "bottom_max": 820,
+            "fit_in_frame": true
+          },
+          {
+            "id": "cutaway",
+            "from": 2.1,
+            "to": 99,
+            "what": "half-section cutaway",
+            "points": "shell",
+            "width_frac": [
+              0.58,
+              0.62
+            ],
+            "bottom_max": 820
+          }
+        ],
+        "camera_ticks": 2.5
+      }
+    }
+  ]
+}

@@ -285,8 +285,8 @@ jobs:
           python pipeline/check_sync.py design-demo | tee reports/design/design-demo-sync.txt
           python pipeline/check_sync.py hubble-telescope | tee reports/design/hubble-telescope-sync.txt
 
-      - name: "Design lint (report: hubble)"
-        run: python pipeline/design_lint.py hubble-telescope | tee reports/design/hubble-telescope-lint.txt || true
+      - name: "Design lint (hard gate: hubble — media 7.5 s, scene 14 s, koi repeat nahi)"
+        run: python pipeline/design_lint.py hubble-telescope | tee reports/design/hubble-telescope-lint.txt
 
       - name: "Scene specs (Batch 3: asli voice timing se)"
         run: |

@@ -55,7 +55,7 @@ const Canvas: React.FC<{scene: Scene; dur: number; fade?: number}> = ({scene, du
         }}
       >
         <Studio lights={scene.lights} envIntensity={scene.env_intensity} />
-        <Rig move={scene.camera} dur={dur} />
+        <Rig move={scene.camera} dur={scene.cam_dur ?? dur} />
         <Body scene={scene} />
       </ThreeCanvas>
     </div>

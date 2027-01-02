@@ -64,7 +64,10 @@ export type ModelSpec = {
 
 export type SceneBase = {
   kind: 'lightpath' | 'orbit' | 'model';
-  dur: number; // scene ki lambai (seconds) — sentence end + 0.3 s
+  dur: number; // scene screen par kitni der dikhti hai (seconds) — sentence end + 0.3 s
+  // Camera move jitni der ke liye likha gaya tha (poora beat). window chhoti ho to
+  // camera tez nahi hota — bas beech mein kat jaata hai. Na ho to dur hi maano.
+  cam_dur?: number;
   sentence_end: number; // narration ka apna sentence kab khatam hota hai
   background: string;
   toneMapping: 'ACESFilmic';
