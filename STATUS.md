@@ -61,8 +61,6 @@ Date: 2026-12-30
 
 ## Pipeline status (auto, 2027-01-02)
 
-- Last pipeline run: 53278844846 (github.com/manisha935259-glitch/new-repo/actions/runs/53278844846)
-
 - hubble-telescope: spec 248.30 sec, voice_full 240.79 sec, problems: 13
 - Report: reports/hubble-telescope.md
   - Repeat hui media: videos/hubble-telescope/media/b10_2.jpg, videos/hubble-telescope/media/b11_1.jpg, videos/hubble-telescope/media/b11_2.jpg, videos/hubble-telescope/media/b12_1.jpg, videos/hubble-telescope/media/b12_2.jpg, videos/hubble-telescope/media/b12_3.jpg, videos/hubble-telescope/media/b13_1.jpg, videos/hubble-telescope/media/b13_2.jpg, videos/hubble-telescope/media/b14_1.jpg, videos/hubble-telescope/media/b14_2.jpg, videos/hubble-telescope/media/b15_1.jpg, videos/hubble-telescope/media/b15_2.jpg

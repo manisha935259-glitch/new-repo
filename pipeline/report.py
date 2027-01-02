@@ -118,7 +118,7 @@ def build(video_id, run_note=""):
               f"(model {word_times.get('model', '—')})",
               ]
     if scenes:
-        lines += ["## Scenes (3D)", "",
+        lines += ["", "## Scenes (3D)", "",
                   "| Shot | Scene | Start (s) | Dur (s) | Sentence | NASA source |",
                   "|---|---|---|---|---|---|"]
         starts = {}
