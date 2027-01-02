@@ -435,8 +435,12 @@ def main(video_id, limit=0):
         marks = [t for t in card_marks if run["s"] + 0.4 < t < run["stop"] - 0.4]
         plan = scene_by_beat.get(run["i"])
         scene_edges = []
-        if plan and run["s"] < plan["start"] and plan["end"] < run["stop"]:
-            scene_edges = [plan["start"], plan["end"]]
+        if plan and run["s"] <= plan["start"] + 0.02 and plan["end"] < run["stop"] - 0.02:
+            # beat ke run ke andar hi (0.02 s ka rounding farq sambhal lo)
+            s0 = max(plan["start"], run["s"])
+            plan = {**plan, "start": round(s0, 3), "dur": round(plan["end"] - s0, 3)}
+            scene_by_beat[run["i"]] = plan
+            scene_edges = [s0, plan["end"]]
         elif plan:
             NOTES.append(f"scene {plan['id']}: beat {beats[run['i']]['id']} ke run mein poori "
                          f"nahi aa rahi — media shot rahega")

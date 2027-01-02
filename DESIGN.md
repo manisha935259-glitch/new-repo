@@ -114,6 +114,20 @@ Batch 2 add karte waqt transition budget wahi rahega (cut 70 / dissolve 20 / dip
 - Tools allowed: three.js, GSAP (seek-driven), MapLibre, Manim, `ffmpeg loudnorm`. Iske alawa kuch nahi.
 - Koi paid service nahi. No API key beyond jo pehle se hain.
 
+### 3C. Scene integration (Batch 4 task)
+
+- Scene `src/videos/<id>/scenes.json` se aati hai: `beat`, `sentences` (wahi vaakya jo use
+  samjhata hai), `min_sec`, NASA `sources`, aur authored `scene` block. Koi scene code mein
+  hardcode nahi.
+- Scene **sirf apne vaakya par** chalti hai: pehle shabd se 0.2 s pehle shuru, aakhri shabd ke
+  0.3 s baad khatam (`sentence_end`), **max 14 s**. Baaki beat media shots hi rehta hai.
+- `cam_dur` = poore beat ki lambai — camera ki raftaar demo render jaisi rehti hai, window
+  chhoti hone par camera tez nahi hota.
+- Media shot **7.5 s** se lamba nahi; wahi file back-to-back do baar nahi. Media kam pade to
+  director list deta hai ("media kam — beat N: X shot chahiye, Y file").
+- Scene ke har label ka waqt asli bole gaye shabd se (0.15 s pehle) aata hai, aur
+  `check_sync.py` unhe bhi tolta hai.
+
 ---
 
 ## 4. Batch 4 — AUDIO (pending approval)

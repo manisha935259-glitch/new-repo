@@ -81,7 +81,7 @@ def plans(cfg, beats, words_by_beat, speech_start, count, notes):
             continue
         sentences = entry.get("sentences") or [entry["sentence"]]
         w0, w1 = window(beats[i]["text"], sentences, words_by_beat[i], sid)
-        start = max(0.0, speech_start[i] + float(words_by_beat[i][w0]["start"]) - LEAD)
+        start = max(speech_start[i], speech_start[i] + float(words_by_beat[i][w0]["start"]) - LEAD)
         end = speech_start[i] + float(words_by_beat[i][w1 - 1]["end"]) + PAD
         if end - start > MAX_SCENE:
             end = start + MAX_SCENE
