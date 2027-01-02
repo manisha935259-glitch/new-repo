@@ -75,13 +75,19 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A "public/videos/$VIDEO_ID/voice"
-          [ -f "src/videos/$VIDEO_ID/voice_timing.json" ] && git add "src/videos/$VIDEO_ID/voice_timing.json"
-          [ -f "src/videos/$VIDEO_ID/edge_words.json" ] && git add "src/videos/$VIDEO_ID/edge_words.json"
-          git diff --cached --quiet && echo "kuch naya nahi" && exit 0
-          git commit -m "voice: $VIDEO_ID (edge-tts)"
-          for i in 1 2 3; do
-            if git pull --rebase --autostash && git push; then exit 0; fi
+          BRANCH="${{ github.ref_name }}"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "$BRANCH"
+            # remote ke tip par apni files chadhao — rebase conflict nahi hota
+            git reset -q --soft "origin/$BRANCH"
+            git reset -q                       # index saaf, worktree wahi
+            git add -A "public/videos/$VIDEO_ID/voice"
+            [ -f "src/videos/$VIDEO_ID/voice_timing.json" ] && git add "src/videos/$VIDEO_ID/voice_timing.json"
+            [ -f "src/videos/$VIDEO_ID/edge_words.json" ] && git add "src/videos/$VIDEO_ID/edge_words.json"
+            if git diff --cached --quiet; then echo "pehle se yahi hai"; exit 0; fi
+            git commit -q -m "voice: $VIDEO_ID (edge-tts)"
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
             echo "push try $i fail hua, phir se"; sleep 5
           done
-          echo "::error::commit push 3 baar fail"; exit 1
+          echo "::error::commit push 5 baar fail — dekho git output"
+          exit 1

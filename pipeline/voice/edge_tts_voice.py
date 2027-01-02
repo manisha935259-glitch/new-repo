@@ -35,7 +35,7 @@ LOUDNORM = "loudnorm=I=-16:TP=-1.5:LRA=11"   # -16 LUFS, peak -1.5 dBTP
 TARGET_I = -16.0
 RATE_HZ = 24000
 RETRIES = 6
-FORMAT = "edge-v1"
+FORMAT = "edge-v2"
 
 CACHE = ROOT / ".cache/edge-tts"
 
@@ -149,23 +149,26 @@ def loudnorm(path):
 # ---------- edge ----------
 async def _stream_once(text, voice, rate):
     import edge_tts
-    kwargs = {"rate": rate}
+    # boundary="WordBoundary" zaroori hai — default SentenceBoundary hota hai
     try:
-        com = edge_tts.Communicate(text, voice, **kwargs)
-    except TypeError:  # purane edge-tts
-        com = edge_tts.Communicate(text, voice)
-    audio, events = bytearray(), []
+        com = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+    except TypeError:  # purane edge-tts: sirf rate
+        com = edge_tts.Communicate(text, voice, rate=rate)
+    audio, words, sents = bytearray(), [], []
     async for ch in com.stream():
         kind = ch.get("type")
         if kind == "audio":
             audio += ch["data"]
-        elif kind == "WordBoundary":
+        elif kind in ("WordBoundary", "SentenceBoundary"):
             start = float(ch.get("offset", 0)) / 1e7
             dur = float(ch.get("duration", 0)) / 1e7
-            events.append({"text": ch.get("text", ""), "start": start, "end": start + dur})
+            ev = {"text": ch.get("text", ""), "start": start, "end": start + dur}
+            (words if kind == "WordBoundary" else sents).append(ev)
     if not audio:
         raise EdgeError("edge-tts ne audio nahi diya")
-    return bytes(audio), events
+    if not words and sents:
+        print(f"  ! WordBoundary nahi mila, sirf {len(sents)} SentenceBoundary — waqt kamzor rahega")
+    return bytes(audio), (words or sents)
 
 
 def synth_sentence(text, voice, rate):
